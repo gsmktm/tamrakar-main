@@ -162,6 +162,73 @@ export interface LeadQuoteRow {
 }
 export type RepairRequestRow = Tables<"repair_requests">;
 
+// festival_offers is not present in the generated Supabase types (stale
+// generation). Model it explicitly from its canonical migration so consumers
+// keep typed access without regenerating the schema.
+export type FestivalOfferRow = {
+  id: string;
+  title: string;
+  subtitle: string | null;
+  description: string | null;
+  image_url: string;
+  link_url: string | null;
+  button_text: string;
+  festival_type: string;
+  festival_name: string | null;
+  theme_color: string;
+  secondary_color: string;
+  accent_color: string;
+  gradient_from: string;
+  gradient_to: string;
+  background_pattern: string | null;
+  animation_type: string | null;
+  placement: string;
+  target_audience: string;
+  target_store_ids: string[] | null;
+  is_active: boolean;
+  starts_at: string | null;
+  ends_at: string | null;
+  timezone: string | null;
+  auto_activate: boolean | null;
+  auto_deactivate: boolean | null;
+  sort_order: number | null;
+  priority: number | null;
+  max_impressions: number | null;
+  current_impressions: number | null;
+  max_clicks: number | null;
+  current_clicks: number | null;
+  badge_text: string | null;
+  badge_color: string | null;
+  badge_bg_color: string | null;
+  show_countdown: boolean | null;
+  countdown_format: string | null;
+  utm_source: string | null;
+  utm_medium: string | null;
+  utm_campaign: string | null;
+  utm_content: string | null;
+  track_impressions: boolean | null;
+  track_clicks: boolean | null;
+  token_reward: number | null;
+  token_type: string | null;
+  min_purchase_for_token: number | null;
+  created_by: string | null;
+  updated_by: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+  deleted_at: string | null;
+}
+
+export type FestivalOfferInsert = Pick<FestivalOfferRow, "title" | "image_url" | "festival_type"> & Partial<
+  Omit<FestivalOfferRow, "id" | "created_at" | "updated_at">
+> & {
+  created_at?: string;
+  updated_at?: string;
+};
+
+export type FestivalOfferUpdate = Partial<
+  Omit<FestivalOfferRow, "id" | "created_at" | "updated_at">
+>;
+
 export type ContactInfo = {
   name?: string;
   phone?: string;

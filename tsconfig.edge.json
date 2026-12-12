@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": []
+  },
+  "include": [
+    "supabase/functions/deno-shim.d.ts",
+    "supabase/functions/create-order-secure/index.ts",
+    "supabase/functions/create-payment-session/index.ts",
+    "supabase/functions/verify-payment/index.ts",
+    "supabase/functions/imei-check/index.ts",
+    "supabase/functions/import-gadgetbyte-products/index.ts"
+  ]
+}

@@ -32,7 +32,7 @@ export default function StoreStaffManager() {
         .select("id, full_name, email, store_id, role")
         .not("store_id", "is", null);
       if (error) throw error;
-      return data;
+      return data as any;
     }
   });
 
@@ -46,7 +46,7 @@ export default function StoreStaffManager() {
     try {
       const { error } = await supabase.rpc("grant_role_by_email", {
         p_email: email,
-        p_role: "staff"
+        p_role: "staff" as any,
       });
       
       if (error) throw error;

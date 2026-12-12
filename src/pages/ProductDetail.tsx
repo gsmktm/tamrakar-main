@@ -1,3 +1,4 @@
+import { FestivalOfferSection } from "@/components/festival/FestivalOfferSection";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -92,6 +93,7 @@ export default function ProductDetail() {
   };
 
   const handleShare = async () => {
+    if (!product) return;
     const shareUrl = `${window.location.origin}/product/${product.slug}`;
     try {
       if (navigator.share) {
@@ -213,24 +215,35 @@ export default function ProductDetail() {
   const isLaptop = product.category?.toLowerCase().includes("laptop") ?? false;
   const isPhone = (product.category?.toLowerCase().includes("smartphone") || product.category?.toLowerCase().includes("mobile")) ?? false;
 
+  // Use custom SEO fields from database if available, otherwise auto-generate
+  const customSeoTitle = (product as any).seo_title;
+  const customSeoDescription = (product as any).seo_description;
+  const customSeoKeywords = (product as any).seo_keywords;
+
+  const effectiveTitle = customSeoTitle || `${product.name} Price in Nepal ${new Date().getFullYear()} — Specs & Availability`;
+  const effectiveDescription = customSeoDescription || product.description || `${product.name} price in Nepal is ${product.price}. Check full specifications, features, camera, battery, RAM, and availability. Buy at Tamrakar Complex with genuine warranty.`;
+  const effectiveKeywords = customSeoKeywords
+    ? customSeoKeywords.split(",").map((k: string) => k.trim()).filter(Boolean)
+    : [
+        product.name,
+        `${product.name} price in Nepal`,
+        `${product.name} price`,
+        product.brand ? `${product.brand} price in Nepal` : "",
+        "buy online Nepal",
+        "Tamrakar Complex",
+      ].filter(Boolean);
+
   return (
     <TooltipProvider delayDuration={200}>
       <div className="min-h-screen flex flex-col bg-gradient-to-b from-background via-background to-secondary/10">
         <SEO
-          title={`${product.name} Price in Nepal ${new Date().getFullYear()} — Specs & Availability`}
-          description={product.description || `${product.name} price in Nepal is ${product.price}. Check full specifications, features, camera, battery, RAM, and availability. Buy at Tamrakar Complex with genuine warranty.`}
+          title={effectiveTitle}
+          description={effectiveDescription}
           image={productImage || undefined}
           url={`/product/${product.slug}`}
           type="product"
           noindex={!isIndexableProduct}
-          keywords={[
-            product.name,
-            `${product.name} price in Nepal`,
-            `${product.name} price`,
-            product.brand ? `${product.brand} price in Nepal` : "",
-            "buy online Nepal",
-            "Tamrakar Complex",
-          ].filter(Boolean)}
+          keywords={effectiveKeywords}
           structuredData={[
             {
               "@context": "https://schema.org",
@@ -310,7 +323,7 @@ export default function ProductDetail() {
                       onClick={() => setIsZoomed(z => !z)}
                     >
                       <div className="absolute top-3 left-3 z-10 flex gap-2">
-                        {product.condition === "New" || (!product.condition && !product.used_price_value) ? (
+                        {(product as any).condition === "New" || (!((product as any).condition) && !((product as any).used_price_value)) ? (
                           <Badge className="shadow-sm bg-primary text-primary-foreground">New</Badge>
                         ) : (
                           <Badge variant="secondary" className="shadow-sm border border-border/60">Used</Badge>
@@ -348,7 +361,8 @@ export default function ProductDetail() {
                         alt={product.name}
                         className={`w-full h-full object-contain p-4 sm:p-8 transition-all duration-700 ease-out motion-reduce:transition-none ${isZoomed ? "scale-150" : "scale-100"}`}
                         loading="eager"
-                        onError={() => setActiveImageIndex(0)}
+                        fetchPriority="high"
+                        sizes="(max-width: 768px) 100vw, 50vw"
                       />
                     </div>
 
@@ -443,11 +457,6 @@ export default function ProductDetail() {
                         </Badge>
                       </Link>
                     )}
-                    {product.source_site && product.source_site !== "gsmarena-mock" && (
-                      <Badge variant="outline" className="text-xs border-dashed">
-                        Catalog sourced from {product.source_site}
-                      </Badge>
-                    )}
                   </div>
                   <h1 className="font-display text-2xl sm:text-3xl lg:text-[2.1rem] font-bold leading-tight tracking-tight">
                     {product.name}
@@ -500,8 +509,8 @@ export default function ProductDetail() {
                       <p className="font-display font-bold text-3xl sm:text-4xl lg:text-[2.6rem] text-primary tabular-nums leading-none">
                         {availability.displayPrice}
                       </p>
-                      {availability.hasPrice && (product.old_price_value || product.mrp_price_value) && (() => {
-                        const base = product.old_price_value || product.mrp_price_value;
+                        {availability.hasPrice && (((product as any).old_price_value || (product as any).mrp_price_value)) && (() => {
+                          const base = (product as any).old_price_value || (product as any).mrp_price_value;
                         const baseNum = Number(base);
                         if (!baseNum || baseNum <= numericPrice) return null;
                         const saved = baseNum - numericPrice;
@@ -555,7 +564,7 @@ export default function ProductDetail() {
                           </div>
                           <div>
                             <p className="font-semibold text-sm sm:text-base">Easy EMI Plans</p>
-                            <p className="text-xs text-muted-foreground">Preview installments · No extra cost</p>
+                            <p className="text-xs text-muted-foreground">Estimate installments · Plan fees may apply</p>
                           </div>
                         </div>
                         <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform duration-300 group-data-[state=open]:rotate-180" />
@@ -563,23 +572,9 @@ export default function ProductDetail() {
                     </CollapsibleTrigger>
                     <CollapsibleContent>
                       <Separator />
-                      <div className="grid grid-cols-3 gap-2 sm:gap-3 p-4 sm:p-5">
-                        {[
-                          { months: 3, amount: emiPreview.three, label: "3 Months", accent: "primary" },
-                          { months: 6, amount: emiPreview.six, label: "6 Months", accent: "violet" },
-                          { months: 12, amount: emiPreview.twelve, label: "12 Months", accent: "emerald" },
-                        ].map((plan) => (
-                          <div key={plan.months} className="rounded-xl border border-border/60 bg-background p-3 text-center hover:-translate-y-0.5 hover:shadow-sm transition-all duration-300">
-                            <p className="text-[10px] sm:text-xs font-medium text-muted-foreground mb-1">{plan.label}</p>
-                            <p className="font-display font-bold text-base sm:text-lg text-foreground tabular-nums">
-                              {formatPrice(plan.amount)}
-                            </p>
-                            <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5">per month</p>
-                          </div>
-                        ))}
-                      </div>
+                      <p className="p-4 text-sm text-muted-foreground">Choose a verified bank plan to estimate the deposit, fees and total repayment. Eligibility depends on the bank and participating store.</p>
                       <div className="px-4 sm:px-5 pb-4 sm:pb-5">
-                        <Link to="/emi-calculator" className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-primary hover:underline font-medium">
+                        <Link to={`/emi-calculator?device=${encodeURIComponent(product.name)}&price=${numericPrice}`} className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-primary hover:underline font-medium">
                           <Calculator className="h-3.5 w-3.5" />
                           Open full EMI calculator
                           <ChevronRight className="h-3.5 w-3.5" />
@@ -847,6 +842,7 @@ export default function ProductDetail() {
             </section>
           </div>
 
+          <div className="container"><FestivalOfferSection placement="product_detail" variant="compact" limit={1}/></div>
           {relatedProducts && relatedProducts.length > 0 && (
             <section className="py-14 bg-gradient-to-b from-secondary/10 via-secondary/5 to-background border-y border-border/40">
               <div className="container">

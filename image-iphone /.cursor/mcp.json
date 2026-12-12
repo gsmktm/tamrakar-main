@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "jetro": {
+      "type": "stdio",
+      "command": "/Users/sc/.jetro/runtime/node-darwin-x64",
+      "args": [
+        "/Users/sc/.jetro/mcp-server/index.js"
+      ],
+      "env": {
+        "JET_WORKSPACE": "/Users/sc/Downloads/image iphone ",
+        "JET_API_URL": "https://api.jetro.ai",
+        "PATH": "/Users/sc/.jetro/runtime:/Users/sc/.trae/tools/trae-gopls/current:/Users/sc/.trae/sdks/workspaces/539c350a/versions/node/current:/Users/sc/.trae/sdks/versions/node/current:/Users/sc/.codeium/windsurf/bin:/Users/sc/.local/bin:/usr/local/opt/postgresql@16/bin:/usr/local/bin:/usr/local/sbin:/Library/Frameworks/Python.framework/Versions/3.13/bin:/Library/Frameworks/Python.framework/Versions/3.12/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/Applications/Trae.app/Contents/Resources/app/bin/lib"
+      }
+    }
+  }
+}

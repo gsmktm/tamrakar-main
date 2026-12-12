@@ -6,7 +6,7 @@ const statIcons = [Store, ArrowUpRight, Layers, Award];
 
 export const HomeTrustStats = () => {
   const { data: settings } = useHomepageSettings();
-  const raw = settings?.trust_stats;
+  const raw = settings?.trust_stats as Record<string, any> | undefined;
 
   const stats = [
     { value: raw?.stores ?? "250+", label: "Verified stores", note: "across Nepal" },

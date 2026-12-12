@@ -315,7 +315,7 @@ export default function SellWizard() {
             description: decoded.text || "",
             price: Number(data.price),
             condition: (data.condition as "new" | "like_new" | "used" | "fair") || "used",
-            category: categoryValue,
+            category: (categoryValue as any),
             subcategory: meta?.subcategory || "",
             brand: data.brand || "",
             model: data.model || "",
@@ -470,7 +470,7 @@ export default function SellWizard() {
             contact_info: values.contact_info,
             images: values.images,
             store_id: values.store_id || null,
-          }
+          } as any,
         });
 
         toast({

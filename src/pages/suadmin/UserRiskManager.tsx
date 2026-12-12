@@ -50,16 +50,16 @@ export default function UserRiskManager() {
         .order("created_at", { ascending: false });
 
       if (error) throw error;
-      return data;
+      return data as any;
     }
   });
 
   const { data: stats } = useQuery({
     queryKey: ["user-risk-stats"],
     queryFn: async () => {
-      const { count: totalFlagged } = await supabase.from("user_risk_flags").select("*", { count: "exact", head: true });
-      const { count: highRisk } = await supabase.from("user_risk_flags").select("*", { count: "exact", head: true }).in("risk_level", ["high", "critical"]);
-      const { count: pendingReviews } = await supabase.from("user_risk_flags").select("*", { count: "exact", head: true }).eq("reviewed", false);
+      const { count: totalFlagged } = await (supabase as any).from("user_risk_flags").select("*", { count: "exact", head: true });
+      const { count: highRisk } = await (supabase as any).from("user_risk_flags").select("*", { count: "exact", head: true }).in("risk_level", ["high", "critical"]);
+      const { count: pendingReviews } = await (supabase as any).from("user_risk_flags").select("*", { count: "exact", head: true }).eq("reviewed", false);
 
       return {
         total_flagged: totalFlagged ?? 0,
@@ -74,10 +74,10 @@ export default function UserRiskManager() {
     mutationFn: async (values: typeof newFlag) => {
       const { error } = await supabase.from("user_risk_flags").insert({
         user_id: values.user_id,
-        risk_level: values.risk_level,
+        risk_level: values.risk_level as any,
         reason: values.reason,
         metadata: { action_taken: values.action }
-      });
+      } as any);
       if (error) throw error;
 
       // Suspension: stored in metadata only — profiles.is_suspended column does not exist
@@ -106,7 +106,7 @@ export default function UserRiskManager() {
     }
   });
 
-  const filteredFlags = riskFlags?.filter(f => 
+  const filteredFlags = riskFlags?.filter((f: any) => 
     f.profiles?.display_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
     f.profiles?.email?.toLowerCase().includes(searchTerm.toLowerCase()) ||
     f.user_id.toLowerCase().includes(searchTerm.toLowerCase())
@@ -296,7 +296,7 @@ export default function UserRiskManager() {
                     </TableCell>
                   </TableRow>
                 ) : (
-                  filteredFlags?.map((flag) => (
+                  (filteredFlags as any[])?.map((flag) => (
                     <TableRow key={flag.id}>
                       <TableCell>
                         <div className="flex flex-col">

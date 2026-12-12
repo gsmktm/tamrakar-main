@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { IMAGE_UPLOAD_ACCEPT, uploadImage, validateImageFile } from "@/lib/imageUpload";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Upload, X } from "lucide-react";
@@ -11,11 +11,10 @@ type Props = {
   onChange: (urls: string[]) => void;
   folder?: string;
   disabled?: boolean;
+  onPendingChange?: (pending: boolean) => void;
 };
 
-const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;
-
-export function ImageUploader({ value, onChange, folder = "marketplace", disabled }: Props) {
+export function ImageUploader({ value, onChange, folder = "marketplace", disabled, onPendingChange }: Props) {
   const [pending, setPending] = useState(false);
   const [urlInput, setUrlInput] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -23,38 +22,23 @@ export function ImageUploader({ value, onChange, folder = "marketplace", disable
   const handleFiles = async (files: FileList | null, input: HTMLInputElement) => {
     if (!files || files.length === 0) return;
     setPending(true);
+    onPendingChange?.(true);
     const urls: string[] = [...value];
     try {
-      for (const file of Array.from(files)) {
-        if (!file.type.startsWith("image/")) {
-          throw new Error(`${file.name} is not an image file`);
-        }
-
-        if (file.size > MAX_IMAGE_SIZE_BYTES) {
-          throw new Error(`${file.name} is larger than 5MB`);
-        }
-
-        const timestamp = Date.now();
-        const safeName = file.name.replace(/[^a-zA-Z0-9_.-]/g, "_");
-        const path = `${folder}/${timestamp}_${crypto.randomUUID()}_${safeName}`;
-        const { error } = await supabase.storage.from("uploads").upload(path, file, {
-          upsert: false,
-          cacheControl: "3600",
-          contentType: file.type,
-        });
-        if (error) throw error;
-        const { data } = supabase.storage.from("uploads").getPublicUrl(path);
-        urls.push(data.publicUrl);
-      }
+      Array.from(files).forEach(validateImageFile);
+      for (const file of Array.from(files)) urls.push(await uploadImage(file, folder));
       onChange(urls);
       toast.success(files.length === 1 ? "Image uploaded" : "Images uploaded");
     } catch (error: unknown) {
+      // Keep successful uploads if a later file fails, so they can be saved or removed.
+      if (urls.length > value.length) onChange(urls);
       toast.error("Image upload failed", {
         description: getErrorMessage(error),
       });
     } finally {
       input.value = "";
       setPending(false);
+      onPendingChange?.(false);
     }
   };
 
@@ -82,7 +66,8 @@ export function ImageUploader({ value, onChange, folder = "marketplace", disable
         <input
           ref={inputRef}
           type="file"
-          accept="image/*"
+          accept={IMAGE_UPLOAD_ACCEPT}
+          aria-label="Upload gallery images"
           multiple
           onChange={(event) => handleFiles(event.target.files, event.currentTarget)}
           disabled={disabled || pending}

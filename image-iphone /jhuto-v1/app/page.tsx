@@ -1,0 +1,4 @@
+import Link from "next/link";
+import { cases } from "@/lib/data";
+import { CaseCard } from "@/components/CaseCard";
+export default function Home(){return <><section className="hero"><div className="wrap"><p className="kicker">NEPAL PUBLIC ACCOUNTABILITY ARCHIVE</p><h1>दाबी होइन। <span>प्रमाण।</span></h1><p>तथ्य खोज्नुहोस्। स्रोत पढ्नुहोस्। कानुनी अवस्था हेर्नुहोस्। आफैं निष्कर्ष निकाल्नुहोस्।</p><div className="actions"><Link className="btn" href="/search">अभिलेख खोज्नुहोस्</Link><Link className="btn secondary" href="/submit">प्रमाण पठाउनुहोस्</Link></div></div></section><main className="wrap page"><div className="pageHead"><p className="kicker">DEMO CASE FILES</p><h1>Evidence-first V1</h1><p>यी काल्पनिक records ले allegation, evidence र legal outcome अलग राख्ने system देखाउँछन्।</p></div><div className="grid">{cases.map(c=><CaseCard key={c.id} item={c}/>)}</div></main></>}

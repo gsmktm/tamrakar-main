@@ -1,3 +1,4 @@
+import { PageIntro } from "@/components/marketplace/PageIntro";
 import { Link } from "react-router-dom";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -14,16 +15,24 @@ export default function LaptopGuides() {
         title="Laptop Buying Guides in Nepal"
         description="Laptop recommendations and buying advice for work, study, creator, and gaming users in Nepal."
         url="/laptop-guides"
-        keywords={["laptop guide Nepal", "best laptop Nepal", "laptop buying guide", "gaming laptop Nepal"]}
+        keywords={[
+          "laptop guide Nepal",
+          "best laptop Nepal",
+          "laptop buying guide",
+          "gaming laptop Nepal",
+        ]}
       />
       <Header />
-      
+
       <main className="flex-1">
         {/* Breadcrumb */}
         <div className="bg-secondary/30 border-b">
           <div className="container py-3">
             <nav className="flex items-center gap-2 text-sm">
-              <Link to="/" className="text-muted-foreground hover:text-foreground">
+              <Link
+                to="/"
+                className="text-muted-foreground hover:text-foreground"
+              >
                 Home
               </Link>
               <ChevronRight className="h-4 w-4 text-muted-foreground" />
@@ -33,14 +42,13 @@ export default function LaptopGuides() {
         </div>
 
         {/* Header */}
-        <section className="py-8 bg-gradient-to-br from-primary/5 to-secondary/50">
-          <div className="container">
-            <h1 className="text-3xl font-display font-bold">Laptop Buying Guides</h1>
-            <p className="text-muted-foreground mt-2">
-              Expert recommendations to help you find the perfect laptop for work, study, or gaming
-            </p>
-          </div>
-        </section>
+        <PageIntro
+          title="A better laptop starts with better advice."
+          eyebrow="LAPTOP BUYING GUIDES"
+          description="Find the right balance of performance, portability, and value for work, study, and play."
+          breadcrumbs={[{ label: "Laptop guides" }]}
+          image="/marketplace/guide-laptop.jpg"
+        />
 
         {/* Guides Grid */}
         <section className="py-8">
@@ -67,7 +75,10 @@ export default function LaptopGuides() {
                     <article className="bg-card rounded-xl border overflow-hidden hover:shadow-lg transition-shadow">
                       <div className="aspect-video relative overflow-hidden">
                         <img
-                          src={guide.image || "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800"}
+                          src={
+                            guide.image ||
+                            "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800"
+                          }
                           alt={guide.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
@@ -104,7 +115,7 @@ export default function LaptopGuides() {
           </div>
         </section>
       </main>
-      
+
       <Footer />
     </div>
   );

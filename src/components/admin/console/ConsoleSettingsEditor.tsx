@@ -50,12 +50,12 @@ export function ConsoleSettingsEditor({
   const { data, isLoading, error } = useQuery({
     queryKey,
     queryFn: async () => {
-      let q = sb.from("console_settings").select("id, value").eq("scope", scope).eq("key", settingKey);
+      let q = (sb as any).from("console_settings").select("id, value").eq("scope", scope).eq("key", settingKey);
       if (scope === "store") q = q.eq("store_id", storeId);
       if (scope === "user") q = q.eq("user_id", userId);
       const { data, error } = await q.maybeSingle();
       if (error) throw error;
-      return (data ?? null) as { id: string; value: unknown } | null;
+      return (data ?? null) as unknown as { id: string; value: unknown } | null;
     },
     enabled: scope === "global" || (scope === "store" ? !!storeId : !!userId),
     staleTime: 10_000,
@@ -91,7 +91,7 @@ export function ConsoleSettingsEditor({
         onConflict = "key,user_id";
       }
 
-      const { error } = await sb.from("console_settings").upsert(payload, { onConflict });
+      const { error } = await (sb as any).from("console_settings").upsert(payload, { onConflict });
       if (error) throw error;
     },
     onSuccess: () => toast.success("Saved."),

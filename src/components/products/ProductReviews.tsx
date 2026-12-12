@@ -45,7 +45,7 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
   const submitReviewMutation = useMutation({
     mutationFn: async () => {
       if (!user) throw new Error("Please sign in to leave a review");
-      const { error } = await supabase.from("product_reviews").insert({
+      const { error } = await (supabase as any).from("product_reviews").insert({
         product_id: productId,
         user_id: user.id,
         rating,

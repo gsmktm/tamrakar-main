@@ -3,7 +3,7 @@
  * Uses IntersectionObserver. No external animation library required.
  * Respects prefers-reduced-motion.
  */
-import { useEffect, useRef, ReactNode } from "react";
+import { createElement, useEffect, useRef, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 interface RevealProps {
@@ -19,7 +19,7 @@ const directionMap: Record<string, { hidden: string; visible: string }> = {
   up:    { hidden: "opacity-0 translate-y-6",  visible: "opacity-100 translate-y-0" },
   left:  { hidden: "opacity-0 -translate-x-6", visible: "opacity-100 translate-x-0" },
   right: { hidden: "opacity-0 translate-x-6",  visible: "opacity-100 translate-x-0" },
-  scale: { hidden: "opacity-0 scale-95",      visible: "opacity-100 scale-10" },
+  scale: { hidden: "opacity-0 scale-95",      visible: "opacity-100 scale-100" },
 };
 
 export function Reveal({
@@ -38,16 +38,16 @@ export function Reveal({
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
-      el.classList.remove(directionMap[direction].hidden);
-      el.classList.add(directionMap[direction].visible);
+      el.classList.remove(...directionMap[direction].hidden.split(" "));
+      el.classList.add(...directionMap[direction].visible.split(" "));
       return;
     }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          el.classList.remove(directionMap[direction].hidden);
-          el.classList.add(directionMap[direction].visible);
+          el.classList.remove(...directionMap[direction].hidden.split(" "));
+          el.classList.add(...directionMap[direction].visible.split(" "));
           observer.unobserve(el);
         }
       },
@@ -58,20 +58,11 @@ export function Reveal({
     return () => observer.disconnect();
   }, [threshold, direction]);
 
-  return (
-    // @ts-expect-error -- dynamic tag
-    <Tag
-      ref={ref}
-      className={cn(
-        "transition-all duration-700 ease-out",
-        directionMap[direction].hidden,
-        className,
-      )}
-      style={{ transitionDelay: `${delay}ms` }}
-    >
-      {children}
-    </Tag>
-  );
+  return createElement(Tag, {
+    ref,
+    className: cn("transition-all duration-700 ease-out", directionMap[direction].hidden, className),
+    style: { transitionDelay: `${delay}ms` },
+  }, children);
 }
 
 interface StaggerProps {

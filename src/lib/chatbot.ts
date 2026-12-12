@@ -262,7 +262,7 @@ async function askChatbotFromPublicTables(params: {
 
 async function safeSelect(table: string, columns: string, apply: (query: any) => any): Promise<Array<Record<string, any>>> {
   try {
-    const { data, error } = await apply(supabase.from(table).select(columns));
+    const { data, error } = await apply((supabase as any).from(table).select(columns));
     if (error) return [];
     return (data || []) as Array<Record<string, any>>;
   } catch {
@@ -356,8 +356,8 @@ export async function upsertTrainingItem(item: Partial<ChatbotTrainingItem> & { 
     category: item.category || "general",
     keywords: Array.isArray(item.keywords)
       ? item.keywords
-      : typeof item.keywords === "string" && item.keywords.trim()
-        ? item.keywords.split(",").map((k) => k.trim()).filter(Boolean)
+      : typeof (item as any).keywords === "string" && (item as any).keywords.trim()
+        ? (item as any).keywords.split(",").map((k: string) => k.trim()).filter(Boolean)
         : [],
     priority: item.priority ?? 100,
     is_active: item.is_active ?? true,

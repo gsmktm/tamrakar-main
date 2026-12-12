@@ -9,7 +9,6 @@ import {
 
 export function usePermissions() {
   const { user, role } = useAuth();
-
   const staffPermissionsEnabled = !!user?.id && role === "staffadmin";
   const storePermissionsEnabled = !!user?.id && role === "storeadmin";
 
@@ -44,6 +43,7 @@ export function usePermissions() {
   };
 
   return {
+    role,
     permissions: staffQuery.data,
     storeAdminPermissions: storeQuery.data ?? [],
     storeAdminPermissionsLoaded: !storePermissionsEnabled || (!storeQuery.isPending && !storeQuery.isError && storeQuery.data !== undefined),

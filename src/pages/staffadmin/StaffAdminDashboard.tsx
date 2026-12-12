@@ -55,7 +55,7 @@ export default function StaffAdminDashboard() {
         // Pending items requiring attention
         supabase.from("orders").select("id", { count: "exact", head: true }).eq("order_status", "pending"),
         supabase.from("repair_requests").select("id", { count: "exact", head: true }).eq("status", "new"),
-        supabase.from("contact_messages").select("id", { count: "exact", head: true }).eq("status", "unread"),
+        supabase.from("contact_messages").select("id", { count: "exact", head: true }).eq("is_read", false),
         supabase.from("sell_listings").select("id", { count: "exact", head: true }).eq("status", "pending"),
         supabase.from("unlock_requests").select("id", { count: "exact", head: true }).eq("status", "pending"),
         supabase.from("sell_phone_leads").select("id", { count: "exact", head: true }).eq("status", "new"),

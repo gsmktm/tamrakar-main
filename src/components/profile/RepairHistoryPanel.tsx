@@ -6,11 +6,17 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Wrench, Eye, Phone } from "lucide-react";
 import { format } from "date-fns";
+import { Link } from "react-router-dom";
 
 export function RepairHistoryPanel() {
   const { user } = useAuth();
 
-  const { data: repairs, isLoading } = useQuery({
+  const {
+    data: repairs,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["my-repairs", user?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -29,11 +35,21 @@ export function RepairHistoryPanel() {
     return <div>Loading repairs...</div>;
   }
 
+  if (isError)
+    return (
+      <div role="alert" className="space-y-3">
+        <p>We couldn’t load your repair history.</p>
+        <Button onClick={() => refetch()}>Try again</Button>
+      </div>
+    );
+
   return (
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-bold">Repair History</h2>
-        <p className="text-muted-foreground">Track your device repairs and service requests</p>
+        <p className="text-muted-foreground">
+          Track your device repairs and service requests
+        </p>
       </div>
 
       {repairs?.length === 0 ? (
@@ -52,13 +68,20 @@ export function RepairHistoryPanel() {
             <Card key={safeId(repair.id)}>
               <CardHeader>
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg">{repair.device_brand} {repair.device_model}</CardTitle>
-                  <Badge variant={repair.status === "completed" ? "default" : "secondary"}>
+                  <CardTitle className="text-lg">
+                    {repair.device_brand} {repair.device_model}
+                  </CardTitle>
+                  <Badge
+                    variant={
+                      repair.status === "completed" ? "default" : "secondary"
+                    }
+                  >
                     {repair.status}
                   </Badge>
                 </div>
                 <div className="text-sm text-muted-foreground">
-                  Issue: {repair.issue_type} • {format(new Date(repair.created_at), "PPP")}
+                  Issue: {repair.issue_type} •{" "}
+                  {format(new Date(repair.created_at), "PPP")}
                 </div>
               </CardHeader>
               <CardContent>
@@ -69,13 +92,19 @@ export function RepairHistoryPanel() {
                       Estimated Cost: Rs. {safeText(repair.estimated_cost)}
                     </div>
                   )}
-                  <Button variant="outline" size="sm">
-                    <Eye className="h-4 w-4 mr-2" />
-                    View Details
+                  <Button variant="outline" size="sm" asChild>
+                    <Link
+                      to={`/repair/track?id=${encodeURIComponent(repair.public_tracking_token || repair.tracking_id || "")}`}
+                    >
+                      <Eye className="h-4 w-4 mr-2" />
+                      View Details
+                    </Link>
                   </Button>
-                  <Button variant="outline" size="sm">
-                    <Phone className="h-4 w-4 mr-2" />
-                    Contact Support
+                  <Button variant="outline" size="sm" asChild>
+                    <Link to="/contact-us">
+                      <Phone className="h-4 w-4 mr-2" />
+                      Contact Support
+                    </Link>
                   </Button>
                 </div>
               </CardContent>
@@ -86,3 +115,6 @@ export function RepairHistoryPanel() {
     </div>
   );
 }
+const safeId = (value: unknown) => String(value ?? "");
+const safeText = (value: unknown) =>
+  typeof value === "string" || typeof value === "number" ? String(value) : "";

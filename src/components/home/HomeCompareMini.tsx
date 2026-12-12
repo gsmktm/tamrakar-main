@@ -74,13 +74,13 @@ export const HomeCompareMini = () => {
                   key={product.id}
                   value={product.name}
                   onSelect={() => {
-                    onSelect(product);
+                    onSelect((product as any));
                     setOpen(false);
                   }}
                   className="p-3 cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <img src={product.image} className="w-8 h-8 object-contain" alt="" />
+                    <img src={product.image ?? ""} className="w-8 h-8 object-contain" alt="" />
                     <div>
                       <p className="font-bold text-sm">{product.name}</p>
                       <p className="text-[10px] text-muted-foreground">{product.brand}</p>

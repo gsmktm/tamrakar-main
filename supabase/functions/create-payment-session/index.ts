@@ -1,337 +1,216 @@
-import { createClient } from 'jsr:@supabase/supabase-js@2'
-import { assertAllowedOrigin, getCorsHeaders, requireUser } from '../_shared/cors.ts'
-
-console.log('create-payment-session function loaded')
-
-interface PaymentProviderRow {
-  slug: string
-  name: string
-  is_enabled: boolean
-  is_ready: boolean
-  mode: 'sandbox' | 'production' | 'demo'
-  merchant_code: string | null
-  secret_key: string | null
-  gateway_url: string | null
-  config: Record<string, unknown> | null
-}
+import { createClient } from "jsr:@supabase/supabase-js@2";
+import {
+  assertAllowedOrigin,
+  getCorsHeaders,
+  requireUser,
+} from "../_shared/cors.ts";
 
 Deno.serve(async (req) => {
-  // Handle CORS
-  if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: getCorsHeaders(req) })
-  }
-
+  if (req.method === "OPTIONS")
+    return new Response("ok", { headers: getCorsHeaders(req) });
+  const respond = (data: unknown, status = 200) =>
+    new Response(JSON.stringify(data), {
+      status,
+      headers: { ...getCorsHeaders(req), "Content-Type": "application/json" },
+    });
   try {
-    assertAllowedOrigin(req)
-    const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? ''
-    const anonKey = Deno.env.get('SUPABASE_ANON_KEY') ?? ''
-    const user = await requireUser(req, supabaseUrl, anonKey)
-    const supabaseClient = createClient(
-      supabaseUrl,
-      anonKey,
-      {
-        global: {
-          headers: { Authorization: req.headers.get('Authorization')! },
-        },
-      }
+    assertAllowedOrigin(req);
+    if (req.method !== "POST") throw new Error("POST is required");
+    const url = Deno.env.get("SUPABASE_URL") ?? "";
+    const user = await requireUser(
+      req,
+      url,
+      Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+    );
+    const db = createClient(
+      url,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+      { auth: { persistSession: false } },
+    );
+    const { order_id, payment_method } = await req.json();
+    if (
+      typeof order_id !== "string" ||
+      !["cod", "esewa", "khalti"].includes(payment_method)
     )
-
-    const { order_id, payment_method } = await req.json()
-
-    if (!order_id) {
-      throw new Error('Order ID is required')
-    }
-
-    // Get order details
-    const { data: order, error: orderError } = await supabaseClient
-      .from('orders')
-      .select('id, user_id, total_amount, payment_status, payment_method')
-      .eq('id', order_id)
-      .eq('user_id', user.id)
-      .single()
-
-    if (orderError || !order) {
-      throw new Error('Order not found')
-    }
-
-    if (order.payment_status !== 'pending') {
-      throw new Error('Order payment already processed')
-    }
-
-    // COD: no gateway session needed — confirm the order. Handled before the
-    // provider-registry lookup so cash checkout never depends on the
-    // payment_providers migration having been applied.
-    if (payment_method === 'cod') {
-      const { error: updateError } = await supabaseClient
-        .from('orders')
-        .update({
-          payment_method: 'cod',
-          order_status: 'confirmed'
-        })
-        .eq('id', order_id)
-
-      if (updateError) {
-        throw new Error('Failed to update order for COD')
-      }
-
-      // Calculate commissions for COD — service-role client, matching
-      // verify-payment (create_order_commissions is service-role only).
-      const adminClient = createClient(
-        supabaseUrl,
-        Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
-        { auth: { persistSession: false } }
+      throw new Error("Valid order and payment method required");
+    const { data: order, error: orderError } = await db
+      .from("orders")
+      .select(
+        "id,user_id,total_amount,payment_status,payment_method,order_status,inventory_released_at",
       )
-      await adminClient.rpc('create_order_commissions', { p_order_id: order_id })
-
-      return new Response(
-        JSON.stringify({
-          success: true,
-          message: 'Order confirmed for Cash on Delivery'
-        }),
-        {
-          headers: { ...getCorsHeaders(req), 'Content-Type': 'application/json' },
-          status: 200,
-        },
-      )
-    }
-
-    // Look up provider configuration (service role: includes credentials).
-    const adminClient = createClient(
-      supabaseUrl,
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
-      { auth: { persistSession: false } }
+      .eq("id", order_id)
+      .eq("user_id", user.id)
+      .single();
+    if (orderError || !order) throw new Error("Order not found");
+    if (
+      payment_method !== order.payment_method ||
+      order.payment_status !== "pending" ||
+      ["cancelled", "refunded", "failed"].includes(order.order_status) ||
+      order.inventory_released_at
     )
-    const { data: providerRow, error: providerError } = await adminClient
-      .rpc('get_payment_provider_for_checkout', { p_slug: payment_method })
-
-    if (providerError || !providerRow) {
-      throw new Error(`Payment method "${payment_method}" is not available`)
+      throw new Error("This order cannot start a payment");
+    if (payment_method === "cod") {
+      if (order.order_status !== "confirmed")
+        throw new Error("Cash order has not been confirmed");
+      const { error } = await db.rpc("create_order_commissions", {
+        p_order_id: order_id,
+      });
+      if (error) throw new Error("Could not prepare cash order. Please retry.");
+      return respond({
+        success: true,
+        message: "Order confirmed for Cash on Delivery",
+      });
     }
-    const provider = providerRow as unknown as PaymentProviderRow
-
-    if (!provider.is_ready) {
-      throw new Error(`Payment method "${provider.name}" is coming soon. Please choose another method.`)
-    }
-
-    // DEMO MODE: create a pending payment and let the client confirm via
-    // verify-payment, which settles without contacting a real gateway.
-    if (provider.mode === 'demo') {
-      // Supersede any pending payment rows from earlier attempts so a retried
-      // session never leaves orphans and verification settles exactly one row.
-      await supabaseClient
-        .from('payments')
-        .update({ status: 'cancelled' })
-        .eq('order_id', order_id)
-        .eq('provider', payment_method)
-        .eq('status', 'pending')
-
-      const { error: paymentError } = await supabaseClient
-        .from('payments')
-        .insert({
-          order_id: order_id,
-          provider: payment_method,
-          amount: order.total_amount,
-          status: 'pending',
-          provider_transaction_id: `demo-${order_id}-${Date.now()}`
-        })
-
-      if (paymentError) {
-        throw new Error('Failed to create payment record')
-      }
-
-      const siteUrl = Deno.env.get('SITE_URL') ?? ''
-      return new Response(
-        JSON.stringify({
-          success: true,
-          mode: 'demo',
-          provider: payment_method,
-          redirect_url: `${siteUrl}/order-success?oid=${order_id}&demo=1`
-        }),
-        {
-          headers: { ...getCorsHeaders(req), 'Content-Type': 'application/json' },
-          status: 200,
-        },
-      )
-    }
-
-    if (payment_method === 'esewa') {
-      const ESEWA_MERCHANT_ID = provider.merchant_code ?? Deno.env.get('ESEWA_MERCHANT_ID')
-      const ESEWA_SECRET_KEY = provider.secret_key ?? Deno.env.get('ESEWA_SECRET_KEY')
-      const SITE_URL = Deno.env.get('SITE_URL')
-
-      if (!ESEWA_MERCHANT_ID || !ESEWA_SECRET_KEY) {
-        throw new Error('eSewa configuration missing')
-      }
-
-      // Pick the correct gateway host for the configured mode (no more
-      // hardcoded sandbox in production).
-      const config = provider.config ?? {}
-      const sandboxUrl = (config.sandbox_url as string) ?? 'https://rc-epay.esewa.com.np/api/epay/main/v2/form'
-      const prodUrl = (config.prod_url as string) ?? 'https://epay.esewa.com.np/api/epay/main/v2/form'
-      const paymentUrl = provider.mode === 'production' ? prodUrl : sandboxUrl
-
-      // Generate a unique transaction UUID for eSewa v2
-      const transactionUuid = `${order_id}-${Date.now()}`
-
+    const { data: provider, error: configError } = await db.rpc(
+      "get_payment_provider_for_checkout",
+      { p_slug: payment_method },
+    );
+    if (configError || !provider || !provider.is_ready || !provider.is_enabled)
+      throw new Error("This payment method is currently unavailable");
+    if (
+      provider.mode === "demo" ||
+      (provider.mode === "sandbox" &&
+        Deno.env.get("ALLOW_SANDBOX_PAYMENTS") !== "true")
+    )
+      throw new Error("Test payment providers cannot process live orders");
+    const site = Deno.env.get("SITE_URL");
+    const secret =
+      provider.secret_key ??
+      Deno.env.get(
+        payment_method === "esewa" ? "ESEWA_SECRET_KEY" : "KHALTI_SECRET_KEY",
+      );
+    const merchant =
+      provider.merchant_code ?? Deno.env.get("ESEWA_MERCHANT_ID");
+    if (!site || !secret || (payment_method === "esewa" && !merchant))
+      throw new Error("Payment configuration is incomplete");
+    const { data: claim, error: claimError } = await db.rpc(
+      "claim_order_payment_session",
+      { p_order_id: order_id, p_user_id: user.id, p_provider: payment_method },
+    );
+    if (claimError || !claim?.payment_id)
+      throw new Error(
+        claimError?.message || "Payment session could not be prepared",
+      );
+    if (claim.session) return respond(claim.session);
+    let session: Record<string, unknown>;
+    let reference = claim.reference as string;
+    if (payment_method === "esewa") {
       const paymentData = {
-        amount: order.total_amount,
+        amount: Number(claim.amount),
         tax_amount: 0,
-        total_amount: order.total_amount,
-        transaction_uuid: transactionUuid,
-        product_code: ESEWA_MERCHANT_ID,
+        total_amount: Number(claim.amount),
+        transaction_uuid: reference,
+        product_code: merchant,
         product_service_charge: 0,
         product_delivery_charge: 0,
-        success_url: `${SITE_URL}/order-success?oid=${order_id}`,
-        failure_url: `${SITE_URL}/order-failed?oid=${order_id}`,
-        signed_field_names: "total_amount,transaction_uuid,product_code"
-      }
-
-      // Generate signature for v2: total_amount,transaction_uuid,product_code
-      const signatureString = `total_amount=${paymentData.total_amount},transaction_uuid=${paymentData.transaction_uuid},product_code=${paymentData.product_code}`
-      const signature = await generateEsewaSignature(signatureString, ESEWA_SECRET_KEY)
-
-      // Supersede any pending payment rows from earlier attempts so a retried
-      // session never leaves orphans and verification settles exactly one row.
-      await supabaseClient
-        .from('payments')
-        .update({ status: 'cancelled' })
-        .eq('order_id', order_id)
-        .eq('provider', 'esewa')
-        .eq('status', 'pending')
-
-      // Create payment record
-      const { error: paymentError } = await supabaseClient
-        .from('payments')
-        .insert({
-          order_id: order_id,
-          provider: 'esewa',
-          amount: order.total_amount,
-          status: 'pending',
-          provider_transaction_id: transactionUuid // Store our UUID to verify later
-        })
-
-      if (paymentError) {
-        throw new Error('Failed to create payment record')
-      }
-
-      return new Response(
-        JSON.stringify({
-          success: true,
-          payment_url: paymentUrl,
-          payment_data: {
-            ...paymentData,
-            signature
-          }
-        }),
-        {
-          headers: { ...getCorsHeaders(req), 'Content-Type': 'application/json' },
-          status: 200,
-        },
-      )
-    }
-
-    if (payment_method === 'khalti') {
-      // Khalti ePayment: server-side initiate → hosted payment page → return
-      // with pidx → server-side lookup verification.
-      const KHALTI_SECRET_KEY = provider.secret_key ?? Deno.env.get('KHALTI_SECRET_KEY')
-      const SITE_URL = Deno.env.get('SITE_URL')
-
-      if (!KHALTI_SECRET_KEY || !SITE_URL) {
-        throw new Error('Khalti configuration missing')
-      }
-
-      const config = provider.config ?? {}
-      const sandboxBase = (config.sandbox_url as string) ?? 'https://a.khalti.com/api/v2'
-      const prodBase = (config.prod_url as string) ?? 'https://khalti.com/api/v2'
-      const baseUrl = provider.mode === 'production' ? prodBase : sandboxBase
-
-      // Supersede any pending payment rows from earlier attempts.
-      await supabaseClient
-        .from('payments')
-        .update({ status: 'cancelled' })
-        .eq('order_id', order_id)
-        .eq('provider', 'khalti')
-        .eq('status', 'pending')
-
-      const initiateRes = await fetch(`${baseUrl}/epayment/initiate/`, {
-        method: 'POST',
+        success_url: `${site}/order-success?oid=${order_id}`,
+        failure_url: `${site}/order-failed?oid=${order_id}`,
+        signed_field_names: "total_amount,transaction_uuid,product_code",
+      };
+      const signature = await generateEsewaSignature(
+        `total_amount=${paymentData.total_amount},transaction_uuid=${reference},product_code=${merchant}`,
+        secret,
+      );
+      session = {
+        success: true,
+        payment_url:
+          provider.mode === "production"
+            ? "https://epay.esewa.com.np/api/epay/main/v2/form"
+            : "https://rc-epay.esewa.com.np/api/epay/main/v2/form",
+        payment_data: { ...paymentData, signature },
+      };
+    } else {
+      const base =
+        provider.mode === "production"
+          ? "https://khalti.com/api/v2"
+          : "https://dev.khalti.com/api/v2";
+      const response = await fetch(`${base}/epayment/initiate/`, {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Key ${KHALTI_SECRET_KEY}`,
+          "Content-Type": "application/json",
+          Authorization: `Key ${secret}`,
         },
+        signal: AbortSignal.timeout(20000),
         body: JSON.stringify({
-          return_url: `${SITE_URL}/order-success?oid=${order_id}&provider=khalti`,
-          website_url: SITE_URL,
-          amount: Math.round(Number(order.total_amount) * 100), // Khalti uses paisa
+          return_url: `${site}/order-success?oid=${order_id}&provider=khalti`,
+          website_url: site,
+          amount: Math.round(Number(claim.amount) * 100),
           purchase_order_id: order_id,
-          purchase_order_name: `Tamrakar Order ${String(order_id).slice(0, 8)}`,
+          purchase_order_name: `Tamrakar Order ${order_id.slice(0, 8)}`,
         }),
-      })
-
-      if (!initiateRes.ok) {
-        const errText = await initiateRes.text()
-        console.error('Khalti initiate failed', initiateRes.status, errText)
-        throw new Error('Khalti payment could not be initiated')
+      });
+      if (!response.ok) {
+        // A rejected request is safe to retry; an ambiguous server/network failure
+        // keeps the claim for reconciliation instead of issuing another pidx.
+        if (
+          response.status >= 400 &&
+          response.status < 500 &&
+          response.status !== 408 &&
+          response.status !== 429
+        ) {
+          await db
+            .from("payments")
+            .update({ status: "failed" })
+            .eq("id", claim.payment_id)
+            .eq("session_claim_token", claim.claim_token)
+            .is("session_payload", null);
+        }
+        throw new Error(
+          "Khalti payment could not be initiated. Retry or contact support with your order reference.",
+        );
       }
-
-      const initiated = await initiateRes.json() as { pidx?: string; payment_url?: string }
-      if (!initiated.pidx || !initiated.payment_url) {
-        throw new Error('Khalti initiate returned an unexpected response')
-      }
-
-      const { error: paymentError } = await supabaseClient
-        .from('payments')
-        .insert({
-          order_id: order_id,
-          provider: 'khalti',
-          amount: order.total_amount,
-          status: 'pending',
-          provider_transaction_id: initiated.pidx
-        })
-
-      if (paymentError) {
-        throw new Error('Failed to create payment record')
-      }
-
-      return new Response(
-        JSON.stringify({
-          success: true,
-          redirect_url: initiated.payment_url
-        }),
-        {
-          headers: { ...getCorsHeaders(req), 'Content-Type': 'application/json' },
-          status: 200,
-        },
+      const initiated = await response.json();
+      if (
+        typeof initiated.pidx !== "string" ||
+        typeof initiated.payment_url !== "string" ||
+        !/^https:\/\/(pay|test-pay)\.khalti\.com\//.test(initiated.payment_url)
       )
+        throw new Error("Khalti returned an invalid payment session");
+      reference = initiated.pidx;
+      session = { success: true, redirect_url: initiated.payment_url };
     }
-
-    throw new Error(`Payment method "${provider.name}" is not integrated yet`)
-
-  } catch (error) {
-    console.error('Error in create-payment-session:', error)
-    return new Response(
-      JSON.stringify({
-        success: false,
-        error: error.message
-      }),
+    const { data: saved, error: saveError } = await db.rpc(
+      "complete_order_payment_session",
       {
-        headers: { ...getCorsHeaders(req), 'Content-Type': 'application/json' },
-        status: 400,
+        p_payment_id: claim.payment_id,
+        p_claim_token: claim.claim_token,
+        p_transaction_id: reference,
+        p_session: session,
+        p_provider_mode: provider.mode,
       },
-    )
+    );
+    if (saveError || saved?.success !== true)
+      throw new Error(
+        "Payment session could not be saved. Retry from your order.",
+      );
+    return respond(saved);
+  } catch (error) {
+    return respond(
+      {
+        success: false,
+        error:
+          error instanceof Error
+            ? error.message
+            : "Payment session could not be created",
+      },
+      400,
+    );
   }
-})
+});
 
-async function generateEsewaSignature(data: string, secret: string): Promise<string> {
-  const encoder = new TextEncoder()
+async function generateEsewaSignature(
+  data: string,
+  secret: string,
+): Promise<string> {
+  const encoder = new TextEncoder();
   const key = await crypto.subtle.importKey(
-    'raw',
+    "raw",
     encoder.encode(secret),
-    { name: 'HMAC', hash: 'SHA-256' },
+    { name: "HMAC", hash: "SHA-256" },
     false,
-    ['sign']
-  )
+    ["sign"],
+  );
 
-  const signature = await crypto.subtle.sign('HMAC', key, encoder.encode(data))
-  return btoa(String.fromCharCode(...new Uint8Array(signature)))
+  const signature = await crypto.subtle.sign("HMAC", key, encoder.encode(data));
+  return btoa(String.fromCharCode(...new Uint8Array(signature)));
 }

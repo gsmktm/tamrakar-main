@@ -109,7 +109,7 @@ export default function LeadManager() {
     mutationFn: async ({ id, updates }: { id: string; updates: Partial<Lead> }) => {
       const { error } = await supabase
         .from("sell_phone_leads")
-        .update(updates)
+        .update(updates as any)
         .eq("id", id);
 
       if (error) throw error;
@@ -125,7 +125,7 @@ export default function LeadManager() {
 
   const assignStoreMutation = useMutation({
     mutationFn: async ({ leadId, storeId }: { leadId: string; storeId?: string }) => {
-      const { error } = await supabase.rpc("assign_lead_to_store", {
+      const { error } = await (supabase as any).rpc("assign_lead_to_store", {
         p_lead_id: leadId,
         p_preferred_store_id: storeId
       });

@@ -1,0 +1,3580 @@
+{
+  "generated": "strict 1:1 matcher /tmp/kilo_match_1to1.py + programmatic verification v4 (/tmp/kilo_verify_1to1.py)",
+  "rule": "1:1 - one source file assigned to exactly one product row; no reuse across products",
+  "assignments_in": 226,
+  "kept": 213,
+  "dropped": [
+    {
+      "source_file": "AI-plus-Pulse-2---Black-Color.png",
+      "product_name": "Ai+ Pulse (4+64GB)",
+      "product_id": "a75eed29-4f27-4d39-be20-1f3ed027fd78",
+      "tier": "exact",
+      "drop_reasons": [
+        "numeric mismatch file={'2': 1} product={}"
+      ]
+    },
+    {
+      "source_file": "OnePlus-Nord-4-Silver.jpg",
+      "product_name": "OnePlus Nord 5 (12+512GB)",
+      "product_id": "1e4886ce-086f-44da-8866-e947b27c7ce0",
+      "tier": "exact",
+      "drop_reasons": [
+        "numeric mismatch file={'4': 1} product={'5': 1}"
+      ]
+    },
+    {
+      "source_file": "Samsung-Galaxy-Z-Flip-3-Green.jpg",
+      "product_name": "Samsung Galaxy Z Flip 7 (12+256GB)",
+      "product_id": "3665440e-a3b0-4ffa-9c45-78d3a1a2acdc",
+      "tier": "exact",
+      "drop_reasons": [
+        "numeric mismatch file={'3': 1} product={'7': 1}"
+      ]
+    },
+    {
+      "source_file": "Samsung-Galaxy-Z-Fold-4-Phantom-Black.jpg",
+      "product_name": "Samsung Galaxy Z Fold 7 (12+256GB)",
+      "product_id": "39b754c8-2b55-4324-a443-e839bfcec6f7",
+      "tier": "exact",
+      "drop_reasons": [
+        "numeric mismatch file={'4': 1} product={'7': 1}"
+      ]
+    },
+    {
+      "source_file": "samsung-galaxy-watch7.jpg",
+      "product_name": "Samsung Galaxy Watch7 44mm",
+      "product_id": "78de157d-4308-403b-a09a-085c0c7fa6f8",
+      "tier": "exact",
+      "drop_reasons": [
+        "numeric mismatch file={'watch7': 1} product={'watch7': 1, '44mm': 1}"
+      ]
+    },
+    {
+      "source_file": "Tecno-Spark-GO-2024.jpg",
+      "product_name": "Tecno Spark Go 3 (4+128GB)",
+      "product_id": "40ff289e-b816-4138-9311-03a22690b615",
+      "tier": "base_exact",
+      "drop_reasons": [
+        "numeric mismatch file={} product={'3': 1}"
+      ]
+    },
+    {
+      "source_file": "samsung-galaxy-s22-5g.jpg",
+      "product_name": "Samsung Galaxy S22 Ultra Max",
+      "product_id": "1bfd9b20-f9b6-4f5c-876c-b473e4fe4710",
+      "tier": "prefix_synthetic_suffix",
+      "drop_reasons": [
+        "numeric mismatch file={'s22': 1, '5g': 1} product={'s22': 1}"
+      ]
+    },
+    {
+      "source_file": "samsung-galaxy-s22-plus-5g.jpg",
+      "product_name": "Samsung Galaxy S22+ SE",
+      "product_id": "3a3f5023-c631-49ca-a1ed-b31e2fa9c643",
+      "tier": "prefix_synthetic_suffix",
+      "drop_reasons": [
+        "numeric mismatch file={'s22': 1, '5g': 1} product={'s22': 1}"
+      ]
+    },
+    {
+      "source_file": "samsung-galaxy-s23-5g.jpg",
+      "product_name": "Samsung Galaxy S23+ Lite",
+      "product_id": "490f600b-2e49-4880-9749-f9a87f8b47df",
+      "tier": "prefix_synthetic_suffix",
+      "drop_reasons": [
+        "numeric mismatch file={'s23': 1, '5g': 1} product={'s23': 1}"
+      ]
+    },
+    {
+      "source_file": "samsung-galaxy-s23-plus-5g.jpg",
+      "product_name": "Samsung Galaxy S23+ Pro",
+      "product_id": "67095f58-4484-44d9-9fec-4d71061c56bb",
+      "tier": "prefix_synthetic_suffix",
+      "drop_reasons": [
+        "numeric mismatch file={'s23': 1, '5g': 1} product={'s23': 1}"
+      ]
+    },
+    {
+      "source_file": "xiaomi-redmi-note-13-4g.jpg",
+      "product_name": "Redmi Note 13 Pro+",
+      "product_id": "d36eea2c-5d4b-46fe-ac57-93fcf53291fd",
+      "tier": "prefix_synthetic_suffix",
+      "drop_reasons": [
+        "numeric mismatch file={'13': 1, '4g': 1} product={'13': 1}"
+      ]
+    },
+    {
+      "source_file": "xiaomi-redmi-note-13-5g.jpg",
+      "product_name": "Xiaomi Redmi Note 13 Pro+ Max",
+      "product_id": "c71182d3-43cd-4e60-bc98-c936280d5347",
+      "tier": "prefix_synthetic_suffix",
+      "drop_reasons": [
+        "numeric mismatch file={'13': 1, '5g': 1} product={'13': 1}"
+      ]
+    },
+    {
+      "source_file": "OnePlus-Buds-Pro-Matte-Black.jpg",
+      "product_name": "OnePlus Buds Pro 3",
+      "product_id": "5c37b0b9-946d-4472-851d-93dad4f77638",
+      "tier": "containment_promoted",
+      "drop_reasons": [
+        "numeric mismatch file={} product={'3': 1}"
+      ]
+    }
+  ],
+  "distinct_files": 213,
+  "row_updates": 213,
+  "copied_files": 213,
+  "pruned_stale_files": [
+    "ai-plus-pulse-2-black-color.png",
+    "asus-vivobook-14-x1404va-design.png",
+    "google-pixel-9-pro-xl-porcelain.jpg",
+    "iphone-13-blue.jpg",
+    "iphone-14-blue.jpg",
+    "iphone-16-black.jpg",
+    "iphone-16-pro-max-gold-titanium.jpg",
+    "iphone-16e-white.jpg",
+    "iphone-17-pro-cosmic-orange-pdp-image-position-1-cosmic-orange-color-sea-en-500x500.jpg",
+    "iphone-17-pro-max-cosmic-orange.jpg",
+    "lenovo-thinkpad-l14-gen-6-2025.png",
+    "macbook-pro-14-in-m5-pro-silver-pdp-image-position-1-sea-en-500x500.jpg",
+    "oneplus-buds-pro-matte-black.jpg",
+    "oneplus-nord-4-silver.jpg",
+    "poco-f5-pro-white.jpg",
+    "realme-gt-neo-5-purple.jpg",
+    "samsung-galaxy-s23-5g.jpg",
+    "samsung-galaxy-s26-plus.jpg",
+    "samsung-galaxy-watch7.jpg",
+    "samsung-galaxy-z-flip-3-green.jpg",
+    "samsung-galaxy-z-fold-4-phantom-black.jpg",
+    "tecno-spark-go-2024.jpg",
+    "xiaomi-12-green.jpg",
+    "xiaomi-poco-f8-pro.jpg",
+    "xiaomi-poco-x8-pro.jpg",
+    "xiaomi-redmi-note-12-5g.jpg",
+    "xiaomi-redmi-note-13-5g.jpg",
+    "xiaomi-redmi-note-13-pro-5g.jpg"
+  ],
+  "tier_counts": {
+    "base_exact": 27,
+    "exact": 125,
+    "prefix_synthetic_suffix": 10,
+    "containment_promoted": 49,
+    "token_set": 2
+  },
+  "category_counts": {
+    "Laptops": 28,
+    "Smartphones": 179,
+    "Tablets": 6
+  },
+  "files": [
+    {
+      "source_file": "Acer-Aspire-14-AI-A14-52MT-94H5-Front-Design.png",
+      "target": "/products/acer-aspire-14-ai-a14-52mt-94h5-front-design.png",
+      "product_id": "bd159a29-d8d0-4e8a-a0d7-bd1a985198a2",
+      "product_name": "Acer Aspire 14 AI A14-52MT-94H5 2025 (Intel Core Ultra 9 288V, 32GB, 1TB, 14'' WUXGA Touch)",
+      "slug": "acer-aspire-14-ai-a14-52mt-94h5-2025-intel-core-ultra-9-288v-64036d",
+      "category": "Laptops",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "69396319ac110d7b8769a7231f0d08b3",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "/images/products/acer-laptop.jpg"
+    },
+    {
+      "source_file": "apple-iphone-13.jpg",
+      "target": "/products/apple-iphone-13.jpg",
+      "product_id": "afb1b907-7df7-43d3-857c-d9386509b613",
+      "product_name": "Apple iPhone 13 (128GB)",
+      "slug": "apple-iphone-13-128gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "230e54ce3e28069711814cccbd826e48",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "apple-iphone-13-pro-max.jpg",
+      "target": "/products/apple-iphone-13-pro-max.jpg",
+      "product_id": "a5ff8bc9-b2ea-4883-88c8-ebc6a13a7a86",
+      "product_name": "Apple iPhone 13 Pro Max",
+      "slug": "apple-iphone-13-pro-max",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "6db14c6b30434766e1855f66fd45fe7d",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13-pro-max.jpg"
+    },
+    {
+      "source_file": "apple-iphone-14.jpg",
+      "target": "/products/apple-iphone-14.jpg",
+      "product_id": "cf1cb192-9b95-4cb7-87f8-a929b5fc69f0",
+      "product_name": "Apple iPhone 14 (128GB)",
+      "slug": "apple-iphone-14-128gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "674a5f9cd2c11dc8e22d9655ef630058",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "iPhone-14-Plus-Purple.jpg",
+      "target": "/products/iphone-14-plus-purple.jpg",
+      "product_id": "8d9f0839-1d2b-44f8-b0eb-566409570f74",
+      "product_name": "Apple iPhone 14 Plus",
+      "slug": "apple-iphone-14-plus-773",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "975e249e726024b439c707e77a600e30",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "iPhone-14-Pro-Gold.jpg",
+      "target": "/products/iphone-14-pro-gold.jpg",
+      "product_id": "681e9fe5-93ba-4e1d-94e7-0f42f1a98bfb",
+      "product_name": "Apple iPhone 14 Pro",
+      "slug": "apple-iphone-14-pro-126",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "bb6793138c996d3cd0f6227e92f1be1a",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg"
+    },
+    {
+      "source_file": "apple-iphone-14-pro-max-.jpg",
+      "target": "/products/apple-iphone-14-pro-max.jpg",
+      "product_id": "7f095723-3240-41d9-8834-7842e6007495",
+      "product_name": "Apple iPhone 14 Pro Max",
+      "slug": "apple-iphone-14-pro-max-381",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "195ad73191700af4b037057a50722460",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg"
+    },
+    {
+      "source_file": "apple-iphone-14-pro.jpg",
+      "target": "/products/apple-iphone-14-pro.jpg",
+      "product_id": "100bc6c6-11cf-4d74-815c-3c04d97432a3",
+      "product_name": "Apple iPhone 14 Pro Max Pro",
+      "slug": "apple-iphone-14-pro-max-pro-60",
+      "category": "Smartphones",
+      "tier": "prefix_synthetic_suffix",
+      "confidence": 0.84,
+      "md5": "1f0ae574f49ae69dcdaa5464f78d93cf",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg"
+    },
+    {
+      "source_file": "iPhone-15-Black.jpg",
+      "target": "/products/iphone-15-black.jpg",
+      "product_id": "15d016cf-99ff-40a7-bc3d-fd8410ea1c79",
+      "product_name": "Apple iPhone 15",
+      "slug": "apple-iphone-15",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "42b8e18cb3d3efe2ff6f4b65ed1f00a7",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "iPhone-15-Plus-Black.jpg",
+      "target": "/products/iphone-15-plus-black.jpg",
+      "product_id": "ce8146da-eaff-4436-9369-93486bc6fb43",
+      "product_name": "Apple iPhone 15 Plus Plus",
+      "slug": "apple-iphone-15-plus-plus-480",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "9b6c4cdf2c417b4da488f68e25827e9b",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "iPhone-15-Pro-White-Titanium.jpg",
+      "target": "/products/iphone-15-pro-white-titanium.jpg",
+      "product_id": "0dcc6c54-c2ab-4d7b-ad3d-6b2afbb68b5e",
+      "product_name": "Apple iPhone 15 Pro",
+      "slug": "apple-iphone-15-pro-93",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "f2a6deaee5c5720f8e17c44895010da6",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg"
+    },
+    {
+      "source_file": "apple-iphone-15-pro.jpg",
+      "target": "/products/apple-iphone-15-pro.jpg",
+      "product_id": "029a0ecc-14aa-4fd8-98a8-f0859facd00b",
+      "product_name": "Apple iPhone 15 Pro Max Pro",
+      "slug": "apple-iphone-15-pro-max-pro-341",
+      "category": "Smartphones",
+      "tier": "prefix_synthetic_suffix",
+      "confidence": 0.84,
+      "md5": "e26038088f0d77aa4c4dcf850e6ba8f5",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg"
+    },
+    {
+      "source_file": "apple-iphone-15-pro-max.jpg",
+      "target": "/products/apple-iphone-15-pro-max.jpg",
+      "product_id": "06cd81a8-aa10-4a27-87ae-72f50a23b234",
+      "product_name": "Apple iPhone 15 Pro Max Ultra",
+      "slug": "apple-iphone-15-pro-max-ultra-663",
+      "category": "Smartphones",
+      "tier": "prefix_synthetic_suffix",
+      "confidence": 0.84,
+      "md5": "660dac8fedb5e6e12edf2aed4d2e9cc0",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg"
+    },
+    {
+      "source_file": "apple-iphone-16.jpg",
+      "target": "/products/apple-iphone-16.jpg",
+      "product_id": "d961c628-82c7-4916-80aa-b83d65b60c23",
+      "product_name": "Apple iPhone 16 (128GB)",
+      "slug": "apple-iphone-16-128gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "6b4cfd9a4eeebf67cd912f339acd4138",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "iPhone-16-Plus-Black.jpg",
+      "target": "/products/iphone-16-plus-black.jpg",
+      "product_id": "cf4dc8ad-5766-4bc1-853f-11057d65bc32",
+      "product_name": "Apple iPhone 16 Plus",
+      "slug": "apple-iphone-16-plus-102",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "7e7ed660c1e19597d40c0ad53c20e778",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "apple-iphone-16-pro-max.jpg",
+      "target": "/products/apple-iphone-16-pro-max.jpg",
+      "product_id": "67be5da3-f8c7-4cd7-b4fe-18c2e4eb7307",
+      "product_name": "Apple iPhone 16 Pro Max",
+      "slug": "apple-iphone-16-pro-max-192",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "7c3ec683c32d46cc423d73393ab37167",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-ultra.jpg"
+    },
+    {
+      "source_file": "apple-iphone-16-pro.jpg",
+      "target": "/products/apple-iphone-16-pro.jpg",
+      "product_id": "77e125c8-7537-4c62-a1ff-65460aeb3588",
+      "product_name": "Apple iPhone 16 Pro Pro",
+      "slug": "apple-iphone-16-pro-pro-238",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "ae10a8e3b4feebedd25e221eb39ee677",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-ultra.jpg"
+    },
+    {
+      "source_file": "apple-iphone-16e.jpg",
+      "target": "/products/apple-iphone-16e.jpg",
+      "product_id": "57ee9efa-5b5a-4d14-b71c-905f32482da5",
+      "product_name": "Apple iPhone 16e",
+      "slug": "apple-iphone-16e",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "9153e50c319b501d4f1e0df0ae397519",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "iPhone_17_Black_PDP_Image_Position_1_Black_Color__SEA-EN-500x500.jpg",
+      "target": "/products/iphone-17-black-pdp-image-position-1-black-color-sea-en-500x500.jpg",
+      "product_id": "360be1fb-5ed7-4e86-96fc-2cce0c10c473",
+      "product_name": "Apple iPhone 17",
+      "slug": "apple-iphone-17",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "74c4bfec1af1c7f405c9a86720db1848",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "apple-iphone-17-pro.jpg",
+      "target": "/products/apple-iphone-17-pro.jpg",
+      "product_id": "121739e6-0c47-41c3-9aa5-ecd5e2c31e17",
+      "product_name": "Apple iPhone 17 Pro (1TB)",
+      "slug": "apple-iphone-17-pro-1tb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "84cf2b65488ab9e0ad8a7b10fb25af03",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "apple-iphone-17-pro-max.jpg",
+      "target": "/products/apple-iphone-17-pro-max.jpg",
+      "product_id": "5ab95025-1f9c-4deb-a5aa-82d30b099d5b",
+      "product_name": "Apple iPhone 17 Pro Max (2TB)",
+      "slug": "apple-iphone-17-pro-max-2tb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "fcc9f76828c92f6d846194d2d843211f",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "apple-iphone-17e.jpg",
+      "target": "/products/apple-iphone-17e.jpg",
+      "product_id": "56e3a0d7-a433-4b99-a87f-ed89a2c155b4",
+      "product_name": "Apple iPhone 17e (512GB)",
+      "slug": "apple-iphone-17e-512gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "ead8e69227d406a0ab65bb59fd37ec23",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "iPhone_Air_Sky_Blue_PDP_Image_Position_1_Sky_Blue_Color__SEA-EN-500x500.jpg",
+      "target": "/products/iphone-air-sky-blue-pdp-image-position-1-sky-blue-color-sea-en-500x500.jpg",
+      "product_id": "3b0c3153-5e3f-4e29-a1a5-66517c29a284",
+      "product_name": "Apple iPhone Air (512GB)",
+      "slug": "apple-iphone-air-512gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "e47a60c089b7b0be3bbfd7ae81567408",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "iPhone-SE-2022-PRODUCT-RED.jpg",
+      "target": "/products/iphone-se-2022-product-red.jpg",
+      "product_id": "0658fcd3-e905-42fd-9201-84c68d958601",
+      "product_name": "Apple iPhone SE (2024) SE",
+      "slug": "apple-iphone-se-2024-se-265",
+      "category": "Smartphones",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "aa246285169837d2087cfaecf29a73ad",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-ultra.jpg"
+    },
+    {
+      "source_file": "Asus-ROG-Zephyrus-G16-GU605CM-Front-Design.png",
+      "target": "/products/asus-rog-zephyrus-g16-gu605cm-front-design.png",
+      "product_id": "2f41eaf9-c9a2-4859-bd24-01c781102995",
+      "product_name": "Asus ROG Zephyrus G16 GU605CM 2025 (Intel Core Ultra 7 255H, RTX 5060, 16GB, 1TB, 16\" OLED 240Hz)",
+      "slug": "asus-rog-zephyrus-g16-gu605cm-2025-intel-core-ultra-7-255h-r-f6e311",
+      "category": "Laptops",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "2dd59930de76d5dc940c98845e1a0bd9",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "/images/products/asus-laptop.jpg"
+    },
+    {
+      "source_file": "Asus-Vivobook-14-X1404VA-2024--front.png",
+      "target": "/products/asus-vivobook-14-x1404va-2024-front.png",
+      "product_id": "1e4ab835-dd26-4bf6-b897-851609d8d01e",
+      "product_name": "Asus Vivobook 14 X1404VA 2023 (Intel Core i3-1315U, 8GB,256GB,14\" FHD)",
+      "slug": "asus-vivobook-14-x1404va-2023-intel-core-i3-1315u-8gb-256gb--697f1b",
+      "category": "Laptops",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "9457de9fb3f38dd88d38c673065223e8",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "/images/products/asus-laptop.jpg"
+    },
+    {
+      "source_file": "CMF-Phone-1-Black.jpg",
+      "target": "/products/cmf-phone-1-black.jpg",
+      "product_id": "286cdec0-6472-418e-a024-cba3fd63d30d",
+      "product_name": "CMF Phone 1 (8+256GB)",
+      "slug": "cmf-phone-1-8-256gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "77c00f7eb7640784240ca0110b248bb5",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Dell-Inspiron-14-Plus-7440-front-design.png",
+      "target": "/products/dell-inspiron-14-plus-7440-front-design.png",
+      "product_id": "0296cc2e-b3dd-4e4a-9fce-f5fcea64d012",
+      "product_name": "Dell Inspiron 14 Plus 7440 (Intel Core Ultra 9 185H, 32GB, 1TB, 14\" 2.2K IPS 90Hz)",
+      "slug": "dell-inspiron-14-plus-7440-intel-core-ultra-9-185h-32gb-1tb--4f49d5",
+      "category": "Laptops",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "06d7070285528565ce3924cf3fa8a089",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "/images/products/dell-laptop.jpg"
+    },
+    {
+      "source_file": "Dell-XPS-13-9350-Design-1.png",
+      "target": "/products/dell-xps-13-9350-design-1.png",
+      "product_id": "0072d876-b029-41f7-bba6-4b281d858cd5",
+      "product_name": "Dell XPS 13 9350 2024 (Intel Core Ultra 7 258V, 32GB, 1TB, 13.4\" 3K)",
+      "slug": "dell-xps-13-9350-2024-intel-core-ultra-7-258v-32gb-1tb-13-4--3110d7",
+      "category": "Laptops",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "a29bda7a37ee08cea73b8252e218087d",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "/images/products/dell-laptop.jpg"
+    },
+    {
+      "source_file": "Dell-XPS-16-9640-2024-.jpg",
+      "target": "/products/dell-xps-16-9640-2024.jpg",
+      "product_id": "3b462095-fdae-4348-9032-0ba95d134118",
+      "product_name": "Dell XPS 16 9640 2024 (Intel Core Ultra 7 155H, RTX 4050 , 16GB RAM, 1TB, 16.3\" FHD+)",
+      "slug": "dell-xps-16-9640-2024-intel-core-ultra-7-155h-rtx-4050-16gb--47fba6",
+      "category": "Laptops",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "d6fc0c4e863df5b6d5bfdfe97b9d9816",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "/images/products/dell-laptop.jpg"
+    },
+    {
+      "source_file": "Google-Pixel-6a-Sage.jpg",
+      "target": "/products/google-pixel-6a-sage.jpg",
+      "product_id": "d6b5a573-b4be-4329-8426-f81526bdc8fc",
+      "product_name": "Google Pixel 6a",
+      "slug": "google-pixel-6a-458-8c5ct",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "e0ac3a67b212ff0362a723480d05f0e3",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-ultra.jpg"
+    },
+    {
+      "source_file": "Google-Pixel-7-Lemongrass.jpg",
+      "target": "/products/google-pixel-7-lemongrass.jpg",
+      "product_id": "c93eb29a-c5c3-45ff-a2ca-fe091f35efb2",
+      "product_name": "Google Pixel 7",
+      "slug": "google-pixel-7-36",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "6e6919dd854bb42ec958b2f1894b7869",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "Google-Pixel-7-Pro-Hazel.jpg",
+      "target": "/products/google-pixel-7-pro-hazel.jpg",
+      "product_id": "3fa4d46a-9bef-4b7b-a252-3ad08e536540",
+      "product_name": "Google Pixel 7 Pro",
+      "slug": "google-pixel-7-pro-764",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "cd18dabcfe06087b194d1c0229097e76",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg"
+    },
+    {
+      "source_file": "Google-Pixel-7a-Coral.jpg",
+      "target": "/products/google-pixel-7a-coral.jpg",
+      "product_id": "0bd044c4-d6c8-4879-b16b-2287de9b1ed9",
+      "product_name": "Google Pixel 7a",
+      "slug": "google-pixel-7a-580",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "00abe2e2ab80f9ade9dc630485332423",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg"
+    },
+    {
+      "source_file": "Google-Pixel-8-Hazel.jpg",
+      "target": "/products/google-pixel-8-hazel.jpg",
+      "product_id": "48d4b6a3-b97d-41d9-9899-fa1cf21221e4",
+      "product_name": "Google Pixel 8",
+      "slug": "google-pixel-8-943",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "d76972a7992fdc4e9445febe59cda525",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-ultra.jpg"
+    },
+    {
+      "source_file": "Google-Pixel-8-Pro-Bay.jpg",
+      "target": "/products/google-pixel-8-pro-bay.jpg",
+      "product_id": "f2f1f02a-c764-4eeb-9bb9-94543dce5160",
+      "product_name": "Google Pixel 8 Pro",
+      "slug": "google-pixel-8-pro",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "dc79f82be457214337a48a1bc1a2e753",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "Google-Pixel-9-Pro-Porcelain.jpg",
+      "target": "/products/google-pixel-9-pro-porcelain.jpg",
+      "product_id": "d521afaa-75db-43bd-b2e4-5912e322174d",
+      "product_name": "Google Pixel 9 Pro",
+      "slug": "google-pixel-9-pro-596",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "3a8b432e6b6089a06f87178f66117f2f",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg"
+    },
+    {
+      "source_file": "Google-Pixel-Fold-Porcelain.jpg",
+      "target": "/products/google-pixel-fold-porcelain.jpg",
+      "product_id": "54534e31-2316-4e9e-88e6-d3d9dbaa791c",
+      "product_name": "Google Pixel Fold",
+      "slug": "google-pixel-fold-604-5nzs5",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "9d98d422b2e495d77c85b97cef6bc30f",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg"
+    },
+    {
+      "source_file": "Honor-400-Meteor-Silver.jpg",
+      "target": "/products/honor-400-meteor-silver.jpg",
+      "product_id": "8179c80f-9fbd-4333-9417-ad9da469f497",
+      "product_name": "Honor 400 (12+512GB)",
+      "slug": "honor-400-12-512gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "addcb0d36309939580407c938009c243",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Honor-400-Pro-Lunar-Grey.jpg",
+      "target": "/products/honor-400-pro-lunar-grey.jpg",
+      "product_id": "5f5374ab-2915-48d9-a2b6-9287ccbf890d",
+      "product_name": "Honor 400 Pro (12+512GB)",
+      "slug": "honor-400-pro-12-512gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "77981079358d4c704c0cd19c3e15c814",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Honor-600-Lite-Desert-Gold.png",
+      "target": "/products/honor-600-lite-desert-gold.png",
+      "product_id": "20d867ce-9179-4958-80e5-5eb313117c9d",
+      "product_name": "Honor 600 Lite (8+256GB)",
+      "slug": "honor-600-lite-8-256gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "22608cfbb6720908f20b051e99ffbf78",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Honor-90-Diamond-Silver.jpg",
+      "target": "/products/honor-90-diamond-silver.jpg",
+      "product_id": "574b4c19-5f12-4699-a360-819dff8e110b",
+      "product_name": "Honor 90",
+      "slug": "honor-90-13",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "3377f4ba92def070b73cae64dc882580",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg"
+    },
+    {
+      "source_file": "Honor-90-Lite-Midnight-Black.jpg",
+      "target": "/products/honor-90-lite-midnight-black.jpg",
+      "product_id": "980bf962-8e77-482e-a834-fddb8884d5c5",
+      "product_name": "Honor 90 Lite (2026)",
+      "slug": "honor-90-lite-0-2026",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "38685a750fab0900f060508209a5b8a7",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg"
+    },
+    {
+      "source_file": "Honor-Magic-8-Pro--Sunrise-Gold.png",
+      "target": "/products/honor-magic-8-pro-sunrise-gold.png",
+      "product_id": "2651aa9e-014a-4a22-8c4f-4e32d982a161",
+      "product_name": "Honor Magic 8 Pro (12+512GB)",
+      "slug": "honor-magic-8-pro-12-512gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "43ee3e9903c5ccef98270505c946f82b",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Honor-Magic-V2-Purple.jpg",
+      "target": "/products/honor-magic-v2-purple.jpg",
+      "product_id": "ea778b11-3bd4-480d-8e84-7b6bbe5cd3d9",
+      "product_name": "Honor Magic V2",
+      "slug": "honor-magic-v2-636",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "fe4ae80113147a74e876517ec56a9f44",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg"
+    },
+    {
+      "source_file": "Honor-Magic-V5-.jpg",
+      "target": "/products/honor-magic-v5.jpg",
+      "product_id": "b1829b04-6aae-47f4-8782-4da7e93dce51",
+      "product_name": "Honor Magic V5 (16+512GB)",
+      "slug": "honor-magic-v5-16-512gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "3a84d60ec3d82afddfd166021b02075d",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Honor-Magic6-Pro-Green.jpg",
+      "target": "/products/honor-magic6-pro-green.jpg",
+      "product_id": "9ed32bbb-76a1-48b8-a53b-87ee90319a13",
+      "product_name": "Honor Magic6 Pro",
+      "slug": "honor-magic6-pro-505",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "98f5aed572f2314700ba8e5de5fdc2dc",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-ultra.jpg"
+    },
+    {
+      "source_file": "Honor-X5c-tidal-blue.png",
+      "target": "/products/honor-x5c-tidal-blue.png",
+      "product_id": "b9d3f38a-0c02-4a41-a8fd-0b1ba5be326e",
+      "product_name": "Honor X5c (4+64GB)",
+      "slug": "honor-x5c-4-64gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "0cc8cdc15791180468647cd232bd248a",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "honor-x5c-plus.png",
+      "target": "/products/honor-x5c-plus.png",
+      "product_id": "4971842b-bd67-4fef-a6f9-d2ed663e3021",
+      "product_name": "Honor X5c Plus (4+128GB)",
+      "slug": "honor-x5c-plus-4-128gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "9a6e770ca7ed8adc7f6c089e0d5c89c0",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Honor-X6c-.jpg",
+      "target": "/products/honor-x6c.jpg",
+      "product_id": "1106b364-8a34-4d39-b13a-d69fc6d08981",
+      "product_name": "Honor X6c (6+256GB)",
+      "slug": "honor-x6c-6-256gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "46d4ab680cdc447c99b72089f941248d",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Honor-X9b-Sunrise-Orange.jpg",
+      "target": "/products/honor-x9b-sunrise-orange.jpg",
+      "product_id": "1aeb3545-d1d7-4054-ae9b-b79a40478bac",
+      "product_name": "Honor X9b",
+      "slug": "honor-x9b-375",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "277a0d45498c6717b0a919a5e4ddc6fd",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "Honor-X9d--Reddish-Brown.png",
+      "target": "/products/honor-x9d-reddish-brown.png",
+      "product_id": "70081b08-7b13-4e97-bbc3-10548d6d5a15",
+      "product_name": "Honor X9d (12+256GB)",
+      "slug": "honor-x9d-12-256gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "c1ca908a3ff4be1386159b0479801106",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Infinix-Hot-60-Pro-Jungle-Breath.jpg",
+      "target": "/products/infinix-hot-60-pro-jungle-breath.jpg",
+      "product_id": "d4341126-5321-43b5-8791-730a0f5cd7c3",
+      "product_name": "Infinix Hot 60 Pro (8+128GB)",
+      "slug": "infinix-hot-60-pro-8-128gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "ba10fc66201cb9cd1cc913af74b83844",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Infinix-Hot-60-Pro-Plus-Misty-Violet.jpg",
+      "target": "/products/infinix-hot-60-pro-plus-misty-violet.jpg",
+      "product_id": "eb3d9521-119e-451e-b63f-6af76f2b872f",
+      "product_name": "Infinix Hot 60 Pro+ (8+128GB)",
+      "slug": "infinix-hot-60-pro-plus-8-128gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "8401ff1388c67bb4380d9aae1aae6c6e",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Infinix-Note-60-Mocha-Brown-1.webp",
+      "target": "/products/infinix-note-60-mocha-brown-1.webp",
+      "product_id": "969fcae0-55d2-48fd-a91a-a2b101b07a80",
+      "product_name": "Infinix Note 60 (8+128GB)",
+      "slug": "infinix-note-60-8-128gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "aba5164c049e7c0af2ebf16915444a22",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Infinix-Note-60-Pro-Torino-Black.png",
+      "target": "/products/infinix-note-60-pro-torino-black.png",
+      "product_id": "39d156c7-d263-43ce-bd55-d8f76b0b77a5",
+      "product_name": "Infinix Note 60 Pro (12+256GB)",
+      "slug": "infinix-note-60-pro-12-256gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "09493c4a829f4b875cf3c509340e699e",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Infinix-Note-Edge-Lunar-Titanium-1.webp",
+      "target": "/products/infinix-note-edge-lunar-titanium-1.webp",
+      "product_id": "255bdb05-cca8-48f1-a275-b3828cfa77ec",
+      "product_name": "Infinix Note Edge (8+128GB)",
+      "slug": "infinix-note-edge-8-128gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "8407a15922908250e85ae742c0308db8",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Infinix-Smart-10-1-1.jpg",
+      "target": "/products/infinix-smart-10-1-1.jpg",
+      "product_id": "59efa0dc-b37d-4948-aca4-6819b0f1ab00",
+      "product_name": "Infinix Smart 10 (4+64GB)",
+      "slug": "infinix-smart-10-4-64gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "10025ac1ff0945ec81c9c854d199a578",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Infinix-Smart-10-Plus-.jpg",
+      "target": "/products/infinix-smart-10-plus.jpg",
+      "product_id": "bd687f00-6ca8-4239-848f-10256de6be3d",
+      "product_name": "Infinix Smart 10 Plus (4+128GB)",
+      "slug": "infinix-smart-10-plus-4-128gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "08121d26e6ec5f4879a46c74dff71349",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Apple-iPad-Pro-M4-13-inches.jpg",
+      "target": "/products/apple-ipad-pro-m4-13-inches.jpg",
+      "product_id": "3687a091-9f0f-440d-8145-f2062dd53db5",
+      "product_name": "iPad Pro M4 13-inch (1TB, Wi-Fi)",
+      "slug": "ipad-pro-m4-13-1tb-wifi",
+      "category": "Tablets",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "35be895b909bdd967cd6d54bb16f18e6",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-ipad-pro-m4.jpg"
+    },
+    {
+      "source_file": "iPhone-15-Pro-Max-White-Titanium.jpg",
+      "target": "/products/iphone-15-pro-max-white-titanium.jpg",
+      "product_id": "9e99fd26-ad5b-4873-a3ed-ec2a1c76bef7",
+      "product_name": "iPhone 15 Pro Max",
+      "slug": "iphone-15-pro-max",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "142a448f6333870d24f90c53a8f16082",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "Lenovo-IdeaPad-1-15IRU7-Front-Design.png",
+      "target": "/products/lenovo-ideapad-1-15iru7-front-design.png",
+      "product_id": "7823627c-96b5-44c2-a935-4bb95002e101",
+      "product_name": "Lenovo IdeaPad 1 15IRU7 2025 (Intel Core i5-1335U, 16GB, 256GB, 15.6\" FHD)",
+      "slug": "lenovo-ideapad-1-15iru7-2025-intel-core-i5-1335u-16gb-256gb--fdb74d",
+      "category": "Laptops",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "ff61a79c0851b79a8c42a11ba6187bf2",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "/images/products/lenovo-laptop.jpg"
+    },
+    {
+      "source_file": "Lenovo-IdeaPad-Pro-5-16IAH10-Front-Design.png",
+      "target": "/products/lenovo-ideapad-pro-5-16iah10-front-design.png",
+      "product_id": "f4162bce-6914-490e-8ade-16ce7ffaaa53",
+      "product_name": "Lenovo IdeaPad Pro 5 16IAH10 2025 (Intel Core Ultra 9 285H, RTX 5050, 32GB, 1TB, 16\" 2.8K OLED Touch)",
+      "slug": "lenovo-ideapad-pro-5-16iah10-2025-intel-core-ultra-9-285h-rt-6786c2",
+      "category": "Laptops",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "7fe8eb55ceac25366a949b348aad93fb",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "/images/products/lenovo-laptop.jpg"
+    },
+    {
+      "source_file": "Lenovo-IdeaPad-Slim-3-14AMN8-Front-Deisgn.png",
+      "target": "/products/lenovo-ideapad-slim-3-14amn8-front-deisgn.png",
+      "product_id": "7cd681e5-1423-4b0a-856f-d79884f4e43a",
+      "product_name": "Lenovo IdeaPad Slim 3 14AMN8 2023 (AMD Athlon 7120U, 8GB, 256GB, 14\" FHD)",
+      "slug": "lenovo-ideapad-slim-3-14amn8-2023-amd-athlon-7120u-8gb-256gb-59abde",
+      "category": "Laptops",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "7f91b47c436a50b66877b801b4dd46bd",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "/images/products/lenovo-laptop.jpg"
+    },
+    {
+      "source_file": "Lenovo-IdeaPad-Slim-3-14IRH10R-.png",
+      "target": "/products/lenovo-ideapad-slim-3-14irh10r.png",
+      "product_id": "bd499f23-c6f5-42c1-9655-f849d2467747",
+      "product_name": "Lenovo IdeaPad Slim 3 14IRH10R 2025 (Intel Core 5 210H, 16GB, 512GB, 14\" WUXGA)",
+      "slug": "lenovo-ideapad-slim-3-14irh10r-2025-intel-core-5-210h-16gb-5-125d75",
+      "category": "Laptops",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "0427c4604f705ccf8b9121634d1523ac",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "/images/products/lenovo-laptop.jpg"
+    },
+    {
+      "source_file": "Lenovo-IdeaPad-Slim-3-15AMN8---front-design.png",
+      "target": "/products/lenovo-ideapad-slim-3-15amn8-front-design.png",
+      "product_id": "49ca49d5-1b5e-443c-b364-c454265d8924",
+      "product_name": "Lenovo IdeaPad Slim 3 15AMN8 2023 (Ryzen 5 40, 8GB, 512GB, 15.6\" FHD)",
+      "slug": "lenovo-ideapad-slim-3-15amn8-2023-ryzen-5-40-8gb-512gb-15-6--4092a9",
+      "category": "Laptops",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "37e9e374b5556545894c4e833fac7709",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "/images/products/lenovo-laptop.jpg"
+    },
+    {
+      "source_file": "Lenovo-Legion-5-15IRX10-Front-Design.png",
+      "target": "/products/lenovo-legion-5-15irx10-front-design.png",
+      "product_id": "56288f06-0a82-48f5-b638-4eeac202ef2c",
+      "product_name": "Lenovo Legion 5 15IRX10 2025 (Intel Core i7-14700HX, RTX 5050, 16GB, 512GB, 15.1\" WQXGA OLED 165Hz)",
+      "slug": "lenovo-legion-5-15irx10-2025-intel-core-i7-14700hx-rtx-5050--031cb2",
+      "category": "Laptops",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "91ad1dfdd718533a4418141d4bde669d",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "/images/products/lenovo-laptop.jpg"
+    },
+    {
+      "source_file": "Lenovo-ThinkPad-E16-Gen-3-2025-Front-Design.png",
+      "target": "/products/lenovo-thinkpad-e16-gen-3-2025-front-design.png",
+      "product_id": "34bf0558-1ac5-434a-b8fd-17c3d0b7c834",
+      "product_name": "Lenovo ThinkPad E16 Gen 3 2025 (Intel Core Ultra 7 256V, 16GB, 512GB, 16\" IPS WUXGA)",
+      "slug": "lenovo-thinkpad-e16-gen-3-2025-intel-core-ultra-7-256v-16gb--760e15",
+      "category": "Laptops",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "d8b9cdcf70d361dcaa53b05141ef0479",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "/images/products/lenovo-laptop.jpg"
+    },
+    {
+      "source_file": "Lenovo-ThinkPad-L14-Gen-6-2025-Front-View-Design.webp",
+      "target": "/products/lenovo-thinkpad-l14-gen-6-2025-front-view-design.webp",
+      "product_id": "0ada6b0c-393d-447b-ac48-40647536954e",
+      "product_name": "Lenovo ThinkPad L14 Gen 6 2025 (Intel Core Ultra 7 255U, 16GB, 512GB, 14\" IPS WUXGA)",
+      "slug": "lenovo-thinkpad-l14-gen-6-2025-intel-core-ultra-7-255u-16gb--4eec0a",
+      "category": "Laptops",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "02327b97dba69fd6307e01ee3a7a65ac",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "/images/products/lenovo-laptop.jpg"
+    },
+    {
+      "source_file": "Lenovo_ThinkPad_P14s_Gen_6_Design_3.png",
+      "target": "/products/lenovo-thinkpad-p14s-gen-6-design-3.png",
+      "product_id": "4c9a0d17-7826-4ac4-8c5e-b41d04633d36",
+      "product_name": "Lenovo ThinkPad P14s Gen 6 2025 (Ryzen AI 9 HX PRO 370, 64GB, 1TB, 14\u201d WUXGA IPS)",
+      "slug": "lenovo-thinkpad-p14s-gen-6-2025-ryzen-ai-9-hx-pro-370-64gb-1-f8cf9b",
+      "category": "Laptops",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "4a2ebde1a4af3389227fdfb1cd5a85a1",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "/images/products/lenovo-laptop.jpg"
+    },
+    {
+      "source_file": "Lenovo-ThinkPad-Z16-Gen-1.jpg",
+      "target": "/products/lenovo-thinkpad-z16-gen-1.jpg",
+      "product_id": "3e589b9d-93e3-46fe-903a-2520ae264b4c",
+      "product_name": "Lenovo ThinkPad Z16 Gen 1 2022 (Ryzen 7 PRO 6850H, RX 6500M, 16GB, 512GB, 16\u2033 WUXGA)",
+      "slug": "lenovo-thinkpad-z16-gen-1-2022-ryzen-7-pro-6850h-rx-6500m-16-5aebf5",
+      "category": "Laptops",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "2bfe76c10ea3f96f183127ef776c1cae",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "/images/products/lenovo-laptop.jpg"
+    },
+    {
+      "source_file": "Lenovo-V14-G4-IRU-Front-Design.png",
+      "target": "/products/lenovo-v14-g4-iru-front-design.png",
+      "product_id": "75486a8f-f9a4-4ba1-b84b-7da549eeb5b4",
+      "product_name": "Lenovo V14 G4 IRU 2023 (Intel Core i7-13620H, 16GB, 512GB, 14\" FHD)",
+      "slug": "lenovo-v14-g4-iru-2023-intel-core-i7-13620h-16gb-512gb-14-fh-604d20",
+      "category": "Laptops",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "42d1b08d062228d4a69e4f6e394a63ba",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "/images/products/lenovo-laptop.jpg"
+    },
+    {
+      "source_file": "Lenovo-V14-G5-IRL-Front-Design.png",
+      "target": "/products/lenovo-v14-g5-irl-front-design.png",
+      "product_id": "e43e1c95-83a9-4fc3-b10f-544eb80c1c27",
+      "product_name": "Lenovo V14 G5 2025 (Intel Core 7 240H, 8GB, 512GB, 14\" FHD)",
+      "slug": "lenovo-v14-g5-2025-intel-core-7-240h-8gb-512gb-14-fhd-ef3685",
+      "category": "Laptops",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "e4e8be4f6f18973bf3ba692f9b5de687",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "/images/products/lenovo-laptop.jpg"
+    },
+    {
+      "source_file": "Lenovo-V15-G6-2025-Front-Design.png",
+      "target": "/products/lenovo-v15-g6-2025-front-design.png",
+      "product_id": "a3ea8a8f-f757-4adb-bbc3-5ceef9793bb6",
+      "product_name": "Lenovo V15 G6 2025 (Intel N100, 8GB, 256GB, 15.6\" FHD)",
+      "slug": "lenovo-v15-g6-2025-intel-n100-8gb-256gb-15-6-fhd-3d0d7d",
+      "category": "Laptops",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "cc65fea08e8bf483b239df7a0e501fd6",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "/images/products/lenovo-laptop.jpg"
+    },
+    {
+      "source_file": "Apple-MacBook-Air-M3-Midnight.jpg",
+      "target": "/products/apple-macbook-air-m3-midnight.jpg",
+      "product_id": "8fcff71a-0a82-4b7b-9e4e-a6fac84eba6a",
+      "product_name": "MacBook Air M3",
+      "slug": "macbook-air-m3",
+      "category": "Laptops",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "a2136a139aecb23f0ae36fe9abfc4724",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://tvgmnjuexdgtgtqhrjok.supabase.co/storage/v1/object/public/marketplace/products/evostore-1794655662429-xelmft.jpg"
+    },
+    {
+      "source_file": "Apple-MacBook-Air-15-M3-Midnight.jpg",
+      "target": "/products/apple-macbook-air-15-m3-midnight.jpg",
+      "product_id": "19ae69f5-c9d8-4a37-a768-dfb5a42960d2",
+      "product_name": "MacBook Air M3 15-inch (8/256GB)",
+      "slug": "macbook-air-m3-15-8-256",
+      "category": "Laptops",
+      "tier": "token_set",
+      "confidence": 0.9,
+      "md5": "80e559f3364d37a76c08e7edd9f75361",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-macbook-air-m3.jpg"
+    },
+    {
+      "source_file": "Apple-Macbook-Air-M5-13-inch.png",
+      "target": "/products/apple-macbook-air-m5-13-inch.png",
+      "product_id": "5a28567e-8848-464f-8ca7-c8d2c2f88a7d",
+      "product_name": "MacBook Air M5 13-inch (24/1TB)",
+      "slug": "macbook-air-m5-13-inch-24-1tb-9741da",
+      "category": "Laptops",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "a64e524d70488a8bec44f3f5361a9086",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": null
+    },
+    {
+      "source_file": "Apple-MacBook-Air-M5-15-inch---Starlight.jpg",
+      "target": "/products/apple-macbook-air-m5-15-inch-starlight.jpg",
+      "product_id": "7f189438-b7d0-4f6c-abda-a42880d49db8",
+      "product_name": "MacBook Air M5 15-inch (16GB/1TB)",
+      "slug": "macbook-air-m5-15-inch-16gb-1tb-3c5953",
+      "category": "Laptops",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "80620ca07110eaef4f7da9b99c5a96c6",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": null
+    },
+    {
+      "source_file": "Apple-MacBook-Pro-14-inch-M3-Pro-2023.png",
+      "target": "/products/apple-macbook-pro-14-inch-m3-pro-2023.png",
+      "product_id": "8d2ce583-d02a-4085-b79a-4234ac9adf08",
+      "product_name": "MacBook Pro M3 14-inch (8/1TB)",
+      "slug": "macbook-pro-m3-14-8-1tb",
+      "category": "Laptops",
+      "tier": "token_set",
+      "confidence": 0.9,
+      "md5": "5abb8bb25de647b2197f1df3e75ced60",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-macbook-pro-m3.jpg"
+    },
+    {
+      "source_file": "Apple-MacBook-Pro-M5-14-Front-Design.png",
+      "target": "/products/apple-macbook-pro-m5-14-front-design.png",
+      "product_id": "28058d37-3eb2-41c5-90bb-aa4540e758e8",
+      "product_name": "MacBook Pro M5 14-inch (24/1TB)",
+      "slug": "macbook-pro-m5-14-inch-24-1tb-3c060b",
+      "category": "Laptops",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "39dfebb23a737c146ea0de897a27b217",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": null
+    },
+    {
+      "source_file": "Apple-MacBook-Pro-M5-Max-14-Front-Design.png",
+      "target": "/products/apple-macbook-pro-m5-max-14-front-design.png",
+      "product_id": "0093ec16-7803-4062-b892-73a5bd94665d",
+      "product_name": "MacBook Pro M5 Max 14-inch (36/2TB)",
+      "slug": "macbook-pro-m5-max-14-inch-36-2tb-c072cb",
+      "category": "Laptops",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "57b9c4bdafb5872f30fa1e63d8223bfd",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": null
+    },
+    {
+      "source_file": "Apple-MacBook-Pro-M5-Max-16-Front-Design.png",
+      "target": "/products/apple-macbook-pro-m5-max-16-front-design.png",
+      "product_id": "68c30d57-af13-49cc-808e-b2ca804d8472",
+      "product_name": "MacBook Pro M5 Max 16-inch (36/2TB)",
+      "slug": "macbook-pro-m5-max-16-inch-36-2tb-6a5647",
+      "category": "Laptops",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "25c8ba250564e2851f65922a6bcd2166",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": null
+    },
+    {
+      "source_file": "Apple-MacBook-Pro-M5-Pro-16-Front-Design.png",
+      "target": "/products/apple-macbook-pro-m5-pro-16-front-design.png",
+      "product_id": "76017920-83ae-4a9f-92c4-a4ad006bb52c",
+      "product_name": "MacBook Pro M5 Pro 16-inch (48/1TB)",
+      "slug": "macbook-pro-m5-pro-16-inch-48-1tb-2a79cb",
+      "category": "Laptops",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "2724d8faeafcc6683c969701d6b4ea1b",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": null
+    },
+    {
+      "source_file": "Motorola-Edge-30-Aurora-Green.png",
+      "target": "/products/motorola-edge-30-aurora-green.png",
+      "product_id": "082b79e3-50a1-46f4-9321-9ced6e2d5783",
+      "product_name": "Motorola Edge 30 Ultra SE",
+      "slug": "motorola-edge-30-ultra-se-209",
+      "category": "Smartphones",
+      "tier": "prefix_synthetic_suffix",
+      "confidence": 0.84,
+      "md5": "4434d73855f3559d46d964bf2f6dc994",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg"
+    },
+    {
+      "source_file": "Motorola-Edge-40-Nebula-Green.jpg",
+      "target": "/products/motorola-edge-40-nebula-green.jpg",
+      "product_id": "6b411535-4c66-40d3-9d6e-3fff4b1ce8f0",
+      "product_name": "Motorola Edge 40 Pro Plus",
+      "slug": "motorola-edge-40-pro-plus-312",
+      "category": "Smartphones",
+      "tier": "prefix_synthetic_suffix",
+      "confidence": 0.84,
+      "md5": "d21934644cb353654c2704cd1f617e8c",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "Motorola-Edge-40-Pro-Interstellar-Black.jpg",
+      "target": "/products/motorola-edge-40-pro-interstellar-black.jpg",
+      "product_id": "fb88f961-67de-46e2-bd42-58db353a17cf",
+      "product_name": "Motorola Edge 40 Pro Pro",
+      "slug": "motorola-edge-40-pro-pro-378",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "8326df8391c23286acea12bf38e5beb8",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-ultra.jpg"
+    },
+    {
+      "source_file": "Motorola-Edge-50-Fusion-Marshmallow-Blue.jpg",
+      "target": "/products/motorola-edge-50-fusion-marshmallow-blue.jpg",
+      "product_id": "03eff8e3-cbe8-4b51-91c1-91eac38e4b26",
+      "product_name": "Motorola Edge 50 Fusion (12+256GB)",
+      "slug": "motorola-edge-50-fusion-12-256gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "eda372d6d5e6a42e0c8fcb000dd3bf1a",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Motorola-Edge-50-Pro-Luxe-Lavender.jpg",
+      "target": "/products/motorola-edge-50-pro-luxe-lavender.jpg",
+      "product_id": "320c0f3d-2669-4156-a9cc-78ec9ba00543",
+      "product_name": "Motorola Edge 50 Pro Pro",
+      "slug": "motorola-edge-50-pro-pro-432",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "5283e604b0df68a6fb3aabf4cb931d0b",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg"
+    },
+    {
+      "source_file": "Motorola-Moto-G64-Pearl-Blue.jpg",
+      "target": "/products/motorola-moto-g64-pearl-blue.jpg",
+      "product_id": "32760c21-7d65-4d68-8c58-446fb3a0fbd7",
+      "product_name": "Motorola Moto G64 (8+128GB)",
+      "slug": "motorola-moto-g64-8-128gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "96c3d745cfd243c57c78608f3beb3d47",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Moto-Razr-50-Ultra-Peach-Fuzz.jpg",
+      "target": "/products/moto-razr-50-ultra-peach-fuzz.jpg",
+      "product_id": "66beaac4-502c-4610-adf9-b811fa8e268c",
+      "product_name": "Motorola Razr 50 Ultra",
+      "slug": "motorola-razr-50-ultra-37",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "eafac3268434bebb6c40b51788bba551",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-ultra.jpg"
+    },
+    {
+      "source_file": "Moto-RAZR-50-Design.jpg",
+      "target": "/products/moto-razr-50-design.jpg",
+      "product_id": "044aa673-180d-4db1-a7e5-3b55a8a6d1f5",
+      "product_name": "Motorola Razr 50 Ultra Max",
+      "slug": "motorola-razr-50-ultra-max-726",
+      "category": "Smartphones",
+      "tier": "prefix_synthetic_suffix",
+      "confidence": 0.84,
+      "md5": "a08f2bae8dc3ecb0a3e85306913f1c67",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg"
+    },
+    {
+      "source_file": "Nothing-phone-3-White.jpg",
+      "target": "/products/nothing-phone-3-white.jpg",
+      "product_id": "672507c1-4ee2-4cbd-b008-5c8c2d05c527",
+      "product_name": "Nothing Phone 3",
+      "slug": "nothing-phone-3",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "0b9b121e125d99f0e1aa46318db549d4",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=80"
+    },
+    {
+      "source_file": "OnePlus-10-Pro-\u2014-Volcanic-Black.jpg",
+      "target": "/products/oneplus-10-pro-volcanic-black.jpg",
+      "product_id": "76c91231-0c9a-40de-ba2d-6ff5e4692b90",
+      "product_name": "OnePlus 10 Pro Pro",
+      "slug": "oneplus-10-pro-pro-742",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "1129a0bfbc88f5dcc225f0173578cdda",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg"
+    },
+    {
+      "source_file": "OnePlus-10T-Jade-Green.jpg",
+      "target": "/products/oneplus-10t-jade-green.jpg",
+      "product_id": "0e9fa766-3dc4-49cc-b721-1b1f6f04fca7",
+      "product_name": "OnePlus 10T",
+      "slug": "oneplus-10t-956",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "252c13ae5e3980a092bbda8f3fbf84d1",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "OnePlus-11-Eternal-Green.jpg",
+      "target": "/products/oneplus-11-eternal-green.jpg",
+      "product_id": "a36fd25f-456f-4541-a139-a5d52d246fea",
+      "product_name": "OnePlus 11",
+      "slug": "oneplus-11-481-5vw4e",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "b60e5a81dc27afb9100dc29b10c4400b",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "OnePlus-11R-Sonic-Black.jpg",
+      "target": "/products/oneplus-11r-sonic-black.jpg",
+      "product_id": "f707d5b5-3554-4bfb-965a-912e0ede526f",
+      "product_name": "OnePlus 11R",
+      "slug": "oneplus-11r-487",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "75ccb45277b92cd41550fd1de3d207b8",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "OnePlus-12-White.jpg",
+      "target": "/products/oneplus-12-white.jpg",
+      "product_id": "7b086960-3c7a-4ae7-8d44-00f8929fe400",
+      "product_name": "OnePlus 12 (16+512GB)",
+      "slug": "oneplus-12-16-512gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "ae67628b693a0ca8c0f296060d65974a",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "OnePlus-12R-Cool-Blue.jpg",
+      "target": "/products/oneplus-12r-cool-blue.jpg",
+      "product_id": "03e14523-1844-48e6-b46e-868236e3b1f7",
+      "product_name": "OnePlus 12R",
+      "slug": "oneplus-12r-482",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "ca83b40383b163554d013f2c2e0bc817",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-ultra.jpg"
+    },
+    {
+      "source_file": "OnePlus-13-.jpg",
+      "target": "/products/oneplus-13.jpg",
+      "product_id": "b487b37f-4202-4efb-b878-95428b204da2",
+      "product_name": "OnePlus 13 (16+512GB)",
+      "slug": "oneplus-13-16-512gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "436e9da1d5e4ee125c84f110c05c407e",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "OnePlus-13R-Nebula-Noir.jpg",
+      "target": "/products/oneplus-13r-nebula-noir.jpg",
+      "product_id": "c441be03-a872-4bb7-825c-fdc5953017c8",
+      "product_name": "OnePlus 13R (12+256GB)",
+      "slug": "oneplus-13r-12-256gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "f651a50fe670791ebab48c7fccad6e41",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "OnePlus-Nord-2T-Grey-Shadow.jpg",
+      "target": "/products/oneplus-nord-2t-grey-shadow.jpg",
+      "product_id": "98610ac4-5131-4468-9e07-3b8fcbf26452",
+      "product_name": "OnePlus Nord 2T",
+      "slug": "oneplus-nord-2t-725-cdiem",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "432a6cabb33be6b00d467bc5cdd65707",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-ultra.jpg"
+    },
+    {
+      "source_file": "OnePlus-Nord-CE-3-5G-Aqua-Surge.jpg",
+      "target": "/products/oneplus-nord-ce-3-5g-aqua-surge.jpg",
+      "product_id": "58acd230-d5d6-40ce-9995-98452a00a815",
+      "product_name": "OnePlus Nord CE 3 5G",
+      "slug": "oneplus-nord-ce-3-5g-992-d9sjt",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "472046f5f925cf4e9e38a074b1a774eb",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg"
+    },
+    {
+      "source_file": "Oppo-A5-Pro-4G-Mocha-Black.jpg",
+      "target": "/products/oppo-a5-pro-4g-mocha-black.jpg",
+      "product_id": "0a393dd8-107e-4b26-8f6c-02817bcced5a",
+      "product_name": "OPPO A5 Pro 4G (8+256GB)",
+      "slug": "oppo-a5-pro-4g-8-256gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "b957b789fbb3605b4293038aa06ca862",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "OPPO-A6-Aurora-Gold.png",
+      "target": "/products/oppo-a6-aurora-gold.png",
+      "product_id": "5d91b94b-8ef3-470b-ab54-7c8ca52f0034",
+      "product_name": "OPPO A6 (8+256GB)",
+      "slug": "oppo-a6-8-256gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "2c7ba8466539f52246dda03dc99664f0",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Oppo-Find-N2-Flip-Gold.jpg",
+      "target": "/products/oppo-find-n2-flip-gold.jpg",
+      "product_id": "5a9104ac-8a22-4ace-ade4-76ad1eeaf4be",
+      "product_name": "Oppo Find N2 Flip (2026)",
+      "slug": "oppo-find-n2-flip-0-2026",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "19272f2bc56da959163cd1ab5d0c1fae",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg"
+    },
+    {
+      "source_file": "OPPO-Find-N5-Cosmic-Black.jpg",
+      "target": "/products/oppo-find-n5-cosmic-black.jpg",
+      "product_id": "0e427754-53d5-46d8-930e-d070c91949e2",
+      "product_name": "OPPO Find N5 (16+512GB)",
+      "slug": "oppo-find-n5-16-512gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "0872111b69f6c9294b2572dd1bfa2045",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Oppo-Find-X6-Pro-Desert-Silver-Moon.jpg",
+      "target": "/products/oppo-find-x6-pro-desert-silver-moon.jpg",
+      "product_id": "a27ac163-c5b9-4712-9373-bbf7c6821c0c",
+      "product_name": "Oppo Find X6 Pro Pro",
+      "slug": "oppo-find-x6-pro-pro-535",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "05d4c2631c9a0736af18b329019d3741",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "Oppo-Reno-15-white.png",
+      "target": "/products/oppo-reno-15-white.png",
+      "product_id": "883e2e5a-a3fe-41f5-b760-2e6f97678c79",
+      "product_name": "OPPO Reno 15 (12+512GB)",
+      "slug": "oppo-reno-15-12-512gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "2cdb49256ab49b2b335e6a7c32658ab6",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Oppo-Reno-8-Pro-Glazed-Black.jpg",
+      "target": "/products/oppo-reno-8-pro-glazed-black.jpg",
+      "product_id": "7889f991-51d3-4b4d-becf-e25765330dfb",
+      "product_name": "Oppo Reno 8 Pro",
+      "slug": "oppo-reno-8-pro-130",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "095c8e858de2c69aee56f1db1925283b",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-ultra.jpg"
+    },
+    {
+      "source_file": "xiaomi-poco-f4-gt.jpg",
+      "target": "/products/xiaomi-poco-f4-gt.jpg",
+      "product_id": "fbb559d1-1c2d-4e85-86e4-a5191f375da7",
+      "product_name": "Poco F4 GT",
+      "slug": "poco-f4-gt-259",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "4f41c13faaa785d9d6594e413cceba5f",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "xiaomi-poco-f5-pro-2.jpg",
+      "target": "/products/xiaomi-poco-f5-pro-2.jpg",
+      "product_id": "1a721c1d-817b-455d-b2ec-6f9b707b296a",
+      "product_name": "Poco F5 Pro",
+      "slug": "poco-f5-pro-534",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "375ab92c75000dcd07971f00ca5fa2e9",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg"
+    },
+    {
+      "source_file": "xiaomi-poco-f6.jpg",
+      "target": "/products/xiaomi-poco-f6.jpg",
+      "product_id": "5fe4b676-f324-457f-ae20-4dbb0f2c43c3",
+      "product_name": "Poco F6",
+      "slug": "poco-f6-522-s6yok",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "6256c99f109509faf470927fce1e21f0",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "xiaomi-poco-f6-pro.jpg",
+      "target": "/products/xiaomi-poco-f6-pro.jpg",
+      "product_id": "8ca96c4c-4c07-496f-8f95-31068de0bd9f",
+      "product_name": "Poco F6 Pro",
+      "slug": "poco-f6-pro-491",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "8f39fd3b1da3b7409824e09bda9320e1",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "Poco-F7-White.png",
+      "target": "/products/poco-f7-white.png",
+      "product_id": "2ec8dbf3-fd6c-4432-800b-b31891e36676",
+      "product_name": "POCO F7 (12+512GB)",
+      "slug": "poco-f7-12-512gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "57b64a5cc7632b9fc6665a0d1d06a24c",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "POCO-F8-Pro-blue.png",
+      "target": "/products/poco-f8-pro-blue.png",
+      "product_id": "53b0c5bc-d00b-4f27-94b8-102abfe6c491",
+      "product_name": "POCO F8 Pro (12+512GB)",
+      "slug": "poco-f8-pro-12-512gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "8e879532482cf3c0aeb1de39c145b7ef",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "xiaomi-poco-m6-pro-4g.jpg",
+      "target": "/products/xiaomi-poco-m6-pro-4g.jpg",
+      "product_id": "6fcd949c-5164-4474-b300-11de83aa3211",
+      "product_name": "Poco M6 Pro",
+      "slug": "poco-m6-pro-462",
+      "category": "Smartphones",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "eb2741fdbaad31c1d3e8a049d69288ad",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "xiaomi-poco-x4-gt.jpg",
+      "target": "/products/xiaomi-poco-x4-gt.jpg",
+      "product_id": "9c7366bb-78c9-4808-8f1b-ba04967662d6",
+      "product_name": "Poco X4 GT",
+      "slug": "poco-x4-gt-70-nbgew",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "a01ad5e252c79be2bdedbe0e9c5a04e4",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg"
+    },
+    {
+      "source_file": "Poco-X5-Pro-Yellow.jpg",
+      "target": "/products/poco-x5-pro-yellow.jpg",
+      "product_id": "0a6ceb9e-489d-4f45-bb21-e1c0fe4b8985",
+      "product_name": "Poco X5 Pro",
+      "slug": "poco-x5-pro-973",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "8bdbb894d62421e30bbd685f4c82fd6e",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg"
+    },
+    {
+      "source_file": "Poco-X8-Pro-Mint-Green.png",
+      "target": "/products/poco-x8-pro-mint-green.png",
+      "product_id": "bbe53c7b-47ad-451e-b4f3-95dbd165b86d",
+      "product_name": "POCO X8 Pro (8+256GB)",
+      "slug": "poco-x8-pro-8-256gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "134d9904796f552a8ee15b042a7b2b76",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "xiaomi-poco-x8-pro-max.jpg",
+      "target": "/products/xiaomi-poco-x8-pro-max.jpg",
+      "product_id": "4d2ed1e3-e68e-445c-a044-b47c22fd5f8f",
+      "product_name": "POCO X8 Pro Max (12+256GB)",
+      "slug": "poco-x8-pro-max-12-256gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "c208f0a821cad7def392089cb19e215f",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Realme-10-Pro-Hyperspace.jpg",
+      "target": "/products/realme-10-pro-hyperspace.jpg",
+      "product_id": "46e601e0-765d-4852-8565-451000a6fb47",
+      "product_name": "Realme 10 Pro+ Ultra",
+      "slug": "realme-10-pro-ultra-314",
+      "category": "Smartphones",
+      "tier": "prefix_synthetic_suffix",
+      "confidence": 0.84,
+      "md5": "09a261f9e38c91b3bbc7d8569284db0c",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg"
+    },
+    {
+      "source_file": "Realme-12-Pro.jpg",
+      "target": "/products/realme-12-pro.jpg",
+      "product_id": "21719eba-7a6e-4365-9f2c-7589aa1d4ae7",
+      "product_name": "Realme 12 Pro+ Lite",
+      "slug": "realme-12-pro-lite-467",
+      "category": "Smartphones",
+      "tier": "prefix_synthetic_suffix",
+      "confidence": 0.84,
+      "md5": "2c1d33438887e5344b0157d8fe93253b",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "Realme-15-Pro-.jpg",
+      "target": "/products/realme-15-pro.jpg",
+      "product_id": "d26bfdf0-9894-4c21-b840-97a1094cc852",
+      "product_name": "Realme 15 Pro (12+512GB)",
+      "slug": "realme-15-pro-12-512gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "5753c14241798884945d4aa018396503",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Realme-C75-Titanium-Gold.jpg",
+      "target": "/products/realme-c75-titanium-gold.jpg",
+      "product_id": "0bf798ac-269e-4719-abf5-54cf2cd48056",
+      "product_name": "Realme C75 (8+128GB)",
+      "slug": "realme-c75-8-128gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "a7d06d5c61ab87f308c79e16e0fbdb4e",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Realme-GT-2-Pro-Paper-White.jpg",
+      "target": "/products/realme-gt-2-pro-paper-white.jpg",
+      "product_id": "fabdcc90-dfe1-4767-8374-da45297fbf2d",
+      "product_name": "Realme GT 2 Pro",
+      "slug": "realme-gt-2-pro-504",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "3033fd42f3b4bf808289c3fa8e47c49d",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-ultra.jpg"
+    },
+    {
+      "source_file": "Realme-GT-7-Pro.jpg",
+      "target": "/products/realme-gt-7-pro.jpg",
+      "product_id": "d88651b5-12d3-41a9-bf37-fdb0e3511381",
+      "product_name": "Realme GT 7 Pro",
+      "slug": "realme-gt-7-pro",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "34a2d5730406fcfc7ce35ea15621d1a6",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Realme-GT-Neo-3-Blue.jpg",
+      "target": "/products/realme-gt-neo-3-blue.jpg",
+      "product_id": "787fdb6e-3217-4810-b30c-31ac23360507",
+      "product_name": "Realme GT Neo 3",
+      "slug": "realme-gt-neo-3-27",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "8e8a87b3b0dad4a1217770fa1237e1c4",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "Realme-Note-60x-Wilderness-Green.jpg",
+      "target": "/products/realme-note-60x-wilderness-green.jpg",
+      "product_id": "958a0d40-c327-43e5-ac81-84f58cd450c4",
+      "product_name": "Realme Note 60x (4+64GB)",
+      "slug": "realme-note-60x-4-64gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "1dc714607b2d2e1067c3f6df2206d39b",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "xiaomi-redmi-note-15-pro-5g.jpg",
+      "target": "/products/xiaomi-redmi-note-15-pro-5g.jpg",
+      "product_id": "71e0afed-2d44-4d80-a977-d2e6b0ca96ee",
+      "product_name": "Redmi Note 15 Pro",
+      "slug": "redmi-note-15-pro",
+      "category": "Smartphones",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "4146d8c15ddb80471f0ef61b6dd6f1c0",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400&q=80"
+    },
+    {
+      "source_file": "samsung-galaxy-a07.jpg",
+      "target": "/products/samsung-galaxy-a07.jpg",
+      "product_id": "4c98a74f-55cf-4e94-8606-bb45dc1afde0",
+      "product_name": "Samsung Galaxy A07 (6+128GB)",
+      "slug": "samsung-galaxy-a07-6-128gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "0e426fd6f56d3a5e321231520321e6b1",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "samsung-galaxy-a34.jpg",
+      "target": "/products/samsung-galaxy-a34.jpg",
+      "product_id": "e791a379-32ec-4cb1-8b12-ee97cb029a28",
+      "product_name": "Samsung Galaxy A34",
+      "slug": "samsung-galaxy-a34-988-3g6vi",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "e5066a1032037350eade5f7313013c76",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "Samsung-Galaxy-A34-5G-Awesome-Lime.jpg",
+      "target": "/products/samsung-galaxy-a34-5g-awesome-lime.jpg",
+      "product_id": "e699dc57-9b56-4afa-a923-4129c70fb3ba",
+      "product_name": "Samsung Galaxy A34 5G",
+      "slug": "samsung-galaxy-a34-5g-455-x9568",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "ec535e2dca245b71fc0ab09dd86053aa",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-ultra.jpg"
+    },
+    {
+      "source_file": "samsung-galaxy-a54.jpg",
+      "target": "/products/samsung-galaxy-a54.jpg",
+      "product_id": "416c4ede-7c5b-49b0-8ba8-4ee35681bb5e",
+      "product_name": "Samsung Galaxy A54",
+      "slug": "samsung-galaxy-a54-30",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "df8a3c1cc9337144ce822d2f53430d40",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "Samsung-Galaxy-A54-5G-Awesome-Graphite.jpg",
+      "target": "/products/samsung-galaxy-a54-5g-awesome-graphite.jpg",
+      "product_id": "5bc7c354-478d-4f75-8df2-70deb278de13",
+      "product_name": "Samsung Galaxy A54 5G",
+      "slug": "samsung-galaxy-a54-5g-911",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "1f0a9ad762712c5ffb1eb0d4d9e0b7af",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg"
+    },
+    {
+      "source_file": "Galaxy-A56-5G-Graphite.jpg",
+      "target": "/products/galaxy-a56-5g-graphite.jpg",
+      "product_id": "58892f2c-35a0-4d48-8c0f-44d174d5fa83",
+      "product_name": "Samsung Galaxy A56 5G (12+256GB)",
+      "slug": "samsung-galaxy-a56-5g-12-256gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "6540a52ba873bc186964e47aa4f3a5c3",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "samsung-galaxy-f54-5g.jpg",
+      "target": "/products/samsung-galaxy-f54-5g.jpg",
+      "product_id": "cd26b0c8-5710-4f2a-8dca-3e833b817b27",
+      "product_name": "Samsung Galaxy F54",
+      "slug": "samsung-galaxy-f54-33",
+      "category": "Smartphones",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "754c8daf31800340a9ca0cb117871f9f",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "Samsung-Galaxy-M36-5G.jpg",
+      "target": "/products/samsung-galaxy-m36-5g.jpg",
+      "product_id": "6c3b2864-d9cd-407d-9f34-01614aca6f70",
+      "product_name": "Samsung Galaxy M36 5G (8+256GB)",
+      "slug": "samsung-galaxy-m36-5g-8-256gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "1f2a1aca08a9c1e6e7030632ad196c98",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Samsung-Galaxy-M54-Silver.jpg",
+      "target": "/products/samsung-galaxy-m54-silver.jpg",
+      "product_id": "8e9072aa-fdb1-49c2-b99a-7405c5fa0bf9",
+      "product_name": "Samsung Galaxy M54",
+      "slug": "samsung-galaxy-m54-588-ook54",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "39170726ed0744713ec2c2d0a19cb8e9",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "Samsung-Galaxy-S22-Pink-Gold.jpg",
+      "target": "/products/samsung-galaxy-s22-pink-gold.jpg",
+      "product_id": "809224be-8b68-4885-93b6-365d5a75531f",
+      "product_name": "Samsung Galaxy S22",
+      "slug": "samsung-galaxy-s22-219",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "785da82ba5aed3e8c33a6e2c4a0c9741",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "Samsung-Galaxy-S22-Plus-Phantom-White.jpg",
+      "target": "/products/samsung-galaxy-s22-plus-phantom-white.jpg",
+      "product_id": "536e4268-f68b-49d2-8ffe-65f988060f8a",
+      "product_name": "Samsung Galaxy S22 Plus",
+      "slug": "samsung-galaxy-s22-plus-238",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "b2986cd8b62aabc9ec831d0d58fe8d3e",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "samsung-galaxy-s22-ultra-5g.jpg",
+      "target": "/products/samsung-galaxy-s22-ultra-5g.jpg",
+      "product_id": "92a43e5e-f63b-4638-a6d8-ef39fbfaaeb5",
+      "product_name": "Samsung Galaxy S22 Ultra",
+      "slug": "samsung-galaxy-s22-ultra-707",
+      "category": "Smartphones",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "ba3913947058e841ddb1abe52a764f21",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "Samsung-Galaxy-S23-Cream.png",
+      "target": "/products/samsung-galaxy-s23-cream.png",
+      "product_id": "3fa79691-4a2d-4e43-bce5-8a63096401a0",
+      "product_name": "Samsung Galaxy S23 Lite",
+      "slug": "samsung-galaxy-s23-lite-78",
+      "category": "Smartphones",
+      "tier": "prefix_synthetic_suffix",
+      "confidence": 0.84,
+      "md5": "7508d775894ada853dea82042742d18a",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "Samsung-Galaxy-S23-Ultra-Green-color.jpg",
+      "target": "/products/samsung-galaxy-s23-ultra-green-color.jpg",
+      "product_id": "efc9a525-c624-44a0-a49e-89ecc1bb3b41",
+      "product_name": "Samsung Galaxy S23 Ultra",
+      "slug": "samsung-galaxy-s23-ultra-530",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "867bea0af3a89e3a8bf5626bfe4998d0",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "samsung-galaxy-s23-plus-lavender.png",
+      "target": "/products/samsung-galaxy-s23-plus-lavender.png",
+      "product_id": "0e9f4dc4-20e8-4de3-84a7-10d495563132",
+      "product_name": "Samsung Galaxy S23+ Plus",
+      "slug": "samsung-galaxy-s23-plus-30",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "1f8a7cb31a0c1af4f606c5fa521de41f",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-ultra.jpg"
+    },
+    {
+      "source_file": "Samsung-Galaxy-S24-Cobalt-Violet-1.jpg",
+      "target": "/products/samsung-galaxy-s24-cobalt-violet-1.jpg",
+      "product_id": "8ababa39-a5fc-493b-87cb-a30c3df8718e",
+      "product_name": "Samsung Galaxy S24",
+      "slug": "samsung-galaxy-s24-991",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "2328ad5c00f90403013d2530fda43fa4",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg"
+    },
+    {
+      "source_file": "Samsung-Galaxy-S24-Ultra.jpg",
+      "target": "/products/samsung-galaxy-s24-ultra.jpg",
+      "product_id": "b74e4f73-0cda-4336-868d-29a477d9fd68",
+      "product_name": "Samsung Galaxy S24 Ultra",
+      "slug": "samsung-galaxy-s24-ultra",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "348a95cc13db08de9f20380359c14f76",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg"
+    },
+    {
+      "source_file": "samsung-galaxy-s25-fe.jpg",
+      "target": "/products/samsung-galaxy-s25-fe.jpg",
+      "product_id": "db2b5c16-ded9-46b3-82e6-62788946fd27",
+      "product_name": "Samsung Galaxy S25 FE (8+256GB)",
+      "slug": "samsung-galaxy-s25-fe-8-256gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "279b260fc914dbf8e61494ca52555333",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Samsung-Galaxy-S25-Ultra-Titanium-Silverbue.jpg",
+      "target": "/products/samsung-galaxy-s25-ultra-titanium-silverbue.jpg",
+      "product_id": "5639d07d-4abb-4521-88b5-ea35be7f1869",
+      "product_name": "Samsung Galaxy S25 Ultra (12+256GB)",
+      "slug": "samsung-galaxy-s25-ultra-12-256gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "226e3c0df6f4e63d5c2a89d25ab63088",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "samsung-galaxy-s26.jpg",
+      "target": "/products/samsung-galaxy-s26.jpg",
+      "product_id": "33b80ee0-9cc5-4745-b063-4a68f7502cd9",
+      "product_name": "Samsung Galaxy S26 (12+256GB)",
+      "slug": "samsung-galaxy-s26-12-256gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "97c18080810e5540b595eca8e2e1d971",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "samsung-galaxy-s26-ultra-new.jpg",
+      "target": "/products/samsung-galaxy-s26-ultra-new.jpg",
+      "product_id": "815abcfe-37c6-4a83-8c9e-374245663d01",
+      "product_name": "Samsung Galaxy S26 Ultra (12+256GB)",
+      "slug": "samsung-galaxy-s26-ultra-12-256gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "e0d2958920e5458b481369720ca6c45f",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Samsung-Galaxy-S26-plus-Black-1.png",
+      "target": "/products/samsung-galaxy-s26-plus-black-1.png",
+      "product_id": "20d9a24d-e8c5-423e-a358-1503e759a240",
+      "product_name": "Samsung Galaxy S26+ (12+256GB)",
+      "slug": "samsung-galaxy-s26-plus-12-256gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "63ff280b8d39927777acce890cd19234",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "samsung-galaxy-tab-a9.jpg",
+      "target": "/products/samsung-galaxy-tab-a9.jpg",
+      "product_id": "b5699254-7e95-4521-832c-5c0aee06f90e",
+      "product_name": "Samsung Galaxy Tab A9 (64GB, Wi-Fi)",
+      "slug": "samsung-galaxy-tab-a9-64-wifi",
+      "category": "Tablets",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "c466d07a491456f03ccf3976ec8d3c98",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-a9.jpg"
+    },
+    {
+      "source_file": "Samsung-Galaxy-Tab-S9.jpg",
+      "target": "/products/samsung-galaxy-tab-s9.jpg",
+      "product_id": "3b4f1910-129a-447d-9060-6244a699d3c9",
+      "product_name": "Samsung Galaxy Tab S9 (256GB, Wi-Fi)",
+      "slug": "samsung-galaxy-tab-s9-256-wifi",
+      "category": "Tablets",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "5c5254031ee01aeead6d7227b81caacb",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-s9.jpg"
+    },
+    {
+      "source_file": "Samsung-Galaxy-Tab-S9-Ultra-Graphite.jpg",
+      "target": "/products/samsung-galaxy-tab-s9-ultra-graphite.jpg",
+      "product_id": "45cd5c79-364f-4614-bb48-fd762ec976aa",
+      "product_name": "Samsung Galaxy Tab S9 Ultra (512GB, Wi-Fi)",
+      "slug": "samsung-galaxy-tab-s9-ultra-512-wifi",
+      "category": "Tablets",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "cf120a66ae84639efa1af6fe60e360e8",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-s9-ultra.jpg"
+    },
+    {
+      "source_file": "Samsung-Galaxy-Tab-S9-Plus-Graphite.jpg",
+      "target": "/products/samsung-galaxy-tab-s9-plus-graphite.jpg",
+      "product_id": "1eb6c239-1f70-4df6-8b4f-5cf43a40c3dd",
+      "product_name": "Samsung Galaxy Tab S9+ (256GB, Wi-Fi)",
+      "slug": "samsung-galaxy-tab-s9-plus-256-wifi",
+      "category": "Tablets",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "7f32a4f16a6f26420c44e19d555d895f",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-s9-plus.jpg"
+    },
+    {
+      "source_file": "samsung-galaxy-z-flip4-5g.jpg",
+      "target": "/products/samsung-galaxy-z-flip4-5g.jpg",
+      "product_id": "d4b2a08e-1ada-47b5-870c-60aac27b4e88",
+      "product_name": "Samsung Galaxy Z Flip4",
+      "slug": "samsung-galaxy-z-flip4-794",
+      "category": "Smartphones",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "abd4a2c7a7a1943d9cc97e1accf93d81",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "samsung-galaxy-z-flip5-5g.jpg",
+      "target": "/products/samsung-galaxy-z-flip5-5g.jpg",
+      "product_id": "8f87933f-dd75-4f36-b2ec-78ce83185719",
+      "product_name": "Samsung Galaxy Z Flip5",
+      "slug": "samsung-galaxy-z-flip5-779-fmusb",
+      "category": "Smartphones",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "f7fc4fd1b59eb9324c5f314516816470",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg"
+    },
+    {
+      "source_file": "samsung-galaxy-z-fold4.jpg",
+      "target": "/products/samsung-galaxy-z-fold4.jpg",
+      "product_id": "5631d0be-592f-4ce7-a940-c0116459d1a3",
+      "product_name": "Samsung Galaxy Z Fold4",
+      "slug": "samsung-galaxy-z-fold4-807",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "70c18b97cd28a67545a11fb8683f0ca8",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "samsung-galaxy-z-fold5-5g.jpg",
+      "target": "/products/samsung-galaxy-z-fold5-5g.jpg",
+      "product_id": "a167f3bf-c4c2-4691-ab3f-c7c7ea7d2ee3",
+      "product_name": "Samsung Galaxy Z Fold5",
+      "slug": "samsung-galaxy-z-fold5-966",
+      "category": "Smartphones",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "4a9d82270bb1859c9ee1dbb42fcda9f8",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg"
+    },
+    {
+      "source_file": "samsung-galaxy-z-fold6.jpg",
+      "target": "/products/samsung-galaxy-z-fold6.jpg",
+      "product_id": "e3db850f-3bd7-4c8c-9baf-d7eb94121b32",
+      "product_name": "Samsung Galaxy Z Fold6 Lite",
+      "slug": "samsung-galaxy-z-fold6-lite-425",
+      "category": "Smartphones",
+      "tier": "prefix_synthetic_suffix",
+      "confidence": 0.84,
+      "md5": "b33dcb61d4fb40bb9251c349bfd71594",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "Tecno-Phantom-V-Fold-White.jpg",
+      "target": "/products/tecno-phantom-v-fold-white.jpg",
+      "product_id": "d2e56ac0-ae08-450b-8660-47d62018c345",
+      "product_name": "Tecno Phantom V Fold",
+      "slug": "tecno-phantom-v-fold-29-wip1d",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "71238d504711f48aec2bbcf0ac24841c",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg"
+    },
+    {
+      "source_file": "Tecno-Pova-6.jpg",
+      "target": "/products/tecno-pova-6.jpg",
+      "product_id": "c813c4fd-488d-4d04-a67e-0f8b06ac995e",
+      "product_name": "Tecno Pova 6 (12+256GB)",
+      "slug": "tecno-pova-6-12-256gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "9c58f1eb31db0118f70f0d385c63d288",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Tecno-Spark-30C-.jpg",
+      "target": "/products/tecno-spark-30c.jpg",
+      "product_id": "bbd0c94a-257f-41ec-bd32-1fbee953c702",
+      "product_name": "Tecno Spark 30C (8+256GB)",
+      "slug": "tecno-spark-30c-8-256gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "a2376b0480833c58752cfaf48a87a5de",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Tecno-Spark-40--Titanium-Grey.jpg",
+      "target": "/products/tecno-spark-40-titanium-grey.jpg",
+      "product_id": "1ab8757c-e84b-4217-9006-237ae4f73d31",
+      "product_name": "Tecno Spark 40 (8+256GB)",
+      "slug": "tecno-spark-40-8-256gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "4cecbee9d346af560aa93a848f46ad22",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Tecno-Spark-40-Pro--Ink-Black.png",
+      "target": "/products/tecno-spark-40-pro-ink-black.png",
+      "product_id": "645d9174-3ad9-4b5d-a03b-83fcaec78745",
+      "product_name": "Tecno Spark 40 Pro (8+256GB)",
+      "slug": "tecno-spark-40-pro-8-256gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "47f66e4ba9de339dd3725f3f3efffecc",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Vivo-V27-Pro-Magic-Blue.jpg",
+      "target": "/products/vivo-v27-pro-magic-blue.jpg",
+      "product_id": "95cbc5f9-b71e-4885-85f7-3fe6c57eae6b",
+      "product_name": "Vivo V27 Pro",
+      "slug": "vivo-v27-pro-72",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "8fdee48f42fce0a8070c64f07ca20832",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "Vivo-X200-Pro-Titanium-Gray.jpg",
+      "target": "/products/vivo-x200-pro-titanium-gray.jpg",
+      "product_id": "8bc27828-ab53-4b1c-abd5-3d9d50316a93",
+      "product_name": "Vivo X200 Pro (16+512GB)",
+      "slug": "vivo-x200-pro-16-512gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "178a8ffa997e0002e4eb6a37a55ba189",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Vivo-X300-Pro--Dune-Brown.jpg",
+      "target": "/products/vivo-x300-pro-dune-brown.jpg",
+      "product_id": "00b9f55f-1742-4e5a-a6a9-3adfb7018c6b",
+      "product_name": "Vivo X300 Pro (16+512GB)",
+      "slug": "vivo-x300-pro-16-512gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "c3562291123afb7ac11540bc7e5366ba",
+      "dims": [
+        300,
+        300
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Vivo-X80-Pro-Cosmic-Black.jpg",
+      "target": "/products/vivo-x80-pro-cosmic-black.jpg",
+      "product_id": "2fc495f8-c4fa-4e96-86c4-f383f64d0fa7",
+      "product_name": "Vivo X80 Pro",
+      "slug": "vivo-x80-pro-803",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "a4e3f03f5b2372ef3bedd4f0ffe929c3",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg"
+    },
+    {
+      "source_file": "Vivo-X90-Pro-Legendary-Black.jpg",
+      "target": "/products/vivo-x90-pro-legendary-black.jpg",
+      "product_id": "cac92065-5a97-4b7b-96cf-2584d0ba47b8",
+      "product_name": "Vivo X90 Pro",
+      "slug": "vivo-x90-pro-282",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "c5a475b1933ae0abdceaf0809c80d522",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg"
+    },
+    {
+      "source_file": "Vivo-Y04-Titanium-Gold.jpg",
+      "target": "/products/vivo-y04-titanium-gold.jpg",
+      "product_id": "3b736c8d-c9d3-46f3-9b53-25eed6af1b5a",
+      "product_name": "Vivo Y04 (4+64GB)",
+      "slug": "vivo-y04-4-64gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "e636caa9264f36878d2b245c7814ccc4",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Vivo-Y05--Voyage-Black.webp",
+      "target": "/products/vivo-y05-voyage-black.webp",
+      "product_id": "23184d45-bdad-45f2-b70d-51502cbd8d55",
+      "product_name": "Vivo Y05 (4+128GB)",
+      "slug": "vivo-y05-4-128gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "6693b5aab2e82cd0dd04a5a844b625b4",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Vivo-Y11d-Sunrise-Gold.png",
+      "target": "/products/vivo-y11d-sunrise-gold.png",
+      "product_id": "00af657b-3c96-4cc6-9bbd-16868a19c946",
+      "product_name": "Vivo Y11d (6+128GB)",
+      "slug": "vivo-y11d-6-128gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "e71f2d91f4973d2afd255606619ac6db",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Vivo-Y19s-.jpg",
+      "target": "/products/vivo-y19s.jpg",
+      "product_id": "956c5f52-cd08-45bd-8275-f442f6d31b19",
+      "product_name": "Vivo Y19s (4+128GB)",
+      "slug": "vivo-y19s-4-128gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "b8ed15ddf8cf1ee0ce775c10a712ef9b",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Vivo-Y19s-Pro--Glacier-Blue.png",
+      "target": "/products/vivo-y19s-pro-glacier-blue.png",
+      "product_id": "aaeaa3f4-5c3d-4f87-936c-8e6b2c747df8",
+      "product_name": "Vivo Y19s Pro (8+128GB)",
+      "slug": "vivo-y19s-pro-8-128gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "d7107468a04e3a4026c2090aa8d39228",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Vivo-Y29-Elegant-White.jpg",
+      "target": "/products/vivo-y29-elegant-white.jpg",
+      "product_id": "d03cbd47-fd73-4b2f-9c01-5f30551c3428",
+      "product_name": "Vivo Y29 (8+256GB)",
+      "slug": "vivo-y29-8-256gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "80eb381ea4a24a09900ad92ed7ee4ce5",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Vivo-y31d-Grey.png",
+      "target": "/products/vivo-y31d-grey.png",
+      "product_id": "118acd77-3f42-47da-ac96-aa14d836f438",
+      "product_name": "Vivo Y31d (8+256GB)",
+      "slug": "vivo-y31d-8-256gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "63397f905f8af3754caee78c666a26e1",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "xiaomi-12.jpg",
+      "target": "/products/xiaomi-12.jpg",
+      "product_id": "70d0d0eb-3f1d-420c-8d25-0f1a22ca013f",
+      "product_name": "Xiaomi 12",
+      "slug": "xiaomi-12-557",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "8c6fb384891491c735356d14da373127",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "xiaomi-12-pro.jpg",
+      "target": "/products/xiaomi-12-pro.jpg",
+      "product_id": "55d68cf0-fe6d-47bb-ae12-b9086f9d435d",
+      "product_name": "Xiaomi 12 Pro",
+      "slug": "xiaomi-12-pro-210",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "0092fa394bb832606616ed34e092870e",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "Xiaomi-12-Pro-5G-Blue.jpg",
+      "target": "/products/xiaomi-12-pro-5g-blue.jpg",
+      "product_id": "58c6945e-f0b0-4274-8931-8681f4715db3",
+      "product_name": "Xiaomi 12 Pro 5G",
+      "slug": "xiaomi-12-pro-5g-898",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "1d6be4dce0f3460408dfbb60372bdfc3",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "xiaomi-13-red.jpg",
+      "target": "/products/xiaomi-13-red.jpg",
+      "product_id": "996a06c1-c7d4-4442-a7b7-d8cb0f6a1eee",
+      "product_name": "Xiaomi 13",
+      "slug": "xiaomi-13-607",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "5d1ffddba28640b4022bb2f575a446af",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "Xiaomi-13-Lite-Lite-Blue.jpg",
+      "target": "/products/xiaomi-13-lite-lite-blue.jpg",
+      "product_id": "0a33a61f-7a68-4225-8374-8de34cb2a30f",
+      "product_name": "Xiaomi 13 Lite",
+      "slug": "xiaomi-13-lite-51-oxtxt",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "656d9a8eec8333ace3f05c3dfe36c329",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "xiaomi-13-pro-black.jpg",
+      "target": "/products/xiaomi-13-pro-black.jpg",
+      "product_id": "0ba8287c-67f5-44a6-81d3-36dff94ec707",
+      "product_name": "Xiaomi 13 Pro (2025)",
+      "slug": "xiaomi-13-pro-0-fn4s7-2025-161-o7hfu3",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "ed6b98197ba31f9e93fb5d01f53946e5",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg"
+    },
+    {
+      "source_file": "xiaomi-13-ultra.jpg",
+      "target": "/products/xiaomi-13-ultra.jpg",
+      "product_id": "04a40b6e-596b-44bf-a04f-75c64e2e9815",
+      "product_name": "Xiaomi 13 Ultra",
+      "slug": "xiaomi-13-ultra-47",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "f1f1c633c3552a5f3b33dedff435e899",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "Xiaomi-14-Black.jpg",
+      "target": "/products/xiaomi-14-black.jpg",
+      "product_id": "a048a087-eead-4781-914a-33cfa752d6ca",
+      "product_name": "Xiaomi 14",
+      "slug": "xiaomi-14-198-v66fb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "958632ed3380963dc3ec82d78e1f59ea",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "xiaomi-14-pro.jpg",
+      "target": "/products/xiaomi-14-pro.jpg",
+      "product_id": "1f28af48-3dd0-4f04-9ed5-c67e7765c63d",
+      "product_name": "Xiaomi 14 Pro",
+      "slug": "xiaomi-14-pro-767",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "9e96587e23fa83cbbe0d7c4745262cc5",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg"
+    },
+    {
+      "source_file": "xiaomi-14-ultra-new.jpg",
+      "target": "/products/xiaomi-14-ultra-new.jpg",
+      "product_id": "ff6cfc96-a317-43b5-95e2-8e4db521603b",
+      "product_name": "Xiaomi 14 Ultra",
+      "slug": "xiaomi-14-ultra",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "9f3e07240809f9f8a981f9c46adeb9f8",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-ultra.jpg"
+    },
+    {
+      "source_file": "xiaomi-17-ultra.jpg",
+      "target": "/products/xiaomi-17-ultra.jpg",
+      "product_id": "33f9a99b-3400-4a62-a35f-21d8e0b6aec4",
+      "product_name": "Xiaomi 17 Ultra (16+512GB)",
+      "slug": "xiaomi-17-ultra-16-512gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "7e3512e241aa4a3771e63f7f863f577f",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Xiaomi-Pad-6-Gold.jpg",
+      "target": "/products/xiaomi-pad-6-gold.jpg",
+      "product_id": "102795ce-7182-48a5-9f15-09d01931edf2",
+      "product_name": "Xiaomi Pad 6 (128GB, Wi-Fi)",
+      "slug": "xiaomi-pad-6-128-wifi",
+      "category": "Tablets",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "f50d62bdfa6218995aa7b13d87ba0ddf",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-pad-6.jpg"
+    },
+    {
+      "source_file": "Poco-F4-5G-Nebula-Green.jpg",
+      "target": "/products/poco-f4-5g-nebula-green.jpg",
+      "product_id": "7998f271-e073-4245-bc1c-5c2c0eae6037",
+      "product_name": "Xiaomi Poco F4 5G",
+      "slug": "xiaomi-poco-f4-5g-407",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "2e3d16d485d5d2196a7014c65b99b02f",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg"
+    },
+    {
+      "source_file": "xiaomi-poco-f5-2.jpg",
+      "target": "/products/xiaomi-poco-f5-2.jpg",
+      "product_id": "1701d772-b557-4cc1-bc06-6a1326cb572d",
+      "product_name": "Xiaomi Poco F5",
+      "slug": "xiaomi-poco-f5-6",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "5348366a5c1f8899afa19cf11384caa6",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg"
+    },
+    {
+      "source_file": "xiaomi-poco-x6-pro.jpg",
+      "target": "/products/xiaomi-poco-x6-pro.jpg",
+      "product_id": "3acc71cb-f3ce-41fd-a497-3990a058c1f8",
+      "product_name": "Xiaomi Poco X6 Pro",
+      "slug": "xiaomi-poco-x6-pro-227",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "eb5048d810241e08d133dc6a5e36c53e",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "xiaomi-redmi-15-5g.jpg",
+      "target": "/products/xiaomi-redmi-15-5g.jpg",
+      "product_id": "631aa92d-f3b6-430f-be56-ddd87ef560fd",
+      "product_name": "Xiaomi Redmi 15 (8+256GB)",
+      "slug": "xiaomi-redmi-15-8-256gb",
+      "category": "Smartphones",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "3ebfbbbf873fd2ceb605cf0f1eb4c0d1",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "xiaomi-redmi-a7-4g.jpg",
+      "target": "/products/xiaomi-redmi-a7-4g.jpg",
+      "product_id": "3368dc4a-89f7-466c-9795-65628aac6d54",
+      "product_name": "Xiaomi Redmi A7 (3+64GB)",
+      "slug": "xiaomi-redmi-a7-3-64gb",
+      "category": "Smartphones",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "3f3464a2192f3cfacb5f064e2ea7ab95",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "xiaomi-redmi-note-11-4g.jpg",
+      "target": "/products/xiaomi-redmi-note-11-4g.jpg",
+      "product_id": "b6b2f650-d76e-40cf-995a-0c07fe825500",
+      "product_name": "Xiaomi Redmi Note 11",
+      "slug": "xiaomi-redmi-note-11-785",
+      "category": "Smartphones",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "0c79412de855f46331a2cb6a7c28298c",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "Redmi-Note-11-Pro-Star-Blue.jpg",
+      "target": "/products/redmi-note-11-pro-star-blue.jpg",
+      "product_id": "12f68d9f-d1d3-44ce-a424-d86ad622ec64",
+      "product_name": "Xiaomi Redmi Note 11 Pro",
+      "slug": "xiaomi-redmi-note-11-pro-369",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "a50de2fade76b3576845333d810dfd7f",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "redmi-note-12-4g.jpg",
+      "target": "/products/redmi-note-12-4g.jpg",
+      "product_id": "075f1934-1760-44e2-b8cc-8362fe88c9ff",
+      "product_name": "Xiaomi Redmi Note 12",
+      "slug": "xiaomi-redmi-note-12-413",
+      "category": "Smartphones",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "8f1c47be18ce43cfa685914821cc5e98",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+    },
+    {
+      "source_file": "Redmi-Note-12-5G-Frosted-Green.jpg",
+      "target": "/products/redmi-note-12-5g-frosted-green.jpg",
+      "product_id": "c315ba95-a729-473e-a91c-8d97fd0141fc",
+      "product_name": "Xiaomi Redmi Note 12 5G (2026)",
+      "slug": "xiaomi-redmi-note-12-5g-0-8mnqq-2026-147-wrab0v",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "b6cc8d75db5742f2b5e6b2a8a21a209d",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-ultra.jpg"
+    },
+    {
+      "source_file": "xiaomi-redmi-note-13.jpg",
+      "target": "/products/xiaomi-redmi-note-13.jpg",
+      "product_id": "f8703e8a-3020-4d77-b939-c0f479b5d104",
+      "product_name": "Xiaomi Redmi Note 13",
+      "slug": "xiaomi-redmi-note-13-233",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "c6c96e8a9826c6c4ccb12f1a542584cd",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg"
+    },
+    {
+      "source_file": "xiaomi-redmi-note-13-pro-4g.jpg",
+      "target": "/products/xiaomi-redmi-note-13-pro-4g.jpg",
+      "product_id": "22f37646-1a40-47e0-bed5-1a25f22fa542",
+      "product_name": "Xiaomi Redmi Note 13 Pro",
+      "slug": "xiaomi-redmi-note-13-pro-684",
+      "category": "Smartphones",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "92a20d03e8c495e6985bdf0a3726c80a",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"
+    },
+    {
+      "source_file": "xiaomi-redmi-note-13-pro-plus-int.jpg",
+      "target": "/products/xiaomi-redmi-note-13-pro-plus-int.jpg",
+      "product_id": "1fc24441-9208-4c79-a869-10177c35d161",
+      "product_name": "Xiaomi Redmi Note 13 Pro+ Pro",
+      "slug": "xiaomi-redmi-note-13-pro-pro-645",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "a8493109cc9abeacca9d4076fd3ba901",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg"
+    },
+    {
+      "source_file": "Redmi-Note-15-4G.jpg",
+      "target": "/products/redmi-note-15-4g.jpg",
+      "product_id": "811cb18f-03cb-48fd-b8d8-862dd8bf79db",
+      "product_name": "Xiaomi Redmi Note 15 4G (8+256GB)",
+      "slug": "xiaomi-redmi-note-15-4g-8-256gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "984ac5bff4f1f122c7f531be4b7f5425",
+      "dims": [
+        300,
+        300
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Redmi-Note-15-5G-Black.png",
+      "target": "/products/redmi-note-15-5g-black.png",
+      "product_id": "0e42511f-2507-4d0d-8912-c3faaed77f9e",
+      "product_name": "Xiaomi Redmi Note 15 5G (12+512GB)",
+      "slug": "xiaomi-redmi-note-15-5g-12-512gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "1e4390b2b78b374697116afac718af62",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "Redmi-Note-15-Pro-5G-Titanium.png",
+      "target": "/products/redmi-note-15-pro-5g-titanium.png",
+      "product_id": "28f679cd-635d-493e-853e-b7d5a632cea2",
+      "product_name": "Xiaomi Redmi Note 15 Pro 5G (8+256GB)",
+      "slug": "xiaomi-redmi-note-15-pro-5g-8-256gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "6644bb07a541a718dc5865fb81a088db",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "xiaomi-redmi-note-15-pro-plus-5g.jpg",
+      "target": "/products/xiaomi-redmi-note-15-pro-plus-5g.jpg",
+      "product_id": "08e5f172-bafb-4995-b5cc-ebe6e39f7c97",
+      "product_name": "Xiaomi Redmi Note 15 Pro+ (8+256GB)",
+      "slug": "xiaomi-redmi-note-15-pro-plus-8-256gb",
+      "category": "Smartphones",
+      "tier": "base_exact",
+      "confidence": 0.94,
+      "md5": "36baadacbfa59f1aab93b48f4a8a529c",
+      "dims": [
+        160,
+        212
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "ZTE-Blade-A35e-Mint-Green.png",
+      "target": "/products/zte-blade-a35e-mint-green.png",
+      "product_id": "ee0a6c52-33e1-493e-a5ea-75a9581de76c",
+      "product_name": "ZTE Blade A35e (2+64GB)",
+      "slug": "zte-blade-a35e-2-64gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "6896339d32eacca4f880ff47268ed9f3",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "ZTE-Blade-A55-Mint-Green.jpg",
+      "target": "/products/zte-blade-a55-mint-green.jpg",
+      "product_id": "705d7359-8541-478c-b425-e31bbaa3b0b1",
+      "product_name": "ZTE Blade A55 (4+128GB)",
+      "slug": "zte-blade-a55-4-128gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "a5e1080cb425bb1e7fd3d4b0c095249c",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "ZTE-Blade-A75-Black.jpg",
+      "target": "/products/zte-blade-a75-black.jpg",
+      "product_id": "21fbcfe7-c24d-4f25-997b-baef859042f9",
+      "product_name": "ZTE Blade A75 (4+256GB)",
+      "slug": "zte-blade-a75-4-256gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "1ab2d9e35ea12d69aeb0325033e66319",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "zte_nubia_a36.jpg",
+      "target": "/products/zte-nubia-a36.jpg",
+      "product_id": "749cf53a-1d40-4362-8b7a-1f0bac0036f5",
+      "product_name": "ZTE Nubia A36 (4+64GB)",
+      "slug": "zte-nubia-a36-4-64gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "b93fe34aa5cae9fdb366688d6914b994",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "zte_nubia_a56_black.jpg",
+      "target": "/products/zte-nubia-a56-black.jpg",
+      "product_id": "bf3bdb54-49fb-4dd1-8fe5-1a9a155aa531",
+      "product_name": "ZTE Nubia A56 (4+128GB)",
+      "slug": "zte-nubia-a56-4-128gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "db388a7ed871b7c91e455ec954819cac",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "ZTE-Nubia-Air-Deserter-black.png",
+      "target": "/products/zte-nubia-air-deserter-black.png",
+      "product_id": "e8437e7f-12c0-4522-9e07-b45db955a060",
+      "product_name": "ZTE Nubia Air (8+256GB)",
+      "slug": "zte-nubia-air-8-256gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "1d30b2f482654bbeeec1fd14caba2a30",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "ZTE-Nubia-V70-Max-price-in-nepal.jpg",
+      "target": "/products/zte-nubia-v70-max-price-in-nepal.jpg",
+      "product_id": "02c64030-c782-4d39-9f2b-d1d0f8839daf",
+      "product_name": "ZTE Nubia V70 Max (6+128GB)",
+      "slug": "zte-nubia-v70-max-6-128gb",
+      "category": "Smartphones",
+      "tier": "containment_promoted",
+      "confidence": 0.82,
+      "md5": "b461f326bc48877bd6c8e5ea4dc8ad8c",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    },
+    {
+      "source_file": "ZTE_Nubia_V80_Max_Black.png",
+      "target": "/products/zte-nubia-v80-max-black.png",
+      "product_id": "1ca5af25-d6bd-4047-a7ef-95297db3046a",
+      "product_name": "ZTE Nubia V80 Max (8+256GB)",
+      "slug": "zte-nubia-v80-max-8-256gb",
+      "category": "Smartphones",
+      "tier": "exact",
+      "confidence": 0.98,
+      "md5": "d1efb74c1de548239a19a2017d4d14f9",
+      "dims": [
+        500,
+        500
+      ],
+      "previous_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+    }
+  ]
+}

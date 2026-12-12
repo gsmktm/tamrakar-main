@@ -176,10 +176,10 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
     // Log search event
     if (result.type === "product" || result.type === "store") {
       try {
-        await supabase.from("device_search_events").insert({
-          user_id: null, // anonymous for now
-          brand: result.type === "product" ? result.category : null,
-          model: result.title,
+        await (supabase as any).from("device_search_events").insert({
+          user_id: null,
+          brand: (result as any).type === "product" ? (result as any).category : null,
+          model: (result as any).title,
           event_type: "click",
         });
       } catch (error) {

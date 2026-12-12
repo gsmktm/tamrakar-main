@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { USER_DEVICES_COLUMNS, ORDERS_COLUMNS } from "@/lib/supabaseColumnMaps";
+
 import { handleSupabaseError } from "@/lib/supabaseErrorHandler";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -90,22 +90,13 @@ export default function ProfileManager() {
       if (!user?.id) return null;
       const { data, error } = await supabase
         .from("profiles")
-        .select("display_name, bio, avatar_url, phone, location, referral_code, referred_by, referral_count")
+        .select(
+          "display_name, bio, avatar_url, phone, location, referral_code, referred_by, referral_count",
+        )
         .eq("user_id", user.id)
         .maybeSingle();
       if (error) throw error;
-      return data as
-        | {
-            display_name: string | null;
-            bio: string | null;
-            avatar_url: string | null;
-            phone?: string | null;
-            location?: string | null;
-            referral_code: string | null;
-            referred_by: string | null;
-            referral_count: number;
-          }
-        | null;
+      return data as any;
     },
     enabled: !!user?.id,
     staleTime: 30_000,
@@ -129,7 +120,10 @@ export default function ProfileManager() {
     try {
       const stored = localStorage.getItem("profile-notify");
       if (!stored) return;
-      const parsed = JSON.parse(stored) as { notifyEmail?: boolean; notifyPush?: boolean };
+      const parsed = JSON.parse(stored) as {
+        notifyEmail?: boolean;
+        notifyPush?: boolean;
+      };
       setNotifyEmail(parsed.notifyEmail ?? true);
       setNotifyPush(parsed.notifyPush ?? false);
     } catch {
@@ -175,21 +169,28 @@ export default function ProfileManager() {
         location: form.location.trim() || null,
         updated_at: new Date().toISOString(),
       };
-      const { error } = await supabase.from("profiles").upsert(updates, { onConflict: "user_id" });
+      const { error } = await supabase
+        .from("profiles")
+        .upsert(updates as any, { onConflict: "user_id" });
       if (error) throw error;
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["profile", user?.id] });
       toast.success("Profile saved.");
     },
-    onError: (error: unknown) => toast.error(getErrorMessage(error, "Failed to save profile.")),
+    onError: (error: unknown) =>
+      toast.error(getErrorMessage(error, "Failed to save profile.")),
   });
 
   const changePasswordMutation = useMutation({
     mutationFn: async () => {
-      if (newPassword !== confirmPassword) throw new Error("Passwords do not match.");
-      if (newPassword.length < 8) throw new Error("Password must be at least 8 characters.");
-      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      if (newPassword !== confirmPassword)
+        throw new Error("Passwords do not match.");
+      if (newPassword.length < 8)
+        throw new Error("Password must be at least 8 characters.");
+      const { error } = await supabase.auth.updateUser({
+        password: newPassword,
+      });
       if (error) throw error;
     },
     onSuccess: () => {
@@ -199,7 +200,8 @@ export default function ProfileManager() {
       setShowNewPwd(false);
       setShowConfirmPwd(false);
     },
-    onError: (error: unknown) => toast.error(getErrorMessage(error, "Failed to change password.")),
+    onError: (error: unknown) =>
+      toast.error(getErrorMessage(error, "Failed to change password.")),
   });
 
   const changeEmailMutation = useMutation({
@@ -210,10 +212,13 @@ export default function ProfileManager() {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast.success("Email update requested. Check your inbox to confirm the change.");
+      toast.success(
+        "Email update requested. Check your inbox to confirm the change.",
+      );
       setNewEmail("");
     },
-    onError: (error: unknown) => toast.error(getErrorMessage(error, "Failed to update email.")),
+    onError: (error: unknown) =>
+      toast.error(getErrorMessage(error, "Failed to update email.")),
   });
 
   const avatarUploadMutation = useMutation({
@@ -223,14 +228,17 @@ export default function ProfileManager() {
       const safeExt = fileExt.replace(/[^a-zA-Z0-9]/g, "") || "png";
       const filePath = `${user.id}/${Date.now()}.${safeExt}`;
 
-      const { error: uploadError } = await supabase.storage.from("avatars").upload(filePath, file, {
-        upsert: true,
-        cacheControl: "3600",
-      });
+      const { error: uploadError } = await supabase.storage
+        .from("avatars")
+        .upload(filePath, file, {
+          upsert: true,
+          cacheControl: "3600",
+        });
       if (uploadError) throw uploadError;
 
       const { data } = supabase.storage.from("avatars").getPublicUrl(filePath);
-      if (!data?.publicUrl) throw new Error("Could not get uploaded avatar URL.");
+      if (!data?.publicUrl)
+        throw new Error("Could not get uploaded avatar URL.");
       return data.publicUrl;
     },
     onSuccess: (publicUrl: string) => {
@@ -238,14 +246,22 @@ export default function ProfileManager() {
       toast.success("Avatar uploaded.");
     },
     onError: (error: unknown) =>
-      toast.error(getErrorMessage(error, "Failed to upload avatar. Ensure the 'avatars' bucket exists.")),
+      toast.error(
+        getErrorMessage(
+          error,
+          "Failed to upload avatar. Ensure the 'avatars' bucket exists.",
+        ),
+      ),
   });
 
   const { data: myRoles } = useQuery<AppRole[]>({
     queryKey: ["my-roles", user?.id],
     queryFn: async () => {
       if (!user?.id) return [];
-      const { data, error } = await supabase.from("user_roles").select("role").eq("user_id", user.id);
+      const { data, error } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", user.id);
       if (error) throw error;
       return (data || []).map((r) => normalizeRole(r.role));
     },
@@ -261,14 +277,23 @@ export default function ProfileManager() {
           ? (user.user_metadata as Record<string, unknown>)
           : {};
       await supabase.from("contact_messages").insert({
-        name: safeText(form.display_name) || safeText(metadata.full_name) || "User",
+        name:
+          safeText(form.display_name) || safeText(metadata.full_name) || "User",
         email: user?.email || null,
         subject: "account:delete",
-        message: JSON.stringify({ user_id: user?.id, phone: form.phone, location: form.location }),
+        message: JSON.stringify({
+          user_id: user?.id,
+          phone: form.phone,
+          location: form.location,
+        }),
       });
     },
-    onSuccess: () => toast.success("Deletion request submitted. An admin will process it within 48 hours."),
-    onError: (error: unknown) => toast.error(getErrorMessage(error, "Failed to submit deletion request.")),
+    onSuccess: () =>
+      toast.success(
+        "Deletion request submitted. An admin will process it within 48 hours.",
+      ),
+    onError: (error: unknown) =>
+      toast.error(getErrorMessage(error, "Failed to submit deletion request.")),
   });
 
   const exportData = async () => {
@@ -282,7 +307,9 @@ export default function ProfileManager() {
         profile: { ...form },
         roles: myRoles ?? [],
       };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {
+        type: "application/json",
+      });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -307,13 +334,21 @@ export default function ProfileManager() {
     safeText(user?.email) ||
     "User";
   const initials = getInitials(displayName);
-  const roles = (myRoles || []).length ? (myRoles || []) : (user ? (["public_user"] as AppRole[]) : []);
+  const roles = (myRoles || []).length
+      ? myRoles || []
+    : user
+      ? (["public_user"] as unknown as AppRole[])
+      : [];
 
   // Fetch histories
   const { data: devices } = useQuery({
     queryKey: ["user-devices", user?.id],
     queryFn: async () => {
-      const { data, error } = await supabase.from("user_devices").select(USER_DEVICES_COLUMNS.join(",")).eq("user_id", user?.id).order("created_at", { ascending: false });
+      const { data, error } = await supabase
+        .from("user_devices")
+        .select("*")
+        .eq("user_id", (user?.id as any))
+        .order("created_at", { ascending: false });
       if (error) throw error;
       return data;
     },
@@ -323,7 +358,11 @@ export default function ProfileManager() {
   const { data: exchanges } = useQuery({
     queryKey: ["user-exchanges", user?.id],
     queryFn: async () => {
-      const { data, error } = await supabase.from("exchange_requests").select("*, old_device:user_devices(*)").eq("user_id", user?.id).order("created_at", { ascending: false });
+      const { data, error } = await (supabase as any)
+        .from("exchange_requests")
+        .select("*, old_device:user_devices(*)")
+        .eq("user_id", (user?.id as any))
+        .order("created_at", { ascending: false });
       if (error) throw error;
       return data;
     },
@@ -333,7 +372,11 @@ export default function ProfileManager() {
   const { data: orders } = useQuery({
     queryKey: ["user-orders", user?.id],
     queryFn: async () => {
-      const { data, error } = await supabase.from("orders").select(ORDERS_COLUMNS.join(",")).eq("user_id", user?.id).order("created_at", { ascending: false });
+      const { data, error } = await supabase
+        .from("orders")
+        .select("*")
+        .eq("user_id", (user?.id as any))
+        .order("created_at", { ascending: false });
       if (error) throw error;
       return data;
     },
@@ -356,7 +399,9 @@ export default function ProfileManager() {
         <CardHeader>
           <CardTitle>My Account</CardTitle>
         </CardHeader>
-        <CardContent className="text-sm text-muted-foreground">Please sign in to manage your profile.</CardContent>
+        <CardContent className="text-sm text-muted-foreground">
+          Please sign in to manage your profile.
+        </CardContent>
       </Card>
     );
   }
@@ -378,8 +423,13 @@ export default function ProfileManager() {
             <div className="flex items-center gap-4">
               <div className="relative">
                 <Avatar className="h-14 w-14 border">
-                  <AvatarImage src={safeText(form.avatar_url) || undefined} alt={displayName} />
-                  <AvatarFallback className="text-sm font-semibold">{initials}</AvatarFallback>
+                  <AvatarImage
+                    src={safeText(form.avatar_url) || undefined}
+                    alt={displayName}
+                  />
+                  <AvatarFallback className="text-sm font-semibold">
+                    {initials}
+                  </AvatarFallback>
                 </Avatar>
                 <label className="absolute -bottom-2 -right-2 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border bg-background shadow-sm hover:bg-muted">
                   <Upload className="h-4 w-4" />
@@ -398,11 +448,20 @@ export default function ProfileManager() {
               </div>
 
               <div className="min-w-0">
-                <div className="text-2xl font-bold tracking-tight">{displayName}</div>
-                <div className="text-sm text-muted-foreground">{user.email}</div>
+                <div className="text-2xl font-bold tracking-tight">
+                  {displayName}
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  {user.email}
+                </div>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {roles.map((r) => (
-                    <Badge key={r} variant={r === "suadmin" || r === "admin" ? "default" : "outline"}>
+                    <Badge
+                      key={r}
+                      variant={
+                        r === "suadmin" || (r as any) === "admin" ? "default" : "outline"
+                      }
+                    >
                       {r}
                     </Badge>
                   ))}
@@ -414,12 +473,17 @@ export default function ProfileManager() {
               <div className="w-full max-w-sm space-y-2">
                 <div className="flex items-center justify-between text-xs text-muted-foreground">
                   <span>Profile completion</span>
-                  <span className="font-medium text-foreground">{completion.pct}%</span>
+                  <span className="font-medium text-foreground">
+                    {completion.pct}%
+                  </span>
                 </div>
                 <Progress value={completion.pct} className="h-2" />
                 {completion.missing.length > 0 ? (
                   <div className="text-xs text-muted-foreground">
-                    Missing: <span className="text-foreground">{completion.missing.join(", ")}</span>
+                    Missing:{" "}
+                    <span className="text-foreground">
+                      {completion.missing.join(", ")}
+                    </span>
                   </div>
                 ) : (
                   <div className="text-xs text-muted-foreground">All set.</div>
@@ -464,7 +528,12 @@ export default function ProfileManager() {
                 { to: "preferences", label: "Preferences", icon: Bell },
                 { to: "activity", label: "Activity", icon: Activity },
                 { to: "danger", label: "Danger Zone", icon: AlertTriangle },
-              ] as Array<{ to: string; label: string; icon: typeof UserIcon; end?: boolean }>
+              ] as Array<{
+                to: string;
+                label: string;
+                icon: typeof UserIcon;
+                end?: boolean;
+              }>
             ).map((item) => {
               const Icon = item.icon;
               return (
@@ -475,7 +544,9 @@ export default function ProfileManager() {
                   className={({ isActive }) =>
                     cn(
                       "flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
-                      isActive ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted",
+                      isActive
+                        ? "bg-primary text-primary-foreground"
+                        : "text-muted-foreground hover:bg-muted",
                     )
                   }
                 >
@@ -511,7 +582,12 @@ export default function ProfileManager() {
                             <Input
                               id="display_name"
                               value={form.display_name}
-                              onChange={(e) => setForm((p) => ({ ...p, display_name: e.target.value }))}
+                              onChange={(e) =>
+                                setForm((p) => ({
+                                  ...p,
+                                  display_name: e.target.value,
+                                }))
+                              }
                               placeholder="Your name"
                             />
                           </div>
@@ -520,7 +596,12 @@ export default function ProfileManager() {
                             <Input
                               id="phone"
                               value={form.phone}
-                              onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
+                              onChange={(e) =>
+                                setForm((p) => ({
+                                  ...p,
+                                  phone: e.target.value,
+                                }))
+                              }
                               placeholder="+977 98XXXXXXXX"
                             />
                           </div>
@@ -529,7 +610,12 @@ export default function ProfileManager() {
                             <Input
                               id="location"
                               value={form.location}
-                              onChange={(e) => setForm((p) => ({ ...p, location: e.target.value }))}
+                              onChange={(e) =>
+                                setForm((p) => ({
+                                  ...p,
+                                  location: e.target.value,
+                                }))
+                              }
                               placeholder="Kathmandu, Nepal"
                             />
                           </div>
@@ -538,7 +624,12 @@ export default function ProfileManager() {
                             <Input
                               id="avatar_url"
                               value={form.avatar_url}
-                              onChange={(e) => setForm((p) => ({ ...p, avatar_url: e.target.value }))}
+                              onChange={(e) =>
+                                setForm((p) => ({
+                                  ...p,
+                                  avatar_url: e.target.value,
+                                }))
+                              }
                               placeholder="https://…"
                             />
                             <div className="text-xs text-muted-foreground">
@@ -552,7 +643,9 @@ export default function ProfileManager() {
                           <Textarea
                             id="bio"
                             value={form.bio}
-                            onChange={(e) => setForm((p) => ({ ...p, bio: e.target.value }))}
+                            onChange={(e) =>
+                              setForm((p) => ({ ...p, bio: e.target.value }))
+                            }
                             rows={5}
                             placeholder="A short bio helps build trust."
                           />
@@ -560,7 +653,10 @@ export default function ProfileManager() {
 
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <div className="text-xs text-muted-foreground">
-                            Signed in as <span className="font-medium text-foreground">{user.email}</span>
+                            Signed in as{" "}
+                            <span className="font-medium text-foreground">
+                              {user.email}
+                            </span>
                           </div>
                           <div className="flex gap-2">
                             <Button
@@ -573,8 +669,13 @@ export default function ProfileManager() {
                             >
                               Reset
                             </Button>
-                            <Button disabled={!isDirty || saveMutation.isPending} onClick={() => saveMutation.mutate()}>
-                              {saveMutation.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                            <Button
+                              disabled={!isDirty || saveMutation.isPending}
+                              onClick={() => saveMutation.mutate()}
+                            >
+                              {saveMutation.isPending ? (
+                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                              ) : null}
                               Save Changes
                             </Button>
                           </div>
@@ -594,7 +695,8 @@ export default function ProfileManager() {
                           ))}
                         </div>
                         <div className="text-xs text-muted-foreground">
-                          If you need elevated access, contact an administrator to grant your role.
+                          If you need elevated access, contact an administrator
+                          to grant your role.
                         </div>
                       </CardContent>
                     </Card>
@@ -612,8 +714,12 @@ export default function ProfileManager() {
                     <CardContent className="space-y-4">
                       <label className="flex items-center justify-between rounded-xl border p-4 transition-colors hover:bg-muted/30">
                         <div>
-                          <div className="text-sm font-medium">Email notifications</div>
-                          <div className="text-xs text-muted-foreground">Orders, repairs, and important updates</div>
+                          <div className="text-sm font-medium">
+                            Email notifications
+                          </div>
+                          <div className="text-xs text-muted-foreground">
+                            Orders, repairs, and important updates
+                          </div>
                         </div>
                         <input
                           type="checkbox"
@@ -624,8 +730,12 @@ export default function ProfileManager() {
                       </label>
                       <label className="flex items-center justify-between rounded-xl border p-4 transition-colors hover:bg-muted/30">
                         <div>
-                          <div className="text-sm font-medium">Push notifications</div>
-                          <div className="text-xs text-muted-foreground">Browser notifications (when enabled)</div>
+                          <div className="text-sm font-medium">
+                            Push notifications
+                          </div>
+                          <div className="text-xs text-muted-foreground">
+                            Browser notifications (when enabled)
+                          </div>
                         </div>
                         <input
                           type="checkbox"
@@ -637,7 +747,10 @@ export default function ProfileManager() {
                       <Button
                         variant="outline"
                         onClick={() => {
-                          localStorage.setItem("profile-notify", JSON.stringify({ notifyEmail, notifyPush }));
+                          localStorage.setItem(
+                            "profile-notify",
+                            JSON.stringify({ notifyEmail, notifyPush }),
+                          );
                           toast.success("Preferences saved.");
                         }}
                       >
@@ -659,7 +772,9 @@ export default function ProfileManager() {
                       <CardContent className="space-y-5">
                         <div className="space-y-2">
                           <Label>Email</Label>
-                          <div className="text-sm text-muted-foreground">{user.email}</div>
+                          <div className="text-sm text-muted-foreground">
+                            {user.email}
+                          </div>
                           <div className="grid gap-2 md:grid-cols-[1fr_auto]">
                             <Input
                               value={newEmail}
@@ -669,10 +784,15 @@ export default function ProfileManager() {
                             />
                             <Button
                               variant="outline"
-                              disabled={changeEmailMutation.isPending || !newEmail.trim()}
+                              disabled={
+                                changeEmailMutation.isPending ||
+                                !newEmail.trim()
+                              }
                               onClick={() => changeEmailMutation.mutate()}
                             >
-                              {changeEmailMutation.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                              {changeEmailMutation.isPending ? (
+                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                              ) : null}
                               Change Email
                             </Button>
                           </div>
@@ -684,7 +804,9 @@ export default function ProfileManager() {
                         <Separator />
 
                         <div className="space-y-3">
-                          <div className="text-sm font-medium">Change password</div>
+                          <div className="text-sm font-medium">
+                            Change password
+                          </div>
                           <div className="grid gap-4 md:grid-cols-2">
                             <div className="space-y-2">
                               <Label htmlFor="new-password">New password</Label>
@@ -693,7 +815,9 @@ export default function ProfileManager() {
                                   id="new-password"
                                   type={showNewPwd ? "text" : "password"}
                                   value={newPassword}
-                                  onChange={(e) => setNewPassword(e.target.value)}
+                                  onChange={(e) =>
+                                    setNewPassword(e.target.value)
+                                  }
                                   placeholder="Min 8 characters"
                                   className="pr-10"
                                 />
@@ -702,18 +826,26 @@ export default function ProfileManager() {
                                   className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                                   onClick={() => setShowNewPwd((v) => !v)}
                                 >
-                                  {showNewPwd ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                                  {showNewPwd ? (
+                                    <EyeOff className="h-4 w-4" />
+                                  ) : (
+                                    <Eye className="h-4 w-4" />
+                                  )}
                                 </button>
                               </div>
                             </div>
                             <div className="space-y-2">
-                              <Label htmlFor="confirm-password">Confirm password</Label>
+                              <Label htmlFor="confirm-password">
+                                Confirm password
+                              </Label>
                               <div className="relative">
                                 <Input
                                   id="confirm-password"
                                   type={showConfirmPwd ? "text" : "password"}
                                   value={confirmPassword}
-                                  onChange={(e) => setConfirmPassword(e.target.value)}
+                                  onChange={(e) =>
+                                    setConfirmPassword(e.target.value)
+                                  }
                                   placeholder="Repeat new password"
                                   className="pr-10"
                                 />
@@ -722,7 +854,11 @@ export default function ProfileManager() {
                                   className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                                   onClick={() => setShowConfirmPwd((v) => !v)}
                                 >
-                                  {showConfirmPwd ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                                  {showConfirmPwd ? (
+                                    <EyeOff className="h-4 w-4" />
+                                  ) : (
+                                    <Eye className="h-4 w-4" />
+                                  )}
                                 </button>
                               </div>
                             </div>
@@ -730,20 +866,32 @@ export default function ProfileManager() {
                           <div className="flex flex-wrap gap-2">
                             <Button
                               disabled={
-                                changePasswordMutation.isPending || !newPassword.trim() || !confirmPassword.trim()
+                                changePasswordMutation.isPending ||
+                                !newPassword.trim() ||
+                                !confirmPassword.trim()
                               }
                               onClick={() => changePasswordMutation.mutate()}
                             >
-                              {changePasswordMutation.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                              {changePasswordMutation.isPending ? (
+                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                              ) : null}
                               Update Password
                             </Button>
                             <Button
                               variant="outline"
                               onClick={async () => {
                                 if (!user.email) return;
-                                const { error } = await supabase.auth.resetPasswordForEmail(user.email);
+                                const { error } =
+                                  await supabase.auth.resetPasswordForEmail(
+                                    user.email,
+                                  );
                                 if (error) {
-                                  toast.error(getErrorMessage(error, "Failed to send reset email."));
+                                  toast.error(
+                                    getErrorMessage(
+                                      error,
+                                      "Failed to send reset email.",
+                                    ),
+                                  );
                                   return;
                                 }
                                 toast.success("Password reset email sent.");
@@ -760,7 +908,10 @@ export default function ProfileManager() {
                           <Button variant="outline" onClick={() => signOut()}>
                             Sign Out
                           </Button>
-                          <Button variant="destructive" onClick={signOutEverywhere}>
+                          <Button
+                            variant="destructive"
+                            onClick={signOutEverywhere}
+                          >
                             Sign Out Everywhere
                           </Button>
                         </div>
@@ -784,16 +935,22 @@ export default function ProfileManager() {
                 element={
                   <Card className="border-destructive/30">
                     <CardHeader>
-                      <CardTitle className="text-destructive">Danger Zone</CardTitle>
+                      <CardTitle className="text-destructive">
+                        Danger Zone
+                      </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <p className="text-sm text-muted-foreground">
-                        Requesting account deletion notifies our administrators. Your account and all associated data
-                        will be permanently deleted within 48 hours.
+                        Requesting account deletion notifies our administrators.
+                        Your account and all associated data will be permanently
+                        deleted within 48 hours.
                       </p>
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
-                          <Button variant="destructive" disabled={requestDeletionMutation.isPending}>
+                          <Button
+                            variant="destructive"
+                            disabled={requestDeletionMutation.isPending}
+                          >
                             {requestDeletionMutation.isPending ? (
                               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                             ) : null}
@@ -802,10 +959,13 @@ export default function ProfileManager() {
                         </AlertDialogTrigger>
                         <AlertDialogContent>
                           <AlertDialogHeader>
-                            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                            <AlertDialogTitle>
+                              Are you absolutely sure?
+                            </AlertDialogTitle>
                             <AlertDialogDescription>
-                              This submits a deletion request. Your account, orders, listings, and all data will be
-                              permanently deleted within 48 hours and cannot be recovered.
+                              This submits a deletion request. Your account,
+                              orders, listings, and all data will be permanently
+                              deleted within 48 hours and cannot be recovered.
                             </AlertDialogDescription>
                           </AlertDialogHeader>
                           <AlertDialogFooter>

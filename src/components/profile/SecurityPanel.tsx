@@ -5,7 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { Key, Shield, Bell, LogOut, Trash2, Smartphone } from "lucide-react";
 import { toast } from "sonner";
 
@@ -43,7 +49,9 @@ export function SecurityPanel() {
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-bold">Security & Account</h2>
-        <p className="text-muted-foreground">Manage your password, sessions, and account settings</p>
+        <p className="text-muted-foreground">
+          Manage your password, sessions, and account settings
+        </p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -63,7 +71,10 @@ export function SecurityPanel() {
               </div>
             </div>
 
-            <Dialog open={changePasswordOpen} onOpenChange={setChangePasswordOpen}>
+            <Dialog
+              open={changePasswordOpen}
+              onOpenChange={setChangePasswordOpen}
+            >
               <DialogTrigger asChild>
                 <Button variant="outline" className="w-full">
                   <Key className="h-4 w-4 mr-2" />
@@ -103,7 +114,11 @@ export function SecurityPanel() {
                     />
                   </div>
                   <div className="flex gap-2">
-                    <Button type="button" variant="outline" onClick={() => setChangePasswordOpen(false)}>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => setChangePasswordOpen(false)}
+                    >
                       Cancel
                     </Button>
                     <Button type="submit">Update Password</Button>
@@ -134,9 +149,7 @@ export function SecurityPanel() {
 
             <div className="space-y-2">
               <Label>Two-Factor Authentication</Label>
-              <div className="text-sm text-muted-foreground">
-                Not enabled
-              </div>
+              <div className="text-sm text-muted-foreground">Not enabled</div>
               <Button variant="outline" disabled>
                 Enable 2FA
               </Button>
@@ -207,7 +220,9 @@ export function SecurityPanel() {
                 <Smartphone className="h-5 w-5 text-muted-foreground" />
                 <div>
                   <div className="font-medium">Current Session</div>
-                  <div className="text-sm text-muted-foreground">Chrome on macOS • Kathmandu, Nepal</div>
+                  <div className="text-sm text-muted-foreground">
+                    Chrome on macOS • Kathmandu, Nepal
+                  </div>
                 </div>
               </div>
               <Badge variant="secondary">Active</Badge>
@@ -218,3 +233,5 @@ export function SecurityPanel() {
     </div>
   );
 }
+const safeText = (value: unknown) =>
+  typeof value === "string" || typeof value === "number" ? String(value) : "";

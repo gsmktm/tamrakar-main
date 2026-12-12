@@ -6,12 +6,32 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import {
@@ -21,68 +41,39 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Loader2, Plus, Pencil, Trash2, Wrench, Smartphone, FolderTree, FileText, Package, Hammer, ShieldAlert, AlertTriangle } from "lucide-react";
+import {
+  Loader2,
+  Plus,
+  Pencil,
+  Trash2,
+  Wrench,
+  Smartphone,
+  FolderTree,
+  FileText,
+  Package,
+  Hammer,
+  ShieldAlert,
+  AlertTriangle,
+} from "lucide-react";
 import { getErrorMessage } from "@/lib/utils";
+import type {
+  Row,
+  RepairDiagnosticGuide,
+} from "@/integrations/supabase/schema";
 
-// Supabase types in this repo may not include the Repair module tables yet.
-// Cast to any so the admin UI compiles even before types are regenerated.
-
-type RepairCategory = {
-  id: string;
-  name: string;
-  parent_id?: string;
+type RepairCategory = Row<"repair_categories">;
+type RepairDevice = Row<"repair_devices">;
+type RepairTool = Row<"repair_tools">;
+type RepairPart = Row<"repair_parts">;
+type RepairGuide = Row<"repair_guides">;
+type RepairStep = Row<"repair_steps">;
+type RepairGuideWithDevice = RepairGuide & {
+  repair_devices: Pick<RepairDevice, "id" | "name" | "brand" | "slug"> | null;
 };
 
-type RepairDevice = {
-  id: string;
-  name: string;
-  brand?: string;
-  category_id?: string;
-};
-
-type RepairTool = {
-  id: string;
-  name: string;
-  description?: string;
-};
-
-type RepairPart = {
-  id: string;
-  name: string;
-  description?: string;
-};
-
-type RepairGuide = {
-  id: string;
-  title: string;
-  description?: string;
-  device_id: string;
-  difficulty?: string;
-  estimated_time?: number;
-};
-
-type RepairGuideWithDevice = RepairGuide & { repair_devices?: RepairDevice };
-
-type RepairStep = {
-  id: string;
-  guide_id: string;
-  step_number: number;
-  title: string;
-  description?: string;
-  difficulty?: string;
-};
-
-type RepairGuideTool = {
-  tool_id: string;
-  repair_tools: RepairTool;
-};
-
-type RepairGuidePart = {
-  part_id: string;
-  repair_parts: RepairPart;
-};
-
-function isSchemaMissingError(error: { code?: string; message?: string } | null) {
+function isSchemaMissingError(
+  error: { code?: string; message?: string } | null,
+) {
   const code = (error?.code as string | undefined) ?? "";
   const message = ((error?.message as string | undefined) ?? "").toLowerCase();
   return (
@@ -187,7 +178,9 @@ function parseJsonOrThrow(text: string | null | undefined) {
 
 function generateSEO(name: string, description?: string | null) {
   const title = `${name} Repair`;
-  const desc = description ? `${description.slice(0, 150)}${description.length > 150 ? '...' : ''}` : `Comprehensive repair guides for ${name}. Find step-by-step tutorials, required tools, and replacement parts.`;
+  const desc = description
+    ? `${description.slice(0, 150)}${description.length > 150 ? "..." : ""}`
+    : `Comprehensive repair guides for ${name}. Find step-by-step tutorials, required tools, and replacement parts.`;
   const keywords = `${name}, repair, guide, tutorial, fix, how to`;
   return { seo_title: title, seo_description: desc, seo_keywords: keywords };
 }
@@ -209,7 +202,8 @@ function SetupMissingBanner() {
     <div className="rounded-xl border bg-muted/30 p-4 text-sm">
       <div className="font-semibold">Repair module not configured</div>
       <div className="mt-1 text-muted-foreground">
-        Missing database tables (e.g. `repair_categories`, `repair_devices`, `repair_guides`). Apply the latest Supabase migrations and refresh.
+        Missing database tables (e.g. `repair_categories`, `repair_devices`,
+        `repair_guides`). Apply the latest Supabase migrations and refresh.
       </div>
       <div className="mt-3 flex flex-wrap gap-2 text-xs">
         <Badge variant="outline">Run: `npm run supabase:reset` (local)</Badge>
@@ -227,7 +221,7 @@ function StepEditorDialog({
 }: {
   open: boolean;
   onOpenChange: (v: boolean) => void;
-  guideId: string;
+  guideId: string | null;
   step: RepairStep | null;
 }) {
   const queryClient = useQueryClient();
@@ -244,6 +238,7 @@ function StepEditorDialog({
 
   const saveMutation = useMutation({
     mutationFn: async (values: z.infer<typeof stepSchema>) => {
+      if (!guideId) throw new Error("Guide ID is required");
       const payload = {
         guide_id: guideId,
         step_number: values.step_number,
@@ -254,7 +249,10 @@ function StepEditorDialog({
       };
 
       if (step?.id) {
-        const { error } = await supabase.from("repair_steps").update(payload).eq("id", step.id);
+        const { error } = await supabase
+          .from("repair_steps")
+          .update(payload)
+          .eq("id", step.id);
         if (error) throw error;
         return;
       }
@@ -263,7 +261,11 @@ function StepEditorDialog({
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["admin-repair-guide-full", guideId] });
+      if (guideId) {
+        queryClient.invalidateQueries({
+          queryKey: ["admin-repair-guide-full", guideId],
+        });
+      }
       toast.success(step ? "Step updated" : "Step added");
       onOpenChange(false);
     },
@@ -290,7 +292,10 @@ function StepEditorDialog({
         </DialogHeader>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit((v) => saveMutation.mutate(v))} className="space-y-4">
+          <form
+            onSubmit={form.handleSubmit((v) => saveMutation.mutate(v))}
+            className="space-y-4"
+          >
             <div className="grid grid-cols-2 gap-4">
               <FormField
                 control={form.control}
@@ -299,7 +304,7 @@ function StepEditorDialog({
                   <FormItem>
                     <FormLabel>Step #</FormLabel>
                     <FormControl>
-                      <Input type="number" {...field} />
+                      <Input type="number" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -312,7 +317,7 @@ function StepEditorDialog({
                   <FormItem>
                     <FormLabel>Title</FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="e.g. Remove the screws" />
+                      <Input value={field.value ?? ''} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} placeholder="e.g. Remove the screws" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -327,7 +332,7 @@ function StepEditorDialog({
                 <FormItem>
                   <FormLabel>Content</FormLabel>
                   <FormControl>
-                    <Textarea {...field} className="min-h-[160px]" placeholder="Write instructions..." />
+                    <Textarea value={field.value ?? ''} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} className="min-h-[160px]" placeholder="Write instructions..." />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -341,7 +346,7 @@ function StepEditorDialog({
                 <FormItem>
                   <FormLabel>Images (one URL per line)</FormLabel>
                   <FormControl>
-                    <Textarea {...field} className="min-h-[110px]" placeholder="https://..." />
+                    <Textarea value={field.value ?? ''} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} className="min-h-[110px]" placeholder="https://..." />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -355,15 +360,21 @@ function StepEditorDialog({
                 <FormItem>
                   <FormLabel>Video URL</FormLabel>
                   <FormControl>
-                    <Input {...field} placeholder="https://..." />
+                    <Input placeholder="https://..." value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
 
-            <Button type="submit" className="w-full" disabled={saveMutation.isPending}>
-              {saveMutation.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+            <Button
+              type="submit"
+              className="w-full"
+              disabled={saveMutation.isPending}
+            >
+              {saveMutation.isPending ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : null}
               Save Step
             </Button>
           </form>
@@ -394,11 +405,15 @@ function GuideEditorDialog({
   const [attachToolId, setAttachToolId] = useState<string>("");
   const [attachPartId, setAttachPartId] = useState<string>("");
 
-  const { data: full, isLoading, error } = useQuery({
+  const {
+    data: full,
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ["admin-repair-guide-full", guideId],
     enabled: open && !!guideId,
     queryFn: async () => {
-      const { data, error } = await sb
+      const { data, error } = await supabase
         .from("repair_guides")
         .select(
           `
@@ -408,7 +423,7 @@ function GuideEditorDialog({
           repair_guide_parts (part_id, repair_parts (*))
         `,
         )
-        .eq("id", guideId)
+        .eq("id", guideId as string)
         .single();
       if (error) throw error;
       return data;
@@ -439,7 +454,9 @@ function GuideEditorDialog({
       slug: full.slug ?? "",
       image: full.image ?? "",
       summary: full.summary ?? "",
-      difficulty: (full.difficulty ?? "easy") as string,
+      difficulty: guideSchema.shape.difficulty
+        .catch("easy")
+        .parse(full.difficulty),
       time_estimate: full.time_estimate ?? "",
       guide_type: full.guide_type ?? "repair",
       author: full.author ?? "",
@@ -464,13 +481,21 @@ function GuideEditorDialog({
         guide_type: values.guide_type || "repair",
         author: values.author || null,
         published: values.published,
+        seo_title: values.seo_title || null,
+        seo_description: values.seo_description || null,
+        seo_keywords: values.seo_keywords || null,
       };
-      const { error } = await supabase.from("repair_guides").update(payload).eq("id", guideId);
+      const { error } = await supabase
+        .from("repair_guides")
+        .update(payload)
+        .eq("id", guideId);
       if (error) throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-repair-guides"] });
-      queryClient.invalidateQueries({ queryKey: ["admin-repair-guide-full", guideId] });
+      queryClient.invalidateQueries({
+        queryKey: ["admin-repair-guide-full", guideId],
+      });
       toast.success("Guide saved");
     },
     onError: (e) => toast.error(getErrorMessage(e)),
@@ -478,11 +503,16 @@ function GuideEditorDialog({
 
   const deleteStepMutation = useMutation({
     mutationFn: async (stepId: string) => {
-      const { error } = await supabase.from("repair_steps").delete().eq("id", stepId);
+      const { error } = await supabase
+        .from("repair_steps")
+        .delete()
+        .eq("id", stepId);
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["admin-repair-guide-full", guideId] });
+      queryClient.invalidateQueries({
+        queryKey: ["admin-repair-guide-full", guideId],
+      });
       toast.success("Step deleted");
     },
     onError: (e) => toast.error(getErrorMessage(e)),
@@ -491,11 +521,15 @@ function GuideEditorDialog({
   const attachToolMutation = useMutation({
     mutationFn: async (toolId: string) => {
       if (!guideId) throw new Error("Missing guide id");
-      const { error } = await supabase.from("repair_guide_tools").insert({ guide_id: guideId, tool_id: toolId });
+      const { error } = await supabase
+        .from("repair_guide_tools")
+        .insert({ guide_id: guideId, tool_id: toolId });
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["admin-repair-guide-full", guideId] });
+      queryClient.invalidateQueries({
+        queryKey: ["admin-repair-guide-full", guideId],
+      });
       setAttachToolId("");
       toast.success("Tool attached");
     },
@@ -505,11 +539,17 @@ function GuideEditorDialog({
   const detachToolMutation = useMutation({
     mutationFn: async (toolId: string) => {
       if (!guideId) throw new Error("Missing guide id");
-      const { error } = await supabase.from("repair_guide_tools").delete().eq("guide_id", guideId).eq("tool_id", toolId);
+      const { error } = await supabase
+        .from("repair_guide_tools")
+        .delete()
+        .eq("guide_id", guideId)
+        .eq("tool_id", toolId);
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["admin-repair-guide-full", guideId] });
+      queryClient.invalidateQueries({
+        queryKey: ["admin-repair-guide-full", guideId],
+      });
       toast.success("Tool removed");
     },
     onError: (e) => toast.error(getErrorMessage(e)),
@@ -518,11 +558,15 @@ function GuideEditorDialog({
   const attachPartMutation = useMutation({
     mutationFn: async (partId: string) => {
       if (!guideId) throw new Error("Missing guide id");
-      const { error } = await supabase.from("repair_guide_parts").insert({ guide_id: guideId, part_id: partId });
+      const { error } = await supabase
+        .from("repair_guide_parts")
+        .insert({ guide_id: guideId, part_id: partId });
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["admin-repair-guide-full", guideId] });
+      queryClient.invalidateQueries({
+        queryKey: ["admin-repair-guide-full", guideId],
+      });
       setAttachPartId("");
       toast.success("Part attached");
     },
@@ -532,33 +576,45 @@ function GuideEditorDialog({
   const detachPartMutation = useMutation({
     mutationFn: async (partId: string) => {
       if (!guideId) throw new Error("Missing guide id");
-      const { error } = await supabase.from("repair_guide_parts").delete().eq("guide_id", guideId).eq("part_id", partId);
+      const { error } = await supabase
+        .from("repair_guide_parts")
+        .delete()
+        .eq("guide_id", guideId)
+        .eq("part_id", partId);
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["admin-repair-guide-full", guideId] });
+      queryClient.invalidateQueries({
+        queryKey: ["admin-repair-guide-full", guideId],
+      });
       toast.success("Part removed");
     },
     onError: (e) => toast.error(getErrorMessage(e)),
   });
 
   const steps: RepairStep[] = useMemo(() => {
-    const list = (full?.repair_steps as RepairStep[]) ?? [];
-    return [...list].sort((a, b) => (a.step_number ?? 0) - (b.step_number ?? 0));
+    const list = full?.repair_steps ?? [];
+    return [...list].sort(
+      (a, b) => (a.step_number ?? 0) - (b.step_number ?? 0),
+    );
   }, [full]);
 
   const attachedTools = useMemo(() => {
-    const list = (full?.repair_guide_tools as RepairGuideTool[]) ?? [];
-    return list.map((t) => t.repair_tools).filter(Boolean);
+    const list = full?.repair_guide_tools ?? [];
+    return list
+      .map((t) => t.repair_tools)
+      .filter((tool): tool is RepairTool => tool !== null);
   }, [full]);
 
   const attachedParts = useMemo(() => {
-    const list = (full?.repair_guide_parts as RepairGuidePart[]) ?? [];
-    return list.map((p) => p.repair_parts).filter(Boolean);
+    const list = full?.repair_guide_parts ?? [];
+    return list
+      .map((p) => p.repair_parts)
+      .filter((part): part is RepairPart => part !== null);
   }, [full]);
 
-  const attachedToolIds = new Set(attachedTools.map((t: RepairGuideTool) => t.repair_tools.id));
-  const attachedPartIds = new Set(attachedParts.map((p: RepairGuidePart) => p.repair_parts.id));
+  const attachedToolIds = new Set(attachedTools.map((t) => t.id));
+  const attachedPartIds = new Set(attachedParts.map((p) => p.id));
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -586,7 +642,12 @@ function GuideEditorDialog({
 
             <TabsContent value="details" className="pt-4">
               <Form {...form}>
-                <form onSubmit={form.handleSubmit((v) => saveGuideMutation.mutate(v))} className="space-y-4">
+                <form
+                  onSubmit={form.handleSubmit((v) =>
+                    saveGuideMutation.mutate(v),
+                  )}
+                  className="space-y-4"
+                >
                   <div className="grid grid-cols-2 gap-4">
                     <FormField
                       control={form.control}
@@ -594,7 +655,10 @@ function GuideEditorDialog({
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>Device</FormLabel>
-                          <Select value={field.value} onValueChange={field.onChange}>
+                          <Select
+                            value={field.value}
+                            onValueChange={field.onChange}
+                          >
                             <SelectTrigger>
                               <SelectValue placeholder="Select device" />
                             </SelectTrigger>
@@ -614,9 +678,14 @@ function GuideEditorDialog({
                     <div className="flex items-center justify-between rounded-xl border p-3 mt-6">
                       <div className="space-y-0.5">
                         <div className="text-sm font-medium">Published</div>
-                        <div className="text-[11px] text-muted-foreground">Visible on `/repair`.</div>
+                        <div className="text-[11px] text-muted-foreground">
+                          Visible on `/repair`.
+                        </div>
                       </div>
-                      <Switch checked={form.watch("published")} onCheckedChange={(v) => form.setValue("published", v)} />
+                      <Switch
+                        checked={form.watch("published")}
+                        onCheckedChange={(v) => form.setValue("published", v)}
+                      />
                     </div>
                   </div>
 
@@ -628,7 +697,7 @@ function GuideEditorDialog({
                         <FormItem>
                           <FormLabel>Title</FormLabel>
                           <FormControl>
-                            <Input {...field} />
+                            <Input value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -641,7 +710,7 @@ function GuideEditorDialog({
                         <FormItem>
                           <FormLabel>Slug</FormLabel>
                           <FormControl>
-                            <Input {...field} />
+                            <Input value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -656,15 +725,22 @@ function GuideEditorDialog({
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>Difficulty</FormLabel>
-                          <Select value={field.value} onValueChange={field.onChange}>
+                          <Select
+                            value={field.value}
+                            onValueChange={field.onChange}
+                          >
                             <SelectTrigger>
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
                               <SelectItem value="easy">Easy</SelectItem>
                               <SelectItem value="moderate">Moderate</SelectItem>
-                              <SelectItem value="difficult">Difficult</SelectItem>
-                              <SelectItem value="very_difficult">Very difficult</SelectItem>
+                              <SelectItem value="difficult">
+                                Difficult
+                              </SelectItem>
+                              <SelectItem value="very_difficult">
+                                Very difficult
+                              </SelectItem>
                             </SelectContent>
                           </Select>
                           <FormMessage />
@@ -678,7 +754,7 @@ function GuideEditorDialog({
                         <FormItem>
                           <FormLabel>Time Estimate</FormLabel>
                           <FormControl>
-                            <Input {...field} placeholder="e.g. 30–60 minutes" />
+                            <Input placeholder="e.g. 30–60 minutes" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -694,7 +770,7 @@ function GuideEditorDialog({
                         <FormItem>
                           <FormLabel>Guide Type</FormLabel>
                           <FormControl>
-                            <Input {...field} placeholder="repair / teardown / replacement" />
+                            <Input placeholder="repair / teardown / replacement" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -707,7 +783,7 @@ function GuideEditorDialog({
                         <FormItem>
                           <FormLabel>Author</FormLabel>
                           <FormControl>
-                            <Input {...field} placeholder="Tech Team" />
+                            <Input placeholder="Tech Team" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -722,7 +798,7 @@ function GuideEditorDialog({
                       <FormItem>
                         <FormLabel>Cover Image URL</FormLabel>
                         <FormControl>
-                          <Input {...field} placeholder="https://..." />
+                          <Input placeholder="https://..." value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -736,7 +812,7 @@ function GuideEditorDialog({
                       <FormItem>
                         <FormLabel>Summary</FormLabel>
                         <FormControl>
-                          <Textarea {...field} className="min-h-[90px]" />
+                          <Textarea className="min-h-[90px]" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -770,7 +846,10 @@ function GuideEditorDialog({
                         <FormItem>
                           <FormLabel>SEO Title</FormLabel>
                           <FormControl>
-                            <Input {...field} placeholder="Page title for search engines" />
+                            <Input
+                              {...field}
+                              placeholder="Page title for search engines"
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -784,7 +863,7 @@ function GuideEditorDialog({
                         <FormItem>
                           <FormLabel>SEO Description</FormLabel>
                           <FormControl>
-                            <Textarea {...field} className="min-h-[60px]" placeholder="Meta description for search engines" />
+                            <Textarea value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} className="min-h-[60px]" placeholder="Meta description for search engines" />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -798,7 +877,7 @@ function GuideEditorDialog({
                         <FormItem>
                           <FormLabel>SEO Keywords</FormLabel>
                           <FormControl>
-                            <Input {...field} placeholder="Comma-separated keywords" />
+                            <Input placeholder="Comma-separated keywords" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -806,8 +885,14 @@ function GuideEditorDialog({
                     />
                   </div>
 
-                  <Button type="submit" className="w-full" disabled={saveGuideMutation.isPending}>
-                    {saveGuideMutation.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                  <Button
+                    type="submit"
+                    className="w-full"
+                    disabled={saveGuideMutation.isPending}
+                  >
+                    {saveGuideMutation.isPending ? (
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    ) : null}
                     Save Guide
                   </Button>
                 </form>
@@ -816,7 +901,9 @@ function GuideEditorDialog({
 
             <TabsContent value="steps" className="pt-4 space-y-4">
               <div className="flex items-center justify-between">
-                <div className="text-sm text-muted-foreground">Ordered by step number.</div>
+                <div className="text-sm text-muted-foreground">
+                  Ordered by step number.
+                </div>
                 <Button
                   size="sm"
                   onClick={() => {
@@ -841,15 +928,22 @@ function GuideEditorDialog({
                   <TableBody>
                     {steps.length === 0 ? (
                       <TableRow>
-                        <TableCell colSpan={3} className="text-center py-10 text-sm text-muted-foreground">
+                        <TableCell
+                          colSpan={3}
+                          className="text-center py-10 text-sm text-muted-foreground"
+                        >
                           No steps yet.
                         </TableCell>
                       </TableRow>
                     ) : (
                       steps.map((s) => (
                         <TableRow key={s.id}>
-                          <TableCell className="font-mono text-xs font-bold">{s.step_number}</TableCell>
-                          <TableCell className="font-medium">{s.title || `Step ${s.step_number}`}</TableCell>
+                          <TableCell className="font-mono text-xs font-bold">
+                            {s.step_number}
+                          </TableCell>
+                          <TableCell className="font-medium">
+                            {s.title || `Step ${s.step_number}`}
+                          </TableCell>
                           <TableCell className="text-right space-x-2">
                             <Button
                               variant="ghost"
@@ -866,7 +960,8 @@ function GuideEditorDialog({
                               size="icon"
                               className="text-red-500"
                               onClick={() => {
-                                if (confirm("Delete this step?")) deleteStepMutation.mutate(s.id);
+                                if (confirm("Delete this step?"))
+                                  deleteStepMutation.mutate(s.id);
                               }}
                             >
                               <Trash2 className="h-4 w-4" />
@@ -889,7 +984,9 @@ function GuideEditorDialog({
 
             <TabsContent value="tools" className="pt-4 space-y-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="text-sm text-muted-foreground">Attach tools to show on the public guide page.</div>
+                <div className="text-sm text-muted-foreground">
+                  Attach tools to show on the public guide page.
+                </div>
                 <div className="flex gap-2">
                   <Select value={attachToolId} onValueChange={setAttachToolId}>
                     <SelectTrigger className="w-[260px]">
@@ -897,13 +994,23 @@ function GuideEditorDialog({
                     </SelectTrigger>
                     <SelectContent>
                       {tools.map((t) => (
-                        <SelectItem key={t.id} value={t.id} disabled={attachedToolIds.has(t.id)}>
+                        <SelectItem
+                          key={t.id}
+                          value={t.id}
+                          disabled={attachedToolIds.has(t.id)}
+                        >
                           {t.name}
                         </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
-                  <Button size="sm" onClick={() => attachToolId && attachToolMutation.mutate(attachToolId)} disabled={!attachToolId}>
+                  <Button
+                    size="sm"
+                    onClick={() =>
+                      attachToolId && attachToolMutation.mutate(attachToolId)
+                    }
+                    disabled={!attachToolId}
+                  >
                     Attach
                   </Button>
                 </div>
@@ -920,16 +1027,25 @@ function GuideEditorDialog({
                   <TableBody>
                     {attachedTools.length === 0 ? (
                       <TableRow>
-                        <TableCell colSpan={2} className="text-center py-10 text-sm text-muted-foreground">
+                        <TableCell
+                          colSpan={2}
+                          className="text-center py-10 text-sm text-muted-foreground"
+                        >
                           No tools attached.
                         </TableCell>
                       </TableRow>
                     ) : (
-                      attachedTools.map((t: RepairGuideTool) => (
+                      attachedTools.map((t) => (
                         <TableRow key={t.id}>
-                          <TableCell className="font-medium">{t.name}</TableCell>
+                          <TableCell className="font-medium">
+                            {t.name}
+                          </TableCell>
                           <TableCell className="text-right">
-                            <Button variant="ghost" size="sm" onClick={() => detachToolMutation.mutate(t.id)}>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => detachToolMutation.mutate(t.id)}
+                            >
                               Remove
                             </Button>
                           </TableCell>
@@ -943,7 +1059,9 @@ function GuideEditorDialog({
 
             <TabsContent value="parts" className="pt-4 space-y-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="text-sm text-muted-foreground">Attach parts to show on the public guide page.</div>
+                <div className="text-sm text-muted-foreground">
+                  Attach parts to show on the public guide page.
+                </div>
                 <div className="flex gap-2">
                   <Select value={attachPartId} onValueChange={setAttachPartId}>
                     <SelectTrigger className="w-[260px]">
@@ -951,13 +1069,23 @@ function GuideEditorDialog({
                     </SelectTrigger>
                     <SelectContent>
                       {parts.map((p) => (
-                        <SelectItem key={p.id} value={p.id} disabled={attachedPartIds.has(p.id)}>
+                        <SelectItem
+                          key={p.id}
+                          value={p.id}
+                          disabled={attachedPartIds.has(p.id)}
+                        >
                           {p.name}
                         </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
-                  <Button size="sm" onClick={() => attachPartId && attachPartMutation.mutate(attachPartId)} disabled={!attachPartId}>
+                  <Button
+                    size="sm"
+                    onClick={() =>
+                      attachPartId && attachPartMutation.mutate(attachPartId)
+                    }
+                    disabled={!attachPartId}
+                  >
                     Attach
                   </Button>
                 </div>
@@ -974,21 +1102,30 @@ function GuideEditorDialog({
                   <TableBody>
                     {attachedParts.length === 0 ? (
                       <TableRow>
-                        <TableCell colSpan={2} className="text-center py-10 text-sm text-muted-foreground">
+                        <TableCell
+                          colSpan={2}
+                          className="text-center py-10 text-sm text-muted-foreground"
+                        >
                           No parts attached.
                         </TableCell>
                       </TableRow>
                     ) : (
-                      attachedParts.map((p: RepairGuidePart) => (
+                      attachedParts.map((p) => (
                         <TableRow key={p.id}>
                           <TableCell className="font-medium">
                             {p.name}
                             {p.estimated_price ? (
-                              <span className="ml-2 text-xs text-muted-foreground">Rs. {Number(p.estimated_price).toLocaleString()}</span>
+                              <span className="ml-2 text-xs text-muted-foreground">
+                                Rs. {Number(p.estimated_price).toLocaleString()}
+                              </span>
                             ) : null}
                           </TableCell>
                           <TableCell className="text-right">
-                            <Button variant="ghost" size="sm" onClick={() => detachPartMutation.mutate(p.id)}>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => detachPartMutation.mutate(p.id)}
+                            >
                               Remove
                             </Button>
                           </TableCell>
@@ -1008,10 +1145,14 @@ function GuideEditorDialog({
 
 export function RepairCatalogManager() {
   const queryClient = useQueryClient();
-  const [activeTab, setActiveTab] = useState<"categories" | "devices" | "guides" | "tools" | "parts" | "diagnostics">("categories");
+  const [activeTab, setActiveTab] = useState<
+    "categories" | "devices" | "guides" | "tools" | "parts" | "diagnostics"
+  >("categories");
 
   const [categoryDialogOpen, setCategoryDialogOpen] = useState(false);
-  const [editingCategory, setEditingCategory] = useState<RepairCategory | null>(null);
+  const [editingCategory, setEditingCategory] = useState<RepairCategory | null>(
+    null,
+  );
 
   const [deviceDialogOpen, setDeviceDialogOpen] = useState(false);
   const [editingDevice, setEditingDevice] = useState<RepairDevice | null>(null);
@@ -1024,9 +1165,10 @@ export function RepairCatalogManager() {
 
   const [guideDialogOpen, setGuideDialogOpen] = useState(false);
   const [editingGuide, setEditingGuide] = useState<RepairGuide | null>(null);
-  
+
   const [diagnosticDialogOpen, setDiagnosticDialogOpen] = useState(false);
-  const [editingDiagnostic, setEditingDiagnostic] = useState<any | null>(null);
+  const [editingDiagnostic, setEditingDiagnostic] =
+    useState<RepairDiagnosticGuide | null>(null);
 
   const [manageGuideOpen, setManageGuideOpen] = useState(false);
   const [manageGuideId, setManageGuideId] = useState<string | null>(null);
@@ -1035,30 +1177,44 @@ export function RepairCatalogManager() {
   const { data: health } = useQuery({
     queryKey: ["repair-catalog-health"],
     queryFn: async () => {
-      const { error } = await supabase.from("repair_devices").select("id", { head: true, count: "exact" });
+      const { error } = await supabase
+        .from("repair_devices")
+        .select("id", { head: true, count: "exact" });
       if (error) return { ok: false as const, error };
       return { ok: true as const, error: null };
     },
     staleTime: 30_000,
   });
 
-  const schemaMissing = !!health && !health.ok && isSchemaMissingError(health.error);
+  const schemaMissing =
+    !!health && !health.ok && isSchemaMissingError(health.error);
 
-  const { data: categories } = useQuery({
+  const {
+    data: categories,
+    error: categoriesError,
+    isPending: categoriesLoading,
+  } = useQuery({
     queryKey: ["admin-repair-categories"],
     enabled: !schemaMissing,
     queryFn: async () => {
-      const { data, error } = await supabase.from("repair_categories").select("*").order("name");
+      const { data, error } = await supabase
+        .from("repair_categories")
+        .select("*")
+        .order("name");
       if (error) throw error;
       return data ?? [];
     },
   });
 
-  const { data: devices } = useQuery({
+  const {
+    data: devices,
+    error: devicesError,
+    isPending: devicesLoading,
+  } = useQuery({
     queryKey: ["admin-repair-devices"],
     enabled: !schemaMissing,
     queryFn: async () => {
-      const { data, error } = await sb
+      const { data, error } = await supabase
         .from("repair_devices")
         .select("*, repair_categories(id,name,slug)")
         .order("name");
@@ -1067,11 +1223,15 @@ export function RepairCatalogManager() {
     },
   });
 
-  const { data: guides } = useQuery({
+  const {
+    data: guides,
+    error: guidesError,
+    isPending: guidesLoading,
+  } = useQuery({
     queryKey: ["admin-repair-guides"],
     enabled: !schemaMissing,
     queryFn: async () => {
-      const { data, error } = await sb
+      const { data, error } = await supabase
         .from("repair_guides")
         .select("*, repair_devices(id,name,brand,slug)")
         .order("created_at", { ascending: false });
@@ -1080,40 +1240,79 @@ export function RepairCatalogManager() {
     },
   });
 
-  const { data: tools } = useQuery({
+  const {
+    data: tools,
+    error: toolsError,
+    isPending: toolsLoading,
+  } = useQuery({
     queryKey: ["admin-repair-tools"],
     enabled: !schemaMissing,
     queryFn: async () => {
-      const { data, error } = await supabase.from("repair_tools").select("*").order("name");
+      const { data, error } = await supabase
+        .from("repair_tools")
+        .select("*")
+        .order("name");
       if (error) throw error;
       return data ?? [];
     },
   });
 
-  const { data: parts } = useQuery({
+  const {
+    data: parts,
+    error: partsError,
+    isPending: partsLoading,
+  } = useQuery({
     queryKey: ["admin-repair-parts"],
     enabled: !schemaMissing,
     queryFn: async () => {
-      const { data, error } = await supabase.from("repair_parts").select("*").order("name");
+      const { data, error } = await supabase
+        .from("repair_parts")
+        .select("*")
+        .order("name");
       if (error) throw error;
       return data ?? [];
     },
   });
 
-  const { data: diagnostics } = useQuery({
+  const {
+    data: diagnostics,
+    error: diagnosticsError,
+    isPending: diagnosticsLoading,
+  } = useQuery({
     queryKey: ["admin-repair-diagnostics"],
     enabled: !schemaMissing,
     queryFn: async () => {
-      const { data, error } = await supabase.from("repair_diagnostics").select("*").order("created_at", { ascending: false });
+      const { data, error } = await supabase
+        .from("repair_diagnostic_guides")
+        .select("*")
+        .order("created_at", { ascending: false });
       if (error) throw error;
       return data ?? [];
     },
   });
+
+  const activeQuery = {
+    categories: { error: categoriesError, loading: categoriesLoading },
+    devices: { error: devicesError, loading: devicesLoading },
+    guides: { error: guidesError, loading: guidesLoading },
+    tools: { error: toolsError, loading: toolsLoading },
+    parts: { error: partsError, loading: partsLoading },
+    diagnostics: { error: diagnosticsError, loading: diagnosticsLoading },
+  }[activeTab];
 
   // ── Category form ─────────────────────────────────────────────────────────
   const categoryForm = useForm<z.infer<typeof categorySchema>>({
     resolver: zodResolver(categorySchema),
-    defaultValues: { name: "", slug: "", parent_id: null, image: "", description: "", seo_title: "", seo_description: "", seo_keywords: "" },
+    defaultValues: {
+      name: "",
+      slug: "",
+      parent_id: null,
+      image: "",
+      description: "",
+      seo_title: "",
+      seo_description: "",
+      seo_keywords: "",
+    },
   });
 
   const saveCategoryMutation = useMutation({
@@ -1129,11 +1328,16 @@ export function RepairCatalogManager() {
         seo_keywords: values.seo_keywords || null,
       };
       if (editingCategory?.id) {
-        const { error } = await supabase.from("repair_categories").update(payload).eq("id", editingCategory.id);
+        const { error } = await supabase
+          .from("repair_categories")
+          .update(payload)
+          .eq("id", editingCategory.id);
         if (error) throw error;
         return;
       }
-      const { error } = await supabase.from("repair_categories").insert(payload);
+      const { error } = await supabase
+        .from("repair_categories")
+        .insert(payload);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -1148,7 +1352,10 @@ export function RepairCatalogManager() {
 
   const deleteCategoryMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("repair_categories").delete().eq("id", id);
+      const { error } = await supabase
+        .from("repair_categories")
+        .delete()
+        .eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -1192,7 +1399,10 @@ export function RepairCatalogManager() {
         seo_keywords: values.seo_keywords || null,
       };
       if (editingDevice?.id) {
-        const { error } = await supabase.from("repair_devices").update(payload).eq("id", editingDevice.id);
+        const { error } = await supabase
+          .from("repair_devices")
+          .update(payload)
+          .eq("id", editingDevice.id);
         if (error) throw error;
         return;
       }
@@ -1211,7 +1421,10 @@ export function RepairCatalogManager() {
 
   const deleteDeviceMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("repair_devices").delete().eq("id", id);
+      const { error } = await supabase
+        .from("repair_devices")
+        .delete()
+        .eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -1224,14 +1437,31 @@ export function RepairCatalogManager() {
   // ── Tool form ─────────────────────────────────────────────────────────────
   const toolForm = useForm<z.infer<typeof toolSchema>>({
     resolver: zodResolver(toolSchema),
-    defaultValues: { name: "", url: "", image: "", seo_title: "", seo_description: "", seo_keywords: "" },
+    defaultValues: {
+      name: "",
+      url: "",
+      image: "",
+      seo_title: "",
+      seo_description: "",
+      seo_keywords: "",
+    },
   });
 
   const saveToolMutation = useMutation({
     mutationFn: async (values: z.infer<typeof toolSchema>) => {
-      const payload = { name: values.name.trim(), url: values.url || null, image: values.image || null, seo_title: values.seo_title || null, seo_description: values.seo_description || null, seo_keywords: values.seo_keywords || null };
+      const payload = {
+        name: values.name.trim(),
+        url: values.url || null,
+        image: values.image || null,
+        seo_title: values.seo_title || null,
+        seo_description: values.seo_description || null,
+        seo_keywords: values.seo_keywords || null,
+      };
       if (editingTool?.id) {
-        const { error } = await supabase.from("repair_tools").update(payload).eq("id", editingTool.id);
+        const { error } = await supabase
+          .from("repair_tools")
+          .update(payload)
+          .eq("id", editingTool.id);
         if (error) throw error;
         return;
       }
@@ -1250,7 +1480,10 @@ export function RepairCatalogManager() {
 
   const deleteToolMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("repair_tools").delete().eq("id", id);
+      const { error } = await supabase
+        .from("repair_tools")
+        .delete()
+        .eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -1263,7 +1496,15 @@ export function RepairCatalogManager() {
   // ── Part form ─────────────────────────────────────────────────────────────
   const partForm = useForm<z.infer<typeof partSchema>>({
     resolver: zodResolver(partSchema),
-    defaultValues: { name: "", url: "", image: "", estimated_price: null, seo_title: "", seo_description: "", seo_keywords: "" },
+    defaultValues: {
+      name: "",
+      url: "",
+      image: "",
+      estimated_price: null,
+      seo_title: "",
+      seo_description: "",
+      seo_keywords: "",
+    },
   });
 
   const savePartMutation = useMutation({
@@ -1278,7 +1519,10 @@ export function RepairCatalogManager() {
         seo_keywords: values.seo_keywords || null,
       };
       if (editingPart?.id) {
-        const { error } = await supabase.from("repair_parts").update(payload).eq("id", editingPart.id);
+        const { error } = await supabase
+          .from("repair_parts")
+          .update(payload)
+          .eq("id", editingPart.id);
         if (error) throw error;
         return;
       }
@@ -1297,7 +1541,10 @@ export function RepairCatalogManager() {
 
   const deletePartMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("repair_parts").delete().eq("id", id);
+      const { error } = await supabase
+        .from("repair_parts")
+        .delete()
+        .eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -1345,13 +1592,20 @@ export function RepairCatalogManager() {
         seo_keywords: values.seo_keywords || null,
       };
       if (editingGuide?.id) {
-        const { error } = await supabase.from("repair_guides").update(payload).eq("id", editingGuide.id);
+        const { error } = await supabase
+          .from("repair_guides")
+          .update(payload)
+          .eq("id", editingGuide.id);
         if (error) throw error;
         return;
       }
-      const { data, error } = await supabase.from("repair_guides").insert(payload).select("id").single();
+      const { data, error } = await supabase
+        .from("repair_guides")
+        .insert(payload)
+        .select("id")
+        .single();
       if (error) throw error;
-      return data?.id as string | undefined;
+      return data?.id;
     },
     onSuccess: (newId) => {
       queryClient.invalidateQueries({ queryKey: ["admin-repair-guides"] });
@@ -1370,7 +1624,10 @@ export function RepairCatalogManager() {
 
   const deleteGuideMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("repair_guides").delete().eq("id", id);
+      const { error } = await supabase
+        .from("repair_guides")
+        .delete()
+        .eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -1397,20 +1654,32 @@ export function RepairCatalogManager() {
   const saveDiagnosticMutation = useMutation({
     mutationFn: async (values: z.infer<typeof diagnosticSchema>) => {
       const payload = {
-        ...values,
-        updated_at: new Date().toISOString(),
+        symptom_id: values.symptom_id,
+        title: values.title.trim(),
+        severity: values.severity,
+        symptom_description: values.symptom_description.trim(),
+        solution_description: values.solution_description.trim(),
+        cost_range: values.cost_range || null,
+        is_active: values.is_active,
       };
       if (editingDiagnostic?.id) {
-        const { error } = await supabase.from("repair_diagnostics").update(payload).eq("id", editingDiagnostic.id);
+        const { error } = await supabase
+          .from("repair_diagnostic_guides")
+          .update(payload)
+          .eq("id", editingDiagnostic.id);
         if (error) throw error;
         return;
       }
-      const { error } = await supabase.from("repair_diagnostics").insert(payload);
+      const { error } = await supabase
+        .from("repair_diagnostic_guides")
+        .insert(payload);
       if (error) throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-repair-diagnostics"] });
-      toast.success(editingDiagnostic ? "Diagnostic updated" : "Diagnostic created");
+      toast.success(
+        editingDiagnostic ? "Diagnostic updated" : "Diagnostic created",
+      );
       setDiagnosticDialogOpen(false);
       setEditingDiagnostic(null);
       diagnosticForm.reset();
@@ -1420,7 +1689,10 @@ export function RepairCatalogManager() {
 
   const deleteDiagnosticMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("repair_diagnostics").delete().eq("id", id);
+      const { error } = await supabase
+        .from("repair_diagnostic_guides")
+        .delete()
+        .eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -1447,12 +1719,32 @@ export function RepairCatalogManager() {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight">Repair Catalog (iFixit-style)</h2>
-          <p className="text-muted-foreground">Categories → Devices → Guides → Steps + Tools + Parts</p>
+          <h2 className="text-2xl font-bold tracking-tight">
+            Repair Catalog (iFixit-style)
+          </h2>
+          <p className="text-muted-foreground">
+            Categories → Devices → Guides → Steps + Tools + Parts
+          </p>
         </div>
       </div>
 
-                    <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as string)} className="w-full">
+      <Tabs
+        value={activeTab}
+        onValueChange={(v) => {
+          const result = z
+            .enum([
+              "categories",
+              "devices",
+              "guides",
+              "tools",
+              "parts",
+              "diagnostics",
+            ])
+            .safeParse(v);
+          if (result.success) setActiveTab(result.data);
+        }}
+        className="w-full"
+      >
         <TabsList className="grid w-full grid-cols-6">
           <TabsTrigger value="categories" className="gap-2">
             <FolderTree className="h-4 w-4" /> Categories
@@ -1473,17 +1765,57 @@ export function RepairCatalogManager() {
             <ShieldAlert className="h-4 w-4" /> Diagnostics
           </TabsTrigger>
         </TabsList>
+        {activeQuery.error && (
+          <div
+            role="alert"
+            className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm space-y-2"
+          >
+            <p>
+              Could not load this repair catalog section.{" "}
+              {getErrorMessage(activeQuery.error)}
+            </p>
+            <Button
+              variant="outline"
+              onClick={() =>
+                queryClient.invalidateQueries({
+                  queryKey: ["admin-repair-" + activeTab],
+                })
+              }
+            >
+              Try again
+            </Button>
+          </div>
+        )}
+        {activeQuery.loading && (
+          <p role="status" className="py-4 text-sm text-muted-foreground">
+            Loading catalog…
+          </p>
+        )}
 
         {/* Categories */}
         <TabsContent value="categories" className="pt-4 space-y-4">
           <div className="flex items-center justify-between">
-            <div className="text-sm text-muted-foreground">Create hierarchical categories for `/repair` browsing.</div>
-            <Dialog open={categoryDialogOpen} onOpenChange={setCategoryDialogOpen}>
+            <div className="text-sm text-muted-foreground">
+              Create hierarchical categories for `/repair` browsing.
+            </div>
+            <Dialog
+              open={categoryDialogOpen}
+              onOpenChange={setCategoryDialogOpen}
+            >
               <DialogTrigger asChild>
                 <Button
                   onClick={() => {
                     setEditingCategory(null);
-                    categoryForm.reset({ name: "", slug: "", parent_id: null, image: "", description: "", seo_title: "", seo_description: "", seo_keywords: "" });
+                    categoryForm.reset({
+                      name: "",
+                      slug: "",
+                      parent_id: null,
+                      image: "",
+                      description: "",
+                      seo_title: "",
+                      seo_description: "",
+                      seo_keywords: "",
+                    });
                   }}
                 >
                   <Plus className="mr-2 h-4 w-4" />
@@ -1492,10 +1824,17 @@ export function RepairCatalogManager() {
               </DialogTrigger>
               <DialogContent className="sm:max-w-[640px] max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
-                  <DialogTitle>{editingCategory ? "Edit Category" : "Add Category"}</DialogTitle>
+                  <DialogTitle>
+                    {editingCategory ? "Edit Category" : "Add Category"}
+                  </DialogTitle>
                 </DialogHeader>
                 <Form {...categoryForm}>
-                  <form onSubmit={categoryForm.handleSubmit((v) => saveCategoryMutation.mutate(v))} className="space-y-4">
+                  <form
+                    onSubmit={categoryForm.handleSubmit((v) =>
+                      saveCategoryMutation.mutate(v),
+                    )}
+                    className="space-y-4"
+                  >
                     <div className="grid grid-cols-2 gap-4">
                       <FormField
                         control={categoryForm.control}
@@ -1517,7 +1856,7 @@ export function RepairCatalogManager() {
                           <FormItem>
                             <FormLabel>Slug</FormLabel>
                             <FormControl>
-                              <Input {...field} placeholder="e.g. smartphone" />
+                              <Input placeholder="e.g. smartphone" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -1531,7 +1870,12 @@ export function RepairCatalogManager() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>Parent</FormLabel>
-                          <Select value={field.value ?? "none"} onValueChange={(v) => field.onChange(v === "none" ? null : v)}>
+                          <Select
+                            value={field.value ?? "none"}
+                            onValueChange={(v) =>
+                              field.onChange(v === "none" ? null : v)
+                            }
+                          >
                             <SelectTrigger>
                               <SelectValue placeholder="Select parent (optional)" />
                             </SelectTrigger>
@@ -1570,7 +1914,7 @@ export function RepairCatalogManager() {
                         <FormItem>
                           <FormLabel>Description</FormLabel>
                           <FormControl>
-                            <Textarea {...field} className="min-h-[90px]" />
+                            <Textarea className="min-h-[90px]" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -1586,11 +1930,18 @@ export function RepairCatalogManager() {
                           size="sm"
                           onClick={() => {
                             const name = categoryForm.getValues("name");
-                            const description = categoryForm.getValues("description");
+                            const description =
+                              categoryForm.getValues("description");
                             const seo = generateSEO(name, description);
                             categoryForm.setValue("seo_title", seo.seo_title);
-                            categoryForm.setValue("seo_description", seo.seo_description);
-                            categoryForm.setValue("seo_keywords", seo.seo_keywords);
+                            categoryForm.setValue(
+                              "seo_description",
+                              seo.seo_description,
+                            );
+                            categoryForm.setValue(
+                              "seo_keywords",
+                              seo.seo_keywords,
+                            );
                           }}
                         >
                           Auto Generate
@@ -1604,7 +1955,10 @@ export function RepairCatalogManager() {
                           <FormItem>
                             <FormLabel>SEO Title</FormLabel>
                             <FormControl>
-                              <Input {...field} placeholder="Page title for search engines" />
+                              <Input
+                                {...field}
+                                placeholder="Page title for search engines"
+                              />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -1618,7 +1972,7 @@ export function RepairCatalogManager() {
                           <FormItem>
                             <FormLabel>SEO Description</FormLabel>
                             <FormControl>
-                              <Textarea {...field} className="min-h-[60px]" placeholder="Meta description for search engines" />
+                              <Textarea className="min-h-[60px]" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} placeholder="Meta description for search engines" />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -1632,7 +1986,7 @@ export function RepairCatalogManager() {
                           <FormItem>
                             <FormLabel>SEO Keywords</FormLabel>
                             <FormControl>
-                              <Input {...field} placeholder="Comma-separated keywords" />
+                              <Input placeholder="Comma-separated keywords" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -1640,8 +1994,14 @@ export function RepairCatalogManager() {
                       />
                     </div>
 
-                    <Button type="submit" className="w-full" disabled={saveCategoryMutation.isPending}>
-                      {saveCategoryMutation.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                    <Button
+                      type="submit"
+                      className="w-full"
+                      disabled={saveCategoryMutation.isPending}
+                    >
+                      {saveCategoryMutation.isPending ? (
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      ) : null}
                       Save Category
                     </Button>
                   </form>
@@ -1664,9 +2024,15 @@ export function RepairCatalogManager() {
                 {(categories ?? []).map((cat: RepairCategory) => (
                   <TableRow key={cat.id}>
                     <TableCell className="font-medium">{cat.name}</TableCell>
-                    <TableCell className="text-muted-foreground">{cat.slug}</TableCell>
                     <TableCell className="text-muted-foreground">
-                      {cat.parent_id ? (categories ?? []).find((c: RepairCategory) => c.id === cat.parent_id)?.name ?? "—" : "—"}
+                      {cat.slug}
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">
+                      {cat.parent_id
+                        ? ((categories ?? []).find(
+                            (c: RepairCategory) => c.id === cat.parent_id,
+                          )?.name ?? "—")
+                        : "—"}
                     </TableCell>
                     <TableCell className="text-right space-x-2">
                       <Button
@@ -1680,6 +2046,9 @@ export function RepairCatalogManager() {
                             parent_id: cat.parent_id ?? null,
                             image: cat.image ?? "",
                             description: cat.description ?? "",
+                            seo_title: cat.seo_title || "",
+                            seo_description: cat.seo_description || "",
+                            seo_keywords: cat.seo_keywords || "",
                           });
                           setCategoryDialogOpen(true);
                         }}
@@ -1691,7 +2060,8 @@ export function RepairCatalogManager() {
                         size="icon"
                         className="text-red-500"
                         onClick={() => {
-                          if (confirm("Delete this category?")) deleteCategoryMutation.mutate(cat.id);
+                          if (confirm("Delete this category?"))
+                            deleteCategoryMutation.mutate(cat.id);
                         }}
                       >
                         <Trash2 className="h-4 w-4" />
@@ -1701,7 +2071,10 @@ export function RepairCatalogManager() {
                 ))}
                 {(categories ?? []).length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={4} className="text-center py-10 text-sm text-muted-foreground">
+                    <TableCell
+                      colSpan={4}
+                      className="text-center py-10 text-sm text-muted-foreground"
+                    >
                       No categories yet.
                     </TableCell>
                   </TableRow>
@@ -1714,7 +2087,9 @@ export function RepairCatalogManager() {
         {/* Devices */}
         <TabsContent value="devices" className="pt-4 space-y-4">
           <div className="flex items-center justify-between">
-            <div className="text-sm text-muted-foreground">Devices appear in `/repair` and hold guides.</div>
+            <div className="text-sm text-muted-foreground">
+              Devices appear in `/repair` and hold guides.
+            </div>
             <Dialog open={deviceDialogOpen} onOpenChange={setDeviceDialogOpen}>
               <DialogTrigger asChild>
                 <Button
@@ -1741,10 +2116,17 @@ export function RepairCatalogManager() {
               </DialogTrigger>
               <DialogContent className="sm:max-w-[760px] max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
-                  <DialogTitle>{editingDevice ? "Edit Device" : "Add Device"}</DialogTitle>
+                  <DialogTitle>
+                    {editingDevice ? "Edit Device" : "Add Device"}
+                  </DialogTitle>
                 </DialogHeader>
                 <Form {...deviceForm}>
-                  <form onSubmit={deviceForm.handleSubmit((v) => saveDeviceMutation.mutate(v))} className="space-y-4">
+                  <form
+                    onSubmit={deviceForm.handleSubmit((v) =>
+                      saveDeviceMutation.mutate(v),
+                    )}
+                    className="space-y-4"
+                  >
                     <div className="grid grid-cols-2 gap-4">
                       <FormField
                         control={deviceForm.control}
@@ -1782,7 +2164,7 @@ export function RepairCatalogManager() {
                           <FormItem>
                             <FormLabel>Slug</FormLabel>
                             <FormControl>
-                              <Input {...field} placeholder="iphone-13" />
+                              <Input placeholder="iphone-13" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -1795,7 +2177,7 @@ export function RepairCatalogManager() {
                           <FormItem>
                             <FormLabel>Model Number</FormLabel>
                             <FormControl>
-                              <Input {...field} placeholder="A2482" />
+                              <Input placeholder="A2482" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -1809,7 +2191,12 @@ export function RepairCatalogManager() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>Category</FormLabel>
-                          <Select value={field.value ?? "none"} onValueChange={(v) => field.onChange(v === "none" ? null : v)}>
+                          <Select
+                            value={field.value ?? "none"}
+                            onValueChange={(v) =>
+                              field.onChange(v === "none" ? null : v)
+                            }
+                          >
                             <SelectTrigger>
                               <SelectValue placeholder="Select category (optional)" />
                             </SelectTrigger>
@@ -1862,7 +2249,7 @@ export function RepairCatalogManager() {
                         <FormItem>
                           <FormLabel>Specifications (JSON)</FormLabel>
                           <FormControl>
-                            <Textarea {...field} className="min-h-[120px] font-mono text-xs" placeholder={'{"CPU":"...","RAM":"..."}'} />
+                            <Textarea className="min-h-[120px] font-mono text-xs" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} placeholder='{"CPU":"...","RAM":"..."}' />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -1881,8 +2268,14 @@ export function RepairCatalogManager() {
                             const summary = deviceForm.getValues("summary");
                             const seo = generateSEO(name, summary);
                             deviceForm.setValue("seo_title", seo.seo_title);
-                            deviceForm.setValue("seo_description", seo.seo_description);
-                            deviceForm.setValue("seo_keywords", seo.seo_keywords);
+                            deviceForm.setValue(
+                              "seo_description",
+                              seo.seo_description,
+                            );
+                            deviceForm.setValue(
+                              "seo_keywords",
+                              seo.seo_keywords,
+                            );
                           }}
                         >
                           Auto Generate
@@ -1896,7 +2289,10 @@ export function RepairCatalogManager() {
                           <FormItem>
                             <FormLabel>SEO Title</FormLabel>
                             <FormControl>
-                              <Input {...field} placeholder="Page title for search engines" />
+                              <Input
+                                {...field}
+                                placeholder="Page title for search engines"
+                              />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -1910,7 +2306,11 @@ export function RepairCatalogManager() {
                           <FormItem>
                             <FormLabel>SEO Description</FormLabel>
                             <FormControl>
-                              <Textarea {...field} className="min-h-[60px]" placeholder="Meta description for search engines" />
+                              <Textarea
+                                {...field}
+                                className="min-h-[60px]"
+                                placeholder="Meta description for search engines"
+                              />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -1924,7 +2324,7 @@ export function RepairCatalogManager() {
                           <FormItem>
                             <FormLabel>SEO Keywords</FormLabel>
                             <FormControl>
-                              <Input {...field} placeholder="Comma-separated keywords" />
+                              <Input placeholder="Comma-separated keywords" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -1932,8 +2332,14 @@ export function RepairCatalogManager() {
                       />
                     </div>
 
-                    <Button type="submit" className="w-full" disabled={saveDeviceMutation.isPending}>
-                      {saveDeviceMutation.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                    <Button
+                      type="submit"
+                      className="w-full"
+                      disabled={saveDeviceMutation.isPending}
+                    >
+                      {saveDeviceMutation.isPending ? (
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      ) : null}
                       Save Device
                     </Button>
                   </form>
@@ -1954,15 +2360,23 @@ export function RepairCatalogManager() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {devicesList.map((d: RepairDevice) => (
+                {devicesList.map((d) => (
                   <TableRow key={d.id}>
                     <TableCell className="font-medium">
                       {d.name}
-                      {d.model_number ? <span className="ml-2 text-xs text-muted-foreground">{d.model_number}</span> : null}
+                      {d.model_number ? (
+                        <span className="ml-2 text-xs text-muted-foreground">
+                          {d.model_number}
+                        </span>
+                      ) : null}
                     </TableCell>
                     <TableCell>{d.brand}</TableCell>
-                    <TableCell className="text-muted-foreground">{d.repair_categories?.name ?? "—"}</TableCell>
-                    <TableCell className="text-muted-foreground">{d.slug}</TableCell>
+                    <TableCell className="text-muted-foreground">
+                      {d.repair_categories?.name ?? "—"}
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">
+                      {d.slug}
+                    </TableCell>
                     <TableCell className="text-right space-x-2">
                       <Button
                         variant="ghost"
@@ -1977,7 +2391,12 @@ export function RepairCatalogManager() {
                             category_id: d.category_id ?? null,
                             image: d.image ?? "",
                             summary: d.summary ?? "",
-                            specifications_text: d.specifications ? JSON.stringify(d.specifications, null, 2) : "",
+                            specifications_text: d.specifications
+                              ? JSON.stringify(d.specifications, null, 2)
+                              : "",
+                            seo_title: d.seo_title || "",
+                            seo_description: d.seo_description || "",
+                            seo_keywords: d.seo_keywords || "",
                           });
                           setDeviceDialogOpen(true);
                         }}
@@ -1989,7 +2408,12 @@ export function RepairCatalogManager() {
                         size="icon"
                         className="text-red-500"
                         onClick={() => {
-                          if (confirm("Delete this device? This also deletes its guides.")) deleteDeviceMutation.mutate(d.id);
+                          if (
+                            confirm(
+                              "Delete this device? This also deletes its guides.",
+                            )
+                          )
+                            deleteDeviceMutation.mutate(d.id);
                         }}
                       >
                         <Trash2 className="h-4 w-4" />
@@ -1999,7 +2423,10 @@ export function RepairCatalogManager() {
                 ))}
                 {devicesList.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={5} className="text-center py-10 text-sm text-muted-foreground">
+                    <TableCell
+                      colSpan={5}
+                      className="text-center py-10 text-sm text-muted-foreground"
+                    >
                       No devices yet.
                     </TableCell>
                   </TableRow>
@@ -2012,15 +2439,20 @@ export function RepairCatalogManager() {
         {/* Guides */}
         <TabsContent value="guides" className="pt-4 space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="text-sm text-muted-foreground">Guides are public at `/repair/guide/:slug`.</div>
+            <div className="text-sm text-muted-foreground">
+              Guides are public at `/repair/guide/:slug`.
+            </div>
             <div className="flex flex-wrap gap-2 items-center">
-              <Select value={guideDeviceFilter} onValueChange={setGuideDeviceFilter}>
+              <Select
+                value={guideDeviceFilter}
+                onValueChange={setGuideDeviceFilter}
+              >
                 <SelectTrigger className="w-[280px]">
                   <SelectValue placeholder="Filter by device" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All devices</SelectItem>
-                  {devicesList.map((d: RepairDevice) => (
+                  {devicesList.map((d) => (
                     <SelectItem key={d.id} value={d.id}>
                       {d.brand} — {d.name}
                     </SelectItem>
@@ -2034,7 +2466,8 @@ export function RepairCatalogManager() {
                     onClick={() => {
                       setEditingGuide(null);
                       guideForm.reset({
-                        device_id: guideDeviceFilter !== "all" ? guideDeviceFilter : "",
+                        device_id:
+                          guideDeviceFilter !== "all" ? guideDeviceFilter : "",
                         title: "",
                         slug: "",
                         image: "",
@@ -2057,22 +2490,32 @@ export function RepairCatalogManager() {
                 </DialogTrigger>
                 <DialogContent className="sm:max-w-[760px] max-h-[90vh] overflow-y-auto">
                   <DialogHeader>
-                    <DialogTitle>{editingGuide ? "Edit Guide" : "Add Guide"}</DialogTitle>
+                    <DialogTitle>
+                      {editingGuide ? "Edit Guide" : "Add Guide"}
+                    </DialogTitle>
                   </DialogHeader>
                   <Form {...guideForm}>
-                    <form onSubmit={guideForm.handleSubmit((v) => saveGuideMutation.mutate(v))} className="space-y-4">
+                    <form
+                      onSubmit={guideForm.handleSubmit((v) =>
+                        saveGuideMutation.mutate(v),
+                      )}
+                      className="space-y-4"
+                    >
                       <FormField
                         control={guideForm.control}
                         name="device_id"
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Device</FormLabel>
-                            <Select value={field.value} onValueChange={field.onChange}>
+                            <Select
+                              value={field.value}
+                              onValueChange={field.onChange}
+                            >
                               <SelectTrigger>
                                 <SelectValue placeholder="Select device" />
                               </SelectTrigger>
                               <SelectContent>
-                {devicesList.map((d: RepairDevice) => (
+                                {devicesList.map((d) => (
                                   <SelectItem key={d.id} value={d.id}>
                                     {d.brand} — {d.name}
                                   </SelectItem>
@@ -2105,7 +2548,10 @@ export function RepairCatalogManager() {
                             <FormItem>
                               <FormLabel>Slug</FormLabel>
                               <FormControl>
-                                <Input {...field} placeholder="iphone-13-screen-replacement" />
+                                <Input
+                                  {...field}
+                                  placeholder="iphone-13-screen-replacement"
+                                />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -2120,15 +2566,24 @@ export function RepairCatalogManager() {
                           render={({ field }) => (
                             <FormItem>
                               <FormLabel>Difficulty</FormLabel>
-                              <Select value={field.value} onValueChange={field.onChange}>
+                              <Select
+                                value={field.value}
+                                onValueChange={field.onChange}
+                              >
                                 <SelectTrigger>
                                   <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
                                   <SelectItem value="easy">Easy</SelectItem>
-                                  <SelectItem value="moderate">Moderate</SelectItem>
-                                  <SelectItem value="difficult">Difficult</SelectItem>
-                                  <SelectItem value="very_difficult">Very difficult</SelectItem>
+                                  <SelectItem value="moderate">
+                                    Moderate
+                                  </SelectItem>
+                                  <SelectItem value="difficult">
+                                    Difficult
+                                  </SelectItem>
+                                  <SelectItem value="very_difficult">
+                                    Very difficult
+                                  </SelectItem>
                                 </SelectContent>
                               </Select>
                               <FormMessage />
@@ -2142,7 +2597,7 @@ export function RepairCatalogManager() {
                             <FormItem>
                               <FormLabel>Time Estimate</FormLabel>
                               <FormControl>
-                                <Input {...field} placeholder="30–60 minutes" />
+                                <Input placeholder="30–60 minutes" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -2158,7 +2613,10 @@ export function RepairCatalogManager() {
                             <FormItem>
                               <FormLabel>Guide Type</FormLabel>
                               <FormControl>
-                                <Input {...field} placeholder="repair / teardown / replacement" />
+                                <Input
+                                  {...field}
+                                  placeholder="repair / teardown / replacement"
+                                />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -2186,7 +2644,7 @@ export function RepairCatalogManager() {
                           <FormItem>
                             <FormLabel>Cover Image URL</FormLabel>
                             <FormControl>
-                              <Input {...field} placeholder="https://..." />
+                              <Input placeholder="https://..." value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -2200,7 +2658,7 @@ export function RepairCatalogManager() {
                           <FormItem>
                             <FormLabel>Summary</FormLabel>
                             <FormControl>
-                              <Textarea {...field} className="min-h-[90px]" />
+                              <Textarea className="min-h-[90px]" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -2210,13 +2668,26 @@ export function RepairCatalogManager() {
                       <div className="flex items-center justify-between rounded-xl border p-3">
                         <div className="space-y-0.5">
                           <div className="text-sm font-medium">Published</div>
-                          <div className="text-[11px] text-muted-foreground">Visible on `/repair`.</div>
+                          <div className="text-[11px] text-muted-foreground">
+                            Visible on `/repair`.
+                          </div>
                         </div>
-                        <Switch checked={guideForm.watch("published")} onCheckedChange={(v) => guideForm.setValue("published", v)} />
+                        <Switch
+                          checked={guideForm.watch("published")}
+                          onCheckedChange={(v) =>
+                            guideForm.setValue("published", v)
+                          }
+                        />
                       </div>
 
-                      <Button type="submit" className="w-full" disabled={saveGuideMutation.isPending}>
-                        {saveGuideMutation.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                      <Button
+                        type="submit"
+                        className="w-full"
+                        disabled={saveGuideMutation.isPending}
+                      >
+                        {saveGuideMutation.isPending ? (
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        ) : null}
                         Save & Manage
                       </Button>
                     </form>
@@ -2241,13 +2712,21 @@ export function RepairCatalogManager() {
                   <TableRow key={g.id}>
                     <TableCell className="font-medium">
                       {g.title}
-                      <div className="text-[11px] text-muted-foreground">{g.slug}</div>
+                      <div className="text-[11px] text-muted-foreground">
+                        {g.slug}
+                      </div>
                     </TableCell>
                     <TableCell className="text-muted-foreground">
-                      {g.repair_devices ? `${g.repair_devices.brand} — ${g.repair_devices.name}` : "—"}
+                      {g.repair_devices
+                        ? `${g.repair_devices.brand} — ${g.repair_devices.name}`
+                        : "—"}
                     </TableCell>
                     <TableCell>
-                      {g.published ? <Badge variant="outline">Published</Badge> : <Badge variant="secondary">Draft</Badge>}
+                      {g.published ? (
+                        <Badge variant="outline">Published</Badge>
+                      ) : (
+                        <Badge variant="secondary">Draft</Badge>
+                      )}
                     </TableCell>
                     <TableCell className="text-right space-x-2">
                       <Button
@@ -2273,11 +2752,16 @@ export function RepairCatalogManager() {
                             slug: g.slug ?? "",
                             image: g.image ?? "",
                             summary: g.summary ?? "",
-                            difficulty: (g.difficulty ?? "easy") as string,
+                            difficulty: guideSchema.shape.difficulty
+                              .catch("easy")
+                              .parse(g.difficulty),
                             time_estimate: g.time_estimate ?? "",
                             guide_type: g.guide_type ?? "repair",
                             author: g.author ?? "",
                             published: g.published !== false,
+                            seo_title: g.seo_title || "",
+                            seo_description: g.seo_description || "",
+                            seo_keywords: g.seo_keywords || "",
                           });
                           setGuideDialogOpen(true);
                         }}
@@ -2289,7 +2773,8 @@ export function RepairCatalogManager() {
                         size="icon"
                         className="text-red-500"
                         onClick={() => {
-                          if (confirm("Delete this guide?")) deleteGuideMutation.mutate(g.id);
+                          if (confirm("Delete this guide?"))
+                            deleteGuideMutation.mutate(g.id);
                         }}
                       >
                         <Trash2 className="h-4 w-4" />
@@ -2299,7 +2784,10 @@ export function RepairCatalogManager() {
                 ))}
                 {guidesList.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={4} className="text-center py-10 text-sm text-muted-foreground">
+                    <TableCell
+                      colSpan={4}
+                      className="text-center py-10 text-sm text-muted-foreground"
+                    >
                       No guides yet.
                     </TableCell>
                   </TableRow>
@@ -2321,13 +2809,22 @@ export function RepairCatalogManager() {
         {/* Tools */}
         <TabsContent value="tools" className="pt-4 space-y-4">
           <div className="flex items-center justify-between">
-            <div className="text-sm text-muted-foreground">Tools can be attached to guides.</div>
+            <div className="text-sm text-muted-foreground">
+              Tools can be attached to guides.
+            </div>
             <Dialog open={toolDialogOpen} onOpenChange={setToolDialogOpen}>
               <DialogTrigger asChild>
                 <Button
                   onClick={() => {
                     setEditingTool(null);
-                    toolForm.reset({ name: "", url: "", image: "", seo_title: "", seo_description: "", seo_keywords: "" });
+                    toolForm.reset({
+                      name: "",
+                      url: "",
+                      image: "",
+                      seo_title: "",
+                      seo_description: "",
+                      seo_keywords: "",
+                    });
                   }}
                 >
                   <Plus className="mr-2 h-4 w-4" />
@@ -2336,10 +2833,17 @@ export function RepairCatalogManager() {
               </DialogTrigger>
               <DialogContent className="sm:max-w-[640px]">
                 <DialogHeader>
-                  <DialogTitle>{editingTool ? "Edit Tool" : "Add Tool"}</DialogTitle>
+                  <DialogTitle>
+                    {editingTool ? "Edit Tool" : "Add Tool"}
+                  </DialogTitle>
                 </DialogHeader>
                 <Form {...toolForm}>
-                  <form onSubmit={toolForm.handleSubmit((v) => saveToolMutation.mutate(v))} className="space-y-4">
+                  <form
+                    onSubmit={toolForm.handleSubmit((v) =>
+                      saveToolMutation.mutate(v),
+                    )}
+                    className="space-y-4"
+                  >
                     <FormField
                       control={toolForm.control}
                       name="name"
@@ -2373,7 +2877,7 @@ export function RepairCatalogManager() {
                         <FormItem>
                           <FormLabel>Image URL</FormLabel>
                           <FormControl>
-                            <Input {...field} placeholder="https://..." />
+                            <Input placeholder="https://..." value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -2391,7 +2895,10 @@ export function RepairCatalogManager() {
                             const name = toolForm.getValues("name");
                             const seo = generateSEO(name);
                             toolForm.setValue("seo_title", seo.seo_title);
-                            toolForm.setValue("seo_description", seo.seo_description);
+                            toolForm.setValue(
+                              "seo_description",
+                              seo.seo_description,
+                            );
                             toolForm.setValue("seo_keywords", seo.seo_keywords);
                           }}
                         >
@@ -2406,7 +2913,7 @@ export function RepairCatalogManager() {
                           <FormItem>
                             <FormLabel>SEO Title</FormLabel>
                             <FormControl>
-                              <Input {...field} placeholder="Page title for search engines" />
+                              <Input placeholder="Page title for search engines" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -2420,7 +2927,7 @@ export function RepairCatalogManager() {
                           <FormItem>
                             <FormLabel>SEO Description</FormLabel>
                             <FormControl>
-                              <Textarea {...field} className="min-h-[60px]" placeholder="Meta description for search engines" />
+                              <Textarea className="min-h-[60px]" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} placeholder="Meta description for search engines" />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -2434,7 +2941,7 @@ export function RepairCatalogManager() {
                           <FormItem>
                             <FormLabel>SEO Keywords</FormLabel>
                             <FormControl>
-                              <Input {...field} placeholder="Comma-separated keywords" />
+                              <Input placeholder="Comma-separated keywords" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -2442,8 +2949,14 @@ export function RepairCatalogManager() {
                       />
                     </div>
 
-                    <Button type="submit" className="w-full" disabled={saveToolMutation.isPending}>
-                      {saveToolMutation.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                    <Button
+                      type="submit"
+                      className="w-full"
+                      disabled={saveToolMutation.isPending}
+                    >
+                      {saveToolMutation.isPending ? (
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      ) : null}
                       Save Tool
                     </Button>
                   </form>
@@ -2470,7 +2983,14 @@ export function RepairCatalogManager() {
                         size="icon"
                         onClick={() => {
                           setEditingTool(t);
-                          toolForm.reset({ name: t.name ?? "", url: t.url ?? "", image: t.image ?? "" });
+                          toolForm.reset({
+                            name: t.name ?? "",
+                            url: t.url ?? "",
+                            image: t.image ?? "",
+                            seo_title: t.seo_title || "",
+                            seo_description: t.seo_description || "",
+                            seo_keywords: t.seo_keywords || "",
+                          });
                           setToolDialogOpen(true);
                         }}
                       >
@@ -2481,7 +3001,8 @@ export function RepairCatalogManager() {
                         size="icon"
                         className="text-red-500"
                         onClick={() => {
-                          if (confirm("Delete this tool?")) deleteToolMutation.mutate(t.id);
+                          if (confirm("Delete this tool?"))
+                            deleteToolMutation.mutate(t.id);
                         }}
                       >
                         <Trash2 className="h-4 w-4" />
@@ -2491,7 +3012,10 @@ export function RepairCatalogManager() {
                 ))}
                 {toolsList.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={2} className="text-center py-10 text-sm text-muted-foreground">
+                    <TableCell
+                      colSpan={2}
+                      className="text-center py-10 text-sm text-muted-foreground"
+                    >
                       No tools yet.
                     </TableCell>
                   </TableRow>
@@ -2504,13 +3028,23 @@ export function RepairCatalogManager() {
         {/* Parts */}
         <TabsContent value="parts" className="pt-4 space-y-4">
           <div className="flex items-center justify-between">
-            <div className="text-sm text-muted-foreground">Parts can be attached to guides.</div>
+            <div className="text-sm text-muted-foreground">
+              Parts can be attached to guides.
+            </div>
             <Dialog open={partDialogOpen} onOpenChange={setPartDialogOpen}>
               <DialogTrigger asChild>
                 <Button
                   onClick={() => {
                     setEditingPart(null);
-                    partForm.reset({ name: "", url: "", image: "", estimated_price: null, seo_title: "", seo_description: "", seo_keywords: "" });
+                    partForm.reset({
+                      name: "",
+                      url: "",
+                      image: "",
+                      estimated_price: null,
+                      seo_title: "",
+                      seo_description: "",
+                      seo_keywords: "",
+                    });
                   }}
                 >
                   <Plus className="mr-2 h-4 w-4" />
@@ -2519,10 +3053,17 @@ export function RepairCatalogManager() {
               </DialogTrigger>
               <DialogContent className="sm:max-w-[640px]">
                 <DialogHeader>
-                  <DialogTitle>{editingPart ? "Edit Part" : "Add Part"}</DialogTitle>
+                  <DialogTitle>
+                    {editingPart ? "Edit Part" : "Add Part"}
+                  </DialogTitle>
                 </DialogHeader>
                 <Form {...partForm}>
-                  <form onSubmit={partForm.handleSubmit((v) => savePartMutation.mutate(v))} className="space-y-4">
+                  <form
+                    onSubmit={partForm.handleSubmit((v) =>
+                      savePartMutation.mutate(v),
+                    )}
+                    className="space-y-4"
+                  >
                     <FormField
                       control={partForm.control}
                       name="name"
@@ -2543,7 +3084,7 @@ export function RepairCatalogManager() {
                         <FormItem>
                           <FormLabel>Estimated Price (Rs.)</FormLabel>
                           <FormControl>
-                            <Input type="number" {...field} />
+                            <Input type="number" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -2556,7 +3097,7 @@ export function RepairCatalogManager() {
                         <FormItem>
                           <FormLabel>URL</FormLabel>
                           <FormControl>
-                            <Input {...field} placeholder="https://..." />
+                            <Input placeholder="https://..." value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -2569,7 +3110,7 @@ export function RepairCatalogManager() {
                         <FormItem>
                           <FormLabel>Image URL</FormLabel>
                           <FormControl>
-                            <Input {...field} placeholder="https://..." />
+                            <Input placeholder="https://..." value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -2587,7 +3128,10 @@ export function RepairCatalogManager() {
                             const name = partForm.getValues("name");
                             const seo = generateSEO(name);
                             partForm.setValue("seo_title", seo.seo_title);
-                            partForm.setValue("seo_description", seo.seo_description);
+                            partForm.setValue(
+                              "seo_description",
+                              seo.seo_description,
+                            );
                             partForm.setValue("seo_keywords", seo.seo_keywords);
                           }}
                         >
@@ -2602,7 +3146,7 @@ export function RepairCatalogManager() {
                           <FormItem>
                             <FormLabel>SEO Title</FormLabel>
                             <FormControl>
-                              <Input {...field} placeholder="Page title for search engines" />
+                              <Input placeholder="Page title for search engines" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -2616,7 +3160,7 @@ export function RepairCatalogManager() {
                           <FormItem>
                             <FormLabel>SEO Description</FormLabel>
                             <FormControl>
-                              <Textarea {...field} className="min-h-[60px]" placeholder="Meta description for search engines" />
+                              <Textarea className="min-h-[60px]" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} placeholder="Meta description for search engines" />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -2630,7 +3174,7 @@ export function RepairCatalogManager() {
                           <FormItem>
                             <FormLabel>SEO Keywords</FormLabel>
                             <FormControl>
-                              <Input {...field} placeholder="Comma-separated keywords" />
+                              <Input placeholder="Comma-separated keywords" value={field.value ?? ""} onChange={field.onChange} onBlur={field.onBlur} disabled={field.disabled} name={field.name} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -2638,8 +3182,14 @@ export function RepairCatalogManager() {
                       />
                     </div>
 
-                    <Button type="submit" className="w-full" disabled={savePartMutation.isPending}>
-                      {savePartMutation.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                    <Button
+                      type="submit"
+                      className="w-full"
+                      disabled={savePartMutation.isPending}
+                    >
+                      {savePartMutation.isPending ? (
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      ) : null}
                       Save Part
                     </Button>
                   </form>
@@ -2661,7 +3211,11 @@ export function RepairCatalogManager() {
                 {partsList.map((p: RepairPart) => (
                   <TableRow key={p.id}>
                     <TableCell className="font-medium">{p.name}</TableCell>
-                    <TableCell className="text-muted-foreground">{p.estimated_price ? `Rs. ${Number(p.estimated_price).toLocaleString()}` : "—"}</TableCell>
+                    <TableCell className="text-muted-foreground">
+                      {p.estimated_price
+                        ? `Rs. ${Number(p.estimated_price).toLocaleString()}`
+                        : "—"}
+                    </TableCell>
                     <TableCell className="text-right space-x-2">
                       <Button
                         variant="ghost"
@@ -2673,6 +3227,9 @@ export function RepairCatalogManager() {
                             url: p.url ?? "",
                             image: p.image ?? "",
                             estimated_price: p.estimated_price ?? null,
+                            seo_title: p.seo_title || "",
+                            seo_description: p.seo_description || "",
+                            seo_keywords: p.seo_keywords || "",
                           });
                           setPartDialogOpen(true);
                         }}
@@ -2684,7 +3241,8 @@ export function RepairCatalogManager() {
                         size="icon"
                         className="text-red-500"
                         onClick={() => {
-                          if (confirm("Delete this part?")) deletePartMutation.mutate(p.id);
+                          if (confirm("Delete this part?"))
+                            deletePartMutation.mutate(p.id);
                         }}
                       >
                         <Trash2 className="h-4 w-4" />
@@ -2694,7 +3252,10 @@ export function RepairCatalogManager() {
                 ))}
                 {partsList.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={3} className="text-center py-10 text-sm text-muted-foreground">
+                    <TableCell
+                      colSpan={3}
+                      className="text-center py-10 text-sm text-muted-foreground"
+                    >
                       No parts yet.
                     </TableCell>
                   </TableRow>
@@ -2707,8 +3268,13 @@ export function RepairCatalogManager() {
         {/* Diagnostics */}
         <TabsContent value="diagnostics" className="pt-4 space-y-4">
           <div className="flex items-center justify-between">
-            <div className="text-sm text-muted-foreground">Manage symptoms and diagnoses for the smart diagnostic tool.</div>
-            <Dialog open={diagnosticDialogOpen} onOpenChange={setDiagnosticDialogOpen}>
+            <div className="text-sm text-muted-foreground">
+              Manage symptoms and diagnoses for the smart diagnostic tool.
+            </div>
+            <Dialog
+              open={diagnosticDialogOpen}
+              onOpenChange={setDiagnosticDialogOpen}
+            >
               <DialogTrigger asChild>
                 <Button
                   onClick={() => {
@@ -2730,10 +3296,17 @@ export function RepairCatalogManager() {
               </DialogTrigger>
               <DialogContent className="sm:max-w-[640px] max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
-                  <DialogTitle>{editingDiagnostic ? "Edit Diagnostic" : "Add Diagnostic"}</DialogTitle>
+                  <DialogTitle>
+                    {editingDiagnostic ? "Edit Diagnostic" : "Add Diagnostic"}
+                  </DialogTitle>
                 </DialogHeader>
                 <Form {...diagnosticForm}>
-                  <form onSubmit={diagnosticForm.handleSubmit((v) => saveDiagnosticMutation.mutate(v))} className="space-y-4">
+                  <form
+                    onSubmit={diagnosticForm.handleSubmit((v) =>
+                      saveDiagnosticMutation.mutate(v),
+                    )}
+                    className="space-y-4"
+                  >
                     <div className="grid grid-cols-2 gap-4">
                       <FormField
                         control={diagnosticForm.control}
@@ -2741,19 +3314,38 @@ export function RepairCatalogManager() {
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Symptom Category</FormLabel>
-                            <Select value={field.value} onValueChange={field.onChange}>
+                            <Select
+                              value={field.value}
+                              onValueChange={field.onChange}
+                            >
                               <SelectTrigger>
                                 <SelectValue placeholder="Select symptom" />
                               </SelectTrigger>
                               <SelectContent>
-                                <SelectItem value="power">Power & Startup</SelectItem>
-                                <SelectItem value="battery">Battery & Charging</SelectItem>
-                                <SelectItem value="screen">Display & Touch</SelectItem>
-                                <SelectItem value="audio">Sound & Audio</SelectItem>
-                                <SelectItem value="connectivity">Wifi & Network</SelectItem>
-                                <SelectItem value="camera">Camera & Flash</SelectItem>
-                                <SelectItem value="heat">Overheating</SelectItem>
-                                <SelectItem value="security">Software & Lock</SelectItem>
+                                <SelectItem value="power">
+                                  Power & Startup
+                                </SelectItem>
+                                <SelectItem value="battery">
+                                  Battery & Charging
+                                </SelectItem>
+                                <SelectItem value="screen">
+                                  Display & Touch
+                                </SelectItem>
+                                <SelectItem value="audio">
+                                  Sound & Audio
+                                </SelectItem>
+                                <SelectItem value="connectivity">
+                                  Wifi & Network
+                                </SelectItem>
+                                <SelectItem value="camera">
+                                  Camera & Flash
+                                </SelectItem>
+                                <SelectItem value="heat">
+                                  Overheating
+                                </SelectItem>
+                                <SelectItem value="security">
+                                  Software & Lock
+                                </SelectItem>
                               </SelectContent>
                             </Select>
                             <FormMessage />
@@ -2766,7 +3358,10 @@ export function RepairCatalogManager() {
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Severity</FormLabel>
-                            <Select value={field.value} onValueChange={field.onChange}>
+                            <Select
+                              value={field.value}
+                              onValueChange={field.onChange}
+                            >
                               <SelectTrigger>
                                 <SelectValue placeholder="Select severity" />
                               </SelectTrigger>
@@ -2803,7 +3398,10 @@ export function RepairCatalogManager() {
                         <FormItem>
                           <FormLabel>Symptom Description</FormLabel>
                           <FormControl>
-                            <Textarea {...field} placeholder="What the user sees..." />
+                            <Textarea
+                              {...field}
+                              placeholder="What the user sees..."
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -2817,7 +3415,10 @@ export function RepairCatalogManager() {
                         <FormItem>
                           <FormLabel>Expert Solution</FormLabel>
                           <FormControl>
-                            <Textarea {...field} placeholder="Expert advice..." />
+                            <Textarea
+                              {...field}
+                              placeholder="Expert advice..."
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -2832,7 +3433,10 @@ export function RepairCatalogManager() {
                           <FormItem>
                             <FormLabel>Cost Range</FormLabel>
                             <FormControl>
-                              <Input {...field} placeholder="e.g. Rs. 1,500 - 5,500" />
+                              <Input
+                                {...field}
+                                placeholder="e.g. Rs. 1,500 - 5,500"
+                              />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -2857,8 +3461,14 @@ export function RepairCatalogManager() {
                       />
                     </div>
 
-                    <Button type="submit" className="w-full" disabled={saveDiagnosticMutation.isPending}>
-                      {saveDiagnosticMutation.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                    <Button
+                      type="submit"
+                      className="w-full"
+                      disabled={saveDiagnosticMutation.isPending}
+                    >
+                      {saveDiagnosticMutation.isPending ? (
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      ) : null}
                       Save Diagnostic
                     </Button>
                   </form>
@@ -2879,19 +3489,33 @@ export function RepairCatalogManager() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {(diagnostics ?? []).map((diag: any) => (
+                {(diagnostics ?? []).map((diag) => (
                   <TableRow key={diag.id}>
-                    <TableCell className="capitalize font-medium">{diag.symptom_id}</TableCell>
-                    <TableCell>
-                      <div className="font-bold">{diag.title}</div>
-                      <div className="text-xs text-muted-foreground truncate max-w-[200px]">{diag.symptom_description}</div>
+                    <TableCell className="capitalize font-medium">
+                      {diag.symptom_id}
                     </TableCell>
                     <TableCell>
-                      <Badge variant={diag.severity === "high" ? "destructive" : diag.severity === "medium" ? "secondary" : "outline"}>
+                      <div className="font-bold">{diag.title}</div>
+                      <div className="text-xs text-muted-foreground truncate max-w-[200px]">
+                        {diag.symptom_description}
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <Badge
+                        variant={
+                          diag.severity === "high"
+                            ? "destructive"
+                            : diag.severity === "medium"
+                              ? "secondary"
+                              : "outline"
+                        }
+                      >
                         {diag.severity}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-sm font-medium">{diag.cost_range || "—"}</TableCell>
+                    <TableCell className="text-sm font-medium">
+                      {diag.cost_range || "—"}
+                    </TableCell>
                     <TableCell className="text-right space-x-2">
                       <Button
                         variant="ghost"
@@ -2917,7 +3541,8 @@ export function RepairCatalogManager() {
                         size="icon"
                         className="text-red-500"
                         onClick={() => {
-                          if (confirm("Delete this diagnostic?")) deleteDiagnosticMutation.mutate(diag.id);
+                          if (confirm("Delete this diagnostic?"))
+                            deleteDiagnosticMutation.mutate(diag.id);
                         }}
                       >
                         <Trash2 className="h-4 w-4" />
@@ -2927,7 +3552,10 @@ export function RepairCatalogManager() {
                 ))}
                 {(diagnostics ?? []).length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={5} className="text-center py-10 text-sm text-muted-foreground">
+                    <TableCell
+                      colSpan={5}
+                      className="text-center py-10 text-sm text-muted-foreground"
+                    >
                       No diagnostics defined yet.
                     </TableCell>
                   </TableRow>

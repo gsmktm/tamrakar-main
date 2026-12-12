@@ -1,377 +1,387 @@
 import { useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { handleSupabaseError } from "@/lib/supabaseErrorHandler";
-import { UNLOCK_REQUESTS_COLUMNS } from "@/lib/supabaseColumnMaps";
-import { AlertCircle, Loader2, Trash2, Search, CheckCircle, Clock, Smartphone, Key, Cpu, RefreshCw, Zap, Pencil, ShieldCheck } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import type { UnlockInquiry } from "@/integrations/supabase/schema";
 import { useAuth } from "@/hooks/useAuth";
+import { usePermissions } from "@/hooks/usePermissions";
 import { useStoreMembership } from "@/hooks/useStoreMembership";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { format } from "date-fns";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { toast } from "sonner";
+import { ImeiCheckAdmin } from "@/components/unlocking/ImeiCheckAdmin";
 
-function isSchemaMissingError(error: unknown) {
-  const code = (error?.code as string | undefined) ?? "";
-  const message = ((error?.message as string | undefined) ?? "").toLowerCase();
-  return (
-    code === "PGRST200" ||
-    code === "PGRST202" ||
-    code === "PGRST205" ||
-    code === "42703" ||
-    message.includes("schema cache") ||
-    message.includes("could not find the table") ||
-    message.includes("could not find a relationship") ||
-    message.includes("does not exist")
-  );
-}
+type Inquiry = UnlockInquiry;
+const statusOptions = (status: string) =>
+  status === "pending"
+    ? ["pending", "processing", "cancelled"]
+    : status === "processing"
+      ? ["processing", "completed", "cancelled"]
+      : [status];
+const message = (error: unknown) =>
+  error && typeof error === "object" && "message" in error
+    ? String(error.message)
+    : "The request could not be saved. Please retry.";
 
-const UnlockingManager = () => {
+export default function UnlockingManager() {
   const { user, role } = useAuth();
-  const isSuperAdmin = role === "suadmin";
-  const isStoreAdmin = role === "storeadmin";
-  const { storeIds: myStoreIds } = useStoreMembership(user?.id);
+  const permissions = usePermissions();
+  const membership = useStoreMembership(
+    role === "storeadmin" ? user?.id : undefined,
+  );
+  const storeScoped = role === "storeadmin";
+  const module = storeScoped ? "orders" : "unlocking_requests";
+  const canView = permissions.hasPermission(module, "view");
+  const canEdit = permissions.hasPermission(module, "edit");
+  const canAssign = !storeScoped && permissions.hasPermission(module, "assign");
   const [search, setSearch] = useState("");
-  const [editingRequest, setEditingRequest] = useState<any | null>(null);
-  const [editDraft, setEditDraft] = useState<Record<string, string>>( {} );
-  const queryClient = useQueryClient();
-
-  const { data: requests, isLoading, error: requestsError } = useQuery({
-    queryKey: ["admin_unlock_requests", user?.id, role],
+  const [filter, setFilter] = useState("all");
+  const [selected, setSelected] = useState<Inquiry | null>(null);
+  const [status, setStatus] = useState("");
+  const [notes, setNotes] = useState("");
+  const [storeId, setStoreId] = useState("");
+  const client = useQueryClient();
+  const query = useQuery({
+    queryKey: ["admin_unlock_requests", user?.id, role, membership.storeIds],
+    enabled:
+      !!user &&
+      canView &&
+      (!storeScoped || (!membership.isLoading && !membership.error)),
     queryFn: async () => {
-      try {
-        let query = supabase.from("unlock_requests").select("*, stores(name)");
-        
-         if (isStoreAdmin && !isSuperAdmin) {
-           if (myStoreIds.length === 0) {
-             return [];
-           }
-           query = query.in("assigned_store_id", myStoreIds);
-         }
-
-        const { data, error } = await query.order("created_at", { ascending: false });
-        if (error) {
-          if (isSchemaMissingError(error)) {
-            // Fallback to base table if relationship fails
-            const { data: baseData, error: baseError } = await supabase
-              .from("unlock_requests")
-              .select(UNLOCK_REQUESTS_COLUMNS.join(","))
-              .order("created_at", { ascending: false });
-            if (baseError) return [];
-            return baseData ?? [];
-          }
-          throw error;
-        }
-        return data ?? [];
-      } catch (err) {
-        handleSupabaseError(err, "UnlockingManager: Failed to fetch requests");
-        return [];
-      }
+      if (storeScoped && !membership.storeIds.length) return [];
+      let request = supabase
+        .from("unlock_requests")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (storeScoped)
+        request = request.in("assigned_store_id", membership.storeIds);
+      const { data, error } = await request;
+      if (error) throw error;
+      return data;
     },
     retry: 1,
-    enabled: !!user?.id
   });
-
-  const { data: stores } = useQuery({
-    queryKey: ["admin_stores_minimal"],
+  const stores = useQuery({
+    queryKey: ["eligible-unlock-stores"],
+    enabled: canAssign,
     queryFn: async () => {
-      const { data, error } = await supabase.from("stores").select("id, name").eq("status", "active");
-      if (error) {
-        if (isSchemaMissingError(error)) return [];
-        throw error;
-      }
-      return data ?? [];
-    }
+      const { data, error } = await supabase.rpc("get_eligible_repair_stores");
+      if (error) throw error;
+      return data;
+    },
   });
-
-  const updateRequestMutation = useMutation({
-    mutationFn: async ({ id, ...updates }: { id: string; status?: string; assigned_store_id?: string | null; notes?: string | null; quoted_price_npr?: number | null; payment_status?: string; urgency?: string }) => {
+  const invalidate = () =>
+    Promise.all([
+      client.invalidateQueries({ queryKey: ["admin_unlock_requests"] }),
+      client.invalidateQueries({ queryKey: ["unlock-requests"] }),
+    ]);
+  const update = useMutation({
+    mutationFn: async () => {
+      if (!selected || !canEdit) throw new Error("Edit permission required");
       const { error } = await supabase.rpc("update_unlock_request_status", {
-        p_request_id: id,
-        p_status: updates.status ?? null,
-        p_notes: updates.notes ?? null,
+        p_request_id: selected.id,
+        p_status: status,
+        p_notes: notes.trim() || undefined,
       });
       if (error) throw error;
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["admin_unlock_requests"] });
-      toast.success("Request updated successfully");
-      setEditingRequest(null);
+    onSuccess: async () => {
+      await invalidate();
+      setSelected(null);
+      toast.success("Inquiry updated");
     },
-    onError: (error: unknown) => {
-      const message = error instanceof Error ? error.message : "Failed to update request";
-      toast.error(message);
-    }
+    onError: (error) => toast.error(message(error)),
   });
-
-  const deleteRequestMutation = useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase.rpc("update_unlock_request_status", {
-        p_request_id: id,
-        p_status: "cancelled",
-        p_notes: "Cancelled from unlock administration",
+  const assign = useMutation({
+    mutationFn: async () => {
+      if (!selected || !canAssign || !storeId)
+        throw new Error("Choose an eligible service store");
+      const { data, error } = await supabase.rpc("assign_unlock_inquiry", {
+        p_request_id: selected.id,
+        p_store_id: storeId,
       });
       if (error) throw error;
+      if (!data?.id) throw new Error("Assignment could not be confirmed");
+      return data;
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["admin_unlock_requests"] });
-      toast.success("Request cancelled and retained for audit");
-    }
+    onSuccess: async (data) => {
+      await invalidate();
+      setSelected(data);
+      toast.success("Service store assigned");
+    },
+    onError: (error) => toast.error(message(error)),
   });
-
-  const filteredRequests = (requests || []).filter((request) => {
-    const query = search.trim().toLowerCase();
-    return !query || [request.customer_name, request.customer_phone, request.customer_email, request.model, request.brand, request.service_type, request.imei, request.serial_number]
-      .filter(Boolean)
-      .some((value) => String(value).toLowerCase().includes(query));
-  });
-
-  const getStatusBadge = (status: string) => {
-    switch (status) {
-      case "pending": return <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200">Pending</Badge>;
-      case "processing": return <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">Processing</Badge>;
-      case "completed": return <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">Completed</Badge>;
-      case "cancelled": return <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200">Cancelled</Badge>;
-      default: return <Badge variant="outline">{status}</Badge>;
-    }
-  };
-
-  const getServiceIcon = (service: string) => {
-    const s = String(service || "").toLowerCase();
-    if (s.includes("frp")) return <Key className="h-4 w-4 text-red-500" />;
-    if (s.includes("imei")) return <Cpu className="h-4 w-4 text-blue-500" />;
-    if (s.includes("network") || s.includes("unlock")) return <RefreshCw className="h-4 w-4 text-emerald-500" />;
-    if (s.includes("root")) return <Zap className="h-4 w-4 text-amber-500" />;
-    return <Smartphone className="h-4 w-4 text-slate-400" />;
-  };
-
+  const rows = (query.data ?? []).filter(
+    (row) =>
+      (filter === "all" || row.status === filter) &&
+      [
+        row.brand,
+        row.model,
+        row.customer_name,
+        row.customer_phone,
+        row.id,
+      ].some((value) =>
+        value.toLowerCase().includes(search.toLowerCase().trim()),
+      ),
+  );
+  const accessError = permissions.error || (storeScoped && membership.error);
+  if (permissions.isLoading || (storeScoped && membership.isLoading))
+    return (
+      <p role="status" className="p-6">
+        Loading service desk permissions…
+      </p>
+    );
+  if (accessError)
+    return (
+      <div role="alert" className="p-6">
+        <p>Service desk permissions could not be loaded.</p>
+        <Button
+          onClick={() => {
+            void permissions.refetch();
+            void client.invalidateQueries({ queryKey: ["store-membership"] });
+          }}
+        >
+          Retry permissions
+        </Button>
+      </div>
+    );
+  if (!canView)
+    return <p className="p-6">Unlocking inquiry access is required.</p>;
   return (
-    <div className="space-y-6 p-6">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div>
-          <h1 className="text-3xl font-black tracking-tight">Unlocking Requests</h1>
-          <p className="text-muted-foreground">Manage device unlocking service requests from customers.</p>
-        </div>
-        <div className="relative w-full md:w-72">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input 
-            placeholder="Search requests..." 
-            className="pl-9"
+    <section className="space-y-6 p-4 md:p-6">
+      <header>
+        <p className="text-sm text-muted-foreground">Service desk</p>
+        <h1 className="text-2xl font-semibold tracking-tight">
+          Unlocking inquiries
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Review ownership and provider eligibility before offering service. No
+          payment is collected with an inquiry.
+        </p>
+      </header>
+      {!storeScoped && <ImeiCheckAdmin canManage={role === "suadmin"} />}
+      <div className="flex flex-wrap gap-3">
+        <div className="min-w-0 flex-1">
+          <Label htmlFor="unlock-search">Find an inquiry</Label>
+          <Input
+            id="unlock-search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
+            placeholder="Customer, device, phone or reference"
           />
         </div>
+        <div>
+          <Label htmlFor="unlock-filter">Status</Label>
+          <select
+            id="unlock-filter"
+            className="block h-10 rounded-md border bg-background px-3"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+          >
+            {["all", "pending", "processing", "completed", "cancelled"].map(
+              (value) => (
+                <option key={value}>{value}</option>
+              ),
+            )}
+          </select>
+        </div>
       </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground uppercase">Total Requests</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-black">{requests?.length || 0}</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground uppercase">Pending</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-black text-yellow-600">
-              {requests?.filter(r => r.status === "pending").length || 0}
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground uppercase">Processing</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-black text-blue-600">
-              {requests?.filter(r => r.status === "processing").length || 0}
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground uppercase">Completed</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-black text-green-600">
-              {requests?.filter(r => r.status === "completed").length || 0}
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {requestsError && <div className="flex gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive"><AlertCircle className="h-5 w-5 shrink-0" /><span>Unlocking requests could not be loaded. Check database connectivity and permissions, then retry.</span></div>}
-
-      <div className="border rounded-xl bg-card overflow-hidden shadow-sm">
-        <Table>
-          <TableHeader className="bg-muted">
-            <TableRow>
-              <TableHead className="font-bold">Customer</TableHead>
-              <TableHead className="font-bold">Device</TableHead>
-              <TableHead className="font-bold">Service</TableHead>
-              <TableHead className="font-bold">Status</TableHead>
-              <TableHead className="font-bold">Assigned To</TableHead>
-              <TableHead className="font-bold">Date</TableHead>
-              <TableHead className="text-right font-bold">Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {isLoading ? (
+      {query.isLoading ? (
+        <p role="status">Loading inquiries…</p>
+      ) : query.isError ? (
+        <div role="alert" className="rounded-lg border p-5">
+          <p>
+            Inquiries could not be loaded. Your records have not been changed.
+          </p>
+          <Button onClick={() => void query.refetch()}>Retry</Button>
+        </div>
+      ) : rows.length === 0 ? (
+        <p className="rounded-lg border p-6">
+          {search || filter !== "all"
+            ? "No inquiries match your filters."
+            : "No inquiries yet."}
+        </p>
+      ) : (
+        <div className="overflow-x-auto rounded-lg border">
+          <Table>
+            <TableHeader>
               <TableRow>
-                <TableCell colSpan={7} className="h-32 text-center">
-                  <Loader2 className="h-8 w-8 animate-spin mx-auto text-primary" />
-                </TableCell>
+                <TableHead>Device / reference</TableHead>
+                <TableHead>Customer</TableHead>
+                <TableHead>Service</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Received</TableHead>
+                <TableHead>Action</TableHead>
               </TableRow>
-            ) : filteredRequests.length > 0 ? (
-              filteredRequests.map((request) => (
-                <TableRow key={request.id} className="hover:bg-muted/30 transition-colors">
+            </TableHeader>
+            <TableBody>
+              {rows.map((row) => (
+                <TableRow key={row.id}>
                   <TableCell>
-                    <div className="font-bold">{request.customer_name || "Unnamed customer"}</div>
-                    <div className="text-xs text-muted-foreground">{request.customer_phone || "No phone"}</div>
-                    {request.customer_email && <div className="text-[10px] text-muted-foreground">{request.customer_email}</div>}
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex items-center gap-2">
-                      <Badge variant="secondary" className="text-[10px] font-bold uppercase">{request.brand || request.device_brand || "Device"}</Badge>
-                      <span className="font-medium">{request.model || request.device_model || "Not specified"}</span>
-                    </div>
+                    <strong>
+                      {row.brand} {row.model}
+                    </strong>
+                    <p className="text-xs text-muted-foreground">
+                      {row.id.slice(0, 8).toUpperCase()}
+                    </p>
                   </TableCell>
                   <TableCell>
-                    <div className="flex items-center gap-2">
-                      {getServiceIcon(request.service_type)}
-                      <span className="text-sm font-medium">{request.service_type || "Unlock assessment"}</span>
-                    </div>
+                    {row.customer_name}
+                    <p className="text-xs">{row.customer_phone}</p>
+                  </TableCell>
+                  <TableCell>{row.service_type.replace(/_/g, " ")}</TableCell>
+                  <TableCell>
+                    <Badge variant="outline">{row.status}</Badge>
                   </TableCell>
                   <TableCell>
-                    <Select 
-                      value={request.status} 
-                      onValueChange={(val) => updateRequestMutation.mutate({ id: request.id, status: val })}
-                    >
-                      <SelectTrigger className="h-8 w-[130px] text-xs font-bold border-none bg-transparent hover:bg-slate-100 p-0 shadow-none">
-                        <SelectValue>{getStatusBadge(request.status)}</SelectValue>
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="pending">Pending</SelectItem>
-                        <SelectItem value="processing">Processing</SelectItem>
-                        <SelectItem value="completed">Completed</SelectItem>
-                        <SelectItem value="cancelled">Cancelled</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    {new Date(row.created_at).toLocaleDateString("en-GB")}
                   </TableCell>
                   <TableCell>
-                    {isSuperAdmin ? (
-                      <Select 
-                        value={request.assigned_store_id || "unassigned"} 
-                        onValueChange={(val) => updateRequestMutation.mutate({ id: request.id, assigned_store_id: val === "unassigned" ? null : val })}
-                      >
-                        <SelectTrigger className="h-8 w-[150px] text-xs">
-                          <SelectValue placeholder="Assign Store" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="unassigned">Unassigned</SelectItem>
-                          {stores?.map(s => (
-                            <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    ) : (
-                      <span className="text-sm font-medium text-muted-foreground">
-                        {request.stores?.name || "Unassigned"}
-                      </span>
-                    )}
-                  </TableCell>
-                  <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
-                    {format(new Date(request.created_at), "MMM d, yyyy HH:mm")}
-                  </TableCell>
-                  <TableCell className="text-right">
                     <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label={`Edit ${request.brand} ${request.model} unlock request`}
+                      variant="outline"
                       onClick={() => {
-                        setEditingRequest(request);
-                        setEditDraft({
-                          status: request.status || "pending",
-                          assigned_store_id: request.assigned_store_id || "unassigned",
-                          quoted_price_npr: request.quoted_price_npr == null ? "" : String(request.quoted_price_npr),
-                          payment_status: request.payment_status || "pending",
-                          urgency: request.urgency || "standard",
-                          notes: request.notes || "",
-                        });
+                        setSelected(row);
+                        setStatus(row.status);
+                        setNotes("");
+                        setStoreId(row.assigned_store_id || "");
                       }}
                     >
-                      <Pencil className="h-4 w-4" />
-                    </Button>
-                    <Button 
-                      variant="ghost" 
-                      size="icon" 
-                      className="text-red-500 hover:text-red-600 hover:bg-red-50"
-                      onClick={() => {
-                        if (confirm("Cancel this unlocking request? The record will be retained for audit.")) {
-                          deleteRequestMutation.mutate(request.id);
-                        }
-                      }}
-                    >
-                      <Trash2 className="h-4 w-4" />
+                      Review
                     </Button>
                   </TableCell>
                 </TableRow>
-              ))
-            ) : (
-              <TableRow>
-                <TableCell colSpan={7} className="h-32 text-center text-muted-foreground">
-                  No requests found.
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </div>
-
-      <Dialog open={!!editingRequest} onOpenChange={(open) => !open && setEditingRequest(null)}>
-        <DialogContent className="max-w-2xl">
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      )}
+      <Dialog
+        open={!!selected}
+        onOpenChange={(open) => {
+          if (!open && !update.isPending && !assign.isPending)
+            setSelected(null);
+        }}
+      >
+        <DialogContent className="max-h-[85vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2"><ShieldCheck className="h-5 w-5 text-primary" /> Edit unlocking case</DialogTitle>
-            <DialogDescription>{editingRequest?.customer_name} · {editingRequest?.brand} {editingRequest?.model}. Confirm ownership and lawful eligibility before processing.</DialogDescription>
+            <DialogTitle>Review inquiry</DialogTitle>
+            <DialogDescription>
+              {selected?.brand} {selected?.model} · {selected?.customer_name}
+            </DialogDescription>
           </DialogHeader>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2"><Label>Status</Label><Select value={editDraft.status} onValueChange={(value) => setEditDraft((draft) => ({ ...draft, status: value }))}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="pending">Pending</SelectItem><SelectItem value="processing">Processing</SelectItem><SelectItem value="completed">Completed</SelectItem><SelectItem value="cancelled">Cancelled</SelectItem></SelectContent></Select></div>
-            <div className="space-y-2"><Label>Assigned store</Label><Select value={editDraft.assigned_store_id} onValueChange={(value) => setEditDraft((draft) => ({ ...draft, assigned_store_id: value }))}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="unassigned">Unassigned</SelectItem>{stores?.map((store) => <SelectItem key={store.id} value={store.id}>{store.name}</SelectItem>)}</SelectContent></Select></div>
-            <div className="space-y-2"><Label>Quoted fee (NPR)</Label><Input type="number" min={0} max={1000000} value={editDraft.quoted_price_npr} onChange={(event) => setEditDraft((draft) => ({ ...draft, quoted_price_npr: event.target.value }))} /></div>
-            <div className="space-y-2"><Label>Payment status</Label><Select value={editDraft.payment_status} onValueChange={(value) => setEditDraft((draft) => ({ ...draft, payment_status: value }))}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="pending">Pending</SelectItem><SelectItem value="paid">Paid</SelectItem><SelectItem value="failed">Failed</SelectItem><SelectItem value="refunded">Refunded</SelectItem></SelectContent></Select></div>
-            <div className="space-y-2 sm:col-span-2"><Label>Urgency</Label><Select value={editDraft.urgency} onValueChange={(value) => setEditDraft((draft) => ({ ...draft, urgency: value }))}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="standard">Standard</SelectItem><SelectItem value="urgent">Urgent</SelectItem></SelectContent></Select></div>
-            <div className="space-y-2 sm:col-span-2"><Label>Internal case notes</Label><Textarea rows={5} maxLength={2000} value={editDraft.notes} onChange={(event) => setEditDraft((draft) => ({ ...draft, notes: event.target.value }))} placeholder="Eligibility evidence, carrier response, customer follow-up and completion details…" /></div>
+          <div className="rounded-md border p-3 text-sm">
+            <strong>Customer details</strong>
+            <p className="whitespace-pre-wrap break-words">
+              {selected?.notes || "No additional notes."}
+            </p>
+            <p className="mt-2">Phone: {selected?.customer_phone}</p>
           </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setEditingRequest(null)}>Cancel</Button>
-            <Button disabled={updateRequestMutation.isPending} onClick={() => {
-              const fee = editDraft.quoted_price_npr === "" ? null : Number(editDraft.quoted_price_npr);
-              if (fee !== null && (!Number.isFinite(fee) || fee < 0 || fee > 1000000)) { toast.error("Enter a valid fee between Rs. 0 and Rs. 1,000,000"); return; }
-              updateRequestMutation.mutate({ id: editingRequest.id, status: editDraft.status, assigned_store_id: editDraft.assigned_store_id === "unassigned" ? null : editDraft.assigned_store_id, quoted_price_npr: fee, payment_status: editDraft.payment_status, urgency: editDraft.urgency, notes: editDraft.notes.trim() || null });
-            }}>{updateRequestMutation.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Save case</Button>
-          </DialogFooter>
+          <p className="text-sm text-muted-foreground">
+            Confirm ownership with the customer and check official carrier or
+            account recovery requirements. Completing an inquiry records its
+            resolution; it does not verify an unlock or collect payment.
+          </p>
+          {selected?.operator_notes && (
+            <div className="rounded-md border p-3 text-sm">
+              <strong>Latest service note</strong>
+              <p className="whitespace-pre-wrap break-words">{selected.operator_notes}</p>
+            </div>
+          )}
+          {canAssign &&
+            selected &&
+            ["pending", "processing"].includes(selected.status) && (
+              <div className="space-y-2">
+                <Label htmlFor="unlock-store">Assigned service store</Label>
+                {stores.isError ? (
+                  <div role="alert">
+                    Store list could not be loaded.{" "}
+                    <Button
+                      variant="outline"
+                      onClick={() => void stores.refetch()}
+                    >
+                      Retry stores
+                    </Button>
+                  </div>
+                ) : (
+                  <select
+                    id="unlock-store"
+                    className="block h-10 w-full rounded-md border bg-background px-3"
+                    value={storeId}
+                    onChange={(e) => setStoreId(e.target.value)}
+                    disabled={stores.isLoading || assign.isPending}
+                  >
+                    <option value="">Choose a service store</option>
+                    {stores.data?.map((store) => (
+                      <option key={store.id} value={store.id}>
+                        {store.name}
+                      </option>
+                    ))}
+                  </select>
+                )}
+                <Button
+                  variant="outline"
+                  disabled={
+                    !storeId ||
+                    assign.isPending ||
+                    update.isPending ||
+                    stores.isError
+                  }
+                  onClick={() => assign.mutate()}
+                >
+                  {assign.isPending ? "Assigning…" : "Assign store"}
+                </Button>
+              </div>
+            )}
+          {canEdit && selected && ["pending", "processing"].includes(selected.status) && (
+            <div className="space-y-3">
+              <Label htmlFor="unlock-status">Status</Label>
+              <select
+                id="unlock-status"
+                className="block h-10 w-full rounded-md border bg-background px-3"
+                value={status}
+                onChange={(e) => setStatus(e.target.value)}
+                disabled={update.isPending}
+              >
+                {statusOptions(selected.status).map((value) => (
+                  <option key={value}>{value}</option>
+                ))}
+              </select>
+              <Label htmlFor="unlock-note">
+                Service note (visible to customer)
+              </Label>
+              <Textarea
+                id="unlock-note"
+                maxLength={1000}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+              />
+              <Button
+                disabled={update.isPending || assign.isPending}
+                onClick={() => update.mutate()}
+              >
+                {update.isPending ? "Saving…" : "Save update"}
+              </Button>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
-    </div>
+    </section>
   );
-};
-
-export default UnlockingManager;
+}

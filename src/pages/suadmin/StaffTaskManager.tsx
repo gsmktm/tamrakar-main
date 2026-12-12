@@ -4,15 +4,31 @@ import { CalendarDays, Loader2, Plus, UserCheck } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { supabase } from "@/integrations/supabase/client";
-import { ADMIN_TASKS_COLUMNS } from "@/lib/supabaseColumnMaps";
+
 import { useAuth } from "@/hooks/useAuth";
-import { STAFF_PERMISSION_MODULES, type StaffPermissionModule } from "@/lib/permissions";
+import {
+  STAFF_PERMISSION_MODULES,
+  type StaffPermissionModule,
+} from "@/lib/permissions";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { getErrorMessage } from "@/lib/utils";
 
@@ -67,6 +83,7 @@ const MODULE_LABELS: Record<StaffPermissionModule, string> = {
   users: "Users",
   settings: "Settings",
   valuation: "Valuation",
+  payments: "Payments",
 };
 
 export default function StaffTaskManager() {
@@ -83,7 +100,10 @@ export default function StaffTaskManager() {
   const { data: staffMembers } = useQuery({
     queryKey: ["task-staff-members"],
     queryFn: async () => {
-      const { data: roles, error } = await supabase.from("user_roles").select("user_id").eq("role", "staffadmin");
+      const { data: roles, error } = await supabase
+        .from("user_roles")
+        .select("user_id")
+        .eq("role", "staffadmin");
       if (error) throw error;
 
       const ids = roles?.map((row) => row.user_id) ?? [];
@@ -97,7 +117,9 @@ export default function StaffTaskManager() {
 
       return ids.map((id) => ({
         user_id: id,
-        display_name: profiles?.find((profile) => profile.user_id === id)?.display_name || id,
+        display_name:
+          profiles?.find((profile) => profile.user_id === id)?.display_name ||
+          id,
       })) as StaffMember[];
     },
     enabled: isSuperAdmin,
@@ -107,9 +129,14 @@ export default function StaffTaskManager() {
     queryKey: ["staff-tasks", role, user?.id],
     queryFn: async () => {
       try {
-        let query = supabase.from("admin_tasks").select(ADMIN_TASKS_COLUMNS.join(",")).eq("assigned_role_type", "staffadmin");
+        let query = supabase
+          .from("admin_tasks")
+          .select("*")
+          .eq("assigned_role_type", "staffadmin");
         if (!isSuperAdmin) query = query.eq("assigned_to_user_id", user?.id);
-        const { data, error } = await query.order("created_at", { ascending: false });
+        const { data, error } = await query.order("created_at", {
+          ascending: false,
+        });
         if (error) throw error;
         return (data ?? []) as AdminTask[];
       } catch (error) {
@@ -121,12 +148,15 @@ export default function StaffTaskManager() {
   });
 
   const staffNameById = useMemo(() => {
-    return new Map((staffMembers ?? []).map((staff) => [staff.user_id, staff.display_name]));
+    return new Map(
+      (staffMembers ?? []).map((staff) => [staff.user_id, staff.display_name]),
+    );
   }, [staffMembers]);
 
   const createTask = useMutation({
     mutationFn: async () => {
-      if (!title.trim() || !assignedTo) throw new Error("Title and staff member are required.");
+      if (!title.trim() || !assignedTo)
+        throw new Error("Title and staff member are required.");
       const { error } = await supabase.from("admin_tasks").insert({
         title: title.trim(),
         description: description.trim() || null,
@@ -147,17 +177,27 @@ export default function StaffTaskManager() {
       queryClient.invalidateQueries({ queryKey: ["staff-tasks"] });
       toast.success("Task assigned");
     },
-    onError: (error: unknown) => toast.error("Failed to assign task", { description: getErrorMessage(error) }),
+    onError: (error: unknown) =>
+      toast.error("Failed to assign task", {
+        description: getErrorMessage(error),
+      }),
   });
 
   const updateTaskStatus = useMutation({
-    mutationFn: async ({ id, status }: { id: string; status: AdminTask["status"] }) => {
+    mutationFn: async ({
+      id,
+      status,
+    }: {
+      id: string;
+      status: AdminTask["status"];
+    }) => {
       const { error } = await supabase
         .from("admin_tasks")
         .update({
           status,
           updated_by: user?.id,
-          completed_at: status === "completed" ? new Date().toISOString() : null,
+          completed_at:
+            status === "completed" ? new Date().toISOString() : null,
         })
         .eq("id", id);
       if (error) throw error;
@@ -166,7 +206,10 @@ export default function StaffTaskManager() {
       queryClient.invalidateQueries({ queryKey: ["staff-tasks"] });
       toast.success("Task updated");
     },
-    onError: (error: unknown) => toast.error("Failed to update task", { description: getErrorMessage(error) }),
+    onError: (error: unknown) =>
+      toast.error("Failed to update task", {
+        description: getErrorMessage(error),
+      }),
   });
 
   return (
@@ -174,7 +217,9 @@ export default function StaffTaskManager() {
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Staff Tasks</h1>
         <p className="text-muted-foreground">
-          {isSuperAdmin ? "Assign and monitor tasks for platform staff." : "Review and update your assigned work."}
+          {isSuperAdmin
+            ? "Assign and monitor tasks for platform staff."
+            : "Review and update your assigned work."}
         </p>
       </div>
 
@@ -187,28 +232,46 @@ export default function StaffTaskManager() {
             </CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4 md:grid-cols-2">
-            <Input placeholder="Task title" value={title} onChange={(event) => setTitle(event.target.value)} />
+            <Input
+              placeholder="Task title"
+              value={title}
+              onChange={(event) => setTitle(event.target.value)}
+            />
             <Select value={assignedTo} onValueChange={setAssignedTo}>
               <SelectTrigger>
                 <SelectValue placeholder="Assign to staff" />
               </SelectTrigger>
               <SelectContent>
                 {staffMembers?.map((staff) => (
-                  <SelectItem key={staff.user_id} value={staff.user_id}>{staff.display_name}</SelectItem>
+                  <SelectItem key={staff.user_id} value={staff.user_id}>
+                    {staff.display_name}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
-            <Select value={moduleKey} onValueChange={(value) => setModuleKey(value as StaffPermissionModule)}>
+            <Select
+              value={moduleKey}
+              onValueChange={(value) =>
+                setModuleKey(value as StaffPermissionModule)
+              }
+            >
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 {STAFF_PERMISSION_MODULES.map((module) => (
-                  <SelectItem key={module} value={module}>{MODULE_LABELS[module]}</SelectItem>
+                  <SelectItem key={module} value={module}>
+                    {MODULE_LABELS[module]}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
-            <Select value={priority} onValueChange={(value) => setPriority(value as AdminTask["priority"])}>
+            <Select
+              value={priority}
+              onValueChange={(value) =>
+                setPriority(value as AdminTask["priority"])
+              }
+            >
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
@@ -219,10 +282,27 @@ export default function StaffTaskManager() {
                 <SelectItem value="urgent">Urgent</SelectItem>
               </SelectContent>
             </Select>
-            <Input type="datetime-local" value={dueDate} onChange={(event) => setDueDate(event.target.value)} />
-            <Textarea className="md:col-span-2" placeholder="Task details" value={description} onChange={(event) => setDescription(event.target.value)} />
-            <Button className="md:col-span-2" onClick={() => createTask.mutate()} disabled={createTask.isPending}>
-              {createTask.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <UserCheck className="mr-2 h-4 w-4" />}
+            <Input
+              type="datetime-local"
+              value={dueDate}
+              onChange={(event) => setDueDate(event.target.value)}
+            />
+            <Textarea
+              className="md:col-span-2"
+              placeholder="Task details"
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+            />
+            <Button
+              className="md:col-span-2"
+              onClick={() => createTask.mutate()}
+              disabled={createTask.isPending}
+            >
+              {createTask.isPending ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : (
+                <UserCheck className="mr-2 h-4 w-4" />
+              )}
               Assign Task
             </Button>
           </CardContent>
@@ -251,7 +331,10 @@ export default function StaffTaskManager() {
             <TableBody>
               {isLoading ? (
                 <TableRow>
-                  <TableCell colSpan={isSuperAdmin ? 6 : 5} className="h-24 text-center">
+                  <TableCell
+                    colSpan={isSuperAdmin ? 6 : 5}
+                    className="h-24 text-center"
+                  >
                     <Loader2 className="mx-auto h-5 w-5 animate-spin" />
                   </TableCell>
                 </TableRow>
@@ -260,20 +343,54 @@ export default function StaffTaskManager() {
                   <TableRow key={task.id}>
                     <TableCell>
                       <div className="font-medium">{task.title}</div>
-                      {task.description && <div className="text-xs text-muted-foreground">{task.description}</div>}
+                      {task.description && (
+                        <div className="text-xs text-muted-foreground">
+                          {task.description}
+                        </div>
+                      )}
                     </TableCell>
-                    <TableCell>{MODULE_LABELS[task.module_key as StaffPermissionModule] ?? task.module_key ?? "-"}</TableCell>
-                    {isSuperAdmin && <TableCell>{staffNameById.get(task.assigned_to_user_id ?? "") ?? task.assigned_to_user_id ?? "-"}</TableCell>}
-                    <TableCell><Badge variant="outline" className="capitalize">{task.priority}</Badge></TableCell>
-                    <TableCell>{task.due_date ? format(new Date(task.due_date), "MMM d, HH:mm") : "-"}</TableCell>
                     <TableCell>
-                      <Select value={task.status} onValueChange={(status) => updateTaskStatus.mutate({ id: task.id, status: status as AdminTask["status"] })}>
+                      {MODULE_LABELS[
+                        task.module_key as StaffPermissionModule
+                      ] ??
+                        task.module_key ??
+                        "-"}
+                    </TableCell>
+                    {isSuperAdmin && (
+                      <TableCell>
+                        {staffNameById.get(task.assigned_to_user_id ?? "") ??
+                          task.assigned_to_user_id ??
+                          "-"}
+                      </TableCell>
+                    )}
+                    <TableCell>
+                      <Badge variant="outline" className="capitalize">
+                        {task.priority}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      {task.due_date
+                        ? format(new Date(task.due_date), "MMM d, HH:mm")
+                        : "-"}
+                    </TableCell>
+                    <TableCell>
+                      <Select
+                        value={task.status}
+                        onValueChange={(status) =>
+                          updateTaskStatus.mutate({
+                            id: task.id,
+                            status: status as AdminTask["status"],
+                          })
+                        }
+                      >
                         <SelectTrigger className="h-8 w-[140px]">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="pending">Pending</SelectItem>
-                          <SelectItem value="in_progress">In Progress</SelectItem>
+                          <SelectItem value="in_progress">
+                            In Progress
+                          </SelectItem>
                           <SelectItem value="completed">Completed</SelectItem>
                           <SelectItem value="cancelled">Cancelled</SelectItem>
                           <SelectItem value="overdue">Overdue</SelectItem>
@@ -284,7 +401,10 @@ export default function StaffTaskManager() {
                 ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={isSuperAdmin ? 6 : 5} className="h-24 text-center text-muted-foreground">
+                  <TableCell
+                    colSpan={isSuperAdmin ? 6 : 5}
+                    className="h-24 text-center text-muted-foreground"
+                  >
                     No tasks found.
                   </TableCell>
                 </TableRow>

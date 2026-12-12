@@ -26,7 +26,11 @@ import { OffersPanel } from "./OffersPanel";
 import { SecurityPanel } from "./SecurityPanel";
 import { ActivityTimelinePanel } from "./ActivityTimelinePanel";
 
-export function ProfileCenter({ defaultTab = "overview" }: { defaultTab?: string }) {
+export function ProfileCenter({
+  defaultTab = "overview",
+}: {
+  defaultTab?: string;
+}) {
   const [activeTab, setActiveTab] = useState(defaultTab);
 
   return (
@@ -34,57 +38,98 @@ export function ProfileCenter({ defaultTab = "overview" }: { defaultTab?: string
       <div>
         <h1 className="text-4xl font-bold tracking-tight">My Account Center</h1>
         <p className="text-muted-foreground mt-2">
-          Manage your profile, rewards, orders, and account settings in one place.
+          Manage your profile, rewards, orders, and account settings in one
+          place.
         </p>
       </div>
 
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="grid w-full grid-cols-6 lg:grid-cols-12 h-auto p-1 bg-muted/50 rounded-xl">
-          <TabsTrigger value="overview" className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background">
+      <Tabs
+        value={activeTab}
+        onValueChange={setActiveTab}
+        className="space-y-6"
+      >
+        <TabsList className="grid w-full grid-cols-3 sm:grid-cols-6 lg:grid-cols-6 h-auto p-1 bg-muted/50 rounded-xl">
+          <TabsTrigger
+            value="overview"
+            className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background"
+          >
             <User className="h-4 w-4" />
             <span className="text-xs">Overview</span>
           </TabsTrigger>
-          <TabsTrigger value="rewards" className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background">
+          <TabsTrigger
+            value="rewards"
+            className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background"
+          >
             <Gift className="h-4 w-4" />
             <span className="text-xs">Rewards</span>
           </TabsTrigger>
-          <TabsTrigger value="devices" className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background">
+          <TabsTrigger
+            value="devices"
+            className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background"
+          >
             <Smartphone className="h-4 w-4" />
             <span className="text-xs">Devices</span>
           </TabsTrigger>
-          <TabsTrigger value="addresses" className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background">
+          <TabsTrigger
+            value="addresses"
+            className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background"
+          >
             <MapPin className="h-4 w-4" />
             <span className="text-xs">Addresses</span>
           </TabsTrigger>
-          <TabsTrigger value="orders" className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background">
+          <TabsTrigger
+            value="orders"
+            className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background"
+          >
             <ShoppingCart className="h-4 w-4" />
             <span className="text-xs">Orders</span>
           </TabsTrigger>
-          <TabsTrigger value="repairs" className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background">
+          <TabsTrigger
+            value="repairs"
+            className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background"
+          >
             <Wrench className="h-4 w-4" />
             <span className="text-xs">Repairs</span>
           </TabsTrigger>
-          <TabsTrigger value="exchanges" className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background">
+          <TabsTrigger
+            value="exchanges"
+            className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background"
+          >
             <RefreshCw className="h-4 w-4" />
             <span className="text-xs">Exchanges</span>
           </TabsTrigger>
-          <TabsTrigger value="listings" className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background">
+          <TabsTrigger
+            value="listings"
+            className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background"
+          >
             <CreditCard className="h-4 w-4" />
             <span className="text-xs">Listings</span>
           </TabsTrigger>
-          <TabsTrigger value="offers" className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background">
+          <TabsTrigger
+            value="offers"
+            className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background"
+          >
             <Eye className="h-4 w-4" />
             <span className="text-xs">Offers</span>
           </TabsTrigger>
-          <TabsTrigger value="security" className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background">
+          <TabsTrigger
+            value="security"
+            className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background"
+          >
             <Settings className="h-4 w-4" />
             <span className="text-xs">Security</span>
           </TabsTrigger>
-          <TabsTrigger value="activity" className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background">
+          <TabsTrigger
+            value="activity"
+            className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background"
+          >
             <Activity className="h-4 w-4" />
             <span className="text-xs">Activity</span>
           </TabsTrigger>
-          <TabsTrigger value="referral" className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background">
+          <TabsTrigger
+            value="referral"
+            className="flex-col gap-1 h-16 rounded-lg data-[state=active]:bg-background"
+          >
             <Gift className="h-4 w-4" />
             <span className="text-xs">Refer & Earn</span>
           </TabsTrigger>

@@ -1,0 +1,7 @@
+{
+  "identities": [
+    { "id": "owner", "publicKeyBase64": "" },
+    { "id": "king_gyanendra", "publicKeyBase64": "" },
+    { "id": "openai_delegate", "publicKeyBase64": "" }
+  ]
+}

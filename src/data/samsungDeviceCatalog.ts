@@ -1,4 +1,4 @@
-export type SamsungDeviceCategory = "phone" | "tablet" | "watch";
+ export type SamsungDeviceCategory = "phone" | "tablet" | "watch";
 
 export interface SamsungDeviceCatalogItem {
   name: string;
@@ -14,14 +14,26 @@ export interface SamsungDeviceCatalogItem {
 
 // Samsung models and maximum listed memory configurations supplied from GSMArena.
 export const SAMSUNG_DEVICE_CATALOG: SamsungDeviceCatalogItem[] = [
-  { name: "Galaxy F06 5G", category: "phone", announced: "2025-02", displayInches: 6.7, chipset: "Dimensity 6300", batteryMah: 5000, storageGb: 128, ramGb: 6, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_f06_5g-13663.php" },
-  { name: "Galaxy S25 Ultra", category: "phone", announced: "2025-01", displayInches: 6.9, chipset: "Snapdragon 8 Elite", batteryMah: 5000, storageGb: 1024, ramGb: 16, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_s25_ultra-13322.php" },
-  { name: "Galaxy S25+", category: "phone", announced: "2025-01", displayInches: 6.7, chipset: "Snapdragon 8 Elite", batteryMah: 4900, storageGb: 512, ramGb: 12, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_s25+-13609.php" },
-  { name: "Galaxy S25", category: "phone", announced: "2025-01", displayInches: 6.2, chipset: "Snapdragon 8 Elite", batteryMah: 4000, storageGb: 512, ramGb: 12, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_s25-13610.php" },
-  { name: "Galaxy Z Fold Special", category: "phone", announced: "2024-10", displayInches: 8, chipset: "Snapdragon 8 Gen 3", batteryMah: 4400, storageGb: 512, ramGb: 16, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_z_fold_special-13452.php" },
-  { name: "Galaxy A16", category: "phone", announced: "2024-10", displayInches: 6.7, chipset: "Helio G99", batteryMah: 5000, storageGb: 256, ramGb: 8, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_a16-13383.php" },
-  { name: "Galaxy A16 5G", category: "phone", announced: "2024-10", displayInches: 6.7, chipset: "Exynos 1330 / Dimensity 6300", batteryMah: 5000, storageGb: 256, ramGb: 8, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_a16_5g-13346.php" },
-  { name: "Galaxy S24 FE", category: "phone", announced: "2024-09", displayInches: 6.7, chipset: "Exynos 2400e", batteryMah: 4700, storageGb: 512, ramGb: 8, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_s24_fe-13262.php" },
+  // Samsung 2026 Series
+  { name: "Galaxy S26 Ultra", category: "phone", announced: "2026-01", displayInches: 6.9, chipset: "Snapdragon 8 Elite Gen 2", batteryMah: 5000, storageGb: 1024, ramGb: 16, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_s26_ultra-14500.php" },
+  { name: "Galaxy S26+", category: "phone", announced: "2026-01", displayInches: 6.7, chipset: "Snapdragon 8 Elite Gen 2", batteryMah: 4900, storageGb: 512, ramGb: 12, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_s26_plus-14501.php" },
+  { name: "Galaxy S26", category: "phone", announced: "2026-01", displayInches: 6.2, chipset: "Snapdragon 8 Elite Gen 2", batteryMah: 4000, storageGb: 512, ramGb: 12, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_s26-14502.php" },
+  { name: "Galaxy S26 FE", category: "phone", announced: "2026-03", displayInches: 6.7, chipset: "Exynos 2500", batteryMah: 4700, storageGb: 512, ramGb: 8, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_s26_fe-14504.php" },
+  { name: "Galaxy Z Fold8", category: "phone", announced: "2026-07", displayInches: 7.6, chipset: "Snapdragon 8 Elite Gen 2", batteryMah: 4400, storageGb: 1024, ramGb: 16, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_z_fold8-14505.php" },
+  { name: "Galaxy Z Flip8", category: "phone", announced: "2026-07", displayInches: 6.7, chipset: "Snapdragon 8 Elite Gen 2", batteryMah: 4000, storageGb: 512, ramGb: 12, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_z_flip8-14506.php" },
+  { name: "Galaxy Z Fold8 Ultra", category: "phone", announced: "2026-07", displayInches: 8.0, chipset: "Snapdragon 8 Elite Gen 2", batteryMah: 4500, storageGb: 1024, ramGb: 16, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_z_fold8_ultra-14507.php" },
+  { name: "Galaxy Z Fold8 Ultra", category: "phone", announced: "2026-07", displayInches: 8.0, chipset: "Snapdragon 8 Elite Gen 2", batteryMah: 4500, storageGb: 512, ramGb: 16, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_z_fold8_ultra-14508.php" },
+  { name: "Galaxy Z Flip8", category: "phone", announced: "2026-07", displayInches: 6.7, chipset: "Snapdragon 8 Elite Gen 2", batteryMah: 4000, storageGb: 512, ramGb: 12, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_z_flip8-14509.php" },
+  { name: "Galaxy A06 5G", category: "phone", announced: "2026-02", displayInches: 6.7, chipset: "Dimensity 6300", batteryMah: 5000, storageGb: 128, ramGb: 6, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_a06_5g-14510.php" },
+  { name: "Galaxy A06", category: "phone", announced: "2026-02", displayInches: 6.7, chipset: "Helio G85", batteryMah: 5000, storageGb: 128, ramGb: 6, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_a06-14511.php" },
+  { name: "Galaxy A16 5G", category: "phone", announced: "2026-02", displayInches: 6.7, chipset: "Exynos 1330 / Dimensity 6300", batteryMah: 5000, storageGb: 256, ramGb: 8, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_a16_5g-14512.php" },
+  { name: "Galaxy A16", category: "phone", announced: "2026-02", displayInches: 6.7, chipset: "Helio G99", batteryMah: 5000, storageGb: 128, ramGb: 6, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_a16-14513.php" },
+  { name: "Galaxy A26 5G", category: "phone", announced: "2026-03", displayInches: 6.7, chipset: "Exynos 1480", batteryMah: 5000, storageGb: 256, ramGb: 12, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_a26_5g-14514.php" },
+  { name: "Galaxy A26", category: "phone", announced: "2026-03", displayInches: 6.7, chipset: "Helio G99", batteryMah: 5000, storageGb: 128, ramGb: 8, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_a26-14515.php" },
+  { name: "Galaxy A36 5G", category: "phone", announced: "2026-03", displayInches: 6.6, chipset: "Exynos 1480", batteryMah: 5000, storageGb: 256, ramGb: 12, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_a36_5g-14516.php" },
+  { name: "Galaxy A36", category: "phone", announced: "2026-03", displayInches: 6.6, chipset: "Exynos 1380", batteryMah: 5000, storageGb: 256, ramGb: 12, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_a36-14517.php" },
+  { name: "Galaxy A56 5G", category: "phone", announced: "2026-03", displayInches: 6.6, chipset: "Exynos 1480", batteryMah: 5000, storageGb: 256, ramGb: 12, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_a56_5g-14518.php" },
+  { name: "Galaxy A56", category: "phone", announced: "2026-03", displayInches: 6.6, chipset: "Exynos 1480", batteryMah: 5000, storageGb: 256, ramGb: 12, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_a56-14519.php" },
   { name: "Galaxy Tab S10 Ultra", category: "tablet", announced: "2024-09", displayInches: 14.6, chipset: "Dimensity 9300+", batteryMah: 11200, storageGb: 1024, ramGb: 16, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_tab_s10_ultra-13362.php" },
   { name: "Galaxy Tab S10+", category: "tablet", announced: "2024-09", displayInches: 12.4, chipset: "Dimensity 9300+", batteryMah: 10090, storageGb: 512, ramGb: 12, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_tab_s10+-13363.php" },
   { name: "Galaxy M55s", category: "phone", announced: "2024-09", displayInches: 6.7, chipset: "Snapdragon 7 Gen 1", batteryMah: 5000, storageGb: 256, ramGb: 8, sourceUrl: "https://www.gsmarena.com/samsung_galaxy_m55s-13354.php" },

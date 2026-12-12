@@ -8,6 +8,22 @@
 const GSM_IMAGE_BASE = "https://fdn2.gsmarena.com/vv/bigpic";
 
 const GSM_IMAGE_FILES: Record<string, string> = {
+  // ── Apple MacBooks ──
+  "macbook-air-m2": "apple-macbook-air-m2",
+  "macbook-air-m3": "apple-macbook-air-m3",
+  "macbook-pro-m3": "apple-macbook-pro-m3",
+  "macbook-pro-m4": "apple-macbook-pro-m4",
+  "macbook-pro-m4-pro": "apple-macbook-pro-m4-pro",
+  "macbook-pro-m4-max": "apple-macbook-pro-m4-max",
+  "macbook-air-m4": "apple-macbook-air-m4",
+
+  // ── iPads ──
+  "ipad-10": "apple-ipad-10",
+  "ipad-air-m2": "apple-ipad-air-m2",
+  "ipad-pro-m4": "apple-ipad-pro-m4",
+  "ipad-mini-6": "apple-ipad-mini-6",
+
+  // ── Phones ──
   "iphone-15": "apple-iphone-15",
   "iphone-16": "apple-iphone-16",
   "redmi-note-13": "xiaomi-redmi-note-13",

@@ -8,9 +8,29 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { MapPin, Plus, Edit, Trash2, Home, Building, Truck } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  MapPin,
+  Plus,
+  Edit,
+  Trash2,
+  Home,
+  Building,
+  Truck,
+} from "lucide-react";
 import { toast } from "sonner";
 
 type Address = {
@@ -41,7 +61,7 @@ export function AddressBookPanel() {
         .order("is_default", { ascending: false });
 
       if (error) throw error;
-      return data as Address[];
+      return data as unknown as Address[];
     },
     enabled: !!user?.id,
   });
@@ -51,13 +71,13 @@ export function AddressBookPanel() {
       if (editingAddress) {
         const { error } = await supabase
           .from("user_addresses")
-          .update(addressData)
+          .update(addressData as any)
           .eq("id", editingAddress.id);
         if (error) throw error;
       } else {
         const { error } = await supabase
           .from("user_addresses")
-          .insert({ ...addressData, user_id: user!.id });
+          .insert({ ...addressData, user_id: user!.id } as any)
         if (error) throw error;
       }
     },
@@ -68,7 +88,8 @@ export function AddressBookPanel() {
       toast.success(editingAddress ? "Address updated" : "Address added");
     },
     onError: (error: unknown) => {
-      const message = error instanceof Error ? error.message : "Failed to save address";
+      const message =
+        error instanceof Error ? error.message : "Failed to save address";
       toast.error(`Failed to save address: ${message}`);
     },
   });
@@ -86,7 +107,8 @@ export function AddressBookPanel() {
       toast.success("Address deleted");
     },
     onError: (error: unknown) => {
-      const message = error instanceof Error ? error.message : "Failed to delete address";
+      const message =
+        error instanceof Error ? error.message : "Failed to delete address";
       toast.error(`Failed to delete address: ${message}`);
     },
   });
@@ -103,10 +125,14 @@ export function AddressBookPanel() {
 
   const getAddressIcon = (type: string) => {
     switch (type) {
-      case "home": return <Home className="h-4 w-4" />;
-      case "work": return <Building className="h-4 w-4" />;
-      case "other": return <MapPin className="h-4 w-4" />;
-      default: return <MapPin className="h-4 w-4" />;
+      case "home":
+        return <Home className="h-4 w-4" />;
+      case "work":
+        return <Building className="h-4 w-4" />;
+      case "other":
+        return <MapPin className="h-4 w-4" />;
+      default:
+        return <MapPin className="h-4 w-4" />;
     }
   };
 
@@ -119,7 +145,9 @@ export function AddressBookPanel() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-bold">Address Book</h2>
-          <p className="text-muted-foreground">Manage your delivery and billing addresses</p>
+          <p className="text-muted-foreground">
+            Manage your delivery and billing addresses
+          </p>
         </div>
         <Button onClick={handleAdd}>
           <Plus className="h-4 w-4 mr-2" />
@@ -149,11 +177,19 @@ export function AddressBookPanel() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     {getAddressIcon(address.type)}
-                    <CardTitle className="text-lg capitalize">{address.type}</CardTitle>
-                    {address.is_default && <Badge variant="default">Default</Badge>}
+                    <CardTitle className="text-lg capitalize">
+                      {address.type}
+                    </CardTitle>
+                    {address.is_default && (
+                      <Badge variant="default">Default</Badge>
+                    )}
                   </div>
                   <div className="flex gap-1">
-                    <Button variant="ghost" size="icon" onClick={() => handleEdit(address)}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => handleEdit(address)}
+                    >
                       <Edit className="h-4 w-4" />
                     </Button>
                     <Button
@@ -172,8 +208,10 @@ export function AddressBookPanel() {
                   <div className="font-medium">{safeText(address.name)}</div>
                   <div>{safeText(address.phone)}</div>
                   <div className="text-muted-foreground">
-                    {safeText(address.address)}<br />
-                    {safeText(address.city)}, {safeText(address.state)} {safeText(address.postal_code)}
+                    {safeText(address.address)}
+                    <br />
+                    {safeText(address.city)}, {safeText(address.state)}{" "}
+                    {safeText(address.postal_code)}
                   </div>
                 </div>
               </CardContent>
@@ -186,7 +224,9 @@ export function AddressBookPanel() {
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent className="sm:max-w-[500px]">
           <DialogHeader>
-            <DialogTitle>{editingAddress ? "Edit Address" : "Add New Address"}</DialogTitle>
+            <DialogTitle>
+              {editingAddress ? "Edit Address" : "Add New Address"}
+            </DialogTitle>
           </DialogHeader>
           <form
             onSubmit={(e) => {
@@ -209,7 +249,10 @@ export function AddressBookPanel() {
             <div className="grid grid-cols-2 gap-4">
               <div className="grid gap-2">
                 <Label htmlFor="type">Address Type</Label>
-                <Select name="type" defaultValue={editingAddress?.type || "home"}>
+                <Select
+                  name="type"
+                  defaultValue={editingAddress?.type || "home"}
+                >
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
@@ -296,11 +339,20 @@ export function AddressBookPanel() {
             </div>
 
             <div className="flex justify-end gap-2">
-              <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setIsDialogOpen(false)}
+              >
                 Cancel
               </Button>
               <Button type="submit" disabled={saveAddressMutation.isPending}>
-                {saveAddressMutation.isPending ? "Saving..." : editingAddress ? "Update" : "Add"} Address
+                {saveAddressMutation.isPending
+                  ? "Saving..."
+                  : editingAddress
+                    ? "Update"
+                    : "Add"}{" "}
+                Address
               </Button>
             </div>
           </form>
@@ -309,3 +361,6 @@ export function AddressBookPanel() {
     </div>
   );
 }
+const safeId = (value: unknown) => String(value ?? "");
+const safeText = (value: unknown) =>
+  typeof value === "string" || typeof value === "number" ? String(value) : "";

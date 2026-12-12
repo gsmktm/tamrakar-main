@@ -1,0 +1,1 @@
+import {EvidenceForm} from "@/components/ClientForms";export default function Page(){return <main className="wrap page"><div className="pageHead"><p className="kicker">PUBLIC SUBMISSION</p><h1>प्रमाण पठाउनुहोस्</h1><p>पेशकश प्रकाशित सामग्री होइन। Editorial verification पछि मात्र public case/story मा रूपान्तरण हुन्छ।</p></div><EvidenceForm/></main>}

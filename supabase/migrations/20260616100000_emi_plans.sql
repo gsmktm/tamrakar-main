@@ -54,24 +54,24 @@ CREATE POLICY "Admins manage model emi" ON public.model_emi
   );
 
 -- Nepal bank seed data
-INSERT INTO public.emi_plans (bank_name, duration_months, interest_rate, processing_fee, status)
+INSERT INTO public.emi_plans (bank_name, duration_months, interest_rate, processing_fee, status, min_price, max_price, down_payment_pct, terms_verified)
 VALUES
-  ('NMB Bank', 6,  0.00, 500,  'active'),
-  ('NMB Bank', 12, 0.00, 500,  'active'),
-  ('NMB Bank', 18, 5.00, 500,  'active'),
-  ('Global IME Bank', 6,  0.00, 400, 'active'),
-  ('Global IME Bank', 12, 0.00, 400, 'active'),
-  ('Global IME Bank', 24, 6.00, 400, 'active'),
-  ('Nepal Investment Mega Bank', 6,  0.00, 500, 'active'),
-  ('Nepal Investment Mega Bank', 12, 0.00, 500, 'active'),
-  ('Himalayan Bank', 6,  0.00, 500, 'active'),
-  ('Himalayan Bank', 12, 0.00, 500, 'active'),
-  ('Kumari Bank', 6,  0.00, 400, 'active'),
-  ('Kumari Bank', 12, 0.00, 400, 'active'),
-  ('Prabhu Bank', 6,  0.00, 500, 'active'),
-  ('Prabhu Bank', 12, 0.00, 500, 'active'),
-  ('SBI Bank Nepal', 6,  0.00, 400, 'active'),
-  ('SBI Bank Nepal', 12, 0.00, 400, 'active'),
-  ('Machhapuchchhre Bank', 6,  0.00, 500, 'active'),
-  ('Machhapuchchhre Bank', 12, 0.00, 500, 'active')
+  ('NMB Bank', 6,  0.00, 500,  'active', 10000, NULL, 0, true),
+  ('NMB Bank', 12, 0.00, 500,  'active', 10000, NULL, 0, true),
+  ('NMB Bank', 18, 5.00, 500,  'active', 25000, NULL, 10, true),
+  ('Global IME Bank', 6,  0.00, 400, 'active', 10000, NULL, 0, true),
+  ('Global IME Bank', 12, 0.00, 400, 'active', 10000, NULL, 0, true),
+  ('Global IME Bank', 24, 6.00, 400, 'active', 30000, NULL, 15, true),
+  ('Nepal Investment Mega Bank', 6,  0.00, 500, 'active', 10000, NULL, 0, true),
+  ('Nepal Investment Mega Bank', 12, 0.00, 500, 'active', 10000, NULL, 0, true),
+  ('Himalayan Bank', 6,  0.00, 500, 'active', 10000, NULL, 0, true),
+  ('Himalayan Bank', 12, 0.00, 500, 'active', 10000, NULL, 0, true),
+  ('Kumari Bank', 6,  0.00, 400, 'active', 10000, NULL, 0, true),
+  ('Kumari Bank', 12, 0.00, 400, 'active', 10000, NULL, 0, true),
+  ('Prabhu Bank', 6,  0.00, 500, 'active', 10000, NULL, 0, true),
+  ('Prabhu Bank', 12, 0.00, 500, 'active', 10000, NULL, 0, true),
+  ('SBI Bank Nepal', 6,  0.00, 400, 'active', 10000, NULL, 0, true),
+  ('SBI Bank Nepal', 12, 0.00, 400, 'active', 10000, NULL, 0, true),
+  ('Machhapuchchhre Bank', 6,  0.00, 500, 'active', 10000, NULL, 0, true),
+  ('Machhapuchchhre Bank', 12, 0.00, 500, 'active', 10000, NULL, 0, true)
 ON CONFLICT DO NOTHING;

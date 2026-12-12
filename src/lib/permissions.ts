@@ -1,7 +1,8 @@
 import { PANEL_NAVIGATION } from "@/config/panelNavigation";
 import { supabase } from "@/integrations/supabase/client";
 
-export type AppRole = "suadmin" | "staffadmin" | "storeadmin" | "user";
+import type { AppRole } from "@/types/app";
+export type { AppRole } from "@/types/app";
 
 export const STAFF_PERMISSION_MODULES = [
   "dashboard",
@@ -14,6 +15,7 @@ export const STAFF_PERMISSION_MODULES = [
   "orders",
   "leads",
   "payouts",
+  "payments",
   "subscriptions",
   "articles",
   "guides",
@@ -62,7 +64,9 @@ export interface ModulePermissions {
   export: boolean;
 }
 
-export type StaffPermissions = Record<StaffPermissionModule, ModulePermissions>;
+export type StaffPermissions = Partial<
+  Record<StaffPermissionModule, ModulePermissions>
+>;
 
 // Default permissions for a single module
 const DEFAULT_MODULE_PERMISSIONS: ModulePermissions = {
@@ -75,7 +79,9 @@ const DEFAULT_MODULE_PERMISSIONS: ModulePermissions = {
   export: false,
 };
 
-function createPermissionSet(value: ModulePermissions = DEFAULT_MODULE_PERMISSIONS): StaffPermissions {
+function createPermissionSet(
+  value: ModulePermissions = DEFAULT_MODULE_PERMISSIONS,
+): StaffPermissions {
   return STAFF_PERMISSION_MODULES.reduce((acc, moduleKey) => {
     acc[moduleKey] = { ...value };
     return acc;
@@ -88,15 +94,20 @@ const DEFAULT_PERMISSIONS: Record<AppRole, StaffPermissions | null> = {
   staffadmin: createPermissionSet(),
   storeadmin: null, // storeadmin has store-scoped access
   user: null,
+  storestaff: null,
 };
 
 // Real function to get staffadmin permissions from DB
-export async function getStaffPermissions(userId: string): Promise<StaffPermissions | null> {
+export async function getStaffPermissions(
+  userId: string,
+): Promise<StaffPermissions | null> {
   if (!userId) return null;
 
   const { data, error } = await supabase
     .from("staffadmin_permissions")
-    .select("module_key, can_view, can_create, can_edit, can_delete, can_approve, can_assign, can_export")
+    .select(
+      "module_key, can_view, can_create, can_edit, can_delete, can_approve, can_assign, can_export",
+    )
     .eq("user_id", userId);
 
   // An unavailable permission source must stay distinguishable from a user with
@@ -138,36 +149,60 @@ export const STORE_ADMIN_PERMISSION_MODULES = [
   "payouts",
 ] as const;
 
-export type StoreAdminPermissionModule = (typeof STORE_ADMIN_PERMISSION_MODULES)[number];
+export type StoreAdminPermissionModule =
+  (typeof STORE_ADMIN_PERMISSION_MODULES)[number];
 
-export async function getStoreAdminPermissions(userId: string): Promise<string[]> {
+export async function getStoreAdminPermissions(
+  userId: string,
+): Promise<string[]> {
   if (!userId) return [];
 
   const { data, error } = await supabase
     .from("store_admins")
-    .select("permissions")
+    .select("store_id,permissions")
     .eq("user_id", userId)
-    .eq("status", "active")
-    .limit(1);
+    .eq("status", "active");
 
   // Keep database outages distinct from a valid empty grant set. The route gate
   // can then show recovery guidance instead of pretending the module is denied.
   if (error) throw error;
 
-  const first = data?.[0] as { permissions?: string[] } | undefined;
-  if (!first || !Array.isArray(first.permissions)) return [];
-
-  return first.permissions.filter((p): p is string => typeof p === "string");
+  const { data: owned, error: ownerError } = await supabase
+    .from("stores")
+    .select("id")
+    .or(`owner_id.eq.${userId},owner_user_id.eq.${userId}`);
+  if (ownerError) throw ownerError;
+  const ownIds = new Set((owned ?? []).map((store) => store.id));
+  // A shared module is available only when granted for every included store.
+  const grants: readonly string[][] = [
+    ...(data ?? []).map((row) =>
+      ownIds.has(row.store_id)
+        ? [...STORE_ADMIN_PERMISSION_MODULES]
+        : Array.isArray(row.permissions)
+          ? row.permissions
+          : [],
+    ),
+    ...(owned ?? []).map(() => [...STORE_ADMIN_PERMISSION_MODULES]),
+  ];
+  if (!grants.length) return [];
+  return grants[0].filter((module) =>
+    grants.every((set) => set.includes(module)),
+  );
 }
 
-export function canAccessModule(role: AppRole, moduleKey: string, permissions?: StaffPermissions | null, action: StaffPermissionAction = "view", storeAdminPermissions?: string[]): boolean {
+export function canAccessModule(
+  role: AppRole,
+  moduleKey: string,
+  permissions?: StaffPermissions | null,
+  action: StaffPermissionAction = "view",
+  storeAdminPermissions?: string[],
+): boolean {
   if (role === "suadmin") return true;
 
   // Store admins: gate by the module keys suadmin granted them.
-  // `undefined` means grants are still loading — allow through so the menu
-  // does not flash hidden; `[]` means loaded with no grants — deny.
+  // Loading grants do not authorize access; an empty grant set also denies access.
   if (role === "storeadmin") {
-    if (storeAdminPermissions === undefined) return true;
+    if (storeAdminPermissions === undefined) return false;
     return storeAdminPermissions.includes(moduleKey);
   }
 
@@ -182,7 +217,17 @@ export function canAccessModule(role: AppRole, moduleKey: string, permissions?: 
   return modulePerms[action] === true;
 }
 
-export function canSeeMenuItem(role: AppRole, item: { href: string; requiredRole?: AppRole; requiredModule?: string | null; enabled: boolean }, permissions?: StaffPermissions | null, storeAdminPermissions?: string[]): boolean {
+export function canSeeMenuItem(
+  role: AppRole,
+  item: {
+    href: string;
+    requiredRole?: AppRole;
+    requiredModule?: string | null;
+    enabled: boolean;
+  },
+  permissions?: StaffPermissions | null,
+  storeAdminPermissions?: string[],
+): boolean {
   if (!item.enabled) return false;
   if (role === "suadmin") return true;
 
@@ -196,7 +241,13 @@ export function canSeeMenuItem(role: AppRole, item: { href: string; requiredRole
 
   // If it's a storeadmin and item requires a module, check granted module keys
   if (role === "storeadmin" && item.requiredModule) {
-    return canAccessModule(role, item.requiredModule, undefined, "view", storeAdminPermissions);
+    return canAccessModule(
+      role,
+      item.requiredModule,
+      undefined,
+      "view",
+      storeAdminPermissions,
+    );
   }
 
   return true;
@@ -204,12 +255,20 @@ export function canSeeMenuItem(role: AppRole, item: { href: string; requiredRole
 
 type PanelNavigationGroup = (typeof PANEL_NAVIGATION)[string][number];
 
-export function getFilteredMenu(role: AppRole, permissions?: StaffPermissions | null, storeAdminPermissions?: string[]): PanelNavigationGroup[] {
+export function getFilteredMenu(
+  role: AppRole,
+  permissions?: StaffPermissions | null,
+  storeAdminPermissions?: string[],
+): PanelNavigationGroup[] {
   const navConfig = PANEL_NAVIGATION[role];
   if (!navConfig) return [];
 
-  return navConfig.map(group => ({
-    ...group,
-    items: group.items.filter(item => canSeeMenuItem(role, item, permissions, storeAdminPermissions))
-  })).filter(group => group.items.length > 0);
+  return navConfig
+    .map((group) => ({
+      ...group,
+      items: group.items.filter((item) =>
+        canSeeMenuItem(role, item, permissions, storeAdminPermissions),
+      ),
+    }))
+    .filter((group) => group.items.length > 0);
 }

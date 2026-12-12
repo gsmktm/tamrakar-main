@@ -32,7 +32,7 @@ export const brandService = {
     const orderedQuery = query.order("name", { ascending: true }) ?? query;
     const { data, error } = await orderedQuery;
     if (error) throw error;
-    return { data: (data ?? []) as Brand[], error: null };
+    return { data: (data ?? []) as unknown as Brand[], error: null };
   },
 
   async getBrandById(id: string): Promise<Brand | null> {
@@ -40,11 +40,11 @@ export const brandService = {
   },
 
   async createBrand(brand: Partial<Brand>): Promise<Brand> {
-    return mobileMasterService.createBrand(brand) as Promise<Brand>;
+    return mobileMasterService.createBrand(brand) as unknown as Promise<Brand>;
   },
 
   async updateBrand(id: string, brand: Partial<Brand>): Promise<Brand> {
-    return mobileMasterService.updateBrand(id, brand) as Promise<Brand>;
+    return mobileMasterService.updateBrand(id, brand) as unknown as Promise<Brand>;
   },
 
   async deleteBrand(id: string): Promise<void> {

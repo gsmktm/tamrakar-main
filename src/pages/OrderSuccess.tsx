@@ -20,7 +20,10 @@ type VerifyPaymentResponse = {
 export default function OrderSuccess() {
   const [searchParams] = useSearchParams();
   const { clearCart } = useCart();
-  const oid = searchParams.get("oid") ?? searchParams.get("order_id") ?? searchParams.get("pid");
+  const oid =
+    searchParams.get("oid") ??
+    searchParams.get("order_id") ??
+    searchParams.get("pid");
   const encodedData = searchParams.get("data");
   const isDemo = searchParams.get("demo") === "1";
 
@@ -28,7 +31,10 @@ export default function OrderSuccess() {
   const khaltiPidx = searchParams.get("pidx");
 
   // Legacy params for backward compatibility
-  const legacyRefId = searchParams.get("refId") ?? searchParams.get("ref_id") ?? searchParams.get("rid");
+  const legacyRefId =
+    searchParams.get("refId") ??
+    searchParams.get("ref_id") ??
+    searchParams.get("rid");
   const legacyAmount = searchParams.get("amt") ?? searchParams.get("amount");
 
   const [loading, setLoading] = useState(true);
@@ -45,19 +51,26 @@ export default function OrderSuccess() {
           .select("*")
           .eq("id", oid)
           .single();
-        
+
         if (!orderError && orderData) {
           setOrder(orderData);
 
-          const settleAndReport = async (payload: Record<string, unknown>, failureMessage: string, successMessage: string) => {
-            const { data: verifyData, error: verifyError } = await supabase.functions.invoke<VerifyPaymentResponse>(
-              "verify-payment",
-              { body: payload },
-            );
+          const settleAndReport = async (
+            payload: Record<string, unknown>,
+            failureMessage: string,
+            successMessage: string,
+          ) => {
+            const { data: verifyData, error: verifyError } =
+              await supabase.functions.invoke<VerifyPaymentResponse>(
+                "verify-payment",
+                { body: payload },
+              );
 
-            if (verifyError || verifyData?.success === false) {
+            if (verifyError || verifyData?.success !== true) {
               setPaymentStatus("failed");
-              setStatusMessage(verifyData?.error || verifyError?.message || failureMessage);
+              setStatusMessage(
+                verifyData?.error || verifyError?.message || failureMessage,
+              );
             } else {
               // Cart is cleared only after settlement is confirmed.
               clearCart();
@@ -100,7 +113,7 @@ export default function OrderSuccess() {
                     orderId: oid,
                     refId: decodedJson.transaction_uuid,
                     amount: decodedJson.total_amount,
-                    transaction_data: decodedJson
+                    transaction_data: decodedJson,
                   };
                 } catch (e) {
                   console.error("Failed to decode eSewa data", e);
@@ -122,7 +135,9 @@ export default function OrderSuccess() {
                 );
               } else {
                 setPaymentStatus("pending");
-                setStatusMessage("We are waiting for eSewa verification details before confirming payment.");
+                setStatusMessage(
+                  "We are waiting for eSewa verification details before confirming payment.",
+                );
               }
             }
           } else if (orderData.payment_method === "khalti" || khaltiPidx) {
@@ -143,7 +158,9 @@ export default function OrderSuccess() {
               );
             } else {
               setPaymentStatus("pending");
-              setStatusMessage("We are waiting for Khalti verification details before confirming payment.");
+              setStatusMessage(
+                "We are waiting for Khalti verification details before confirming payment.",
+              );
             }
           } else if (orderData.payment_method === "cod") {
             // COD has no online settlement — order confirmation is the success state.
@@ -154,7 +171,9 @@ export default function OrderSuccess() {
             // Non-COD method without gateway data: keep pending rather than
             // falsely reporting success (e.g. a stranded demo order).
             setPaymentStatus("pending");
-            setStatusMessage("We are waiting for payment verification before confirming your order.");
+            setStatusMessage(
+              "We are waiting for payment verification before confirming your order.",
+            );
           }
         } else {
           setPaymentStatus("failed");
@@ -168,12 +187,25 @@ export default function OrderSuccess() {
       setStatusMessage("Missing order information.");
       setLoading(false);
     }
-  }, [oid, encodedData, legacyRefId, legacyAmount, isDemo, khaltiPidx, clearCart]);
+  }, [
+    oid,
+    encodedData,
+    legacyRefId,
+    legacyAmount,
+    isDemo,
+    khaltiPidx,
+    clearCart,
+  ]);
 
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col">
-        <SEO title="Order Status" description="Check your recent order confirmation." url="/order-success" noindex />
+        <SEO
+          title="Order Status"
+          description="Check your recent order confirmation."
+          url="/order-success"
+          noindex
+        />
         <Header />
         <div className="flex flex-1 items-center justify-center">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -185,26 +217,47 @@ export default function OrderSuccess() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <SEO title="Order Status" description="Check your recent order confirmation." url="/order-success" noindex />
+      <SEO
+        title="Order Status"
+        description="Check your recent order confirmation."
+        url="/order-success"
+        noindex
+      />
       <Header />
       <main className="container flex flex-1 flex-col items-center justify-center py-20 text-center">
-        <div className={`mb-6 rounded-full p-6 ${
-          paymentStatus === "success" ? "bg-green-100 text-green-600" : "bg-amber-100 text-amber-600"
-        }`}>
-          {paymentStatus === "success" ? <CheckCircle className="h-12 w-12" /> : <AlertCircle className="h-12 w-12" />}
+        <div
+          className={`mb-6 rounded-full p-6 ${
+            paymentStatus === "success"
+              ? "bg-green-100 text-green-600"
+              : "bg-amber-100 text-amber-600"
+          }`}
+        >
+          {paymentStatus === "success" ? (
+            <CheckCircle className="h-12 w-12" />
+          ) : (
+            <AlertCircle className="h-12 w-12" />
+          )}
         </div>
         <h1 className="mb-2 text-3xl font-bold">
-          {paymentStatus === "success" ? "Order Confirmed" : paymentStatus === "failed" ? "Payment Not Verified" : "Payment Verification Pending"}
+          {paymentStatus === "success"
+            ? "Order Confirmed"
+            : paymentStatus === "failed"
+              ? "Payment Not Verified"
+              : "Payment Verification Pending"}
         </h1>
         <p className="mb-8 max-w-md text-muted-foreground">
           {statusMessage}{" "}
           {oid ? (
             <>
-              Your order ID is <span className="font-mono font-semibold text-foreground">#{oid.slice(0, 8)}</span>.
+              Your order ID is{" "}
+              <span className="font-mono font-semibold text-foreground">
+                #{oid.slice(0, 8)}
+              </span>
+              .
             </>
           ) : null}
         </p>
-        
+
         <div className="flex flex-wrap items-center justify-center gap-4">
           <Button asChild variant="outline">
             <Link to="/">Return Home</Link>

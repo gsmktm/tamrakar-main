@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="A polished cloud-synced to-do list powered by Puter.js" />
+  <title>FocusList — Puter.js To‑Do</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://js.puter.com/v2/"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="FocusList home">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span>
+          <strong>FocusList</strong>
+          <small>Puter.js cloud tasks</small>
+        </span>
+      </a>
+
+      <div class="account-area">
+        <span id="syncBadge" class="sync-badge" data-state="local">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="syncText">Local mode</span>
+        </span>
+        <button id="authButton" class="button button-secondary" type="button">Sign in to Puter</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="hero" aria-labelledby="pageTitle">
+        <p class="eyebrow">TODAY, ON PURPOSE</p>
+        <h1 id="pageTitle">Make space for what matters.</h1>
+        <p class="hero-copy">Capture tasks, choose priorities, and keep everything synced to your Puter account.</p>
+      </section>
+
+      <section class="composer card" aria-labelledby="addTaskTitle">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">NEW TASK</p>
+            <h2 id="addTaskTitle">What needs doing?</h2>
+          </div>
+          <span class="keyboard-hint">Press Enter to add</span>
+        </div>
+
+        <form id="taskForm" class="task-form">
+          <div class="field field-wide">
+            <label for="taskTitle">Task</label>
+            <input id="taskTitle" name="title" type="text" maxlength="180" autocomplete="off" placeholder="e.g. Prepare the launch checklist" required />
+          </div>
+
+          <div class="field">
+            <label for="taskDue">Due date</label>
+            <input id="taskDue" name="due" type="date" />
+          </div>
+
+          <div class="field">
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority" name="priority">
+              <option value="normal">Normal</option>
+              <option value="high">High</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+
+          <button class="button button-primary add-button" type="submit">
+            <span aria-hidden="true">＋</span> Add task
+          </button>
+        </form>
+      </section>
+
+      <section class="workspace card" aria-labelledby="taskListTitle">
+        <div class="workspace-toolbar">
+          <div class="summary" aria-live="polite">
+            <p class="section-kicker">YOUR LIST</p>
+            <h2 id="taskListTitle"><span id="remainingCount">0</span> tasks remaining</h2>
+          </div>
+
+          <label class="search-box" for="searchInput">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search tasks" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Task filters">
+          <div class="filter-tabs" id="filterTabs">
+            <button class="filter-tab active" type="button" data-filter="all">All <span id="allCount">0</span></button>
+            <button class="filter-tab" type="button" data-filter="active">Active <span id="activeCount">0</span></button>
+            <button class="filter-tab" type="button" data-filter="completed">Completed <span id="completedCount">0</span></button>
+          </div>
+          <button id="clearCompleted" class="text-button" type="button">Clear completed</button>
+        </div>
+
+        <div id="taskList" class="task-list" aria-live="polite"></div>
+
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">✓</div>
+          <h3 id="emptyTitle">Nothing here yet</h3>
+          <p id="emptyCopy">Add your first task above and start moving.</p>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Task statistics">
+        <article class="stat-card">
+          <span class="stat-label">Completion</span>
+          <strong id="completionRate">0%</strong>
+          <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Due today</span>
+          <strong id="dueTodayCount">0</strong>
+          <small>Keep the day realistic.</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">High priority</span>
+          <strong id="highPriorityCount">0</strong>
+          <small>Protect focus for these.</small>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>FocusList stores signed-in tasks in your own Puter KV store.</span>
+      <a href="https://developer.puter.com" target="_blank" rel="noreferrer">Powered by Puter</a>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog id="editDialog" class="edit-dialog">
+    <form id="editForm" method="dialog">
+      <div class="dialog-heading">
+        <div>
+          <p class="section-kicker">EDIT TASK</p>
+          <h2>Update task</h2>
+        </div>
+        <button id="closeDialog" class="icon-button" value="cancel" type="submit" aria-label="Close">×</button>
+      </div>
+
+      <input id="editTaskId" type="hidden" />
+      <div class="field">
+        <label for="editTitle">Task</label>
+        <input id="editTitle" type="text" maxlength="180" required />
+      </div>
+      <div class="dialog-grid">
+        <div class="field">
+          <label for="editDue">Due date</label>
+          <input id="editDue" type="date" />
+        </div>
+        <div class="field">
+          <label for="editPriority">Priority</label>
+          <select id="editPriority">
+            <option value="normal">Normal</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="button button-secondary" value="cancel" type="submit">Cancel</button>
+        <button id="saveEdit" class="button button-primary" value="default" type="button">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>

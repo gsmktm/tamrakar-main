@@ -32,3 +32,7 @@ verify_jwt = true
 
 [functions.verify-payment]
 verify_jwt = true
+
+[functions.imei-check]
+# Capabilities are public; the handler verifies JWTs before accessing reports.
+verify_jwt = false

@@ -41,7 +41,7 @@ export default function StaffAdminManager() {
       if (!cleanEmail) throw new Error("Email address is required.");
       const { error } = await supabase.rpc("grant_role_by_email", {
         p_email: cleanEmail,
-        p_role: role
+        p_role: role as any,
       });
       if (error) throw error;
     },

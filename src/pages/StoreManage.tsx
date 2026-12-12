@@ -28,7 +28,7 @@ import { useStoreMembership } from "@/hooks/useStoreMembership";
 import { resolveStorePackageContext } from "@/lib/storePackageRuntime";
 import { STORE_THEME_OPTIONS, sanitizeThemeForPackage } from "@/lib/storeThemeBuilder";
 
-interface StoreWithSubscriptions extends StoreRow {
+interface StoreWithSubscriptions extends Partial<StoreRow> {
   package?: PackageRow | null;
   package_slug?: string | null;
   theme_slug?: string | null;
@@ -38,7 +38,7 @@ interface StoreWithSubscriptions extends StoreRow {
 }
 import { SEO } from "@/components/common/SEO";
 import { cn, getErrorMessage } from "@/lib/utils";
-import type { StorePageInsert, StorePageRow, StoreRow, StoreUpdate } from "@/types/app";
+import type { StorePageInsert, StorePageRow, StoreUpdate } from "@/types/app";
 
 type PageFormState = {
   id: string | null;
@@ -313,7 +313,6 @@ export default function StoreManage({ storeId }: { storeId?: string }) {
       email: String(formData.get("email") || "") || null,
       website: String(formData.get("website") || "") || null,
       shop_no: String(formData.get("shop_no") || "") || null,
-      shop_number: String(formData.get("shop_no") || "") || null,
       floor: String(formData.get("floor") || "") || null,
       block: String(formData.get("block") || "") || null,
       map_url: String(formData.get("map_url") || "") || null,

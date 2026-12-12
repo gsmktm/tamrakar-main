@@ -1,0 +1,1 @@
+import {AdminClient} from "@/components/AdminClient";export default function Page(){return <main className="wrap page"><div className="pageHead"><p className="kicker">NEWSROOM ADMIN — DEMO</p><h1>सम्पादकीय नियन्त्रण कक्ष</h1><p>Production मा login + MFA + RBAC अनिवार्य। यो page workflow demonstration हो।</p></div><AdminClient/></main>}

@@ -1,3 +1,5 @@
+import { FestivalOfferSection } from "@/components/festival/FestivalOfferSection";
+import { PageIntro } from "@/components/marketplace/PageIntro";
 import { useEffect, useState, useMemo } from "react";
 import { SEO } from "@/components/common/SEO";
 import { breadcrumbSchema, absoluteUrl, faqSchema } from "@/lib/seo";
@@ -25,28 +27,80 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
   Search,
   ChevronRight,
-  Smartphone, Laptop, Tablet, Headphones, Watch,
-  Monitor, Speaker, Cpu,
-  Filter, ChevronDown, ArrowUpDown, X, SlidersHorizontal,
-  Upload, Sparkles, ShieldCheck, TrendingUp, BadgeCheck,
+  Smartphone,
+  Laptop,
+  Tablet,
+  Headphones,
+  Watch,
+  Monitor,
+  Speaker,
+  Cpu,
+  Filter,
+  ChevronDown,
+  ArrowUpDown,
+  X,
+  SlidersHorizontal,
+  Upload,
+  Sparkles,
+  ShieldCheck,
+  TrendingUp,
+  BadgeCheck,
 } from "lucide-react";
 
 // ── Device category strip ──────────────────────────────────────
 const DEVICE_CATEGORIES = [
   { label: "Smartphones", icon: Smartphone, href: "/cat/mobiles" },
-  { label: "Laptops", icon: Laptop, href: "/cat/mobiles?tab=buy&category=Laptops" },
-  { label: "Tablets", icon: Tablet, href: "/cat/mobiles?tab=buy&category=Tablets" },
-  { label: "Earbuds", icon: Headphones, href: "/cat/mobiles?tab=buy&category=Earbuds" },
-  { label: "Headphones", icon: Headphones, href: "/cat/mobiles?tab=buy&category=Headphones" },
-  { label: "Smartwatches", icon: Watch, href: "/cat/mobiles?tab=buy&category=Smartwatches" },
-  { label: "Monitors", icon: Monitor, href: "/cat/mobiles?tab=buy&category=Monitors" },
-  { label: "Speakers", icon: Speaker, href: "/cat/mobiles?tab=buy&category=Speakers" },
-  { label: "PC Builds", icon: Cpu, href: "/cat/mobiles?tab=buy&category=PC+Builds" },
+  {
+    label: "Laptops",
+    icon: Laptop,
+    href: "/cat/mobiles?tab=buy&category=Laptops",
+  },
+  {
+    label: "Tablets",
+    icon: Tablet,
+    href: "/cat/mobiles?tab=buy&category=Tablets",
+  },
+  {
+    label: "Earbuds",
+    icon: Headphones,
+    href: "/cat/mobiles?tab=buy&category=Earbuds",
+  },
+  {
+    label: "Headphones",
+    icon: Headphones,
+    href: "/cat/mobiles?tab=buy&category=Headphones",
+  },
+  {
+    label: "Smartwatches",
+    icon: Watch,
+    href: "/cat/mobiles?tab=buy&category=Smartwatches",
+  },
+  {
+    label: "Monitors",
+    icon: Monitor,
+    href: "/cat/mobiles?tab=buy&category=Monitors",
+  },
+  {
+    label: "Speakers",
+    icon: Speaker,
+    href: "/cat/mobiles?tab=buy&category=Speakers",
+  },
+  {
+    label: "PC Builds",
+    icon: Cpu,
+    href: "/cat/mobiles?tab=buy&category=PC+Builds",
+  },
 ];
 
 // ── Compare tab constants ──────────────────────────────────────
@@ -92,7 +146,9 @@ export default function MobileCategoryPage() {
 
   const isCatActive = (href: string) => {
     if (href === "/cat/mobiles") {
-      return location.pathname === "/cat/mobiles" && !searchParams.get("category");
+      return (
+        location.pathname === "/cat/mobiles" && !searchParams.get("category")
+      );
     }
     try {
       const u = new URL(href, window.location.origin);
@@ -108,7 +164,9 @@ export default function MobileCategoryPage() {
 
   // Which main tab
   const tabParam = searchParams.get("tab") ?? "compare";
-  const [activeTab, setActiveTab] = useState(tabParam === "buy" ? "buy" : "compare");
+  const [activeTab, setActiveTab] = useState(
+    tabParam === "buy" ? "buy" : "compare",
+  );
 
   useEffect(() => {
     setActiveTab(tabParam === "buy" ? "buy" : "compare");
@@ -117,7 +175,8 @@ export default function MobileCategoryPage() {
   const handleTabChange = (t: string) => {
     setActiveTab(t);
     const p = new URLSearchParams(searchParams);
-    if (t === "buy") p.set("tab", "buy"); else p.delete("tab");
+    if (t === "buy") p.set("tab", "buy");
+    else p.delete("tab");
     setSearchParams(p);
   };
 
@@ -134,15 +193,41 @@ export default function MobileCategoryPage() {
     retry: false,
     staleTime: 10 * 60 * 1000,
   });
-  const TOP_PRIORITY_MOBILE = ['apple','samsung','xiaomi','oneplus','oppo','vivo','realme','nothing','infinix','poco','huawei','motorola','nokia','honor'];
-  const brands = (brandsRaw||[]).slice().sort((a,b)=>{ const ai=TOP_PRIORITY_MOBILE.indexOf((a.slug||a.name||'').toLowerCase()), bi=TOP_PRIORITY_MOBILE.indexOf((b.slug||b.name||'').toLowerCase()); if(ai!==-1||bi!==-1) return (ai===-1?999:ai)-(bi===-1?999:bi); return (a.name||'').localeCompare(b.name||''); });
+  const TOP_PRIORITY_MOBILE = [
+    "apple",
+    "samsung",
+    "xiaomi",
+    "oneplus",
+    "oppo",
+    "vivo",
+    "realme",
+    "nothing",
+    "infinix",
+    "poco",
+    "huawei",
+    "motorola",
+    "nokia",
+    "honor",
+  ];
+  const brands = (brandsRaw || []).slice().sort((a, b) => {
+    const ai = TOP_PRIORITY_MOBILE.indexOf(
+        (a.slug || a.name || "").toLowerCase(),
+      ),
+      bi = TOP_PRIORITY_MOBILE.indexOf((b.slug || b.name || "").toLowerCase());
+    if (ai !== -1 || bi !== -1)
+      return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+    return (a.name || "").localeCompare(b.name || "");
+  });
 
-  const compareFilter: CategoryFilter = useMemo(() => ({
-    ...FILTER_CHIPS[activeChip].filter,
-    sort,
-    brand_id: activeBrand ?? undefined,
-    search: compareSearch || undefined,
-  }), [activeChip, sort, activeBrand, compareSearch]);
+  const compareFilter: CategoryFilter = useMemo(
+    () => ({
+      ...FILTER_CHIPS[activeChip].filter,
+      sort,
+      brand_id: activeBrand ?? undefined,
+      search: compareSearch || undefined,
+    }),
+    [activeChip, sort, activeBrand, compareSearch],
+  );
 
   const { data: modelData, isLoading: loadingModels } = useQuery({
     queryKey: ["model-list", compareFilter],
@@ -159,26 +244,37 @@ export default function MobileCategoryPage() {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const categoryParam = searchParams.get("category") || "All";
   const requestedPage = Number(searchParams.get("page"));
-  const page = Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
-  const sortKey = (searchParams.get("sort") as ProductSortKey | null) || "created_at";
+  const page =
+    Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  const sortKey =
+    (searchParams.get("sort") as ProductSortKey | null) || "created_at";
   const order = (searchParams.get("order") as "asc" | "desc") || "desc";
   const brandParam = searchParams.get("brand");
-  const minPrice = searchParams.get("minPrice") ? Number(searchParams.get("minPrice")) : undefined;
-  const maxPrice = searchParams.get("maxPrice") ? Number(searchParams.get("maxPrice")) : undefined;
+  const minPrice = searchParams.get("minPrice")
+    ? Number(searchParams.get("minPrice"))
+    : undefined;
+  const maxPrice = searchParams.get("maxPrice")
+    ? Number(searchParams.get("maxPrice"))
+    : undefined;
   const buySearch = searchParams.get("q") || "";
-  const [priceRange, setPriceRange] = useState<[number, number]>([minPrice || 0, maxPrice || 300000]);
+  const [priceRange, setPriceRange] = useState<[number, number]>([
+    minPrice || 0,
+    maxPrice || 300000,
+  ]);
   const [buySearchQuery, setBuySearchQuery] = useState(buySearch);
 
   const updateParam = (key: string, value: string | null) => {
     const p = new URLSearchParams(searchParams);
-    if (value === null) p.delete(key); else p.set(key, value);
+    if (value === null) p.delete(key);
+    else p.set(key, value);
     if (key !== "page") p.set("page", "1");
     setSearchParams(p);
   };
 
   const handleBuyPageChange = (nextPage: number) => {
     const p = new URLSearchParams(searchParams);
-    if (nextPage <= 1) p.delete("page"); else p.set("page", String(nextPage));
+    if (nextPage <= 1) p.delete("page");
+    else p.set("page", String(nextPage));
     p.set("tab", "buy");
     setSearchParams(p);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -187,7 +283,8 @@ export default function MobileCategoryPage() {
   const handleProductCategoryChange = (category: string) => {
     const p = new URLSearchParams(searchParams);
     p.set("tab", "buy");
-    if (category === "All") p.delete("category"); else p.set("category", category);
+    if (category === "All") p.delete("category");
+    else p.set("category", category);
     p.delete("brand");
     p.delete("minPrice");
     p.delete("maxPrice");
@@ -210,20 +307,42 @@ export default function MobileCategoryPage() {
   });
 
   const { data: storeBrands } = useBrandsByCategory(categoryParam);
-  const totalBuyPages = Math.max(1, Math.ceil((productsData?.total ?? 0) / BUY_PAGE_SIZE));
-  const visibleBuyPages = Array.from({ length: Math.min(5, totalBuyPages) }, (_, index) => {
-    const start = Math.min(Math.max(1, page - 2), Math.max(1, totalBuyPages - 4));
-    return start + index;
-  });
+  const totalBuyPages = Math.max(
+    1,
+    Math.ceil((productsData?.total ?? 0) / BUY_PAGE_SIZE),
+  );
+  const visibleBuyPages = Array.from(
+    { length: Math.min(5, totalBuyPages) },
+    (_, index) => {
+      const start = Math.min(
+        Math.max(1, page - 2),
+        Math.max(1, totalBuyPages - 4),
+      );
+      return start + index;
+    },
+  );
 
   useEffect(() => {
-    if (activeTab === "buy" && productsData && productsData.total > 0 && page > totalBuyPages) {
+    if (
+      activeTab === "buy" &&
+      productsData &&
+      productsData.total > 0 &&
+      page > totalBuyPages
+    ) {
       const p = new URLSearchParams(searchParams);
-      if (totalBuyPages <= 1) p.delete("page"); else p.set("page", String(totalBuyPages));
+      if (totalBuyPages <= 1) p.delete("page");
+      else p.set("page", String(totalBuyPages));
       p.set("tab", "buy");
       setSearchParams(p, { replace: true });
     }
-  }, [activeTab, page, productsData, searchParams, setSearchParams, totalBuyPages]);
+  }, [
+    activeTab,
+    page,
+    productsData,
+    searchParams,
+    setSearchParams,
+    totalBuyPages,
+  ]);
 
   return (
     <>
@@ -231,7 +350,12 @@ export default function MobileCategoryPage() {
         title="Mobile Price in Nepal 2026"
         description="Latest mobile phone prices in Nepal. Compare iPhone, Samsung, Xiaomi, OnePlus, and more. Buy from verified stores at Tamrakar Complex."
         url="/cat/mobiles"
-        keywords={["mobile price Nepal", "smartphone price Nepal", "buy phone Nepal", "Tamrakar Complex mobiles"]}
+        keywords={[
+          "mobile price Nepal",
+          "smartphone price Nepal",
+          "buy phone Nepal",
+          "Tamrakar Complex mobiles",
+        ]}
         structuredData={[
           breadcrumbSchema([
             { name: "Home", url: "/" },
@@ -250,31 +374,24 @@ export default function MobileCategoryPage() {
 
       <Header />
 
-      <div className="min-h-screen bg-[linear-gradient(to_bottom,hsl(var(--muted)/.35),hsl(var(--background))_34rem)]">
-        <section className="relative isolate overflow-hidden bg-slate-950 text-white">
-          <div className="absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_center,rgba(255,255,255,.12)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
-          <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-violet-500/20 blur-[100px]" />
-          <div className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full bg-cyan-400/20 blur-[110px]" />
-          <div className="pointer-events-none absolute left-[58%] top-24 h-52 w-32 rounded-[2.5rem] border border-white/10 bg-gradient-to-br from-white/10 to-transparent shadow-[0_40px_90px_rgba(34,211,238,.2)] [transform:perspective(800px)_rotateY(-20deg)_rotateZ(8deg)]" />
-          <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-10 md:pb-28 md:pt-16">
-            <nav className="mb-9 flex items-center gap-1.5 text-xs text-white/45"><Link to="/" className="transition-colors hover:text-white">Home</Link><ChevronRight className="h-3.5 w-3.5" /><span className="font-medium text-white">Mobile Phones</span></nav>
-            <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto]">
-              <div className="max-w-3xl animate-fade-up">
-                <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-xs font-bold text-cyan-200 backdrop-blur-xl"><Sparkles className="h-3.5 w-3.5" /> Nepal's live device intelligence</div>
-                <h1 className="font-display text-4xl font-black leading-[.96] tracking-[-.045em] md:text-6xl lg:text-7xl">Compare smarter.<br /><span className="bg-gradient-to-r from-cyan-300 via-white to-violet-300 bg-clip-text text-transparent">Buy with confidence.</span></h1>
-                <p className="mt-6 max-w-2xl text-base leading-7 text-white/60 md:text-lg">Explore current Nepal pricing, compare specifications and discover products from trusted Tamrakar Complex sellers—all in one focused workspace.</p>
-                <div className="mt-7 flex flex-wrap gap-2 text-xs font-semibold text-white/65">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[.06] px-3 py-2"><TrendingUp className="h-3.5 w-3.5 text-cyan-300" /> Current market prices</span>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[.06] px-3 py-2"><ShieldCheck className="h-3.5 w-3.5 text-emerald-300" /> Trusted store offers</span>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[.06] px-3 py-2"><BadgeCheck className="h-3.5 w-3.5 text-violet-300" /> Verified specifications</span>
-                </div>
-              </div>
-              {canManageCatalog && <Button asChild className="w-fit rounded-full border border-white/15 bg-white/10 text-white backdrop-blur-xl hover:bg-white/20"><Link to="/staffadmin/mobile-master"><Upload className="mr-2 h-4 w-4" />Upload product images</Link></Button>}
-            </div>
-          </div>
-        </section>
+      <main className="min-h-screen bg-[linear-gradient(to_bottom,hsl(var(--muted)/.35),hsl(var(--background))_34rem)]">
+        <PageIntro
+          title="Compare smarter. Choose with confidence."
+          eyebrow="MOBILE PRICE & MODEL GUIDE"
+          description="Explore listed Nepal prices, compare specifications, and discover store offers for the model you want."
+          breadcrumbs={[{ label: "Mobile phones" }]}
+          image="/marketplace/hero.webp"
+          actions={
+            canManageCatalog ? (
+              <Button asChild>
+                <Link to="/staffadmin/mobile-master">Manage catalog</Link>
+              </Button>
+            ) : undefined
+          }
+        />
 
-        <div className="relative z-10 mx-auto -mt-10 max-w-7xl px-4">
+        <div className="container"><FestivalOfferSection placement="category_top" variant="compact" limit={1}/></div>
+        <div className="relative z-10 mx-auto mt-6 max-w-7xl px-4">
           <div className="rounded-[2rem] border border-white/60 bg-background/85 p-2 shadow-[0_25px_70px_-30px_rgba(15,23,42,.45)] backdrop-blur-2xl">
             <div className="flex gap-1 overflow-x-auto scrollbar-none">
               {DEVICE_CATEGORIES.map((cat) => {
@@ -289,7 +406,11 @@ export default function MobileCategoryPage() {
                         : "text-muted-foreground hover:text-foreground hover:bg-muted"
                     }`}
                   >
-                    <span className={`flex h-9 w-9 items-center justify-center rounded-xl transition-all duration-300 ${isCatActive(cat.href) ? "bg-cyan-300 text-slate-950" : "bg-muted group-hover:bg-background"}`}><Icon className="h-5 w-5" /></span>
+                    <span
+                      className={`flex h-9 w-9 items-center justify-center rounded-xl transition-all duration-300 ${isCatActive(cat.href) ? "bg-cyan-300 text-slate-950" : "bg-muted group-hover:bg-background"}`}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </span>
                     {cat.label}
                   </Link>
                 );
@@ -299,13 +420,22 @@ export default function MobileCategoryPage() {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 py-10 space-y-6">
-
           {/* Main tabs */}
           <Tabs value={activeTab} onValueChange={handleTabChange}>
             <div className="flex justify-center overflow-x-auto pb-1">
               <TabsList className="mb-4 h-auto min-w-max rounded-2xl border bg-card p-1.5 shadow-sm">
-                <TabsTrigger value="compare" className="rounded-xl px-7 py-3 text-sm font-bold data-[state=active]:bg-slate-950 data-[state=active]:text-white">Compare Phones</TabsTrigger>
-                <TabsTrigger value="buy" className="rounded-xl px-7 py-3 text-sm font-bold data-[state=active]:bg-slate-950 data-[state=active]:text-white">Shop Products</TabsTrigger>
+                <TabsTrigger
+                  value="compare"
+                  className="rounded-xl px-7 py-3 text-sm font-bold data-[state=active]:bg-slate-950 data-[state=active]:text-white"
+                >
+                  Compare Phones
+                </TabsTrigger>
+                <TabsTrigger
+                  value="buy"
+                  className="rounded-xl px-7 py-3 text-sm font-bold data-[state=active]:bg-slate-950 data-[state=active]:text-white"
+                >
+                  Shop Products
+                </TabsTrigger>
               </TabsList>
             </div>
 
@@ -369,10 +499,19 @@ export default function MobileCategoryPage() {
                       variant={activeBrand === b.id ? "secondary" : "ghost"}
                       size="sm"
                       className="h-7 px-2 text-xs gap-1.5 shrink-0"
-                      onClick={() => setActiveBrand(b.id === activeBrand ? null : b.id)}
+                      onClick={() =>
+                        setActiveBrand(b.id === activeBrand ? null : b.id)
+                      }
                     >
                       {b.logo ? (
-                        <img src={b.logo} alt="" className="w-4 h-4 object-contain" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                        <img
+                          src={b.logo}
+                          alt=""
+                          className="w-4 h-4 object-contain"
+                          onError={(e) => {
+                            e.currentTarget.style.display = "none";
+                          }}
+                        />
                       ) : (
                         <span className="w-4 h-4 rounded-sm bg-primary/10 flex items-center justify-center text-[9px] font-bold text-primary shrink-0">
                           {b.name.charAt(0)}
@@ -401,7 +540,9 @@ export default function MobileCategoryPage() {
               ) : models.length === 0 ? (
                 <div className="rounded-xl border bg-card py-16 px-4 text-center">
                   <p className="font-medium text-foreground">No phones found</p>
-                  <p className="mt-1 text-sm text-muted-foreground">Try a different brand, search term, or price filter.</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Try a different brand, search term, or price filter.
+                  </p>
                   <Button
                     variant="outline"
                     size="sm"
@@ -419,7 +560,11 @@ export default function MobileCategoryPage() {
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                   {models.map((m, index) => (
-                    <div key={m.id} className="animate-fade-up will-change-transform transition-transform duration-500 hover:-translate-y-1" style={{ animationDelay: `${Math.min(index, 9) * 70}ms` }}>
+                    <div
+                      key={m.id}
+                      className="animate-fade-up will-change-transform transition-transform duration-500 hover:-translate-y-1"
+                      style={{ animationDelay: `${Math.min(index, 9) * 70}ms` }}
+                    >
                       <ModelCard model={m} />
                     </div>
                   ))}
@@ -429,7 +574,9 @@ export default function MobileCategoryPage() {
               {/* Brand quick links */}
               {brands.length > 0 && (
                 <div className="border-t pt-6">
-                  <h2 className="text-base font-semibold mb-3">Browse by Brand</h2>
+                  <h2 className="text-base font-semibold mb-3">
+                    Browse by Brand
+                  </h2>
                   <div className="flex flex-wrap gap-2">
                     {brands.map((b) => (
                       <Link
@@ -438,7 +585,14 @@ export default function MobileCategoryPage() {
                         className="flex items-center gap-1.5 text-sm px-3 py-1.5 border rounded-full hover:bg-muted/50 hover:border-primary/40 transition-colors"
                       >
                         {b.logo ? (
-                          <img src={b.logo} alt="" className="w-4 h-4 object-contain" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                          <img
+                            src={b.logo}
+                            alt=""
+                            className="w-4 h-4 object-contain"
+                            onError={(e) => {
+                              e.currentTarget.style.display = "none";
+                            }}
+                          />
                         ) : (
                           <span className="w-4 h-4 rounded-sm bg-primary/10 flex items-center justify-center text-[9px] font-bold text-primary shrink-0">
                             {b.name.charAt(0)}
@@ -452,23 +606,33 @@ export default function MobileCategoryPage() {
               )}
 
               {/* SEO content */}
-              <section className="border-t pt-6" aria-labelledby="mobile-price-guide">
+              <section
+                className="border-t pt-6"
+                aria-labelledby="mobile-price-guide"
+              >
                 <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,0.6fr)]">
                   <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground">
                     <h2 id="mobile-price-guide">Mobile Phone Price in Nepal</h2>
                     <p>
-                      Tamrakar Complex helps buyers compare mobile phone prices in Nepal with specs, variants, availability,
-                      purchase offers, and EMI details from verified stores. Browse Apple, Samsung, Xiaomi, Redmi, OnePlus,
-                      Realme, Vivo, Oppo, Nothing, Honor, and other phones before you contact a shop or visit New Road.
+                      Tamrakar Complex helps buyers compare mobile phone prices
+                      in Nepal with specs, variants, availability, purchase
+                      offers, and EMI details from verified stores. Browse
+                      Apple, Samsung, Xiaomi, Redmi, OnePlus, Realme, Vivo,
+                      Oppo, Nothing, Honor, and other phones before you contact
+                      a shop or visit New Road.
                     </p>
                     <p>
-                      For the best result, compare the listed price with warranty, storage variant, stock status, exchange
-                      value, and installment charges. Phone prices can change quickly, so confirm the final invoice amount
-                      with the seller before buying.
+                      For the best result, compare the listed price with
+                      warranty, storage variant, stock status, exchange value,
+                      and installment charges. Phone prices can change quickly,
+                      so confirm the final invoice amount with the seller before
+                      buying.
                     </p>
                   </div>
                   <div className="rounded-lg border bg-card p-4">
-                    <h3 className="text-sm font-semibold">Popular price searches</h3>
+                    <h3 className="text-sm font-semibold">
+                      Popular price searches
+                    </h3>
                     <div className="mt-3 flex flex-wrap gap-2">
                       {[
                         "Under Rs. 10,000",
@@ -479,7 +643,10 @@ export default function MobileCategoryPage() {
                         "5G phones",
                         "Latest phones",
                       ].map((label) => (
-                        <span key={label} className="rounded-full border px-3 py-1 text-xs text-muted-foreground">
+                        <span
+                          key={label}
+                          className="rounded-full border px-3 py-1 text-xs text-muted-foreground"
+                        >
                           {label}
                         </span>
                       ))}
@@ -488,9 +655,14 @@ export default function MobileCategoryPage() {
                 </div>
                 <div className="mt-6 grid gap-3 md:grid-cols-2">
                   {mobilePriceFaqs.map((item) => (
-                    <div key={item.question} className="rounded-lg border bg-card p-4">
+                    <div
+                      key={item.question}
+                      className="rounded-lg border bg-card p-4"
+                    >
                       <h3 className="text-sm font-semibold">{item.question}</h3>
-                      <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.answer}</p>
+                      <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                        {item.answer}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -506,7 +678,8 @@ export default function MobileCategoryPage() {
                     key={cat}
                     onClick={() => handleProductCategoryChange(cat)}
                     className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all border ${
-                      (categoryParam === cat || (cat === "All" && categoryParam === "All"))
+                      categoryParam === cat ||
+                      (cat === "All" && categoryParam === "All")
                         ? "bg-primary text-primary-foreground shadow border-transparent"
                         : "bg-card hover:bg-secondary text-foreground border-border/60"
                     }`}
@@ -522,7 +695,9 @@ export default function MobileCategoryPage() {
                   <FilterSidebar
                     brands={storeBrands || []}
                     selectedBrand={brandParam}
-                    onBrandChange={(b) => updateParam("brand", b === brandParam ? null : b)}
+                    onBrandChange={(b) =>
+                      updateParam("brand", b === brandParam ? null : b)
+                    }
                     priceRange={priceRange}
                     setPriceRange={setPriceRange}
                     onPriceApply={() => {
@@ -540,7 +715,10 @@ export default function MobileCategoryPage() {
                   <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
                     {/* Search */}
                     <form
-                      onSubmit={(e) => { e.preventDefault(); updateParam("q", buySearchQuery); }}
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        updateParam("q", buySearchQuery);
+                      }}
                       className="relative max-w-xs w-full"
                     >
                       <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -556,17 +734,31 @@ export default function MobileCategoryPage() {
                       {/* Mobile filter */}
                       <Sheet open={isFilterOpen} onOpenChange={setIsFilterOpen}>
                         <SheetTrigger asChild>
-                          <Button variant="outline" size="sm" className="lg:hidden gap-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="lg:hidden gap-2"
+                          >
                             <Filter className="h-4 w-4" /> Filters
                           </Button>
                         </SheetTrigger>
-                        <SheetContent side="left" className="w-[300px] overflow-y-auto">
-                          <SheetHeader><SheetTitle>Filters</SheetTitle></SheetHeader>
+                        <SheetContent
+                          side="left"
+                          className="w-[300px] overflow-y-auto"
+                        >
+                          <SheetHeader>
+                            <SheetTitle>Filters</SheetTitle>
+                          </SheetHeader>
                           <div className="mt-6">
                             <FilterSidebar
                               brands={storeBrands || []}
                               selectedBrand={brandParam}
-                              onBrandChange={(b) => updateParam("brand", b === brandParam ? null : b)}
+                              onBrandChange={(b) =>
+                                updateParam(
+                                  "brand",
+                                  b === brandParam ? null : b,
+                                )
+                              }
                               priceRange={priceRange}
                               setPriceRange={setPriceRange}
                               onPriceApply={() => {
@@ -584,17 +776,49 @@ export default function MobileCategoryPage() {
                       {/* Sort */}
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button variant="outline" size="sm" className="gap-2 h-9">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="gap-2 h-9"
+                          >
                             <ArrowUpDown className="h-3.5 w-3.5" />
                             Sort
                             <ChevronDown className="h-3.5 w-3.5 opacity-50" />
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                          <DropdownMenuItem onClick={() => { updateParam("sort", "created_at"); updateParam("order", "desc"); }}>Newest</DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => { updateParam("sort", "price_value"); updateParam("order", "asc"); }}>Price: Low → High</DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => { updateParam("sort", "price_value"); updateParam("order", "desc"); }}>Price: High → Low</DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => { updateParam("sort", "name"); updateParam("order", "asc"); }}>Name A → Z</DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() => {
+                              updateParam("sort", "created_at");
+                              updateParam("order", "desc");
+                            }}
+                          >
+                            Newest
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() => {
+                              updateParam("sort", "price_value");
+                              updateParam("order", "asc");
+                            }}
+                          >
+                            Price: Low → High
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() => {
+                              updateParam("sort", "price_value");
+                              updateParam("order", "desc");
+                            }}
+                          >
+                            Price: High → Low
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() => {
+                              updateParam("sort", "name");
+                              updateParam("order", "asc");
+                            }}
+                          >
+                            Name A → Z
+                          </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </div>
@@ -606,23 +830,33 @@ export default function MobileCategoryPage() {
                       {brandParam && (
                         <Badge variant="secondary" className="gap-1 px-3 py-1">
                           Brand: {brandParam}
-                          <X className="h-3 w-3 cursor-pointer" onClick={() => updateParam("brand", null)} />
+                          <X
+                            className="h-3 w-3 cursor-pointer"
+                            onClick={() => updateParam("brand", null)}
+                          />
                         </Badge>
                       )}
                       {(minPrice || maxPrice) && (
                         <Badge variant="secondary" className="gap-1 px-3 py-1">
-                          Rs.{minPrice || 0} – Rs.{maxPrice || 'Max'}
-                          <X className="h-3 w-3 cursor-pointer" onClick={() => {
-                            const p = new URLSearchParams(searchParams);
-                            p.delete("minPrice"); p.delete("maxPrice");
-                            setSearchParams(p);
-                          }} />
+                          Rs.{minPrice || 0} – Rs.{maxPrice || "Max"}
+                          <X
+                            className="h-3 w-3 cursor-pointer"
+                            onClick={() => {
+                              const p = new URLSearchParams(searchParams);
+                              p.delete("minPrice");
+                              p.delete("maxPrice");
+                              setSearchParams(p);
+                            }}
+                          />
                         </Badge>
                       )}
                       {buySearch && (
                         <Badge variant="secondary" className="gap-1 px-3 py-1">
                           "{buySearch}"
-                          <X className="h-3 w-3 cursor-pointer" onClick={() => updateParam("q", null)} />
+                          <X
+                            className="h-3 w-3 cursor-pointer"
+                            onClick={() => updateParam("q", null)}
+                          />
                         </Badge>
                       )}
                     </div>
@@ -630,9 +864,17 @@ export default function MobileCategoryPage() {
 
                   {/* Count */}
                   <p className="text-sm text-muted-foreground">
-                    <span className="font-medium text-foreground">{productsData?.items.length ?? 0}</span> of{" "}
-                    <span className="font-medium text-foreground">{productsData?.total ?? 0}</span> products
-                    {categoryParam !== "All" ? <span> in {categoryParam}</span> : null}
+                    <span className="font-medium text-foreground">
+                      {productsData?.items.length ?? 0}
+                    </span>{" "}
+                    of{" "}
+                    <span className="font-medium text-foreground">
+                      {productsData?.total ?? 0}
+                    </span>{" "}
+                    products
+                    {categoryParam !== "All" ? (
+                      <span> in {categoryParam}</span>
+                    ) : null}
                   </p>
 
                   {/* Product grid */}
@@ -646,7 +888,13 @@ export default function MobileCategoryPage() {
                     <>
                       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                         {productsData.items.map((product, index) => (
-                          <div key={product.id} className="animate-fade-up will-change-transform transition-transform duration-500 hover:-translate-y-1" style={{ animationDelay: `${Math.min(index, 9) * 70}ms` }}>
+                          <div
+                            key={product.id}
+                            className="animate-fade-up will-change-transform transition-transform duration-500 hover:-translate-y-1"
+                            style={{
+                              animationDelay: `${Math.min(index, 9) * 70}ms`,
+                            }}
+                          >
                             <ProductCard product={product} />
                           </div>
                         ))}
@@ -654,7 +902,10 @@ export default function MobileCategoryPage() {
 
                       {/* Pagination */}
                       {productsData.total > BUY_PAGE_SIZE && (
-                        <nav className="flex flex-wrap items-center justify-center gap-2 pt-4" aria-label="Product pages">
+                        <nav
+                          className="flex flex-wrap items-center justify-center gap-2 pt-4"
+                          aria-label="Product pages"
+                        >
                           <Button
                             variant="outline"
                             disabled={page <= 1}
@@ -666,11 +917,15 @@ export default function MobileCategoryPage() {
                             <Button
                               key={pageNumber}
                               type="button"
-                              variant={pageNumber === page ? "default" : "outline"}
+                              variant={
+                                pageNumber === page ? "default" : "outline"
+                              }
                               size="icon"
                               className="h-10 w-10"
                               aria-label={`Go to product page ${pageNumber}`}
-                              aria-current={pageNumber === page ? "page" : undefined}
+                              aria-current={
+                                pageNumber === page ? "page" : undefined
+                              }
                               onClick={() => handleBuyPageChange(pageNumber)}
                             >
                               {pageNumber}
@@ -691,9 +946,24 @@ export default function MobileCategoryPage() {
                     </>
                   ) : (
                     <div className="rounded-xl border bg-card text-center py-12 px-4">
-                      <p className="font-medium text-foreground">No {categoryParam === "All" ? "products" : categoryParam} found</p>
-                      <p className="mt-1 text-sm text-muted-foreground">Clear filters or try another product category.</p>
-                      <Button variant="outline" size="sm" className="mt-4" onClick={() => { const p = new URLSearchParams(); p.set("tab", "buy"); setSearchParams(p); }}>
+                      <p className="font-medium text-foreground">
+                        No{" "}
+                        {categoryParam === "All" ? "products" : categoryParam}{" "}
+                        found
+                      </p>
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        Clear filters or try another product category.
+                      </p>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="mt-4"
+                        onClick={() => {
+                          const p = new URLSearchParams();
+                          p.set("tab", "buy");
+                          setSearchParams(p);
+                        }}
+                      >
                         Reset buy filters
                       </Button>
                     </div>
@@ -703,7 +973,7 @@ export default function MobileCategoryPage() {
             </TabsContent>
           </Tabs>
         </div>
-      </div>
+      </main>
 
       <Footer />
     </>

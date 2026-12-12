@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>राजकीय कर्मकाण्ड — Canvas Prototype Preview</title>
+  <style>
+    :root{
+      --red:#8b0000;
+      --red2:#5b0000;
+      --gold:#d4af37;
+      --cream:#fff8ea;
+      --ink:#102033;
+      --navy:#071422;
+      --soft:#f7edd8;
+      --line:#e7d6ae;
+      --green:#1b8a4b;
+      --orange:#e77a21;
+      --shadow:0 24px 80px rgba(0,0,0,.28);
+      --radius:24px;
+      --font: "Noto Serif Devanagari", "Kalimati", "Mukta", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      background:
+        radial-gradient(circle at 80% 0%, rgba(212,175,55,.18), transparent 35%),
+        linear-gradient(135deg, #06111e 0%, #0a1726 45%, #120000 100%);
+      color:var(--cream);
+    }
+    .page{min-height:100vh;padding:28px}
+    .hero{
+      max-width:1260px;
+      margin:0 auto 28px;
+      display:grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap:28px;
+      align-items:center;
+    }
+    .brand-card{
+      padding:42px 36px;
+      border:1px solid rgba(212,175,55,.45);
+      border-radius:32px;
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+      min-height:560px;
+    }
+    .brand-card:after{
+      content:"";
+      position:absolute; inset:auto -120px -110px auto;
+      width:320px;height:320px;
+      background:radial-gradient(circle, rgba(212,175,55,.16), transparent 68%);
+    }
+    .royal-icon{
+      width:132px;height:132px;border-radius:50%;
+      display:grid;place-items:center;
+      margin:0 auto 22px;
+      color:var(--gold);
+      font-size:64px;
+      border:2px solid rgba(212,175,55,.75);
+      box-shadow:0 0 0 12px rgba(212,175,55,.06);
+    }
+    h1{
+      margin:0;
+      font-size:58px;
+      line-height:1.06;
+      text-align:center;
+      color:var(--gold);
+      letter-spacing:-1px;
+    }
+    .tagline{text-align:center;margin-top:14px;color:#ffe7a1;font-size:18px}
+    .statement{
+      margin:56px auto 28px;
+      font-size:22px;
+      line-height:1.75;
+      text-align:center;
+      max-width:430px;
+      color:#fff7de;
+    }
+    .pill{
+      display:inline-flex;align-items:center;gap:10px;
+      border:1px solid var(--gold);color:#ffeab0;
+      padding:13px 20px;border-radius:16px;
+      background:rgba(139,0,0,.28);
+      font-weight:700;
+    }
+    .phone-stage{
+      display:flex;gap:22px;justify-content:center;align-items:flex-start;flex-wrap:wrap;
+    }
+    .phone{
+      width:314px;height:670px;border-radius:42px;
+      background:#090909;padding:12px;
+      box-shadow:0 30px 70px rgba(0,0,0,.45), inset 0 0 0 2px #2a2a2a;
+      position:relative;
+    }
+    .phone:before{
+      content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);
+      width:90px;height:24px;background:#050505;border-radius:0 0 16px 16px;z-index:5;
+    }
+    .screen{
+      height:100%;border-radius:34px;overflow:hidden;background:var(--cream);color:var(--ink);
+      display:flex;flex-direction:column;position:relative;
+    }
+    .topbar{
+      height:62px;background:linear-gradient(90deg,var(--red),var(--red2));
+      color:#fff;display:flex;align-items:end;justify-content:space-between;
+      padding:0 16px 12px;font-size:16px;font-weight:800;
+    }
+    .topbar span{font-size:23px;color:var(--gold)}
+    .content{padding:14px;overflow:auto;flex:1}
+    .bottom{
+      height:64px;background:linear-gradient(90deg,var(--red2),var(--red));
+      color:#ffe7a1;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;text-align:center;
+      font-size:11px;border-top:1px solid rgba(212,175,55,.35);
+    }
+    .nav-item{cursor:pointer;opacity:.86}
+    .nav-item b{display:block;font-size:18px;color:var(--gold)}
+    .nav-item.active{opacity:1;background:rgba(212,175,55,.12);height:100%;display:grid;place-items:center}
+    .om{
+      width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
+      margin:-22px auto 0;background:var(--red);border:2px solid var(--gold);
+      font-size:32px;color:var(--gold);box-shadow:0 8px 18px rgba(0,0,0,.35);
+    }
+    .banner{
+      min-height:172px;border-radius:20px;padding:18px;color:#fff;
+      background:
+        linear-gradient(180deg, rgba(7,20,34,.25), rgba(7,20,34,.85)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='320' viewBox='0 0 600 320'%3E%3Crect width='600' height='320' fill='%23102033'/%3E%3Cpath d='M0 280 L120 110 L190 220 L250 80 L360 260 L460 120 L600 290 Z' fill='%23e9eef4' opacity='.9'/%3E%3Cpath d='M0 320 L180 180 L280 320 Z' fill='%237b8a9b' opacity='.5'/%3E%3Cpath d='M330 320 L460 210 L600 320 Z' fill='%237b8a9b' opacity='.45'/%3E%3Ccircle cx='510' cy='58' r='34' fill='%23d4af37' opacity='.75'/%3E%3C/svg%3E");
+      background-size:cover;background-position:center;
+      display:flex;flex-direction:column;justify-content:end;
+    }
+    .banner small{color:#ffdf78;font-weight:900}
+    .banner h2{margin:6px 0 0;font-size:25px;line-height:1.25}
+    .card{
+      background:#fffdf8;border:1px solid var(--line);border-radius:18px;
+      box-shadow:0 8px 22px rgba(80,40,0,.08);padding:14px;margin:12px 0;
+    }
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 8px;font-weight:900;color:#5b0000}
+    .quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+    .quick{
+      border:1px solid var(--line);border-radius:14px;background:#fffaf0;min-height:64px;
+      display:grid;place-items:center;text-align:center;font-size:11px;color:#5b0000;font-weight:800;padding:6px;
+    }
+    .quick i{font-style:normal;display:block;font-size:21px;color:var(--red)}
+    .task-list{display:flex;flex-direction:column;gap:9px}
+    .task-row{
+      display:grid;grid-template-columns:42px 1fr 18px;gap:10px;align-items:center;
+      padding:10px;border:1px solid var(--line);border-radius:16px;background:#fffdf7;
+    }
+    .badge{
+      width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;
+      background:linear-gradient(135deg,var(--red),var(--gold));
+    }
+    .task-row strong{color:#5b0000;font-size:14px}
+    .task-row p{margin:2px 0 0;font-size:11px;color:#5c5c5c}
+    .month{
+      display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:12px;
+      margin-top:12px;
+    }
+    .day-head{font-weight:900;color:#5b0000}
+    .day{padding:8px 0;border-radius:12px;background:#fffdf7;border:1px solid #f0dfbb}
+    .day.active{background:var(--red);color:#fff;border-color:var(--red)}
+    .event-card{display:grid;grid-template-columns:75px 1fr;gap:12px;align-items:center}
+    .thumb{
+      height:70px;border-radius:15px;background:linear-gradient(145deg,#071422,#8b0000);display:grid;place-items:center;color:var(--gold);font-size:28px;
+    }
+    .library-tabs{display:flex;gap:7px;overflow:auto;margin:4px 0 12px}
+    .tab{padding:8px 11px;border-radius:999px;background:#f2e4c3;color:#5b0000;font-size:12px;font-weight:800;white-space:nowrap}
+    .tab.active{background:var(--red);color:#fff}
+    .lib-row{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:15px;margin-bottom:9px;background:#fffdf7}
+    .lib-row span{font-size:22px;color:var(--red)}
+    .poster{
+      min-height:210px;border-radius:18px;background:linear-gradient(160deg,#071422,#8b0000);
+      display:flex;align-items:center;justify-content:center;text-align:center;
+      color:#ffd96e;font-size:25px;font-weight:900;line-height:1.45;padding:24px;position:relative;overflow:hidden;
+    }
+    .poster:after{content:"";position:absolute;inset:auto -40px -60px auto;width:170px;height:170px;border-radius:50%;background:rgba(212,175,55,.13)}
+    .button{width:100%;border:0;border-radius:14px;background:var(--red);color:#fff;padding:13px 14px;font-weight:900;font-family:inherit;margin-top:10px}
+    .button.secondary{background:#13243a}
+    .progress{height:9px;background:#ead8b4;border-radius:999px;overflow:hidden}
+    .progress span{display:block;height:100%;width:70%;background:linear-gradient(90deg,var(--red),var(--gold))}
+    .status{display:inline-block;background:#dff7e8;color:#146a3a;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:900}
+    .profile-head{text-align:center;background:linear-gradient(180deg,#8b0000,#5b0000);color:#fff;border-radius:20px;padding:26px 12px;margin-bottom:12px}
+    .avatar{width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:0 auto 10px;color:#8b0000;font-size:34px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .stat{text-align:center;background:#fffdf7;border:1px solid var(--line);border-radius:14px;padding:11px 5px}
+    .stat b{font-size:22px;color:#5b0000}
+    .stat small{display:block;color:#676767;font-size:11px}
+    .canvas{
+      max-width:1260px;margin:0 auto;
+      background:#fff8ea;color:var(--ink);border-radius:32px;padding:22px;
+      box-shadow:var(--shadow);border:1px solid rgba(212,175,55,.5);
+    }
+    .canvas h2{text-align:center;color:#5b0000;font-size:28px;margin:4px 0 22px}
+    .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+    .panel{background:#fffdf7;border:1px solid var(--line);border-radius:20px;padding:18px}
+    .role{display:grid;grid-template-columns:34px 1fr;gap:9px;align-items:center;margin:10px 0}
+    .role .mini{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#5b0000;font-weight:900}
+    .admin{
+      display:grid;grid-template-columns:190px 1fr;min-height:390px;overflow:hidden;padding:0;
+    }
+    .side{background:#071422;color:#fff;padding:18px}
+    .side .logo{color:var(--gold);font-weight:900;margin-bottom:20px;font-size:19px}
+    .side div:not(.logo){padding:10px 8px;border-radius:10px;color:#dde7ef;font-size:13px}
+    .side .sel{background:rgba(212,175,55,.14);color:#fff}
+    .dash{padding:18px;background:#f8f1e1}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .kpi{background:white;border-radius:14px;padding:14px;border:1px solid #ead8b4}
+    .kpi small{color:#666}.kpi b{display:block;font-size:25px;color:#071422}
+    .chart{height:142px;background:white;border-radius:16px;border:1px solid #ead8b4;margin-top:14px;position:relative;overflow:hidden}
+    .chart svg{position:absolute;inset:0;width:100%;height:100%}
+    .palette{display:flex;gap:10px;margin:12px 0 18px}
+    .dot{width:42px;height:42px;border-radius:50%;border:1px solid #bda76e}
+    .principles{max-width:1260px;margin:28px auto 0;display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+    .commit{
+      border:1px solid rgba(212,175,55,.45);border-radius:22px;padding:18px;background:rgba(255,255,255,.06);
+    }
+    .commit h3{margin:0 0 12px;color:#ffe7a1}
+    .commit-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+    .commit-item{border:1px solid rgba(212,175,55,.28);border-radius:14px;text-align:center;padding:12px 8px;color:#fff7de;font-size:12px}
+    .commit-item b{display:block;color:var(--gold);font-size:22px;margin-bottom:6px}
+    .note{border:1px solid rgba(212,175,55,.45);border-radius:22px;padding:22px;background:rgba(255,255,255,.06);line-height:1.7;color:#fff7de}
+    @media (max-width:1100px){
+      .hero,.principles{grid-template-columns:1fr}
+      .brand-card{min-height:auto}
+      .grid-3{grid-template-columns:1fr}
+      .admin{grid-template-columns:1fr}
+      .kpis{grid-template-columns:repeat(2,1fr)}
+      .commit-grid{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width:540px){
+      .page{padding:14px}
+      h1{font-size:42px}
+      .phone{width:100%;max-width:330px}
+      .brand-card{padding:28px 18px}
+      .commit-grid{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <aside class="brand-card">
+        <div class="royal-icon">ॐ</div>
+        <h1>राजकीय<br/>कर्मकाण्ड</h1>
+        <div class="tagline">राजधर्म । मर्यादा । राष्ट्र । संस्कृति</div>
+        <p class="statement">
+          राजधर्म जाग्यो भने राष्ट्र जाग्छ,<br/>
+          राष्ट्र जाग्यो भने जनताको भविष्य जाग्छ।
+        </p>
+        <div style="text-align:center"><span class="pill">नेपालबाट विश्व सन्तुलन</span></div>
+      </aside>
+
+      <div class="phone-stage">
+        <div class="phone">
+          <div class="screen">
+            <div class="topbar"><span>☰</span> राजकीय कर्मकाण्ड <span>🔔</span></div>
+            <div class="content" id="main-screen"></div>
+            <div class="bottom">
+              <div class="nav-item active" onclick="showScreen('home', this)"><b>⌂</b>गृह</div>
+              <div class="nav-item" onclick="showScreen('calendar', this)"><b>▣</b>पात्रो</div>
+              <div><div class="om">ॐ</div></div>
+              <div class="nav-item" onclick="showScreen('tasks', this)"><b>☷</b>कार्य</div>
+              <div class="nav-item" onclick="showScreen('profile', this)"><b>●</b>प्रोफाइल</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone">
+          <div class="screen">
+            <div class="topbar"><span>‹</span> ९ कार्य प्रणाली <span>♕</span></div>
+            <div class="content" id="task-screen"></div>
+            <div class="bottom">
+              <div class="nav-item"><b>⌂</b>गृह</div>
+              <div class="nav-item"><b>▣</b>पात्रो</div>
+              <div><div class="om">ॐ</div></div>
+              <div class="nav-item active"><b>☷</b>कार्य</div>
+              <div class="nav-item"><b>●</b>प्रोफाइल</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone">
+          <div class="screen">
+            <div class="topbar"><span>‹</span> राजकीय पात्रो <span>📅</span></div>
+            <div class="content" id="calendar-screen"></div>
+            <div class="bottom">
+              <div class="nav-item"><b>⌂</b>गृह</div>
+              <div class="nav-item active"><b>▣</b>पात्रो</div>
+              <div><div class="om">ॐ</div></div>
+              <div class="nav-item"><b>☷</b>कार्य</div>
+              <div class="nav-item"><b>●</b>प्रोफाइल</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="canvas">
+      <h2>मुख्य सुविधा — Canvas Preview</h2>
+      <div class="phone-stage">
+        <div class="phone"><div class="screen"><div class="topbar"><span>‹</span> पुस्तकालय <span>⌕</span></div><div class="content" id="library-screen"></div></div></div>
+        <div class="phone"><div class="screen"><div class="topbar"><span>‹</span> कार्य विवरण <span>ⓘ</span></div><div class="content" id="detail-screen"></div></div></div>
+        <div class="phone"><div class="screen"><div class="topbar"><span>‹</span> प्रोफाइल <span>⚙</span></div><div class="content" id="profile-screen"></div></div></div>
+      </div>
+
+      <div class="grid-3" style="margin-top:24px">
+        <div class="panel">
+          <h3>भूमिकाहरू</h3>
+          <div class="role"><div class="mini">१</div><div><b>सामान्य सदस्य</b><br/><small>सामग्री हेर्न, सहभागिता लिन</small></div></div>
+          <div class="role"><div class="mini">२</div><div><b>अध्ययन सदस्य</b><br/><small>अध्ययन र प्रश्न–उत्तर</small></div></div>
+          <div class="role"><div class="mini">३</div><div><b>स्वयंसेवक</b><br/><small>कार्य र कार्यक्रम सहयोग</small></div></div>
+          <div class="role"><div class="mini">४</div><div><b>जिल्ला समन्वयक</b><br/><small>स्थानीय रिपोर्ट र व्यवस्थापन</small></div></div>
+          <div class="role"><div class="mini">९</div><div><b>प्रशासक</b><br/><small>सम्पूर्ण प्रणाली सञ्चालन</small></div></div>
+        </div>
+
+        <div class="panel admin">
+          <div class="side">
+            <div class="logo">ॐ राजकीय<br/>कर्मकाण्ड</div>
+            <div class="sel">Dashboard</div>
+            <div>Content</div>
+            <div>Tasks</div>
+            <div>Events</div>
+            <div>Library</div>
+            <div>Reports</div>
+            <div>Settings</div>
+          </div>
+          <div class="dash">
+            <div class="kpis">
+              <div class="kpi"><small>कुल सदस्य</small><b>12,458</b></div>
+              <div class="kpi"><small>कार्यहरू</small><b>326</b></div>
+              <div class="kpi"><small>कार्यक्रम</small><b>48</b></div>
+              <div class="kpi"><small>रिपोर्ट</small><b>1,245</b></div>
+            </div>
+            <div class="chart">
+              <svg viewBox="0 0 500 150" preserveAspectRatio="none">
+                <path d="M0,130 C60,90 80,98 120,70 C170,30 210,72 250,48 C310,10 360,40 405,22 C450,0 480,28 500,12" fill="none" stroke="#0b66e4" stroke-width="5"/>
+                <path d="M0,130 C60,90 80,98 120,70 C170,30 210,72 250,48 C310,10 360,40 405,22 C450,0 480,28 500,12 L500,150 L0,150 Z" fill="rgba(11,102,228,.10)"/>
+              </svg>
+            </div>
+            <div class="card">
+              <b>भर्खरका कार्यहरू</b>
+              <p>पोस्टर अभियान <span class="status">Doing</span></p>
+              <p>दीप प्रज्वलन कार्यक्रम <span class="status">Upcoming</span></p>
+              <p>इतिहास दस्तावेज संकलन <span class="status">Done</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>रङ, प्रतीक र टाइपोग्राफी</h3>
+          <div class="palette">
+            <div class="dot" style="background:#8b0000"></div>
+            <div class="dot" style="background:#d4af37"></div>
+            <div class="dot" style="background:#fff8ea"></div>
+            <div class="dot" style="background:#071422"></div>
+            <div class="dot" style="background:#ff9933"></div>
+          </div>
+          <p><b>प्रतीक:</b> ॐ, श्रीपेच, चन्द्र–सूर्य, त्रिशूल, हिमाल, नेपालको नक्सा</p>
+          <p><b>फन्ट:</b> Kalimati / Mukta / Noto Serif Devanagari</p>
+          <p><b>भाव:</b> Royal, clean, serious, spiritual, Nepal-first</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="principles">
+      <div class="commit">
+        <h3>हाम्रो प्रतिबद्धता</h3>
+        <div class="commit-grid">
+          <div class="commit-item"><b>☸</b>शान्तिपूर्ण मार्ग</div>
+          <div class="commit-item"><b>⚖</b>कानुनी मर्यादा</div>
+          <div class="commit-item"><b>✺</b>संस्कृति संरक्षण</div>
+          <div class="commit-item"><b>☀</b>युवा सहभागिता</div>
+          <div class="commit-item"><b>⛰</b>राष्ट्रिय एकता</div>
+          <div class="commit-item"><b>◎</b>विश्व सन्तुलन</div>
+        </div>
+      </div>
+      <div class="note">
+        यो एप शैक्षिक, सांस्कृतिक, ऐतिहासिक र नीति अध्ययनको लागि हो।  
+        यसले कुनै पनि हिंसात्मक, गैरकानुनी वा गोप्य गतिविधिलाई समर्थन गर्दैन।
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const tasks = [
+      ["१","इतिहास अभिलेख कार्य","इतिहास संकलन र अभिलेखीकरण"],
+      ["२","धर्म–संस्कृति कार्य","धर्म, संस्कार र परम्परा संरक्षण"],
+      ["३","जनचेतना कार्य","चेतना, प्रचार र जनसहभागिता"],
+      ["४","नीति अध्ययन कार्य","राजनीति, संविधान र शासन अध्ययन"],
+      ["५","सुरक्षा र अखण्डता अध्ययन","राष्ट्रिय सुरक्षा र अखण्डता"],
+      ["६","कूटनीति र विश्व व्यवस्था","कूटनीति र विश्व सन्तुलन"],
+      ["७","अर्थ–विकास कार्य","अर्थतन्त्र र विकास योजना"],
+      ["८","युवा र शिक्षा कार्य","युवा नेतृत्व र सीप विकास"],
+      ["९","राजकीय तयारी र कर्मकाण्ड","समारोह, अनुशासन र आयोजन"]
+    ];
+
+    function taskRows(){
+      return `<div class="task-list">${tasks.map(t=>`
+        <div class="task-row">
+          <div class="badge">${t[0]}</div>
+          <div><strong>${t[1]}</strong><p>${t[2]}</p></div>
+          <div>›</div>
+        </div>`).join("")}</div>`
+    }
+    function home(){
+      return `
+        <div class="banner"><small>आजको राजधर्म सन्देश</small><h2>धर्मी राज्य बन्छ,<br/>राजधर्म जागेपछि राष्ट्र टिक्छ।</h2></div>
+        <div class="card event-card"><div class="thumb">📅</div><div><b>आजको पात्रो</b><br/><small>२०८२ जेठ १०, शनिबार</small><br/><b style="color:#8b0000">गोरखनाथ विशेष दिन</b></div></div>
+        <div class="section-title"><span>छिटो पहुँच</span><small>सबै हेर्नुहोस् ›</small></div>
+        <div class="quick-grid">
+          <div class="quick"><i>♕</i>राजधर्म</div><div class="quick"><i>▤</i>पुस्तकालय</div>
+          <div class="quick"><i>☸</i>कार्य प्रणाली</div><div class="quick"><i>✺</i>कार्यक्रम</div>
+          <div class="quick"><i>⚑</i>कर्मकाण्ड</div><div class="quick"><i>▶</i>भिडियो</div>
+          <div class="quick"><i>▣</i>पात्रो</div><div class="quick"><i>▥</i>समाचार</div>
+        </div>`;
+    }
+    function calendar(){
+      const days = Array.from({length:35},(_,i)=>i<2 || i>31 ? "" : i-1);
+      return `
+        <div class="section-title"><span>जेठ २०८२</span><span>‹ ›</span></div>
+        <div class="month">
+          ${["आइत","सोम","मंगल","बुध","बिहि","शुक्र","शनि"].map(d=>`<div class="day-head">${d}</div>`).join("")}
+          ${days.map(d=>`<div class="day ${d==10?'active':''}">${d}</div>`).join("")}
+        </div>
+        <div class="section-title"><span>आजको विशेष दिन</span></div>
+        <div class="card event-card"><div class="thumb">⛰</div><div><b>पृथ्वी जयन्ती</b><br/><small>राष्ट्रिय एकता दिवस</small><br/><button class="button">विस्तारमा पढ्नुहोस्</button></div></div>
+        <div class="section-title"><span>आगामी कार्यक्रम</span><small>सबै हेर्नुहोस् ›</small></div>
+        <div class="card event-card"><div class="thumb">🪔</div><div><b>दीप प्रज्वलन कार्यक्रम</b><br/><small>जेठ १९, साँझ ६:०० बजे</small></div></div>`;
+    }
+    function library(){
+      return `
+        <div class="library-tabs"><div class="tab active">सबै</div><div class="tab">इतिहास</div><div class="tab">राजधर्म</div><div class="tab">संस्कृति</div><div class="tab">नीति</div></div>
+        <div class="lib-row"><span>📄</span><div><b>PDF दस्तावेज</b><br/><small>१२३ फाइलहरू</small></div></div>
+        <div class="lib-row"><span>▶</span><div><b>भिडियो</b><br/><small>८६ भिडियोहरू</small></div></div>
+        <div class="lib-row"><span>🔊</span><div><b>अडियो</b><br/><small>६२ अडियोहरू</small></div></div>
+        <div class="lib-row"><span>🖼</span><div><b>तस्वीर संग्रह</b><br/><small>२३० तस्वीरहरू</small></div></div>
+        <div class="lib-row"><span>✍</span><div><b>भाषण स्क्रिप्ट</b><br/><small>१३ टेम्प्लेटहरू</small></div></div>`;
+    }
+    function poster(){
+      return `<div class="poster">राजधर्म उठेपछि<br/>राष्ट्र उठ्छ,<br/>राष्ट्र उठेपछि<br/>जनताको भविष्य उठ्छ।</div>
+      <button class="button secondary">शेयर गर्नुहोस्</button>
+      <button class="button">डाउनलोड</button>`;
+    }
+    function detail(){
+      return `
+        <div class="card">
+          <h3 style="margin-top:0;color:#5b0000">पृथ्वी जयन्तीको लागि पोस्टर तयार गर्ने</h3>
+          <p><b>कार्य क्षेत्र:</b> डिजिटल प्रचार</p>
+          <p><b>जिम्मेवार समूह:</b> Content Team</p>
+          <p><b>समय सीमा:</b> जेठ १४, २०८२</p>
+          <p><b>स्थिति:</b> <span class="status">Doing</span></p>
+          <p><b>प्रगति:</b></p>
+          <div class="progress"><span></span></div>
+          <small>7 / 10 Completed</small>
+        </div>
+        <div class="card">
+          <b>विवरण</b>
+          <p>१० वटा पोस्टर तयार गरी शान्तिपूर्ण जनचेतना सामग्रीमा प्रयोग गर्ने।</p>
+        </div>
+        <button class="button">रिपोर्ट submit गर्नुहोस्</button>`;
+    }
+    function profile(){
+      return `
+        <div class="profile-head"><div class="avatar">♕</div><b>राजधर्म प्रेमी</b><br/><small>जिल्ला: काठमाडौं, नेपाल</small></div>
+        <div class="stats"><div class="stat"><b>24</b><small>कार्यहरू</small></div><div class="stat"><b>18</b><small>पूरा गरेको</small></div><div class="stat"><b>7</b><small>रिपोर्ट</small></div></div>
+        <div class="lib-row"><span>☷</span><div><b>मेरो कार्यहरू</b></div></div>
+        <div class="lib-row"><span>▤</span><div><b>रिपोर्टहरू</b></div></div>
+        <div class="lib-row"><span>🔔</span><div><b>सूचनाहरू</b></div></div>
+        <div class="lib-row"><span>⚙</span><div><b>सेटिङ</b></div></div>`;
+    }
+    function showScreen(name, el){
+      document.querySelectorAll(".bottom .nav-item").forEach(x=>x.classList.remove("active"));
+      if(el) el.classList.add("active");
+      const map = {home:home(), calendar:calendar(), tasks:taskRows(), profile:profile()};
+      document.getElementById("main-screen").innerHTML = map[name] || home();
+    }
+    document.getElementById("main-screen").innerHTML = home();
+    document.getElementById("task-screen").innerHTML = taskRows();
+    document.getElementById("calendar-screen").innerHTML = calendar();
+    document.getElementById("library-screen").innerHTML = library();
+    document.getElementById("detail-screen").innerHTML = detail();
+    document.getElementById("profile-screen").innerHTML = profile();
+  </script>
+</body>
+</html>

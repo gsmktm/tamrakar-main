@@ -261,7 +261,7 @@ export default function PriceListManager() {
         await supabase.from("phone_variant_prices").update({ is_default: false }).eq("id", defaultPrice.id);
       }
 
-      const { error } = await supabase.from("phone_variant_prices").insert({
+      const { error } = await (supabase as any).from("phone_variant_prices").insert({
         model_id: model.id,
         variant_id: variantId,
         regular_price: regular,
@@ -291,12 +291,9 @@ export default function PriceListManager() {
       let ok = 0;
       for (const [, cell] of bulkEdits.entries()) {
         try {
-          const { error } = await supabase
+          const { error } = await (supabase as any)
             .from("phone_variant_prices")
-            .update({
-              [cell.field]: typeof cell.value === "string" && cell.field === "stock_status" ? cell.value : cell.value,
-              updated_at: new Date().toISOString(),
-            })
+            .update({ [cell.field]: cell.value as any, updated_at: new Date().toISOString() })
             .eq("model_id", cell.modelId)
             .eq("is_default", true);
           if (!error) ok++;

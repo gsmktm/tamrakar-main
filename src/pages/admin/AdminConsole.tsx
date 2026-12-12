@@ -37,12 +37,12 @@ export default function AdminConsole() {
     try {
       // For security, we only allow certain read-only queries through a specific RPC if it exists
       // or we just simulate it for now if we don't want to expose raw SQL
-      const { data, error } = await supabase.rpc("admin_run_diagnostic_query", {
+      const { data, error } = await (supabase as any).rpc("admin_run_diagnostic_query", {
         p_query: sqlQuery
       });
       
       if (error) throw error;
-      setResults(data);
+      setResults(data as any);
       toast.success("Query executed successfully");
     } catch (error: any) {
       toast.error(`Query Error: ${error.message}`);

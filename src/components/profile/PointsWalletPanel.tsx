@@ -27,14 +27,31 @@ export function PointsWalletPanel() {
     queryKey: ["my-wallet", user?.id],
     queryFn: async () => {
       const [pointsRes, walletRes, transactionsRes] = await Promise.all([
-        supabase.from("profiles").select("referral_points").eq("id", user!.id).single(),
-        supabase.from("user_wallets").select("*").eq("user_id", user!.id).single(),
-        supabase.from("wallet_transactions").select("*").eq("user_id", user!.id).order("created_at", { ascending: false }).limit(10),
+        supabase
+          .from("profiles")
+          .select("referral_points")
+          .eq("id", user!.id)
+          .single(),
+        supabase
+          .from("user_wallets")
+          .select("*")
+          .eq("user_id", user!.id)
+          .single(),
+        supabase
+          .from("wallet_transactions")
+          .select("*")
+          .eq("user_id", user!.id)
+          .order("created_at", { ascending: false })
+          .limit(10),
       ]);
 
       return {
-        points: pointsRes.data?.referral_points || 0,
-        wallet: walletRes.data || { balance: 0, total_earned: 0, total_redeemed: 0 },
+        points: (pointsRes.data as any)?.referral_points || 0,
+        wallet: walletRes.data || {
+          balance: 0,
+          total_earned: 0,
+          total_redeemed: 0,
+        },
         transactions: transactionsRes.data || [],
       };
     },
@@ -43,7 +60,7 @@ export function PointsWalletPanel() {
 
   const convertPointsMutation = useMutation({
     mutationFn: async (points: number) => {
-      const { data, error } = await supabase.rpc("convert_points_to_wallet", {
+      const { data, error } = await (supabase as any).rpc("convert_points_to_wallet", {
         user_id: user!.id,
         points_amount: points,
       });
@@ -55,7 +72,8 @@ export function PointsWalletPanel() {
       toast.success("Points converted to wallet successfully!");
     },
     onError: (error: unknown) => {
-      const message = error instanceof Error ? error.message : "Conversion failed";
+      const message =
+        error instanceof Error ? error.message : "Conversion failed";
       toast.error(`Conversion failed: ${message}`);
     },
   });
@@ -108,7 +126,9 @@ export function PointsWalletPanel() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Wallet Balance</CardTitle>
+            <CardTitle className="text-sm font-medium">
+              Wallet Balance
+            </CardTitle>
             <Wallet className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -119,11 +139,11 @@ export function PointsWalletPanel() {
             <div className="mt-4 space-y-2">
               <div className="flex justify-between text-xs">
                 <span>Total Earned</span>
-                <span>Rs. {wallet?.total_earned || 0}</span>
+                <span>Rs. {(wallet as any)?.total_earned || 0}</span>
               </div>
               <div className="flex justify-between text-xs">
                 <span>Total Redeemed</span>
-                <span>Rs. {wallet?.total_redeemed || 0}</span>
+                <span>Rs. {(wallet as any)?.total_redeemed || 0}</span>
               </div>
             </div>
           </CardContent>
@@ -146,7 +166,10 @@ export function PointsWalletPanel() {
           ) : (
             <div className="space-y-3">
               {transactions.map((transaction) => (
-                <div key={transaction.id} className="flex items-center justify-between p-3 border rounded-lg">
+                <div
+                  key={transaction.id}
+                  className="flex items-center justify-between p-3 border rounded-lg"
+                >
                   <div className="flex items-center gap-3">
                     {transaction.type === "credit" ? (
                       <TrendingUp className="h-4 w-4 text-green-500" />
@@ -154,20 +177,30 @@ export function PointsWalletPanel() {
                       <TrendingDown className="h-4 w-4 text-red-500" />
                     )}
                     <div>
-                      <div className="font-medium capitalize">{safeText(transaction.description)}</div>
+                      <div className="font-medium capitalize">
+                        {safeText(transaction.description)}
+                      </div>
                       <div className="text-sm text-muted-foreground">
-                        {format(new Date(transaction.created_at), "MMM d, yyyy")}
+                        {format(
+                          new Date(transaction.created_at),
+                          "MMM d, yyyy",
+                        )}
                       </div>
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className={`font-medium ${
-                      transaction.type === "credit" ? "text-green-600" : "text-red-600"
-                    }`}>
-                      {transaction.type === "credit" ? "+" : "-"}Rs. {transaction.amount}
+                    <div
+                      className={`font-medium ${
+                        transaction.type === "credit"
+                          ? "text-green-600"
+                          : "text-red-600"
+                      }`}
+                    >
+                      {transaction.type === "credit" ? "+" : "-"}Rs.{" "}
+                      {transaction.amount}
                     </div>
                     <Badge variant="outline" className="text-xs">
-                      {transaction.status}
+                      {(transaction as any).status}
                     </Badge>
                   </div>
                 </div>
@@ -189,13 +222,19 @@ export function PointsWalletPanel() {
           <div className="grid gap-4 md:grid-cols-2">
             <div>
               <h4 className="font-semibold mb-2">Conversion Rate</h4>
-              <div className="text-2xl font-bold text-primary">100 Points = Rs. 10</div>
-              <p className="text-sm text-muted-foreground">Minimum 100 points required</p>
+              <div className="text-2xl font-bold text-primary">
+                100 Points = Rs. 10
+              </div>
+              <p className="text-sm text-muted-foreground">
+                Minimum 100 points required
+              </p>
             </div>
             <div>
               <h4 className="font-semibold mb-2">Points Expiry</h4>
               <div className="text-2xl font-bold text-orange-600">1 Year</div>
-              <p className="text-sm text-muted-foreground">Unused points expire after 365 days</p>
+              <p className="text-sm text-muted-foreground">
+                Unused points expire after 365 days
+              </p>
             </div>
           </div>
 
@@ -227,3 +266,5 @@ export function PointsWalletPanel() {
     </div>
   );
 }
+const safeText = (value: unknown) =>
+  typeof value === "string" || typeof value === "number" ? String(value) : "";

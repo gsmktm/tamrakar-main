@@ -1,5 +1,12 @@
 import { describe, it, expect } from "vitest";
-import { normalizeRole, isAdminRole, isSuperAdminRole, isStoreAdminRole, getRoleLabel, getRoleBadgeVariant } from "@/lib/roles";
+import {
+  normalizeRole,
+  isAdminRole,
+  isSuperAdminRole,
+  isStoreAdminRole,
+  getRoleLabel,
+  getRoleBadgeVariant,
+} from "@/lib/roles";
 import { canAccessModule, canSeeMenuItem } from "@/lib/permissions";
 import type { AppRole } from "@/types/app";
 
@@ -86,8 +93,24 @@ describe("Role checks", () => {
 
 describe("Permission checks", () => {
   const staffPerms = {
-    dashboard: { view: true, create: false, edit: false, delete: false, approve: false, assign: false, export: false },
-    products: { view: true, create: true, edit: true, delete: false, approve: false, assign: false, export: false },
+    dashboard: {
+      view: true,
+      create: false,
+      edit: false,
+      delete: false,
+      approve: false,
+      assign: false,
+      export: false,
+    },
+    products: {
+      view: true,
+      create: true,
+      edit: true,
+      delete: false,
+      approve: false,
+      assign: false,
+      export: false,
+    },
   } as const;
 
   it("suadmin can access any module", () => {
@@ -96,47 +119,90 @@ describe("Permission checks", () => {
   });
 
   it("staffadmin can access permitted modules", () => {
-    expect(canAccessModule("staffadmin", "products", staffPerms, "view")).toBe(true);
-    expect(canAccessModule("staffadmin", "products", staffPerms, "create")).toBe(true);
-    expect(canAccessModule("staffadmin", "products", staffPerms, "delete")).toBe(false);
+    expect(canAccessModule("staffadmin", "products", staffPerms, "view")).toBe(
+      true,
+    );
+    expect(
+      canAccessModule("staffadmin", "products", staffPerms, "create"),
+    ).toBe(true);
+    expect(
+      canAccessModule("staffadmin", "products", staffPerms, "delete"),
+    ).toBe(false);
   });
 
   it("staffadmin cannot access unpermitted modules", () => {
-    expect(canAccessModule("staffadmin", "settings", staffPerms, "view")).toBe(false);
+    expect(canAccessModule("staffadmin", "settings", staffPerms, "view")).toBe(
+      false,
+    );
   });
 
   it("storeadmin cannot access staff modules without loaded grants", () => {
     // Grants absent (e.g. treated as loaded-and-empty by callers that pass [])
-    expect(canAccessModule("storeadmin", "products", null, "view", [])).toBe(false);
+    expect(canAccessModule("storeadmin", "products", null, "view", [])).toBe(
+      false,
+    );
   });
 
   it("storeadmin can access granted store modules", () => {
-    expect(canAccessModule("storeadmin", "products", null, "view", ["products", "orders"])).toBe(true);
-    expect(canAccessModule("storeadmin", "orders", null, "view", ["products", "orders"])).toBe(true);
+    expect(
+      canAccessModule("storeadmin", "products", null, "view", [
+        "products",
+        "orders",
+      ]),
+    ).toBe(true);
+    expect(
+      canAccessModule("storeadmin", "orders", null, "view", [
+        "products",
+        "orders",
+      ]),
+    ).toBe(true);
   });
 
   it("storeadmin cannot access ungranted store modules", () => {
-    expect(canAccessModule("storeadmin", "payouts", null, "view", ["products", "orders"])).toBe(false);
-    expect(canAccessModule("storeadmin", "staff", null, "view", ["products", "orders"])).toBe(false);
+    expect(
+      canAccessModule("storeadmin", "payouts", null, "view", [
+        "products",
+        "orders",
+      ]),
+    ).toBe(false);
+    expect(
+      canAccessModule("storeadmin", "staff", null, "view", [
+        "products",
+        "orders",
+      ]),
+    ).toBe(false);
   });
 
-  it("storeadmin grants undefined (loading) allow, empty (loaded) deny", () => {
-    // undefined = still loading -> allow so menu does not flash hidden
-    expect(canAccessModule("storeadmin", "products", null, "view", undefined)).toBe(true);
+  it("storeadmin denies access until grants are loaded", () => {
+    // Loading is not an authorization grant.
+    expect(
+      canAccessModule("storeadmin", "products", null, "view", undefined),
+    ).toBe(false);
     // [] = loaded with no grants -> deny
-    expect(canAccessModule("storeadmin", "products", null, "view", [])).toBe(false);
+    expect(canAccessModule("storeadmin", "products", null, "view", [])).toBe(
+      false,
+    );
   });
 
   it("canSeeMenuItem gates storeadmin items by granted modules", () => {
-    const item = { href: "/storeadmin/products", requiredRole: "storeadmin" as const, requiredModule: "products", enabled: true };
+    const item = {
+      href: "/storeadmin/products",
+      requiredRole: "storeadmin" as const,
+      requiredModule: "products",
+      enabled: true,
+    };
     expect(canSeeMenuItem("storeadmin", item, null, ["products"])).toBe(true);
     expect(canSeeMenuItem("storeadmin", item, null, ["orders"])).toBe(false);
-    // loading (undefined) keeps the item visible
-    expect(canSeeMenuItem("storeadmin", item, null, undefined)).toBe(true);
+    // Pending permissions must not expose privileged navigation.
+    expect(canSeeMenuItem("storeadmin", item, null, undefined)).toBe(false);
   });
 
   it("canSeeMenuItem shows unpermissioned storeadmin items regardless of grants", () => {
-    const item = { href: "/storeadmin", requiredRole: "storeadmin" as const, enabled: true };
+    const item = {
+      href: "/storeadmin",
+      requiredRole: "storeadmin" as const,
+      enabled: true,
+    };
     expect(canSeeMenuItem("storeadmin", item, null, [])).toBe(true);
   });
 
@@ -145,19 +211,35 @@ describe("Permission checks", () => {
   });
 
   it("canSeeMenuItem hides disabled items", () => {
-    expect(canSeeMenuItem("staffadmin", { href: "/test", enabled: false }, staffPerms)).toBe(false);
+    expect(
+      canSeeMenuItem(
+        "staffadmin",
+        { href: "/test", enabled: false },
+        staffPerms,
+      ),
+    ).toBe(false);
   });
 
   it("canSeeMenuItem shows enabled items for suadmin", () => {
-    expect(canSeeMenuItem("suadmin", { href: "/test", enabled: true }, null)).toBe(true);
+    expect(
+      canSeeMenuItem("suadmin", { href: "/test", enabled: true }, null),
+    ).toBe(true);
   });
 
   it("canSeeMenuItem checks module permission for staffadmin", () => {
     expect(
-      canSeeMenuItem("staffadmin", { href: "/test", requiredModule: "products", enabled: true }, staffPerms)
+      canSeeMenuItem(
+        "staffadmin",
+        { href: "/test", requiredModule: "products", enabled: true },
+        staffPerms,
+      ),
     ).toBe(true);
     expect(
-      canSeeMenuItem("staffadmin", { href: "/test", requiredModule: "settings", enabled: true }, staffPerms)
+      canSeeMenuItem(
+        "staffadmin",
+        { href: "/test", requiredModule: "settings", enabled: true },
+        staffPerms,
+      ),
     ).toBe(false);
   });
 });

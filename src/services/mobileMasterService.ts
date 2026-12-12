@@ -47,23 +47,23 @@ export interface PhoneSeries {
 
 export interface PhoneModel {
   id: string;
-  brand_id: string;
-  series_id?: string;
+  brand_id: string | null;
+  series_id: string | null;
   name: string;
   slug: string;
-  model_number?: string;
-  release_year?: number;
-  image?: string;
-  status: string;
-  search_keywords?: string;
-  is_featured?: boolean;
-  is_upcoming?: boolean;
-  is_top_rated?: boolean;
-  market_status?: string;
-  overview_content?: string;
-  launch_date_nepal?: string;
-  seo_title?: string;
-  seo_description?: string;
+  model_number: string | null;
+  release_year: number | null;
+  image: string | null;
+  status: string | null;
+  search_keywords: string | null;
+  is_featured: boolean | null;
+  is_upcoming: boolean | null;
+  is_top_rated: boolean | null;
+  market_status: string | null;
+  overview_content: string | null;
+  launch_date_nepal: string | null;
+  seo_title: string | null;
+  seo_description: string | null;
 }
 
 export interface PhoneVariant {
@@ -146,6 +146,7 @@ export interface ModelImage {
 }
 
 export interface EmiPlan {
+  min_price?: number; max_price?: number; down_payment_pct?: number; notes?: string; terms_verified?: boolean;
   id: string;
   bank_name: string;
   duration_months: number;
@@ -269,7 +270,7 @@ function getLocalModelList(filters: CategoryFilter = {}): { items: ModelListItem
         min_price: product.price_value ?? undefined,
       } satisfies ModelListItem;
     })
-    .filter((item): item is ModelListItem => item !== null);
+    .filter((item) => item !== null) as ModelListItem[];
 
   if (filters.brand_id) items = items.filter((item) => item.brand_slug === filters.brand_id);
   if (filters.search) items = items.filter((item) => item.name.toLowerCase().includes(filters.search!.toLowerCase()));
@@ -295,28 +296,28 @@ export const mobileMasterService = {
   async getBrands() {
     const { data, error } = await supabase.from("brands").select("*").eq("status", "active").order("name");
     if (error || !data?.length) return getLocalBrands();
-    return data as Brand[];
+    return data as unknown as Brand[];
   },
 
   async getAllBrands() {
     const { data, error } = await supabase.from("brands").select("*").order("name");
     if (error) throw error;
-    return data as Brand[];
+    return data as unknown as Brand[];
   },
 
   async getBrandBySlug(slug: string): Promise<Brand | null> {
     const { data, error } = await supabase.from("brands").select("*").eq("slug", slug).maybeSingle();
     if (error) throw error;
-    return data as Brand | null;
+    return data as unknown as Brand | null;
   },
 
   async createBrand(brand: Partial<Brand>) {
-    const { data, error } = await supabase.from("brands").insert(brand).select().single();
+    const { data, error } = await supabase.from("brands").insert(brand as any).select().single();
     if (error) throw error;
     return data;
   },
   async updateBrand(id: string, brand: Partial<Brand>) {
-    const { data, error } = await supabase.from("brands").update(brand).eq("id", id).select().single();
+    const { data, error } = await supabase.from("brands").update(brand as any).eq("id", id).select().single();
     if (error) throw error;
     return data;
   },
@@ -350,12 +351,12 @@ export const mobileMasterService = {
     return data as PhoneSeries[];
   },
   async createSeries(series: Partial<PhoneSeries>) {
-    const { data, error } = await supabase.from("phone_series").insert(series).select().single();
+    const { data, error } = await supabase.from("phone_series").insert(series as any).select().single();
     if (error) throw error;
     return data;
   },
   async updateSeries(id: string, series: Partial<PhoneSeries>) {
-    const { data, error } = await supabase.from("phone_series").update(series).eq("id", id).select().single();
+    const { data, error } = await supabase.from("phone_series").update(series as any).eq("id", id).select().single();
     if (error) throw error;
     return data;
   },
@@ -375,7 +376,7 @@ export const mobileMasterService = {
     return data as PhoneVariant[];
   },
   async createVariant(variant: Partial<PhoneVariant>) {
-    const { data, error } = await supabase.from('phone_variants').insert(variant).select().single();
+    const { data, error } = await supabase.from('phone_variants').insert(variant as any).select().single();
     if (error) throw error;
     return data;
   },
@@ -400,15 +401,33 @@ export const mobileMasterService = {
       .ilike("name", `%${searchTerm}%`)
       .limit(10);
     if (error) throw error;
-    return data;
+    // Convert null to undefined for optional fields to match PhoneModel interface
+    return (data || []).map(item => ({
+      ...item,
+      brand_id: item.brand_id ?? null,
+      series_id: item.series_id ?? null,
+      model_number: item.model_number ?? null,
+      release_year: item.release_year ?? null,
+      image: item.image ?? null,
+      status: item.status ?? null,
+      search_keywords: item.search_keywords ?? null,
+      is_featured: item.is_featured ?? null,
+      is_upcoming: item.is_upcoming ?? null,
+      is_top_rated: item.is_top_rated ?? null,
+      market_status: item.market_status ?? null,
+      overview_content: item.overview_content ?? null,
+      launch_date_nepal: item.launch_date_nepal ?? null,
+      seo_title: item.seo_title ?? null,
+      seo_description: item.seo_description ?? null,
+    }));
   },
   async createModel(model: Partial<PhoneModel>) {
-    const { data, error } = await supabase.from("phone_models").insert(model).select().single();
+    const { data, error } = await supabase.from("phone_models").insert(model as any).select().single();
     if (error) throw error;
     return data;
   },
   async updateModel(id: string, model: Partial<PhoneModel>) {
-    const { data, error } = await supabase.from("phone_models").update(model).eq("id", id).select().single();
+    const { data, error } = await supabase.from("phone_models").update(model as any).eq("id", id).select().single();
     if (error) throw error;
     return data;
   },
@@ -462,7 +481,7 @@ export const mobileMasterService = {
     return (data ?? []) as VariantPrice[];
   },
   async upsertVariantPrice(price: Partial<VariantPrice>): Promise<VariantPrice> {
-    const { data, error } = await supabase.from('phone_variant_prices').upsert(price).select().single();
+    const { data, error } = await supabase.from('phone_variant_prices').upsert(price as any).select().single();
     if (error) throw error;
     return data as VariantPrice;
   },
@@ -500,7 +519,7 @@ export const mobileMasterService = {
     return (data ?? []) as ModelImage[];
   },
   async addModelImage(image: Partial<ModelImage>): Promise<ModelImage> {
-    const { data, error } = await supabase.from('model_images').insert(image).select().single();
+    const { data, error } = await supabase.from('model_images').insert(image as any).select().single();
     if (error) throw error;
     return data as ModelImage;
   },
@@ -509,7 +528,7 @@ export const mobileMasterService = {
     if (error) throw error;
   },
   async updateModelImage(id: string, updates: Partial<ModelImage>): Promise<void> {
-    const { error } = await supabase.from('model_images').update(updates).eq('id', id);
+    const { error } = await supabase.from('model_images').update(updates as any).eq('id', id);
     if (error) throw error;
   },
 
@@ -525,7 +544,7 @@ export const mobileMasterService = {
     return (data ?? []) as EmiPlan[];
   },
   async upsertEmiPlan(plan: Partial<EmiPlan>): Promise<EmiPlan> {
-    const { data, error } = await supabase.from('emi_plans').upsert(plan).select().single();
+    const { data, error } = await supabase.from('emi_plans').upsert({ ...plan, bank_name: plan.bank_name!, duration_months: plan.duration_months! } as any).select().single();
     if (error) throw error;
     return data as EmiPlan;
   },
@@ -539,7 +558,7 @@ export const mobileMasterService = {
     return (data ?? []) as ModelEmi[];
   },
   async upsertModelEmi(emi: Partial<ModelEmi>): Promise<ModelEmi> {
-    const { data, error } = await supabase.from('model_emi').upsert(emi).select().single();
+    const { data, error } = await supabase.from('model_emi').upsert(emi as any).select().single();
     if (error) throw error;
     return data as ModelEmi;
   },

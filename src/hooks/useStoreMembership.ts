@@ -10,12 +10,10 @@ export interface StoreMembershipResult {
   error: Error | null;
 }
 
-export function useStoreMembership(userId: string | undefined): StoreMembershipResult {
-  const {
-    data,
-    isLoading,
-    error,
-  } = useQuery({
+export function useStoreMembership(
+  userId: string | undefined,
+): StoreMembershipResult {
+  const { data, isLoading, error } = useQuery({
     queryKey: ["store-membership", userId],
     queryFn: async (): Promise<{
       memberships: { store_id: string }[];
@@ -36,6 +34,9 @@ export function useStoreMembership(userId: string | undefined): StoreMembershipR
           .or(`owner_id.eq.${userId},owner_user_id.eq.${userId}`),
       ]);
 
+      if (membershipsRes.error) throw membershipsRes.error;
+      if (ownedStoresRes.error) throw ownedStoresRes.error;
+
       const memberships = membershipsRes.data ?? [];
       const ownedStoreIds = (ownedStoresRes.data ?? []).map((s) => s.id);
 
@@ -49,7 +50,7 @@ export function useStoreMembership(userId: string | undefined): StoreMembershipR
   const memberships = data?.memberships ?? [];
   const ownedStoreIds = data?.ownedStoreIds ?? [];
   const allStoreIds = Array.from(
-    new Set([...memberships.map((m) => m.store_id), ...ownedStoreIds])
+    new Set([...memberships.map((m) => m.store_id), ...ownedStoreIds]),
   );
 
   return {

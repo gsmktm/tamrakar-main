@@ -1,387 +1,470 @@
-import { useState, useEffect } from "react";
+import { FestivalOfferSection } from "@/components/festival/FestivalOfferSection";
+import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { ArrowRight, Filter, GitCompareArrows, Search, X, ChevronRight, ShoppingBag } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { useProductsQuery, useBrandsByCategory } from "@/hooks/useProducts";
-import type { ProductSortKey } from "@/hooks/useProducts";
+import { PageSupport } from "@/components/marketplace/PageIntro";
+import { PageState } from "@/components/marketplace/PageState";
 import { ProductCard } from "@/components/products/ProductCard";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { FilterSidebar } from "@/components/products/FilterSidebar";
 import { SEO } from "@/components/common/SEO";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Slider } from "@/components/ui/slider";
-import { Separator } from "@/components/ui/separator";
-import { Filter, ChevronDown, ArrowUpDown, X, Search, SlidersHorizontal } from "lucide-react";
-import { useSearchParams } from "react-router-dom";
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { useProductsQuery, useBrandsByCategory } from "@/hooks/useProducts";
+import { useCompareStore } from "@/hooks/useCompareStore";
+import { readCatalogFilters, updateCatalogFilters } from "@/lib/catalogFilters";
+import { breadcrumbSchema } from "@/lib/seo";
 
-const productCategories = ["All", "Smartphones", "Laptops", "Tablets", "Earbuds", "Smartwatches", "Gaming", "Drones"];
+const categories = [
+  { key: "All", label: "All Categories" },
+  { key: "Smartphones", label: "Mobiles & Phones" },
+  { key: "Laptops", label: "Laptops & Computers" },
+  { key: "Tablets", label: "Tablets & iPads" },
+  { key: "Accessories", label: "Accessories" },
+  { key: "Earbuds", label: "Earbuds & Headphones" },
+  { key: "Smartwatches", label: "Smartwatches" },
+  { key: "Gaming", label: "Gaming Gear" },
+  { key: "Drones", label: "Drones" },
+];
+const pageSize = 24;
 
-export default function Products() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
+const categoryMeta: Record<string, { title: string; description: string; image: string }> = {
+  Smartphones: {
+    title: "Mobile Phone Price in Nepal | Buy Latest Smartphones at Tamrakar Complex",
+    description: "Explore the latest mobile phone prices in Nepal at Tamrakar Complex, New Road. iPhone, Samsung, Xiaomi, OnePlus, Vivo, Oppo, Realme and more. Genuine warranty, EMI available, nationwide delivery.",
+    image: "/marketplace/hero.webp",
+  },
+  Laptops: {
+    title: "Laptop Price in Nepal | Buy MacBook, Gaming & Business Laptops at Tamrakar Complex",
+    description: "Buy laptops in Nepal at Tamrakar Complex. MacBook Air, MacBook Pro, Dell, HP, Lenovo, ASUS, Acer, MSI gaming laptops. Best prices, genuine warranty, EMI options, free delivery across Nepal.",
+    image: "/marketplace/hero.webp",
+  },
+  Tablets: {
+    title: "Tablet Price in Nepal | iPad, Samsung Galaxy Tab at Tamrakar Complex",
+    description: "Buy tablets in Nepal at Tamrakar Complex. iPad Air, iPad Pro, iPad mini, Samsung Galaxy Tab. Best prices, genuine warranty, EMI available.",
+    image: "/marketplace/hero.webp",
+  },
+  Accessories: {
+    title: "Mobile Accessories Price in Nepal | Tamrakar Complex",
+    description: "Mobile accessories in Nepal at Tamrakar Complex. Cases, chargers, power banks, earphones, screen guards. Best prices, genuine products.",
+    image: "/marketplace/hero.webp",
+  },
+};
 
-  // URL State
-  const categoryParam = searchParams.get("category") || "All";
-  const page = Number(searchParams.get("page")) || 1;
-  const sort = (searchParams.get("sort") as ProductSortKey | null) || "created_at";
-  const order = (searchParams.get("order") as "asc" | "desc") || "desc";
-  const brandParam = searchParams.get("brand");
-  const minPrice = searchParams.get("minPrice") ? Number(searchParams.get("minPrice")) : undefined;
-  const maxPrice = searchParams.get("maxPrice") ? Number(searchParams.get("maxPrice")) : undefined;
-  const search = searchParams.get("q") || searchParams.get("search") || "";
-
-  // Local State
-  const [activeCategory, setActiveCategory] = useState(categoryParam);
-  const [searchQuery, setSearchQuery] = useState(search);
-  const [priceRange, setPriceRange] = useState<[number, number]>([minPrice || 0, maxPrice || 300000]);
-  const [compareList, setCompareList] = useState<string[]>([]);
-
-  // Sync URL with Local State
-  useEffect(() => {
-    setActiveCategory(categoryParam);
-    setSearchQuery(search);
-  }, [categoryParam, search]);
-
-  // Data Fetching
-  const { data: productsData, isLoading } = useProductsQuery({
-    category: activeCategory,
-    page,
-    pageSize: 20,
-    sort,
-    order,
-    brand: brandParam || undefined,
-    minPrice,
-    maxPrice,
-    search: searchQuery,
+export default function Products({
+  defaultCategory = "All",
+  seoUrl,
+  seoTitle,
+  seoDescription,
+}: {
+  defaultCategory?: string;
+  seoUrl?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+}) {
+  const [params, setParams] = useSearchParams();
+  const filters = readCatalogFilters(params);
+  if (!params.has("category")) filters.category = defaultCategory;
+  // Default to price high-to-low so flagship phones appear first
+  if (!params.has("sort")) filters.sort = "price_value";
+  if (!params.has("order")) filters.order = "desc";
+  const [query, setQuery] = useState(filters.search);
+  const [priceRange, setPriceRange] = useState<[number, number]>([
+    filters.minPrice ?? 0,
+    filters.maxPrice ?? 300000,
+  ]);
+  const [filterOpen, setFilterOpen] = useState(false);
+  const { data, isLoading, isFetching, refetch } = useProductsQuery({
+    ...filters,
+    pageSize,
   });
-
-  const { data: brands } = useBrandsByCategory(activeCategory);
-
-  // Handlers
-  const updateParam = (key: string, value: string | null) => {
-    const newParams = new URLSearchParams(searchParams);
-    if (value === null) {
-      newParams.delete(key);
-    } else {
-      newParams.set(key, value);
-    }
-    newParams.set("page", "1");
-    setSearchParams(newParams);
+  const { data: brands = [] } = useBrandsByCategory(filters.category);
+  const { items: comparing } = useCompareStore();
+  useEffect(() => setQuery(filters.search), [filters.search]);
+  useEffect(
+    () => setPriceRange([filters.minPrice ?? 0, filters.maxPrice ?? 300000]),
+    [filters.minPrice, filters.maxPrice],
+  );
+  const update = (changes: Record<string, string | null>, resetPage = true) =>
+    setParams(updateCatalogFilters(params, changes, resetPage));
+  const clear = () => setParams(new URLSearchParams());
+  const applyPrice = () => {
+    update({
+      minPrice: String(Math.min(...priceRange)),
+      maxPrice: String(Math.max(...priceRange)),
+    });
+    setFilterOpen(false);
   };
+  const totalPages = Math.max(1, Math.ceil((data?.total ?? 0) / pageSize));
+  const isReference = data?.isFallback === true;
+  const catKey = filters.category;
+  const meta = categoryMeta[catKey];
+  const activeFilters: {
+    label: string;
+    change: Record<string, string | null>;
+  }[] = [
+    ...(filters.category !== "All"
+      ? [{ label: filters.category, change: { category: null, brand: null } }]
+      : []),
+    ...(filters.brand
+      ? [{ label: filters.brand, change: { brand: null } }]
+      : []),
+    ...(filters.search
+      ? [{ label: `“${filters.search}”`, change: { q: null } }]
+      : []),
+    ...(filters.minPrice !== undefined || filters.maxPrice !== undefined
+      ? [
+          {
+            label: `Rs. ${(filters.minPrice ?? 0).toLocaleString()}–${filters.maxPrice?.toLocaleString() ?? "Any"}`,
+            change: { minPrice: null, maxPrice: null },
+          },
+        ]
+      : []),
+    ...(filters.inStockOnly
+      ? [{ label: "Available to order", change: { stock: null } }]
+      : []),
+  ];
+  const pageTitle = meta
+    ? meta.title
+    : filters.category === "All"
+      ? "Electronics Price in Nepal | Buy Phones, Laptops & Gadgets at Tamrakar Complex"
+      : `${filters.category} Price in Nepal | Buy at Tamrakar Complex`;
+  const pageDescription = meta
+    ? meta.description
+    : `Shop ${filters.category} at Tamrakar Complex, New Road, Kathmandu. Best prices, genuine warranty, EMI available, nationwide delivery.`;
+  const filterControls = (
+    <FilterSidebar
+      brands={brands}
+      selectedBrand={filters.brand ?? null}
+      onBrandChange={(brand) =>
+        update({ brand: filters.brand === brand ? null : brand })
+      }
+      priceRange={priceRange}
+      setPriceRange={setPriceRange}
+      onPriceApply={applyPrice}
+      onClear={clear}
+      inStockOnly={filters.inStockOnly}
+      onStockChange={(checked) =>
+        update({ stock: checked ? "available" : null })
+      }
+    />
+  );
 
-  const handleCategoryChange = (category: string) => {
-    setActiveCategory(category);
-    updateParam("category", category);
-    // Reset brand when changing category as brands might differ
-    const newParams = new URLSearchParams(searchParams);
-    newParams.set("category", category);
-    newParams.delete("brand");
-    newParams.set("page", "1");
-    setSearchParams(newParams);
-  };
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    updateParam("q", searchQuery);
-  };
-
-  const handlePriceApply = () => {
-    const newParams = new URLSearchParams(searchParams);
-    newParams.set("minPrice", priceRange[0].toString());
-    newParams.set("maxPrice", priceRange[1].toString());
-    newParams.set("page", "1");
-    setSearchParams(newParams);
-  };
-
-  const clearFilters = () => {
-    setSearchParams(new URLSearchParams());
-    setActiveCategory("All");
-    setSearchQuery("");
-    setPriceRange([0, 300000]);
-  };
-
-  const toggleCompare = (id: string) => {
-    setCompareList(prev => 
-      prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id].slice(0, 3)
-    );
-  };
+  const breadcrumbs = [
+    { name: "Home", url: "/" },
+    { name: filters.category, url: `/products?category=${filters.category}` },
+  ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <SEO 
-        title="Buy Gadgets in Nepal - Tamrakar Complex"
-        description="Buy the latest smartphones, laptops, and gadgets at the best prices in Nepal. Explore verified listings from Tamrakar Complex stores."
-        url="/buy"
+    <div className="min-h-screen flex flex-col">
+      <SEO
+        title={seoTitle ?? pageTitle}
+        description={seoDescription ?? pageDescription}
+        url={seoUrl ?? "/products"}
+        image={meta?.image}
+        type="website"
+        keywords={[
+          `${filters.category} price in Nepal`,
+          "buy online Nepal",
+          "Tamrakar Complex",
+          "New Road Kathmandu",
+          ...(filters.brand ? [filters.brand, `${filters.brand} price in Nepal`] : []),
+        ].filter(Boolean)}
+        structuredData={[
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: pageTitle,
+            description: pageDescription,
+            url: `https://tamrakarcomplex.com${seoUrl ?? "/products"}`,
+            breadcrumb: breadcrumbSchema(breadcrumbs),
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Store",
+            name: "Tamrakar Complex",
+            image: "/marketplace/hero.webp",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "Tamrakar Complex",
+              addressLocality: "New Road",
+              addressCity: "Kathmandu",
+              addressRegion: "Bagmati",
+              postalCode: "44600",
+              addressCountry: "NP",
+            },
+            telephone: "+977-1-4222222",
+            priceRange: "Rs",
+          },
+        ]}
       />
       <Header />
-      
       <main className="flex-1">
-        {/* Page Header */}
-        <div className="bg-secondary/25 py-12 border-b border-border/60">
-          <div className="container">
-            <div className="text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-2">
-              Marketplace
-            </div>
-            <h1 className="font-display text-4xl font-bold mb-4 flex items-center gap-3">
-              <span className="w-1.5 h-10 rounded-full hero-gradient" />
-              Buy Gadgets
-            </h1>
-            <p className="text-muted-foreground text-lg max-w-2xl mb-6">
-              Find and buy the latest tech from verified stores in Tamrakar Complex.
-            </p>
-            
-            {/* Search Bar */}
-            <form onSubmit={handleSearch} className="max-w-md relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input 
-                placeholder="Search products..." 
-                className="pl-9 h-11 bg-background"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-            </form>
-          </div>
-        </div>
-
-        <section className="py-8">
-          <div className="container">
-            
-            <div className="flex flex-col lg:flex-row gap-8">
-               {/* Desktop Sidebar */}
-               <aside className="hidden lg:block w-64 shrink-0 space-y-8">
-                  <FilterSidebar 
-                    brands={brands || []} 
-                    selectedBrand={brandParam} 
-                    onBrandChange={(b) => updateParam("brand", b === brandParam ? null : b)}
-                    priceRange={priceRange}
-                    setPriceRange={setPriceRange}
-                    onPriceApply={handlePriceApply}
-                  />
-               </aside>
-
-               {/* Main Content */}
-               <div className="flex-1">
-                  {/* Category Tabs & Mobile Filter */}
-                  <div className="flex flex-col sm:flex-row gap-4 mb-6 justify-between items-start sm:items-center">
-                    <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide w-full sm:w-auto">
-                      {productCategories.map((category) => (
-                        <button
-                          key={category}
-                          onClick={() => handleCategoryChange(category)}
-                          className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all border ${
-                            activeCategory === category
-                              ? "hero-gradient text-primary-foreground shadow-glow border-transparent"
-                              : "bg-card hover:bg-secondary text-foreground border-border/60"
-                          }`}
-                        >
-                          {category}
-                        </button>
-                      ))}
-                    </div>
-                    
-                    <div className="lg:hidden w-full sm:w-auto">
-                        <Sheet open={isFilterOpen} onOpenChange={setIsFilterOpen}>
-                        <SheetTrigger asChild>
-                            <Button variant="outline" className="w-full sm:w-auto gap-2">
-                            <Filter className="h-4 w-4" /> Filters
-                            </Button>
-                        </SheetTrigger>
-                        <SheetContent side="left" className="w-[300px] sm:w-[400px] overflow-y-auto">
-                            <SheetHeader>
-                            <SheetTitle>Filters</SheetTitle>
-                            </SheetHeader>
-                            <div className="mt-6">
-                            <FilterSidebar 
-                                brands={brands || []} 
-                                selectedBrand={brandParam} 
-                                onBrandChange={(b) => updateParam("brand", b === brandParam ? null : b)}
-                                priceRange={priceRange}
-                                setPriceRange={setPriceRange}
-                                onPriceApply={handlePriceApply}
-                            />
-                            </div>
-                        </SheetContent>
-                        </Sheet>
-                    </div>
-                  </div>
-
-                  {/* Toolbar */}
-                  <div className="flex items-center justify-between mb-6 bg-card p-3 rounded-lg border shadow-sm">
-                    <div className="text-sm font-medium">
-                      Showing <span className="text-primary">{productsData?.items.length || 0}</span> of <span className="text-primary">{productsData?.total || 0}</span> results
-                    </div>
-                    
-                    <div className="flex items-center gap-3">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="outline" size="sm" className="gap-2 h-9">
-                            <ArrowUpDown className="h-3.5 w-3.5" />
-                            Sort: {sort === 'price_value' ? (order === 'asc' ? 'Price: Low to High' : 'Price: High to Low') : 'Newest'}
-                            <ChevronDown className="h-3.5 w-3.5 opacity-50" />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem onClick={() => { updateParam("sort", "created_at"); updateParam("order", "desc"); }}>
-                            Newest Arrivals
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => { updateParam("sort", "price_value"); updateParam("order", "asc"); }}>
-                            Price: Low to High
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => { updateParam("sort", "price_value"); updateParam("order", "desc"); }}>
-                            Price: High to Low
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => { updateParam("sort", "name"); updateParam("order", "asc"); }}>
-                            Name: A to Z
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
-                  </div>
-
-                   {/* Applied Filters Tags */}
-                  {(brandParam || minPrice || maxPrice || (search && search.trim())) && (
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      {brandParam && (
-                        <Badge variant="secondary" className="gap-1 px-3 py-1">
-                          Brand: {brandParam}
-                          <X className="h-3 w-3 cursor-pointer" onClick={() => updateParam("brand", null)} />
-                        </Badge>
-                      )}
-                      {(minPrice || maxPrice) && (
-                        <Badge variant="secondary" className="gap-1 px-3 py-1">
-                          Price: Rs.{minPrice || 0} - Rs.{maxPrice || 'Max'}
-                          <X className="h-3 w-3 cursor-pointer" onClick={() => {
-                            const newParams = new URLSearchParams(searchParams);
-                            newParams.delete("minPrice");
-                            newParams.delete("maxPrice");
-                            setSearchParams(newParams);
-                          }} />
-                        </Badge>
-                      )}
-                      {search && (
-                        <Badge variant="secondary" className="gap-1 px-3 py-1">
-                          Search: {search}
-                          <X className="h-3 w-3 cursor-pointer" onClick={() => updateParam("q", null)} />
-                        </Badge>
-                      )}
-                      <Button variant="ghost" size="sm" className="h-6 text-xs text-muted-foreground" onClick={clearFilters}>
-                        Clear All
-                      </Button>
-                    </div>
-                  )}
-
-                  {/* Product Grid */}
-                  {isLoading ? (
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                        {[...Array(10)].map((_, i) => (
-                        <div key={i} className="article-card">
-                            <Skeleton className="aspect-square" />
-                            <div className="p-3 space-y-2">
-                            <Skeleton className="h-4 w-3/4" />
-                            <Skeleton className="h-6 w-1/2" />
-                            </div>
-                        </div>
-                        ))}
-                    </div>
-                    ) : productsData && productsData.items.length > 0 ? (
-                    <>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                            {productsData.items.map((product) => (
-                            <div key={product.id} className="relative group">
-                                <ProductCard product={product} />
-                                 {/* Compare Checkbox Overlay */}
-                                <div className="absolute top-2 left-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-                                <div className="bg-background/90 backdrop-blur border rounded-md p-1.5 shadow-sm flex items-center gap-2">
-                                    <Checkbox 
-                                    id={`compare-${product.id}`}
-                                    checked={compareList.includes(product.id)}
-                                    onCheckedChange={() => toggleCompare(product.id)}
-                                    />
-                                    <label htmlFor={`compare-${product.id}`} className="text-xs font-medium cursor-pointer">
-                                    Compare
-                                    </label>
-                                </div>
-                                </div>
-                            </div>
-                            ))}
-                        </div>
-
-                        {/* Pagination */}
-                        {productsData.total > 20 && (
-                            <div className="mt-12 flex justify-center gap-2">
-                            <Button
-                                variant="outline"
-                                disabled={page <= 1}
-                                onClick={() => {
-                                updateParam("page", (page - 1).toString());
-                                window.scrollTo({ top: 0, behavior: "smooth" });
-                                }}
-                            >
-                                Previous
-                            </Button>
-                            <div className="flex items-center px-4 font-medium text-sm border rounded-md">
-                                Page {page} of {Math.ceil(productsData.total / 20)}
-                            </div>
-                            <Button
-                                variant="outline"
-                                disabled={page >= Math.ceil(productsData.total / 20)}
-                                onClick={() => {
-                                updateParam("page", (page + 1).toString());
-                                window.scrollTo({ top: 0, behavior: "smooth" });
-                                }}
-                            >
-                                Next
-                            </Button>
-                            </div>
-                        )}
-                    </>
-                    ) : (
-                    <div className="text-center py-12">
-                        <p className="text-muted-foreground">No products found.</p>
-                        <Button variant="link" onClick={clearFilters}>Reset Filters</Button>
-                    </div>
-                    )}
-               </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      {/* Sticky Compare Bar */}
-      {compareList.length > 0 && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 p-4 bg-background border-t shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] animate-in slide-in-from-bottom duration-300">
-          <div className="container flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <span className="font-bold text-sm hidden sm:inline">Compare ({compareList.length}/3):</span>
-              <div className="flex gap-2">
-                {productsData?.items.filter(p => compareList.includes(p.id)).map(p => (
-                   <div key={p.id} className="relative bg-secondary/50 px-3 py-1 rounded-full text-xs flex items-center gap-2 border">
-                      <span className="truncate max-w-[100px]">{p.name}</span>
-                      <X className="h-3 w-3 cursor-pointer hover:text-destructive" onClick={() => toggleCompare(p.id)} />
-                   </div>
-                ))}
+        <div className="relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-b from-[#071629]/90 to-[#071629] z-0" />
+          <div className="relative z-10 container py-12 sm:py-16 md:py-20">
+            <div className="text-center max-w-3xl mx-auto">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-semibold uppercase tracking-wider mb-4">
+                <span className="relative -top-px w-2 h-2 rounded-full bg-orange-500" />
+                Tamrakar Complex · New Road, Kathmandu
+              </div>
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-4 leading-tight">
+                {filters.category === "All"
+                  ? "Your next upgrade starts here."
+                  : meta?.title.split("|")[0].trim() || `Explore ${filters.category}`}
+              </h1>
+              <p className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+                {meta?.description || `Shop ${filters.category.toLowerCase()} at the best prices in Nepal. Genuine products, official warranty, EMI available, free delivery.`}
+              </p>
+              <div className="flex flex-wrap justify-center gap-3">
+                <Button
+                  asChild
+                  className="hero-gradient px-8 py-3 text-lg font-semibold shadow-lg hover:shadow-orange-500/30 transition-all"
+                  size="lg"
+                >
+                  <Link to="/stores">
+                    <ArrowRight className="w-5 h-5" /> Find a Store
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  className="border border-white/20 bg-white/10 hover:bg-white/20 text-white text-lg font-semibold px-8 py-3 transition-all"
+                  size="lg"
+                >
+                  <Link to="/buy">
+                    <ShoppingBag className="w-5 h-5" /> Browse All Products
+                  </Link>
+                </Button>
               </div>
             </div>
-            <div className="flex gap-3">
-              <Button variant="ghost" size="sm" onClick={() => setCompareList([])}>Clear</Button>
-              <Button size="sm" className="gap-2">
-                <SlidersHorizontal className="h-4 w-4" /> Compare Now
-              </Button>
-            </div>
           </div>
         </div>
-      )}
-      
-      <Footer />
+
+        <div className="container pt-8 sm:pt-10">
+          <FestivalOfferSection
+            placement="category_top"
+            variant="compact"
+            limit={1}
+          />
+        </div>
+
+        <div className="container py-8 sm:py-12">
+          <div className="market-catalog-layout">
+            <aside
+              className="market-catalog-sidebar hidden lg:block"
+              aria-label="Product filters"
+            >
+              {filterControls}
+            </aside>
+            <div className="market-catalog-main">
+              <div className="flex flex-col gap-3 mb-6 sm:mb-8 lg:flex-row lg:items-center lg:justify-between">
+                <div className="market-catalog-categories flex gap-2 overflow-x-auto pb-2 sm:pb-4 scrollbar-hide">
+                  {categories.map((cat) => (
+                    <button
+                      key={cat.key}
+                      aria-pressed={filters.category === cat.key}
+                      onClick={() => update({ category: cat.key, brand: null })}
+                      className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                        filters.category === cat.key
+                          ? "bg-primary text-primary-foreground shadow-sm"
+                          : "bg-secondary border border-border/60 hover:bg-secondary/80 text-muted-foreground"
+                      }`}
+                    >
+                      {cat.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center justify-end gap-3">
+                  <Sheet open={filterOpen} onOpenChange={setFilterOpen}>
+                    <SheetTrigger asChild>
+                      <Button variant="outline" className="lg:hidden">
+                        <Filter size={16} /> Filters
+                        {activeFilters.length ? ` (${activeFilters.length})` : ""}
+                      </Button>
+                    </SheetTrigger>
+                    <SheetContent
+                      side="left"
+                      className="w-[min(90vw,24rem)] overflow-y-auto"
+                    >
+                      <SheetHeader>
+                        <SheetTitle>Filter products</SheetTitle>
+                        <SheetDescription>
+                          Choose a brand, price range, and availability.
+                        </SheetDescription>
+                      </SheetHeader>
+                      <div className="mt-6">{filterControls}</div>
+                      <Button
+                        className="w-full mt-6"
+                        onClick={() => setFilterOpen(false)}
+                      >
+                        Show results
+                      </Button>
+                    </SheetContent>
+                  </Sheet>
+                  <form
+                    className="flex min-w-0 flex-1 items-center gap-2 sm:flex-none"
+                    role="search"
+                    onSubmit={(event) => {
+                      event.preventDefault();
+                      update({ q: query.trim() || null });
+                    }}
+                  >
+                    <Input
+                      type="search"
+                      aria-label="Search the product catalog"
+                      placeholder="Search products…"
+                      value={query}
+                      onChange={(event) => setQuery(event.target.value)}
+                      className="h-9 w-full min-w-0 sm:w-40 lg:w-56"
+                    />
+                    <Button type="submit" variant="outline" size="sm">
+                      Search catalog
+                    </Button>
+                  </form>
+                  <div className="flex flex-wrap gap-2 items-center">
+                    <label htmlFor="catalog-sort" className="sr-only">
+                      Sort products
+                    </label>
+                    <select
+                      id="catalog-sort"
+                      value={`${filters.sort}:${filters.order}`}
+                      onChange={(event) => {
+                        const [sort, order] = event.target.value.split(":");
+                        update({ sort, order });
+                      }}
+                      className="bg-background border border-border/60 rounded-lg px-3 py-2 text-sm focus:ring-primary focus:border-primary"
+                    >
+                      <option value="price_value:desc">Price: high to low (Flagships first)</option>
+                      <option value="price_value:asc">Price: low to high</option>
+                      <option value="created_at:desc">Newest first</option>
+                      <option value="name:asc">Name: A–Z</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              {activeFilters.length > 0 && (
+                <div className="market-filter-chips mb-6">
+                  {activeFilters.map((chip) => (
+                    <button
+                      key={chip.label}
+                      onClick={() => update(chip.change)}
+                      aria-label={`Remove filter: ${chip.label}`}
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary border border-border/60 text-sm font-medium hover:bg-secondary/80 transition-colors"
+                    >
+                      {chip.label}
+                      <X size={13} aria-hidden />
+                    </button>
+                  ))}
+                  <button
+                    onClick={clear}
+                    className="ml-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    Clear all
+                  </button>
+                </div>
+              )}
+
+              {isReference && (
+                <div className="market-inline-notice mb-6" role="status">
+                  The live catalog is temporarily unavailable. These reference
+                  listings cannot be ordered.{" "}
+                  <button
+                    className="font-bold underline"
+                    onClick={() => refetch()}
+                  >
+                    Try again
+                  </button>{" "}
+                  or{" "}
+                  <Link className="font-bold underline" to="/stores">
+                    contact a store
+                  </Link>
+                  .
+                </div>
+              )}
+
+              {isLoading ? (
+                <div className="market-catalog-grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-4" aria-label="Loading products">
+                  {Array.from({ length: 24 }, (_, i) => (
+                    <Skeleton key={i} className="h-80 rounded-2xl" />
+                  ))}
+                </div>
+              ) : data?.items.length ? (
+                <div className="market-catalog-grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-4">
+                  {data.items.map((product) => (
+                    <ProductCard product={product} key={product.id} />
+                  ))}
+                </div>
+              ) : (
+                <PageState
+                  title="No matching products"
+                  description="Try a different search, remove a filter, or ask a local store about the device you need."
+                >
+                  <Button onClick={clear}>Clear filters</Button>
+                  <Button asChild variant="outline">
+                    <Link to="/stores">Find a store</Link>
+                  </Button>
+                </PageState>
+              )}
+              {totalPages > 1 && (
+                <nav aria-label="Product pages" className="market-pagination mt-12 flex items-center justify-center gap-2">
+                  <Button
+                    variant="outline"
+                    disabled={filters.page <= 1}
+                    onClick={() =>
+                      update({ page: String(filters.page - 1) }, false)
+                    }
+                    className="px-6 py-3"
+                  >
+                    <ChevronRight className="w-4 h-4 rotate-180" /> Previous
+                  </Button>
+                  <span className="px-4 py-3 text-sm font-medium text-muted-foreground">
+                    Page {filters.page} of {totalPages}
+                  </span>
+                  <Button
+                    variant="outline"
+                    disabled={filters.page >= totalPages}
+                    onClick={() =>
+                      update({ page: String(filters.page + 1) }, false)
+                    }
+                    className="px-6 py-3"
+                  >
+                    Next <ChevronRight className="w-4 h-4" />
+                  </Button>
+                </nav>
+              )}
+            </div>
+          </div>
+          <PageSupport />
+        </div>
+        {comparing.length > 0 && (
+          <aside
+            className="market-compare-tray fixed bottom-0 left-0 right-0 z-50 border-t border-border/60 bg-background/95 backdrop-blur-md"
+            aria-label="Selected comparison products"
+          >
+            <div className="container px-6 py-4">
+              <p className="text-sm font-medium">
+                <strong>{comparing.length} of 4</strong> devices selected
+              </p>
+              <Link to="/compare" className="ml-4 inline-flex items-center gap-1.5 text-primary hover:underline font-medium">
+                <GitCompareArrows size={17} aria-hidden /> Compare devices{" "}
+                <ChevronRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </aside>
+        )}
+        <Footer />
+      </main>
     </div>
   );
 }

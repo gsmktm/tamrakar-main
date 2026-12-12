@@ -1,5 +1,18 @@
 import { useParams, Link } from "react-router-dom";
-import { ChevronRight, Clock, Hammer, Shield, Wrench, Package, CheckCircle2, Info, List, Settings, AlertCircle, Smartphone } from "lucide-react";
+import {
+  ChevronRight,
+  Clock,
+  Hammer,
+  Shield,
+  Wrench,
+  Package,
+  CheckCircle2,
+  Info,
+  List,
+  Settings,
+  AlertCircle,
+  Smartphone,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -7,7 +20,13 @@ import { SEO } from "@/components/common/SEO";
 import { useRepairDevice, useRepairGuides } from "@/hooks/useRepair";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { DiagnosticsFlow } from "@/components/repair/DiagnosticsFlow";
@@ -26,8 +45,12 @@ type RepairGuideSummary = {
 
 export default function DeviceDetail() {
   const { slug } = useParams<{ slug: string }>();
-  const { data: device, isLoading: deviceLoading } = useRepairDevice(slug || "");
-  const { data: guides, isLoading: guidesLoading } = useRepairGuides(device?.id);
+  const { data: device, isLoading: deviceLoading } = useRepairDevice(
+    slug || "",
+  );
+  const { data: guides, isLoading: guidesLoading } = useRepairGuides(
+    device?.id,
+  );
 
   if (deviceLoading) {
     return (
@@ -59,8 +82,10 @@ export default function DeviceDetail() {
   }
 
   // Group guides by type
-  const groupedGuides = (guides as RepairGuideSummary[] | undefined)?.reduce<Record<string, RepairGuideSummary[]>>((acc, guide) => {
-    const type = guide.guide_type || 'repair';
+  const groupedGuides = (guides as RepairGuideSummary[] | undefined)?.reduce<
+    Record<string, RepairGuideSummary[]>
+  >((acc, guide) => {
+    const type = guide.guide_type || "repair";
     if (!acc[type]) acc[type] = [];
     acc[type].push(guide);
     return acc;
@@ -101,7 +126,7 @@ export default function DeviceDetail() {
               <div className="w-full max-w-sm">
                 <div className="p-10 bg-muted rounded-[3rem] border-4 border-border shadow-2xl relative group">
                   <SafeImage
-                    src={device.image || "/placeholder.svg"} 
+                    src={device.image || "/placeholder.svg"}
                     alt={device.name}
                     className="w-full h-auto object-contain group-hover:scale-105 transition-transform duration-700"
                   />
@@ -110,11 +135,13 @@ export default function DeviceDetail() {
                   </div>
                 </div>
               </div>
-              
+
               <div className="flex-1 space-y-8">
                 <div className="space-y-4">
                   <div className="flex items-center gap-2 text-sm font-bold text-primary uppercase tracking-widest">
-                    <Link to="/repair" className="hover:underline">Repair Hub</Link>
+                    <Link to="/repair" className="hover:underline">
+                      Repair Hub
+                    </Link>
                     <ChevronRight className="h-3 w-3" />
                     <span>{device.brand}</span>
                   </div>
@@ -123,19 +150,32 @@ export default function DeviceDetail() {
                     <span className="text-primary">Repair Manual</span>
                   </h1>
                 </div>
-                
+
                 <p className="text-xl text-muted-foreground max-w-3xl leading-relaxed font-medium">
                   {device.summary}
                 </p>
 
                 <div className="flex flex-wrap gap-4 pt-4">
-                  <Button size="lg" className="rounded-full px-10 h-14 text-lg font-black shadow-xl shadow-primary/20" asChild>
-                    <Link to={`/repair/custom?device=${encodeURIComponent(device.slug)}`}>Book Repair Service</Link>
+                  <Button
+                    size="lg"
+                    className="rounded-full px-10 h-14 text-lg font-black shadow-xl shadow-primary/20"
+                    asChild
+                  >
+                    <Link
+                      to={`/repair/custom?device=${encodeURIComponent(device.slug)}`}
+                    >
+                      Book Repair Service
+                    </Link>
                   </Button>
-                  <Button size="lg" variant="outline" className="rounded-full px-10 h-14 text-lg font-black border-2" onClick={() => {
-                    const el = document.getElementById('guides-section');
-                    el?.scrollIntoView({ behavior: 'smooth' });
-                  }}>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="rounded-full px-10 h-14 text-lg font-black border-2"
+                    onClick={() => {
+                      const el = document.getElementById("guides-section");
+                      el?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                  >
                     Browse Guides
                   </Button>
                 </div>
@@ -148,7 +188,6 @@ export default function DeviceDetail() {
           <div className="grid lg:grid-cols-12 gap-12">
             {/* Left Content - Guides & Details */}
             <div className="lg:col-span-8 space-y-16">
-              
               {/* Device Background / Identification */}
               <section className="space-y-6">
                 <h2 className="text-3xl font-black flex items-center gap-3 text-foreground">
@@ -156,11 +195,15 @@ export default function DeviceDetail() {
                   Background & Identification
                 </h2>
                 <div className="max-w-none text-lg text-muted-foreground leading-relaxed font-medium bg-card p-8 rounded-[2rem] border border-border shadow-sm">
-                  {device.summary || "No background information available for this device."}
+                  {device.summary ||
+                    "No background information available for this device."}
                   <div className="mt-6 p-4 bg-blue-500/10 rounded-2xl border border-blue-500/20 flex items-start gap-3">
                     <Settings className="h-5 w-5 text-blue-600 mt-1 flex-shrink-0" />
                     <p className="text-sm text-blue-600 dark:text-blue-400 italic">
-                      Identify your device by checking the model number: <span className="font-bold">{device.model_number || "Check back for updates"}</span>
+                      Identify your device by checking the model number:{" "}
+                      <span className="font-bold">
+                        {device.model_number || "Check back for updates"}
+                      </span>
                     </p>
                   </div>
                 </div>
@@ -173,30 +216,55 @@ export default function DeviceDetail() {
                     <List className="h-8 w-8 text-primary" />
                     Repair Guides
                   </h2>
-                  <Badge className="bg-slate-100 text-muted-foreground border-none font-bold">{guides?.length || 0} Total</Badge>
+                  <Badge className="bg-slate-100 text-muted-foreground border-none font-bold">
+                    {guides?.length || 0} Total
+                  </Badge>
                 </div>
 
                 <Tabs defaultValue="all" className="w-full">
                   <TabsList className="bg-card p-1 rounded-2xl border border-border shadow-sm w-fit mb-8">
-                    <TabsTrigger value="all" className="rounded-xl font-bold px-6">All</TabsTrigger>
-                    {Object.keys(groupedGuides || {}).map(type => (
-                      <TabsTrigger key={type} value={type} className="rounded-xl font-bold px-6 capitalize">
+                    <TabsTrigger
+                      value="all"
+                      className="rounded-xl font-bold px-6"
+                    >
+                      All
+                    </TabsTrigger>
+                    {Object.keys(groupedGuides || {}).map((type) => (
+                      <TabsTrigger
+                        key={type}
+                        value={type}
+                        className="rounded-xl font-bold px-6 capitalize"
+                      >
                         {type}s
                       </TabsTrigger>
                     ))}
-                    <TabsTrigger value="troubleshooting" className="rounded-xl font-bold px-6">Troubleshooting</TabsTrigger>
+                    <TabsTrigger
+                      value="troubleshooting"
+                      className="rounded-xl font-bold px-6"
+                    >
+                      Troubleshooting
+                    </TabsTrigger>
                   </TabsList>
 
-                  <TabsContent value="all" className="grid sm:grid-cols-2 gap-8">
-                    {guidesLoading ? (
-                      Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-64 rounded-3xl" />)
-                    ) : guides?.map(guide => (
-                      <GuideCard key={guide.id} guide={guide} />
-                    ))}
+                  <TabsContent
+                    value="all"
+                    className="grid sm:grid-cols-2 gap-8"
+                  >
+                    {guidesLoading
+                      ? Array.from({ length: 4 }).map((_, i) => (
+                          <Skeleton key={i} className="h-64 rounded-3xl" />
+                        ))
+                      : guides?.map((guide) => (
+                          <GuideCard key={guide.id} guide={guide} />
+                        ))}
                   </TabsContent>
 
                   {Object.entries(groupedGuides || {}).map(([type, items]) => (
-                    <TabsContent key={type} value={type} className="grid sm:grid-cols-2 gap-8">
+                    <TabsContent
+                      key={type}
+                      value={type}
+                      className="grid sm:grid-cols-2 gap-8"
+                    >
                       {items.map((guide) => (
                         <GuideCard key={guide.id} guide={guide} />
                       ))}
@@ -207,11 +275,14 @@ export default function DeviceDetail() {
                     <div className="bg-card p-10 rounded-[2.5rem] border border-border shadow-sm space-y-8">
                       <div className="flex items-center gap-4 text-amber-600 border-b border-slate-50 pb-6">
                         <AlertCircle className="h-8 w-8" />
-                        <h3 className="text-2xl font-black">Common Problems & Diagnostics</h3>
+                        <h3 className="text-2xl font-black">
+                          Common Problems & Diagnostics
+                        </h3>
                       </div>
                       <p className="text-muted-foreground text-lg leading-relaxed font-medium">
-                        Identify and fix common issues with your {device.name}. 
-                        Use our smart diagnostic tool below to get instant estimates.
+                        Identify and fix common issues with your {device.name}.
+                        Use our smart diagnostic tool below to get instant
+                        estimates.
                       </p>
                       <DiagnosticsFlow />
                     </div>
@@ -232,16 +303,28 @@ export default function DeviceDetail() {
                 </CardHeader>
                 <CardContent className="p-8">
                   <div className="space-y-4">
-                    {device.specifications && Object.keys(device.specifications).length > 0 ? (
-                      Object.entries(device.specifications).map(([key, value]) => (
-                        <div key={key} className="flex justify-between items-start gap-4 pb-3 border-b border-border/30 last:border-0">
-                          <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">{key}</span>
-                          <span className="text-sm font-bold text-foreground text-right">{String(value)}</span>
-                        </div>
-                      ))
+                    {device.specifications &&
+                    Object.keys(device.specifications).length > 0 ? (
+                      Object.entries(device.specifications).map(
+                        ([key, value]) => (
+                          <div
+                            key={key}
+                            className="flex justify-between items-start gap-4 pb-3 border-b border-border/30 last:border-0"
+                          >
+                            <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+                              {key}
+                            </span>
+                            <span className="text-sm font-bold text-foreground text-right">
+                              {String(value)}
+                            </span>
+                          </div>
+                        ),
+                      )
                     ) : (
                       <div className="py-4 text-center">
-                        <p className="text-sm text-muted-foreground italic">No specifications listed yet.</p>
+                        <p className="text-sm text-muted-foreground italic">
+                          No specifications listed yet.
+                        </p>
                       </div>
                     )}
                   </div>
@@ -250,31 +333,49 @@ export default function DeviceDetail() {
 
               {/* Shopping Quick Links */}
               <div className="space-y-6">
-                <h3 className="text-2xl font-black text-foreground">Shop for {device.name}</h3>
+                <h3 className="text-2xl font-black text-foreground">
+                  Shop for {device.name}
+                </h3>
                 <div className="grid gap-4">
-                  <Button variant="outline" className="h-20 rounded-[1.5rem] border-2 flex justify-between px-6 group hover:border-primary hover:bg-primary/5 transition-all" asChild>
+                  <Button
+                    variant="outline"
+                    className="h-20 rounded-[1.5rem] border-2 flex justify-between px-6 group hover:border-primary hover:bg-primary/5 transition-all"
+                    asChild
+                  >
                     <Link to={`/stores?search=${device.brand}`}>
                       <div className="flex items-center gap-4">
                         <div className="h-10 w-10 bg-slate-100 rounded-xl flex items-center justify-center group-hover:bg-primary/10 transition-colors">
                           <Package className="h-5 w-5 text-muted-foreground group-hover:text-primary" />
                         </div>
                         <div className="text-left">
-                          <p className="font-black text-foreground">Replacement Parts</p>
-                          <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Batteries, Screens, etc.</p>
+                          <p className="font-black text-foreground">
+                            Replacement Parts
+                          </p>
+                          <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">
+                            Batteries, Screens, etc.
+                          </p>
                         </div>
                       </div>
                       <ChevronRight className="h-5 w-5 text-muted-foreground/40 group-hover:text-primary transition-colors" />
                     </Link>
                   </Button>
-                  <Button variant="outline" className="h-20 rounded-[1.5rem] border-2 flex justify-between px-6 group hover:border-primary hover:bg-primary/5 transition-all" asChild>
+                  <Button
+                    variant="outline"
+                    className="h-20 rounded-[1.5rem] border-2 flex justify-between px-6 group hover:border-primary hover:bg-primary/5 transition-all"
+                    asChild
+                  >
                     <Link to="/stores?search=tools">
                       <div className="flex items-center gap-4">
                         <div className="h-10 w-10 bg-slate-100 rounded-xl flex items-center justify-center group-hover:bg-primary/10 transition-colors">
                           <Wrench className="h-5 w-5 text-muted-foreground group-hover:text-primary" />
                         </div>
                         <div className="text-left">
-                          <p className="font-black text-foreground">Pro Toolkit</p>
-                          <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">ESD-Safe Essentials</p>
+                          <p className="font-black text-foreground">
+                            Pro Toolkit
+                          </p>
+                          <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">
+                            ESD-Safe Essentials
+                          </p>
                         </div>
                       </div>
                       <ChevronRight className="h-5 w-5 text-muted-foreground/40 group-hover:text-primary transition-colors" />
@@ -287,10 +388,19 @@ export default function DeviceDetail() {
               <div className="bg-primary rounded-[2.5rem] p-10 text-white space-y-6 shadow-2xl shadow-primary/30">
                 <h3 className="text-2xl font-black">Need help?</h3>
                 <p className="text-primary-foreground/80 font-medium">
-                  Our certified technicians can handle the repair for you. Get a free quote today.
+                  Request an assessment from a repair provider and confirm the
+                  final quote before approving work.
                 </p>
-                <Button className="w-full h-12 rounded-2xl bg-card text-primary font-black hover:bg-slate-100" asChild>
-                  <Link to={`/repair/custom?device=${encodeURIComponent(device.slug)}`} className="w-full">Book Service</Link>
+                <Button
+                  className="w-full h-12 rounded-2xl bg-card text-primary font-black hover:bg-slate-100"
+                  asChild
+                >
+                  <Link
+                    to={`/repair/custom?device=${encodeURIComponent(device.slug)}`}
+                    className="w-full"
+                  >
+                    Book Service
+                  </Link>
                 </Button>
               </div>
             </aside>
@@ -308,8 +418,8 @@ function GuideCard({ guide }: { guide: RepairGuideSummary }) {
     <Link to={`/repair/guide/${guide.slug}`}>
       <Card className="h-full group hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 border-none rounded-[2.5rem] overflow-hidden bg-card">
         <div className="aspect-video relative overflow-hidden bg-slate-100">
-          <img 
-            src={guide.image || "/placeholder.svg"} 
+          <img
+            src={guide.image || "/placeholder.svg"}
             alt={guide.title}
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
           />
@@ -334,7 +444,7 @@ function GuideCard({ guide }: { guide: RepairGuideSummary }) {
           </div>
           <div className="flex items-center gap-2">
             <Hammer className="h-4 w-4 text-primary" />
-            <span>{guide.guide_type || 'Repair'}</span>
+            <span>{guide.guide_type || "Repair"}</span>
           </div>
         </CardContent>
       </Card>

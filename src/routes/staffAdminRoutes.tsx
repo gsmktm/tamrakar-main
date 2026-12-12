@@ -38,6 +38,7 @@ const LeadManager = lazy(() => import("@/pages/admin/LeadManager"));
 const StaffTaskManager = lazy(() => import("@/pages/suadmin/StaffTaskManager"));
 const StaffPerformanceManager = lazy(() => import("@/pages/suadmin/StaffPerformanceManager"));
 const StoreThemeBuilder = lazy(() => import("@/pages/storeadmin/StoreThemeBuilder"));
+const FestivalOfferManager = lazy(() => import("@/pages/admin/FestivalOfferManager"));
 const SeoManager = lazy(() => import("@/pages/admin/SeoManager"));
 
 export const staffAdminRoutes = (
@@ -51,6 +52,7 @@ export const staffAdminRoutes = (
       </RequireStaffAdmin>
     }
   >
+    <Route path="festival-offers" element={<RequireStaffAdmin module="content_pages" action="view"><Suspense fallback={<RouteFallback />}><FestivalOfferManager /></Suspense></RequireStaffAdmin>} />
     <Route
       index
       element={

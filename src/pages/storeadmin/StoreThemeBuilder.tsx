@@ -16,7 +16,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn, getErrorMessage } from "@/lib/utils";
-import { resolveStorePackageContext, type StorePackageRecord } from "@/lib/storePackageRuntime";
+import { resolveStorePackageContext, type StorePackageRecord, type StoreSubscriptionRecord } from "@/lib/storePackageRuntime";
 import { getPublicStorePath } from "@/lib/storeRoutes";
 import {
   OPENING_DAYS,
@@ -57,8 +57,10 @@ type BuilderStore = {
   custom_design_json: Record<string, unknown> | null;
   package_slug: string | null;
   subscription_status: string | null;
+  subscription_start_date?: string | null;
   subscription_end_date: string | null;
   package?: StorePackageRecord | null;
+  store_subscriptions?: StoreSubscriptionRecord[] | null;
 };
 
 type ProductOption = {
@@ -104,14 +106,14 @@ export default function StoreThemeBuilder() {
   const { id: routeStoreId } = useParams();
   const { user, role } = useAuth();
   const queryClient = useQueryClient();
-  const { storeIds: myStoreIds } = useStoreMembership(user?.id);
+  const { storeIds: myStoreIds, isLoading: membershipsLoading, error: membershipError } = useStoreMembership(user?.id);
   const [logoUploading, setLogoUploading] = useState(false);
   const [coverUploading, setCoverUploading] = useState(false);
 
   const platformMode = isPlatformMode(role, routeStoreId);
 
-  const { data: store, isLoading } = useQuery({
-    queryKey: ["store-theme-builder", routeStoreId, user?.id, role],
+  const { data: store, isLoading, error: storeError, refetch } = useQuery({
+    queryKey: ["store-theme-builder", routeStoreId, user?.id, role, myStoreIds],
     queryFn: async () => {
       if (!user?.id) throw new Error("Not signed in");
 
@@ -121,13 +123,14 @@ export default function StoreThemeBuilder() {
         "logo_url", "cover_image_url", "services", "services_json", "opening_hours",
         "social_links_json", "featured_product_ids", "theme_slug", "theme_color",
         "banner_json", "custom_design_json", "package_slug", "subscription_status",
-        "subscription_end_date", "package:store_packages(slug, product_limit, accessory_limit, staff_limit)",
+        "subscription_start_date", "subscription_end_date", "package:store_packages(*)",
+        "store_subscriptions(status,is_enabled,start_date,end_date)",
       ].join(",");
 
       if (platformMode && routeStoreId) {
         const { data, error } = await supabase.from("stores").select(storeCols).eq("id", routeStoreId).single();
         if (error) throw error;
-        return data as BuilderStore;
+        return data as unknown as BuilderStore;
       }
 
       const membership = myStoreIds.length > 0
@@ -140,9 +143,9 @@ export default function StoreThemeBuilder() {
 
       const { data, error } = await query.limit(1).single();
       if (error) throw error;
-      return data as BuilderStore;
+      return data as unknown as BuilderStore;
     },
-    enabled: !!user?.id,
+    enabled: !!user?.id && !membershipsLoading && (platformMode || myStoreIds.length > 0),
   });
 
   const { data: products } = useQuery({
@@ -156,7 +159,7 @@ export default function StoreThemeBuilder() {
         .order("created_at", { ascending: false })
         .limit(20);
       if (error) throw error;
-      return (data ?? []) as ProductOption[];
+      return (data ?? []) as unknown as ProductOption[];
     },
     enabled: !!store?.id,
   });
@@ -215,14 +218,17 @@ export default function StoreThemeBuilder() {
         theme_slug: sanitizeThemeForPackage(packageSlug, activeStore.theme_slug),
         theme_color: canEditColor ? activeStore.theme_color || "#2563eb" : null,
         banner_json: canUseBanner ? activeStore.banner_json ?? {} : {},
-        custom_design_json: canEditLayout ? activeStore.custom_design_json ?? {} : {},
+        custom_design_json: canEditLayout ? (activeStore.custom_design_json ?? {} as any) : {},
       };
 
-      const { error } = await supabase.from("stores").update(payload).eq("id", activeStore.id);
+      const { error } = await supabase.from("stores").update(payload as any).eq("id", activeStore.id);
       if (error) throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["store-theme-builder"] });
+      queryClient.invalidateQueries({ queryKey: ["store-detail"] });
+      queryClient.invalidateQueries({ queryKey: ["store-directory"] });
+      queryClient.invalidateQueries({ queryKey: ["marketplace-storefronts"] });
       toast.success("Store profile saved");
     },
     onError: (error: unknown) => toast.error(getErrorMessage(error)),
@@ -244,12 +250,20 @@ export default function StoreThemeBuilder() {
     }
   };
 
-  if (isLoading || !activeStore) {
+  if (storeError || membershipError) {
+    return <div role="alert" className="space-y-4 p-6"><h1 className="text-xl font-semibold">Store theme could not load</h1><p>{getErrorMessage(storeError || membershipError)}</p><Button onClick={() => refetch()}>Retry</Button></div>;
+  }
+
+  if (isLoading || membershipsLoading) {
     return (
       <div className="flex h-[50vh] items-center justify-center">
         <Loader2 className="h-6 w-6 animate-spin text-primary" />
       </div>
     );
+  }
+
+  if (!activeStore) {
+    return <div className="space-y-4 p-6"><h1 className="text-xl font-semibold">No store available</h1><p>Your store needs an active owner or staff membership before you can edit its theme.</p><Button asChild><Link to="/stores/apply">Register your store</Link></Button></div>;
   }
 
   const previewStyle = {

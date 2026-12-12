@@ -1,7 +1,10 @@
 # Tamrakar Complex — Web Platform
 
-**Status:** ✅ Production Ready (v1.2.0)  
-**Last Updated:** June 12, 2026
+**Status:** Local preview available; production release gates remain open.
+
+**Last Updated:** November 17, 2026
+
+See [the current feature and release audit](docs/marketplace-feature-audit.md) for verified coverage, pending migrations, and payment integration limits. See the [October 29 repair service validation](docs/repair-service-validation-2026-10-29.md) for the prior repair validation. See [IMEI provider research and deployment notes](docs/imei-provider-research.md) for unlocking work and remaining live-service prerequisites. See [catalog management validation](docs/catalog-management-validation.md) for the current product editor, admin routes and database protections. See [store and marketplace validation](docs/store-marketplace-validation.md) for sourced store profiles, demo exclusion and marketplace flows.
 
 A full-stack web platform for Tamrakar Complex, featuring an e-commerce storefront, repair service booking, device valuation, marketplace listings, and multi-role admin panels.
 
@@ -17,10 +20,10 @@ A full-stack web platform for Tamrakar Complex, featuring an e-commerce storefro
 
 | Layer | Technology |
 |---|---|
-| Frontend | React 18, Vite 5, TypeScript, TailwindCSS, shadcn/ui |
+| Frontend | React 18, Vite 7, TypeScript, TailwindCSS, shadcn/ui |
 | State/Data | TanStack Query v5, React Hook Form, Zod |
 | Backend | Supabase (PostgreSQL + RLS + Auth + Storage + Edge Functions) |
-| Routing | React Router DOM v6 |
+| Routing | React Router DOM v7 |
 | Payment | eSewa (Nepal), Cash on Delivery |
 | Deployment | Netlify / Vercel / cPanel Node.js |
 
@@ -49,13 +52,12 @@ A full-stack web platform for Tamrakar Complex, featuring an e-commerce storefro
 
 | Component | Status | Notes |
 |-----------|--------|-------|
-| Build | ✅ 0 errors | TypeScript strict, 0 errors |
-| Tests | ✅ 170/170 passing | Full Vitest suite |
-| Linting | ⚠️ warnings | 171 existing Fast Refresh warnings; no errors |
-| Database | ✅ 168+ migrations | Includes mobile catalog seed |
-| Mobile Catalog | ✅ 18 brands, ~290 variants | Prices in NPR, exchange values seeded |
-| Edge Functions | ✅ 7 functions | All deployed |
-| Responsive Design | ✅ Complete | Mobile-first with bottom nav |
+| Build | Passes locally | Vite build does not replace TypeScript checks |
+| TypeScript | Passes locally | Full `npm run typecheck` passed November 16 |
+| Tests | Unit suite passes locally | Latest store/marketplace validation: four mocked browser journeys, 60 focused/core tests and 230 local database assertions |
+| Database | 230 local lifecycle assertions pass | Pending migrations, including IMEI reports, still need authorized staging and live rollout |
+| Payments | Integration work remains | Provider credentials and staging certification required; ConnectIPS and checkout bank transfer remain pending |
+| Responsive design | Under review | Shared storefront, store, cart, and account refinements checked at mobile/desktop widths |
 
 ## 🛠️ Local Development
 
@@ -203,7 +205,7 @@ npm run test:watch  # Watch mode
 # Using Vitest as test runner
 ```
 
-All 41 tests are passing. Lint output has 179 non-blocking warnings.
+See [IMEI validation and setup](docs/imei-provider-research.md) for current checks and limitations. Browser tests use mocked providers; local database assertions do not prove live deployment.
 
 ## 💡 Common Questions
 

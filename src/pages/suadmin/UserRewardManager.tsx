@@ -47,7 +47,7 @@ export default function UserRewardManager() {
         .order("created_at", { ascending: false });
 
       if (error) throw error;
-      return data;
+      return data as any;
     }
   });
 
@@ -72,7 +72,7 @@ export default function UserRewardManager() {
         points: values.points,
         description: values.reason,
         type: values.type,
-      });
+      } as any);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -87,7 +87,7 @@ export default function UserRewardManager() {
     }
   });
 
-  const filteredRewards = rewards?.filter(r => 
+  const filteredRewards = rewards?.filter((r: any) => 
     r.profiles?.display_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
     r.profiles?.email?.toLowerCase().includes(searchTerm.toLowerCase()) ||
     r.user_id.toLowerCase().includes(searchTerm.toLowerCase())
@@ -268,7 +268,7 @@ export default function UserRewardManager() {
                     </TableCell>
                   </TableRow>
                 ) : (
-                  filteredRewards?.map((reward) => (
+                  (filteredRewards as any[])?.map((reward) => (
                     <TableRow key={reward.id}>
                       <TableCell>
                         <div className="flex flex-col">

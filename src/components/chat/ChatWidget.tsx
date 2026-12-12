@@ -1,12 +1,26 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "react-router-dom";
-import { askChatbot, fetchPublicChatbotConfig, normalizeChatbotConfig, type ChatbotAnswer } from "@/lib/chatbot";
+import {
+  askChatbot,
+  fetchPublicChatbotConfig,
+  normalizeChatbotConfig,
+  type ChatbotAnswer,
+} from "@/lib/chatbot";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Loader2, Send, Bot, CheckCircle2, ShoppingBag, IndianRupee, ChevronDown, Sparkles } from "lucide-react";
+import {
+  Loader2,
+  Send,
+  Bot,
+  CheckCircle2,
+  ShoppingBag,
+  IndianRupee,
+  ChevronDown,
+  Sparkles,
+} from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
 
@@ -69,7 +83,9 @@ const TypingDots = () => (
   </div>
 );
 
-export const ChatWidget = ({ settings: propSettings = {} }: ChatWidgetProps) => {
+export const ChatWidget = ({
+  settings: propSettings = {},
+}: ChatWidgetProps) => {
   const { user } = useAuth();
   const location = useLocation();
   const [open, setOpen] = useState(false);
@@ -84,10 +100,12 @@ export const ChatWidget = ({ settings: propSettings = {} }: ChatWidgetProps) => 
   const endRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
-  const positionClass = propSettings.position === "bottom-left" ? "left-4" : "right-4";
+  const positionClass =
+    propSettings.position === "bottom-left" ? "left-4" : "right-4";
 
   // Hide chatbot on admin routes
-  const isAdminRoute = location.pathname.startsWith("/suadmin") ||
+  const isAdminRoute =
+    location.pathname.startsWith("/suadmin") ||
     location.pathname.startsWith("/staffadmin") ||
     location.pathname.startsWith("/storeadmin");
 
@@ -108,12 +126,14 @@ export const ChatWidget = ({ settings: propSettings = {} }: ChatWidgetProps) => 
 
   useEffect(() => {
     if (open && messages.length === 0) {
-      setMessages([{
-        id: "welcome",
-        sender: "bot",
-        text: config.welcome_message,
-        ts: Date.now(),
-      }]);
+      setMessages([
+        {
+          id: "welcome",
+          sender: "bot",
+          text: config.welcome_message,
+          ts: Date.now(),
+        },
+      ]);
       setUnread(0);
     }
   }, [open, config.welcome_message, messages.length]);
@@ -137,7 +157,10 @@ export const ChatWidget = ({ settings: propSettings = {} }: ChatWidgetProps) => 
     saveProfile();
     setQuestion("");
     setLoading(true);
-    setMessages((prev) => [...prev, { id: crypto.randomUUID(), sender: "user", text: q, ts: Date.now() }]);
+    setMessages((prev) => [
+      ...prev,
+      { id: crypto.randomUUID(), sender: "user", text: q, ts: Date.now() },
+    ]);
 
     try {
       const answer = await askChatbot({
@@ -158,15 +181,28 @@ export const ChatWidget = ({ settings: propSettings = {} }: ChatWidgetProps) => 
       const botMsg: UiMessage = {
         id: crypto.randomUUID(),
         sender: answer.ok ? "bot" : "system",
-        text: answer.ok ? (answer.answer || config.fallback_message) : (answer.error || config.fallback_message),
+        text: answer.ok
+          ? answer.answer || config.fallback_message
+          : answer.error || config.fallback_message,
         payload: answer,
         ts: Date.now(),
       };
       setMessages((prev) => [...prev, botMsg]);
       if (!open) setUnread((u) => u + 1);
     } catch (error) {
-      const msg = error instanceof Error ? error.message : "Chat failed. Please try again.";
-      setMessages((prev) => [...prev, { id: crypto.randomUUID(), sender: "system", text: msg, ts: Date.now() }]);
+      const msg =
+        error instanceof Error
+          ? error.message
+          : "Chat failed. Please try again.";
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: crypto.randomUUID(),
+          sender: "system",
+          text: msg,
+          ts: Date.now(),
+        },
+      ]);
     } finally {
       setLoading(false);
     }
@@ -180,16 +216,19 @@ export const ChatWidget = ({ settings: propSettings = {} }: ChatWidgetProps) => 
       {!open && (
         <button
           type="button"
-          onClick={() => { setOpen(true); setUnread(0); }}
+          onClick={() => {
+            setOpen(true);
+            setUnread(0);
+          }}
           aria-label="Open Chat"
           className={cn(
             "fixed bottom-20 z-40 flex h-14 w-14 items-center justify-center rounded-full shadow-xl transition-all duration-300 hover:scale-110 active:scale-95",
-            "bg-gradient-to-br from-violet-600 via-purple-600 to-blue-600 text-white",
+            "bg-[#071629] text-[#FF812F] border border-white/20",
             positionClass,
           )}
         >
           {/* Pulse ring */}
-          <span className="absolute inset-0 animate-ping rounded-full bg-violet-500 opacity-20" />
+          <span className="absolute inset-0 rounded-full ring-4 ring-[#FF681D]/10" />
           <Bot className="relative h-6 w-6" />
           {unread > 0 && (
             <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">
@@ -218,8 +257,12 @@ export const ChatWidget = ({ settings: propSettings = {} }: ChatWidgetProps) => 
                 <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-400 ring-2 ring-violet-700" />
               </div>
               <div>
-                <p className="font-semibold leading-tight">{config.support_name}</p>
-                <p className="text-[11px] text-white/75">Mobile • Repair • Exchange • Price</p>
+                <p className="font-semibold leading-tight">
+                  {config.support_name}
+                </p>
+                <p className="text-[11px] text-white/75">
+                  Mobile • Repair • Exchange • Price
+                </p>
               </div>
             </div>
             <button
@@ -240,20 +283,41 @@ export const ChatWidget = ({ settings: propSettings = {} }: ChatWidgetProps) => 
               className="flex w-full items-center justify-between rounded-lg bg-muted/50 px-3 py-1.5 text-xs hover:bg-muted transition-colors"
             >
               <span className="flex items-center gap-2 text-muted-foreground">
-                {name || email ? `${name || "You"}${email ? ` · ${email}` : ""}` : "Add name or email (optional)"}
+                {name || email
+                  ? `${name || "You"}${email ? ` · ${email}` : ""}`
+                  : "Add name or email (optional)"}
               </span>
               {name || email ? (
                 <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
               ) : (
-                <Badge variant="secondary" className="text-[10px]">Optional</Badge>
+                <Badge variant="secondary" className="text-[10px]">
+                  Optional
+                </Badge>
               )}
             </button>
 
             {showProfile && (
               <div className="mt-2 space-y-1.5">
-                <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className="h-8 text-xs" />
-                <Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email (optional)" type="email" className="h-8 text-xs" />
-                <Button size="sm" onClick={saveProfile} className="h-7 w-full text-xs">Save</Button>
+                <Input
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your name"
+                  className="h-8 text-xs"
+                />
+                <Input
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Email (optional)"
+                  type="email"
+                  className="h-8 text-xs"
+                />
+                <Button
+                  size="sm"
+                  onClick={saveProfile}
+                  className="h-7 w-full text-xs"
+                >
+                  Save
+                </Button>
               </div>
             )}
           </div>
@@ -262,20 +326,28 @@ export const ChatWidget = ({ settings: propSettings = {} }: ChatWidgetProps) => 
           <ScrollArea className="flex-1 px-3 py-3">
             <div className="space-y-3">
               {messages.map((msg) => (
-                <div key={msg.id} className={cn("flex items-end gap-2", msg.sender === "user" ? "flex-row-reverse" : "flex-row")}>
+                <div
+                  key={msg.id}
+                  className={cn(
+                    "flex items-end gap-2",
+                    msg.sender === "user" ? "flex-row-reverse" : "flex-row",
+                  )}
+                >
                   {msg.sender !== "user" && (
                     <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-blue-600 text-white">
                       <Bot className="h-3.5 w-3.5" />
                     </div>
                   )}
-                  <div className={cn(
-                    "max-w-[82%] rounded-2xl px-3 py-2 text-sm leading-relaxed",
-                    msg.sender === "user"
-                      ? "rounded-br-sm bg-gradient-to-br from-violet-600 to-blue-600 text-white"
-                      : msg.sender === "system"
-                        ? "rounded-bl-sm border border-amber-200 bg-amber-50 text-amber-900"
-                        : "rounded-bl-sm border bg-card text-foreground",
-                  )}>
+                  <div
+                    className={cn(
+                      "max-w-[82%] rounded-2xl px-3 py-2 text-sm leading-relaxed",
+                      msg.sender === "user"
+                        ? "rounded-br-sm bg-gradient-to-br from-violet-600 to-blue-600 text-white"
+                        : msg.sender === "system"
+                          ? "rounded-bl-sm border border-amber-200 bg-amber-50 text-amber-900"
+                          : "rounded-bl-sm border bg-card text-foreground",
+                    )}
+                  >
                     <p className="whitespace-pre-line">{msg.text}</p>
                     {msg.payload?.tracking_code && (
                       <div className="mt-1.5 rounded bg-black/10 px-2 py-1 text-xs font-mono">
@@ -303,7 +375,10 @@ export const ChatWidget = ({ settings: propSettings = {} }: ChatWidgetProps) => 
 
           {/* Quick chips */}
           <div className="border-t px-3 pt-2 pb-1">
-            <div className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-none" style={{ scrollbarWidth: "none" }}>
+            <div
+              className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-none"
+              style={{ scrollbarWidth: "none" }}
+            >
               {QUICK_CHIPS.map((chip) => (
                 <button
                   key={chip.q}
@@ -325,7 +400,9 @@ export const ChatWidget = ({ settings: propSettings = {} }: ChatWidgetProps) => 
                 ref={inputRef}
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
-                onKeyDown={(e) => { if (e.key === "Enter") void sendQuestion(); }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") void sendQuestion();
+                }}
                 placeholder="Ask price, repair, exchange…"
                 disabled={loading}
                 className="flex-1 rounded-xl border-muted bg-muted/40 text-sm placeholder:text-muted-foreground/60 focus-visible:border-violet-400 focus-visible:ring-violet-400/20"
@@ -336,7 +413,11 @@ export const ChatWidget = ({ settings: propSettings = {} }: ChatWidgetProps) => 
                 disabled={loading || !question.trim()}
                 className="h-10 w-10 shrink-0 rounded-xl bg-gradient-to-br from-violet-600 to-blue-600 text-white hover:from-violet-700 hover:to-blue-700 disabled:opacity-50"
               >
-                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                {loading ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Send className="h-4 w-4" />
+                )}
               </Button>
             </div>
             <p className="mt-1.5 text-center text-[10px] text-muted-foreground">
@@ -357,18 +438,40 @@ const AnswerCards = ({ payload }: { payload: ChatbotAnswer }) => {
   return (
     <div className="mt-2 space-y-1.5">
       {prices.slice(0, 3).map((item, i) => (
-        <ResultCard key={`p-${i}`} icon={<IndianRupee className="h-3 w-3" />} title={String(item.title || "Official price")} href={String(item.href || "/cat/mobiles")}>
-          <span>{formatMoney(item.price_text) || formatMoney(item.price_npr) || "Price on request"}</span>
-          {item.verified ? <Badge variant="secondary" className="ml-1 text-[10px]">✓ Verified</Badge> : null}
+        <ResultCard
+          key={`p-${i}`}
+          icon={<IndianRupee className="h-3 w-3" />}
+          title={String(item.title || "Official price")}
+          href={String(item.href || "/cat/mobiles")}
+        >
+          <span>
+            {formatMoney(item.price_text) ||
+              formatMoney(item.price_npr) ||
+              "Price on request"}
+          </span>
+          {item.verified ? (
+            <Badge variant="secondary" className="ml-1 text-[10px]">
+              ✓ Verified
+            </Badge>
+          ) : null}
         </ResultCard>
       ))}
       {products.slice(0, 3).map((item, i) => (
-        <ResultCard key={`pd-${i}`} icon={<ShoppingBag className="h-3 w-3" />} title={String(item.title || "Product")} href={String(item.href || "/products")}>
+        <ResultCard
+          key={`pd-${i}`}
+          icon={<ShoppingBag className="h-3 w-3" />}
+          title={String(item.title || "Product")}
+          href={String(item.href || "/products")}
+        >
           <span>{formatMoney(item.price) || "Price on request"}</span>
         </ResultCard>
       ))}
       {offers.slice(0, 3).map((item, i) => (
-        <ResultCard key={`o-${i}`} icon={<ShoppingBag className="h-3 w-3" />} title={String(item.title || "Available offer")}>
+        <ResultCard
+          key={`o-${i}`}
+          icon={<ShoppingBag className="h-3 w-3" />}
+          title={String(item.title || "Available offer")}
+        >
           <span>{formatMoney(item.price_sale) || "Price on request"}</span>
         </ResultCard>
       ))}
@@ -376,14 +479,26 @@ const AnswerCards = ({ payload }: { payload: ChatbotAnswer }) => {
   );
 };
 
-const ResultCard = ({ icon, title, href, children }: { icon: React.ReactNode; title: string; href?: string; children: React.ReactNode }) => {
+const ResultCard = ({
+  icon,
+  title,
+  href,
+  children,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  href?: string;
+  children: React.ReactNode;
+}) => {
   const body = (
     <div className="mt-1 rounded-xl border bg-background/80 px-2.5 py-1.5 text-xs text-foreground backdrop-blur-sm">
       <div className="flex items-center gap-1 font-semibold">
         {icon}
         <span className="line-clamp-1">{title}</span>
       </div>
-      <div className="mt-0.5 flex flex-wrap items-center gap-x-1 text-muted-foreground">{children}</div>
+      <div className="mt-0.5 flex flex-wrap items-center gap-x-1 text-muted-foreground">
+        {children}
+      </div>
     </div>
   );
   if (!href) return body;

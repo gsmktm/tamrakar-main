@@ -1,0 +1,98 @@
+{
+  "generatedAt": "2026-12-09T06:14:12.794Z",
+  "filesScanned": 530,
+  "definedTokens": 111,
+  "referencedTokens": 78,
+  "missing": [
+    {
+      "token": "--ease-out-expo",
+      "where": [
+        "src/components/home/HomeMarketplaceFeed.tsx"
+      ]
+    },
+    {
+      "token": "--ease-out-quart",
+      "where": [
+        "src/components/layout/NavigationBar.tsx"
+      ]
+    },
+    {
+      "token": "--font-syne",
+      "where": [
+        "src/index.css"
+      ]
+    },
+    {
+      "token": "--radix-navigation-menu-viewport-height",
+      "where": [
+        "src/components/ui/navigation-menu.tsx"
+      ]
+    },
+    {
+      "token": "--radix-navigation-menu-viewport-width",
+      "where": [
+        "src/components/ui/navigation-menu.tsx"
+      ]
+    },
+    {
+      "token": "--radix-popper-transform-origin",
+      "where": [
+        "src/index.css"
+      ]
+    },
+    {
+      "token": "--radix-select-trigger-height",
+      "where": [
+        "src/components/ui/select.tsx"
+      ]
+    },
+    {
+      "token": "--radix-select-trigger-width",
+      "where": [
+        "src/components/ui/select.tsx"
+      ]
+    },
+    {
+      "token": "--radix-toast-swipe-end-x",
+      "where": [
+        "src/components/ui/toast.tsx"
+      ]
+    },
+    {
+      "token": "--radix-toast-swipe-move-x",
+      "where": [
+        "src/components/ui/toast.tsx"
+      ]
+    },
+    {
+      "token": "--route-order",
+      "where": [
+        "src/index.css"
+      ]
+    },
+    {
+      "token": "--sidebar-width",
+      "where": [
+        "src/components/ui/sidebar.tsx"
+      ]
+    },
+    {
+      "token": "--sidebar-width-icon",
+      "where": [
+        "src/components/ui/sidebar.tsx"
+      ]
+    },
+    {
+      "token": "--store-accent",
+      "where": [
+        "src/pages/storeadmin/StoreThemeBuilder.tsx"
+      ]
+    },
+    {
+      "token": "--store-theme-color",
+      "where": [
+        "src/pages/StoreDetail.tsx"
+      ]
+    }
+  ]
+}

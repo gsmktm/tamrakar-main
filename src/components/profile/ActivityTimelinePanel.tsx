@@ -25,7 +25,7 @@ export function ActivityTimelinePanel() {
         supabase.from("orders").select("id, created_at").eq("user_id", user!.id).limit(5),
         supabase.from("repair_requests").select("id, created_at, status").eq("user_id", user!.id).limit(5),
         supabase.from("sell_listings").select("id, created_at, title").eq("user_id", user!.id).limit(5),
-        supabase.from("referral_invites").select("id, created_at, status").eq("inviter_id", user!.id).limit(5),
+        (supabase as any).from("referral_invites").select("id, created_at, status").eq("inviter_id", user!.id).limit(5),
       ]);
 
       const activities = [];

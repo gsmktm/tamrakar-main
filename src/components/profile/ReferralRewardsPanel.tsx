@@ -29,8 +29,16 @@ export function ReferralRewardsPanel() {
     queryKey: ["my-referrals", user?.id],
     queryFn: async () => {
       const [profileRes, historyRes] = await Promise.all([
-        supabase.from("profiles").select("referral_code, referral_points").eq("id", user!.id).single(),
-        supabase.from("referral_history").select("*, referred_user:profiles(full_name, email)").eq("referrer_id", user!.id).order("created_at", { ascending: false }),
+        supabase
+          .from("profiles")
+          .select("referral_code, referral_points")
+          .eq("id", user!.id)
+          .single(),
+        supabase
+          .from("referral_history")
+          .select("*, referred_user:profiles(full_name, email)")
+          .eq("referrer_id", user!.id)
+          .order("created_at", { ascending: false }),
       ]);
 
       if (profileRes.error) throw profileRes.error;
@@ -38,13 +46,13 @@ export function ReferralRewardsPanel() {
 
       return {
         profile: profileRes.data,
-        referrals: (historyRes.data || []).map(r => ({
+        referrals: (historyRes.data || []).map((r) => ({
           id: r.id,
           invitee_email: (r.referred_user as any)?.email || "New User",
           invitee_name: (r.referred_user as any)?.full_name || "New User",
           created_at: r.created_at,
           status: "completed",
-          reward_points: r.points_earned
+          reward_points: r.points_awarded,
         })),
       };
     },
@@ -52,7 +60,7 @@ export function ReferralRewardsPanel() {
   });
 
   const copyReferralLink = () => {
-    const code = safeText(referralData?.profile?.referral_code);
+    const code = safeText(((referralData as any)?.profile as any)?.referral_code);
     if (!code) return;
 
     const url = `${window.location.origin}/auth?ref=${code}`;
@@ -61,7 +69,7 @@ export function ReferralRewardsPanel() {
   };
 
   const shareReferral = () => {
-    const code = safeText(referralData?.profile?.referral_code);
+    const code = safeText(((referralData as any)?.profile as any)?.referral_code);
     if (!code) return;
 
     const url = `${window.location.origin}/auth?ref=${code}`;
@@ -83,8 +91,8 @@ export function ReferralRewardsPanel() {
   const profile = referralData?.profile;
   const referrals = referralData?.referrals || [];
 
-  const successfulReferrals = referrals.filter(r => r.status === "completed");
-  const pendingReferrals = referrals.filter(r => r.status === "pending");
+  const successfulReferrals = referrals.filter((r) => r.status === "completed");
+  const pendingReferrals = referrals.filter((r) => r.status === "pending");
 
   return (
     <div className="space-y-6">
@@ -102,9 +110,13 @@ export function ReferralRewardsPanel() {
                 <h3 className="font-semibold mb-2">Your Referral Code</h3>
                 <div className="flex gap-2">
                   <div className="flex-1 bg-muted p-3 rounded-lg font-mono text-sm">
-                    {safeText(profile?.referral_code) || "Loading..."}
+                    {safeText((profile as any)?.referral_code) || "Loading..."}
                   </div>
-                  <Button variant="outline" size="icon" onClick={copyReferralLink}>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={copyReferralLink}
+                  >
                     <Copy className="h-4 w-4" />
                   </Button>
                 </div>
@@ -113,7 +125,9 @@ export function ReferralRewardsPanel() {
               <div>
                 <h3 className="font-semibold mb-2">Referral Link</h3>
                 <div className="bg-muted p-3 rounded-lg text-sm break-all">
-                  {safeText(profile?.referral_code) ? `${window.location.origin}/auth?ref=${safeText(profile.referral_code)}` : "Loading..."}
+                  {safeText((profile as any)?.referral_code)
+                    ? `${window.location.origin}/auth?ref=${safeText((profile as any).referral_code)}`
+                    : "Loading..."}
                 </div>
                 <Button className="w-full mt-2" onClick={shareReferral}>
                   <Share2 className="h-4 w-4 mr-2" />
@@ -124,8 +138,12 @@ export function ReferralRewardsPanel() {
 
             <div className="space-y-4">
               <div className="text-center">
-                <div className="text-3xl font-bold text-primary">{profile?.referral_points || 0}</div>
-                <div className="text-sm text-muted-foreground">Total Points Earned</div>
+                <div className="text-3xl font-bold text-primary">
+                  {(profile as any)?.referral_points || 0}
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  Total Points Earned
+                </div>
               </div>
 
               <div className="grid grid-cols-3 gap-4 text-center">
@@ -134,11 +152,15 @@ export function ReferralRewardsPanel() {
                   <div className="text-xs text-muted-foreground">Invited</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-green-600">{successfulReferrals.length}</div>
+                  <div className="text-2xl font-bold text-green-600">
+                    {successfulReferrals.length}
+                  </div>
                   <div className="text-xs text-muted-foreground">Completed</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-blue-600">{pendingReferrals.length}</div>
+                  <div className="text-2xl font-bold text-blue-600">
+                    {pendingReferrals.length}
+                  </div>
                   <div className="text-xs text-muted-foreground">Pending</div>
                 </div>
               </div>
@@ -163,23 +185,38 @@ export function ReferralRewardsPanel() {
           ) : (
             <div className="space-y-4">
               {referrals.map((referral) => (
-                <div key={referral.id} className="flex items-center justify-between p-4 border rounded-lg">
+                <div
+                  key={referral.id}
+                  className="flex items-center justify-between p-4 border rounded-lg"
+                >
                   <div className="flex items-center gap-3">
-                    {referral.status === "completed" && <CheckCircle className="h-5 w-5 text-green-500" />}
-                    {referral.status === "pending" && <Clock className="h-5 w-5 text-blue-500" />}
-                    {referral.status === "expired" && <XCircle className="h-5 w-5 text-red-500" />}
+                    {referral.status === "completed" && (
+                      <CheckCircle className="h-5 w-5 text-green-500" />
+                    )}
+                    {referral.status === "pending" && (
+                      <Clock className="h-5 w-5 text-blue-500" />
+                    )}
+                    {referral.status === "expired" && (
+                      <XCircle className="h-5 w-5 text-red-500" />
+                    )}
                     <div>
-                      <div className="font-medium">{referral.invitee_email}</div>
+                      <div className="font-medium">
+                        {referral.invitee_email}
+                      </div>
                       <div className="text-sm text-muted-foreground">
-                        Invited {format(new Date(referral.created_at), "MMM d, yyyy")}
+                        Invited{" "}
+                        {format(new Date(referral.created_at), "MMM d, yyyy")}
                       </div>
                     </div>
                   </div>
                   <div className="text-right">
                     <Badge
                       variant={
-                        referral.status === "completed" ? "default" :
-                        referral.status === "pending" ? "secondary" : "destructive"
+                        referral.status === "completed"
+                          ? "default"
+                          : referral.status === "pending"
+                            ? "secondary"
+                            : "destructive"
                       }
                     >
                       {referral.status}
@@ -228,3 +265,4 @@ export function ReferralRewardsPanel() {
     </div>
   );
 }
+

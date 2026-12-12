@@ -83,7 +83,10 @@ export type StoreEntitlements = {
   repairLeadAccess: "none" | "standard" | "priority";
 };
 
-function hasActiveSubscription(subscriptionStatus?: string | null, subscriptionEndDate?: string | null): boolean {
+function hasActiveSubscription(
+  subscriptionStatus?: string | null,
+  subscriptionEndDate?: string | null,
+): boolean {
   if (String(subscriptionStatus ?? "").toLowerCase() !== "active") return false;
   if (!subscriptionEndDate) return true;
   const end = new Date(subscriptionEndDate);
@@ -98,7 +101,12 @@ export function resolveEffectiveStorePackage(input: {
 }): StorePackageSlug {
   const packageSlug = normalizeStorePackageSlug(input.package_slug);
   if (packageSlug === "free") return "free";
-  return hasActiveSubscription(input.subscription_status, input.subscription_end_date) ? packageSlug : "free";
+  return hasActiveSubscription(
+    input.subscription_status,
+    input.subscription_end_date,
+  )
+    ? packageSlug
+    : "free";
 }
 
 /**
@@ -112,7 +120,11 @@ export function resolveEffectiveStorePackageWithYearly(input: {
   billing_cycle?: string | null;
 }): PackageWithYearly {
   const packageSlug = resolveEffectiveStorePackage(input);
-  const isYearly = (input.billing_cycle ?? "").toLowerCase() === "yearly";
+  const isYearly =
+    hasActiveSubscription(
+      input.subscription_status,
+      input.subscription_end_date,
+    ) && (input.billing_cycle ?? "").toLowerCase() === "yearly";
   return { packageSlug, isYearly };
 }
 
@@ -127,21 +139,32 @@ export function canBeFeaturedThisCycle(input: {
   subscriptionStatus?: string | null;
   subscriptionEndDate?: string | null;
 }): boolean {
-  if (input.subscriptionStatus != null && !hasActiveSubscription(input.subscriptionStatus, input.subscriptionEndDate)) return false;
+  if (
+    input.subscriptionStatus != null &&
+    !hasActiveSubscription(input.subscriptionStatus, input.subscriptionEndDate)
+  )
+    return false;
   // Cannot be featured on free package unless yearly
   if (input.packageSlug === "free" && !input.isYearly) return false;
-  
+
   // Yearly subscriptions can always be featured (unlocks featured for all tiers)
   if (input.isYearly) return true;
-  
+
   // Non-yearly: only silver/gold/diamond can be featured
   return input.packageSlug !== "free";
 }
 
-export function buildEntitlements(packageSlug: string | null | undefined): StoreEntitlements {
+export function buildEntitlements(
+  packageSlug: string | null | undefined,
+): StoreEntitlements {
   const slug = normalizeStorePackageSlug(packageSlug);
   const e = getPackageConfig(slug);
-  const leadAccess = slug === "diamond" ? "priority" : slug === "gold" || slug === "silver" ? "standard" : "none";
+  const leadAccess =
+    slug === "diamond"
+      ? "priority"
+      : slug === "gold" || slug === "silver"
+        ? "standard"
+        : "none";
 
   return {
     canShowStoreName: e.basicStoreInfo,
@@ -176,7 +199,8 @@ export function buildEntitlements(packageSlug: string | null | undefined): Store
     canRequestVerification: slug !== "free",
     canBeFeatured: e.featuredListing,
     canAccessFeaturedSection: e.homepageFeature || e.featuredListing,
-    featurePlacementPriority: slug === "diamond" ? 1 : slug === "gold" ? 2 : slug === "silver" ? 3 : 4,
+    featurePlacementPriority:
+      slug === "diamond" ? 1 : slug === "gold" ? 2 : slug === "silver" ? 3 : 4,
     canEnableMarketplace: e.marketplaceEnabled,
     defaultMarketplaceCommission: e.marketplaceCommission,
     availableThemes: allowedStoreThemes(slug).map((theme) => theme.slug),
@@ -192,8 +216,15 @@ export function buildEntitlements(packageSlug: string | null | undefined): Store
     branchLimit: e.branchLimit,
     canAccessAnalytics: e.analytics,
     canAccessFullAnalytics: e.fullAnalytics,
-    canAccessLeadManagement: e.salesRequests || e.buyRequests || e.sellRequests || e.exchangeRequests || e.valuationRequests || e.repairService,
-    leadPriority: slug === "diamond" ? 1 : slug === "gold" ? 2 : slug === "silver" ? 3 : 4,
+    canAccessLeadManagement:
+      e.salesRequests ||
+      e.buyRequests ||
+      e.sellRequests ||
+      e.exchangeRequests ||
+      e.valuationRequests ||
+      e.repairService,
+    leadPriority:
+      slug === "diamond" ? 1 : slug === "gold" ? 2 : slug === "silver" ? 3 : 4,
     promoBannerSlots: e.promoSlotLimit,
     canCustomizeBanner: e.homepageFeature,
     canManageMultipleBranches: e.multiBranch,
@@ -205,11 +236,15 @@ export function buildEntitlements(packageSlug: string | null | undefined): Store
   };
 }
 
-export function getStoreEntitlements(packageSlug: string | null | undefined): StoreEntitlements {
+export function getStoreEntitlements(
+  packageSlug: string | null | undefined,
+): StoreEntitlements {
   return buildEntitlements(packageSlug);
 }
 
-export function getRawPackageEntitlements(packageSlug: string | null | undefined): PackageEntitlements {
+export function getRawPackageEntitlements(
+  packageSlug: string | null | undefined,
+): PackageEntitlements {
   return getPackageConfig(packageSlug);
 }
 
@@ -273,12 +308,18 @@ const LIMIT_MAP: Partial<Record<string, PackageLimitKey>> = {
   promo: "promo",
 };
 
-export function checkFeatureAccess(packageSlug: string | null | undefined, feature: string): FeatureAccessResult {
+export function checkFeatureAccess(
+  packageSlug: string | null | undefined,
+  feature: string,
+): FeatureAccessResult {
   const slug = normalizeStorePackageSlug(packageSlug);
   const e = getPackageConfig(slug);
   const key = FEATURE_MAP[feature];
-  if (!key) return { allowed: false, reason: "feature_disabled", packageSlug: slug };
-  return e[key] ? { allowed: true, packageSlug: slug } : { allowed: false, reason: "feature_disabled", packageSlug: slug };
+  if (!key)
+    return { allowed: false, reason: "feature_disabled", packageSlug: slug };
+  return e[key]
+    ? { allowed: true, packageSlug: slug }
+    : { allowed: false, reason: "feature_disabled", packageSlug: slug };
 }
 
 export function checkPackageLimit(
@@ -287,38 +328,83 @@ export function checkPackageLimit(
   currentUsage = 0,
 ): FeatureAccessResult {
   const slug = normalizeStorePackageSlug(packageSlug);
+  if (!Number.isFinite(currentUsage) || currentUsage < 0)
+    return {
+      allowed: false,
+      reason: "invalid_limit",
+      currentUsage,
+      packageSlug: slug,
+    };
   const limitKey = LIMIT_MAP[feature] ?? (feature as PackageLimitKey);
   const limit = getPackageLimit(slug, limitKey);
-  if (!Number.isFinite(limit) || limit < 0) return { allowed: false, reason: "invalid_limit", limit, currentUsage, packageSlug: slug };
-  if (currentUsage < limit) return { allowed: true, limit, currentUsage, packageSlug: slug };
-  return { allowed: false, reason: slug === "free" ? "free_limit" : "package_limit", limit, currentUsage, packageSlug: slug };
+  if (!Number.isFinite(limit) || limit < 0)
+    return {
+      allowed: false,
+      reason: "invalid_limit",
+      limit,
+      currentUsage,
+      packageSlug: slug,
+    };
+  if (currentUsage < limit)
+    return { allowed: true, limit, currentUsage, packageSlug: slug };
+  return {
+    allowed: false,
+    reason: slug === "free" ? "free_limit" : "package_limit",
+    limit,
+    currentUsage,
+    packageSlug: slug,
+  };
 }
 
-export function hasFeature<K extends keyof StoreEntitlements>(packageSlug: string | null | undefined, feature: K): StoreEntitlements[K] {
+export function hasFeature<K extends keyof StoreEntitlements>(
+  packageSlug: string | null | undefined,
+  feature: K,
+): StoreEntitlements[K] {
   return getStoreEntitlements(packageSlug)[feature];
 }
 
-export function canAddAdminUser(packageSlug: string | null | undefined, currentAdminCount: number): boolean {
+export function canAddAdminUser(
+  packageSlug: string | null | undefined,
+  currentAdminCount: number,
+): boolean {
   return checkPackageLimit(packageSlug, "admin", currentAdminCount).allowed;
 }
 
-export function canAddProduct(packageSlug: string | null | undefined, currentProductCount: number): boolean {
-  return checkFeatureAccess(packageSlug, "products").allowed && checkPackageLimit(packageSlug, "product", currentProductCount).allowed;
+export function canAddProduct(
+  packageSlug: string | null | undefined,
+  currentProductCount: number,
+): boolean {
+  return (
+    checkFeatureAccess(packageSlug, "products").allowed &&
+    checkPackageLimit(packageSlug, "product", currentProductCount).allowed
+  );
 }
 
-export function canAddRepairService(packageSlug: string | null | undefined, currentServiceCount: number): boolean {
-  return checkFeatureAccess(packageSlug, "repair").allowed && checkPackageLimit(packageSlug, "repair", currentServiceCount).allowed;
+export function canAddRepairService(
+  packageSlug: string | null | undefined,
+  currentServiceCount: number,
+): boolean {
+  return (
+    checkFeatureAccess(packageSlug, "repair").allowed &&
+    checkPackageLimit(packageSlug, "repair", currentServiceCount).allowed
+  );
 }
 
-export function getProductLimit(packageSlug: string | null | undefined): number {
+export function getProductLimit(
+  packageSlug: string | null | undefined,
+): number {
   return getPackageLimit(packageSlug, "product");
 }
 
-export function getRepairServiceLimit(packageSlug: string | null | undefined): number {
+export function getRepairServiceLimit(
+  packageSlug: string | null | undefined,
+): number {
   return getPackageLimit(packageSlug, "repair");
 }
 
-export function getAdminUserLimit(packageSlug: string | null | undefined): number {
+export function getAdminUserLimit(
+  packageSlug: string | null | undefined,
+): number {
   return getPackageLimit(packageSlug, "admin");
 }
 
@@ -331,33 +417,52 @@ export function getContactFieldVisibility(
 
   if (field === "phone") {
     if (entitlements.canShowPhonePublic) return "public";
-    if (entitlements.canShowPhoneLoginRequired && isAuthenticated) return "login-required";
+    if (entitlements.canShowPhoneLoginRequired && isAuthenticated)
+      return "login-required";
     return "hidden";
   }
   if (field === "whatsapp") {
     if (entitlements.canShowWhatsAppPublic) return "public";
-    if (entitlements.canShowWhatsAppLoginRequired && isAuthenticated) return "login-required";
+    if (entitlements.canShowWhatsAppLoginRequired && isAuthenticated)
+      return "login-required";
     return "hidden";
   }
   if (entitlements.canShowEmailPublic) return "public";
-  if (entitlements.canShowEmailLoginRequired && isAuthenticated) return "login-required";
+  if (entitlements.canShowEmailLoginRequired && isAuthenticated)
+    return "login-required";
   return "hidden";
 }
 
-export function sortFeaturedStoresByPriority(stores: Array<{ id: string; package_slug: string | null }>): string[] {
+export function sortFeaturedStoresByPriority(
+  stores: Array<{ id: string; package_slug: string | null }>,
+): string[] {
   return stores
-    .map((store) => ({ id: store.id, priority: getStoreEntitlements(store.package_slug).featurePlacementPriority }))
+    .map((store) => ({
+      id: store.id,
+      priority: getStoreEntitlements(store.package_slug)
+        .featurePlacementPriority,
+    }))
     .sort((a, b) => a.priority - b.priority)
     .map((store) => store.id);
 }
 
-export function shouldShowFeatureInAdmin(packageSlug: string | null | undefined, feature: string): boolean {
+export function shouldShowFeatureInAdmin(
+  packageSlug: string | null | undefined,
+  feature: string,
+): boolean {
   return checkFeatureAccess(packageSlug, feature).allowed;
 }
 
-export function getLockedFeatureMessage(packageSlug: string | null | undefined, feature: string): string {
+export function getLockedFeatureMessage(
+  packageSlug: string | null | undefined,
+  feature: string,
+): string {
   const access = checkFeatureAccess(packageSlug, feature);
   if (access.reason === "feature_disabled") return "feature_disabled";
-  const limit = checkPackageLimit(packageSlug, feature, Number.MAX_SAFE_INTEGER);
+  const limit = checkPackageLimit(
+    packageSlug,
+    feature,
+    Number.MAX_SAFE_INTEGER,
+  );
   return limit.reason ?? "package_limit";
 }

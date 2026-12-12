@@ -70,6 +70,9 @@ export const PANEL_NAVIGATION: Record<string, NavGroup[]> = {
       title: "Platform Operations",
       items: [
         { label: "Operations", href: "/suadmin/operations", icon: Package, requiredRole: "suadmin", enabled: true },
+        { label: "Catalog & Products", href: "/suadmin/products", icon: Database, requiredRole: "suadmin", enabled: true },
+        { label: "Orders", href: "/suadmin/orders", icon: ShoppingBag, requiredRole: "suadmin", enabled: true },
+        { label: "Service Desk", href: "/suadmin/service-desk", icon: Wrench, requiredRole: "suadmin", enabled: true },
       ],
     },
     {
@@ -87,6 +90,7 @@ export const PANEL_NAVIGATION: Record<string, NavGroup[]> = {
     {
       title: "Publishing",
       items: [
+        { label: "Festival Offers", href: "/suadmin/festival-offers", icon: Tag, requiredRole: "suadmin", enabled: true },
         { label: "Publishing", href: "/suadmin/publishing", icon: FileText, requiredRole: "suadmin", enabled: true },
       ],
     },
@@ -145,6 +149,7 @@ export const PANEL_NAVIGATION: Record<string, NavGroup[]> = {
     {
       title: "Content Management",
       items: [
+        { label: "Festival Offers", href: "/staffadmin/festival-offers", icon: Tag, requiredRole: "staffadmin", requiredModule: "content_pages", enabled: true },
         { label: "Articles", href: "/staffadmin/articles", icon: FileText, requiredRole: "staffadmin", requiredModule: "articles", enabled: true },
         { label: "Guides & FAQs", href: "/staffadmin/guides", icon: FileText, requiredRole: "staffadmin", requiredModule: "guides", enabled: true },
         { label: "Content Pages", href: "/staffadmin/content", icon: FileText, requiredRole: "staffadmin", requiredModule: "content_pages", enabled: true },

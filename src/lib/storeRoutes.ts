@@ -22,5 +22,5 @@ export function getPublicStoreSlug(store: StoreRouteLike) {
 
 export function getPublicStorePath(store: StoreRouteLike) {
   const slug = getPublicStoreSlug(store);
-  return slug ? `/stores/${slug}` : "/stores";
+  return slug ? `/stores/${encodeURIComponent(slug)}` : "/stores";
 }

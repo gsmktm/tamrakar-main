@@ -9,6 +9,13 @@ export function useVisitorTracking() {
   const lastPathname = useRef<string | null>(null);
 
   useEffect(() => {
+    // Local previews must not create production visitor records or geo lookups.
+    if (
+      import.meta.env.DEV ||
+      ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname)
+    )
+      return;
+
     // Only track if the pathname has changed (to avoid tracking query param changes if not needed)
     if (lastPathname.current === location.pathname) return;
     lastPathname.current = location.pathname;
@@ -40,8 +47,8 @@ export function useVisitorTracking() {
             const timeoutId = setTimeout(() => controller.abort(), 2000);
             const geoResponse = await fetch("https://ipapi.co/json/", {
               signal: controller.signal,
-              mode: 'cors',
-              credentials: 'omit'
+              mode: "cors",
+              credentials: "omit",
             }).catch(() => null);
             clearTimeout(timeoutId);
             if (geoResponse && geoResponse.ok) {

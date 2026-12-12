@@ -54,8 +54,14 @@ export function PurchaseHistoryPanel() {
             <Card key={safeId(order.id)}>
               <CardHeader>
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg">Order #{order.id.slice(-8)}</CardTitle>
-                  <Badge variant={order.payment_status === "paid" ? "default" : "secondary"}>
+                  <CardTitle className="text-lg">
+                    Order #{order.id.slice(-8)}
+                  </CardTitle>
+                  <Badge
+                    variant={
+                      order.payment_status === "paid" ? "default" : "secondary"
+                    }
+                  >
                     {order.payment_status}
                   </Badge>
                 </div>
@@ -66,9 +72,12 @@ export function PurchaseHistoryPanel() {
               <CardContent>
                 <div className="space-y-2">
                   {order.order_items?.map((item: OrderItemRow) => (
-                    <div key={safeId(item.id)} className="flex justify-between items-center">
-                      <span>{safeText(item.title)}</span>
-                      <span>Rs. {safeText(item.price)}</span>
+                    <div
+                      key={safeId(item.id)}
+                      className="flex justify-between items-center"
+                    >
+                      <span>{safeText((item as any).title)}</span>
+                      <span>Rs. {safeText((item as any).price)}</span>
                     </div>
                   ))}
                   <div className="border-t pt-2 flex justify-between font-semibold">
@@ -96,3 +105,6 @@ export function PurchaseHistoryPanel() {
     </div>
   );
 }
+const safeId = (value: unknown) => String(value ?? "");
+const safeText = (value: unknown) =>
+  typeof value === "string" || typeof value === "number" ? String(value) : "";

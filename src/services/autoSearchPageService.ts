@@ -142,7 +142,7 @@ export const autoSearchPageService = {
     const cleanQuery = query.trim();
     if (cleanQuery.length < 2) return null;
 
-    const { data, error } = await supabase.rpc("log_search_and_build_auto_page", {
+    const { data, error } = await (supabase as any).rpc("log_search_and_build_auto_page", {
       p_query: cleanQuery,
       p_source_path: sourcePath,
       p_session_id: getSessionId(),
@@ -159,7 +159,7 @@ export const autoSearchPageService = {
           intent: normalized.intent,
           source_path: sourcePath,
           session_id: getSessionId(),
-        });
+        } as any);
       } catch {
         // Older deployments may not have search_logs yet. Search should keep working.
       }
@@ -178,12 +178,12 @@ export const autoSearchPageService = {
       .maybeSingle();
 
     if (error || !data) return null;
-    return data as AutoSearchPage;
+    return (data as any) as AutoSearchPage;
   },
 
   async trackEvent(pageId: string, eventType: AutoSearchMetricEvent, metadata: Record<string, unknown> = {}) {
     try {
-      await supabase.rpc("track_auto_search_page_event", {
+      await (supabase as any).rpc("track_auto_search_page_event", {
         p_page_id: pageId,
         p_event_type: eventType,
         p_metadata: metadata,

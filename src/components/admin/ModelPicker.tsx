@@ -78,16 +78,23 @@ export function ModelPicker({ value, onSelect, placeholder = "Select phone model
               <div className="p-4 text-center text-sm text-muted-foreground">Start typing to search models</div>
             )}
             <CommandGroup>
-              {results?.map((model) => (
-                <CommandItem
-                  key={model.id}
-                  value={model.id}
-                  onSelect={() => {
-                    setSelectedModel(model);
-                    onSelect(model);
-                    setOpen(false);
-                  }}
-                >
+              {results?.map((model) => {
+                // Use null for optional fields to match PhoneModel interface
+                const modelWithNull: PhoneModel = {
+                  ...model,
+                  brand_id: model.brand_id ?? null,
+                  series_id: model.series_id ?? null,
+                };
+                return (
+                  <CommandItem
+                    key={model.id}
+                    value={model.id}
+                    onSelect={() => {
+                      setSelectedModel(modelWithNull);
+                      onSelect(modelWithNull);
+                      setOpen(false);
+                    }}
+                  >
                   <Check
                     className={cn(
                       "mr-2 h-4 w-4",
@@ -99,7 +106,7 @@ export function ModelPicker({ value, onSelect, placeholder = "Select phone model
                     <span className="text-xs text-muted-foreground">{(model as any).brands?.name} • {model.model_number || "No model no."}</span>
                   </div>
                 </CommandItem>
-              ))}
+              )})}
             </CommandGroup>
           </CommandList>
         </Command>

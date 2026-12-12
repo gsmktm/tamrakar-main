@@ -92,14 +92,14 @@ export const deviceVerificationService = {
       .from("catalog_products")
       .update({
         verified,
-        verified_at: verified ? new Date().toISOString() : null
-      })
+        verified_at: verified ? new Date().toISOString() : (null as any)
+      } as any)
       .eq("id", id)
       .select()
       .single();
 
     if (error) throw error;
-    return data;
+    return data as any;
   },
 
   // Mark product as needs review
@@ -108,27 +108,27 @@ export const deviceVerificationService = {
       .from("catalog_products")
       .update({
         verified: false,
-        verified_at: null
-      })
+        verified_at: null as any
+      } as any)
       .eq("id", id)
       .select()
       .single();
 
     if (error) throw error;
-    return data;
+    return data as any;
   },
 
   // Edit product specs
   async updateSpecs(id: string, specs_json: Record<string, unknown>) {
     const { data, error } = await supabase
       .from("catalog_products")
-      .update({ specs_json })
+      .update({ specs_json: specs_json as any })
       .eq("id", id)
       .select()
       .single();
 
     if (error) throw error;
-    return data;
+    return data as any;
   },
 
   // Edit product price
@@ -160,7 +160,7 @@ export const deviceVerificationService = {
 
   // Find potential duplicates
   async findDuplicates() {
-    const { data, error } = await supabase
+    const { data, error } = await (supabase as any)
       .rpc("find_duplicate_catalog_products");
 
     if (error) throw error;
@@ -169,7 +169,7 @@ export const deviceVerificationService = {
 
   // Merge duplicate products
   async mergeDuplicates(primaryId: string, duplicateIds: string[]) {
-    const { data, error } = await supabase
+    const { data, error } = await (supabase as any)
       .rpc("merge_catalog_products", {
         primary_id: primaryId,
         duplicate_ids: duplicateIds
@@ -185,7 +185,7 @@ export const deviceVerificationService = {
       .rpc("get_catalog_verification_stats");
 
     if (error) throw error;
-    return data;
+    return data as any;
   },
 
   // Bulk update verification
@@ -194,11 +194,11 @@ export const deviceVerificationService = {
       .from("catalog_products")
       .update({
         verified,
-        verified_at: verified ? new Date().toISOString() : null
-      })
+        verified_at: verified ? new Date().toISOString() : (null as any)
+      } as any)
       .in("id", ids);
 
     if (error) throw error;
-    return data;
+    return data as any;
   }
 };

@@ -143,10 +143,10 @@ export default function PermissionMatrix() {
                 </div>
               ) : (
                 <div className="divide-y">
-                  {staffMembers?.filter(s => 
+                  {staffMembers?.filter((s: any) => 
                     s.profiles?.display_name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
                     s.auth_users?.email?.toLowerCase().includes(searchQuery.toLowerCase())
-                  ).map((staff) => (
+                  ).map((staff: any) => (
                     <button
                       key={staff.user_id}
                       onClick={() => setSelectedStaffId(staff.user_id)}
@@ -186,8 +186,8 @@ export default function PermissionMatrix() {
               <CardHeader className="border-b">
                 <div className="flex items-center justify-between">
                   <div className="space-y-1">
-                    <CardTitle className="text-xl">{selectedStaff?.profiles?.display_name || "Admin"}</CardTitle>
-                    <CardDescription>{selectedStaff?.auth_users?.email}</CardDescription>
+                    <CardTitle className="text-xl">{(selectedStaff as any)?.profiles?.display_name || "Admin"}</CardTitle>
+                    <CardDescription>{(selectedStaff as any)?.auth_users?.email}</CardDescription>
                   </div>
                   <div className="flex gap-2">
                     <Button 

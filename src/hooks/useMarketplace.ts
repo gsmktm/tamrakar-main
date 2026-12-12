@@ -120,7 +120,7 @@ export function useMarketplaceListings(filters?: ListingSearchFilters) {
       if (error) throw error;
 
       return (data || [])
-        .map((listing: Listing) => ({
+        .map((listing: any) => ({
           ...listing,
           storeName: null,
           storePackage: null,
@@ -128,7 +128,7 @@ export function useMarketplaceListings(filters?: ListingSearchFilters) {
           storeLogoUrl: null,
           storeVerified: false,
           is_featured: false,
-        })) as MarketplaceListing[];
+        })) as any as MarketplaceListing[];
     },
     staleTime: 1000 * 60 * 5, // 5 minutes
   });
@@ -151,14 +151,14 @@ export function useFeaturedListings() {
       if (error) throw error;
 
       // Sort by store package priority
-      return (data || []).map((listing: Listing) => ({
+      return (data || []).map((listing: any) => ({
           ...listing,
           storeName: null,
           storePackage: null,
           storeLocation: null,
           storeLogoUrl: null,
           storeVerified: false,
-        })) as MarketplaceListing[];
+        })) as any as MarketplaceListing[];
     },
     staleTime: 1000 * 60 * 5,
   });
@@ -191,12 +191,12 @@ export function useListingDetail(listingId: string | null | undefined) {
 
       return {
         ...data,
-        storeName: data.stores?.name,
-        storePackage: data.stores?.package_slug,
-        storeLocation: data.stores?.location,
-        storeLogoUrl: data.stores?.logo_url,
-        storeVerified: data.stores?.is_verified,
-      } as MarketplaceListing;
+        storeName: (data as any).stores?.name,
+        storePackage: (data as any).stores?.package_slug,
+        storeLocation: (data as any).stores?.location,
+        storeLogoUrl: (data as any).stores?.logo_url,
+        storeVerified: (data as any).stores?.is_verified,
+      } as any as MarketplaceListing;
     },
     enabled: !!listingId,
     staleTime: 1000 * 60 * 5,
@@ -214,14 +214,14 @@ export function useStoreListings(storeId: string | null | undefined) {
     queryFn: async () => {
       if (!storeId) return [];
 
-      const { data, error } = await supabase
+      const { data, error } = await (supabase as any)
         .from("sell_listings")
         .select("*")
         .eq("store_id", storeId)
         .order("created_at", { ascending: false });
 
       if (error) throw error;
-      return data || [];
+      return (data || []) as unknown as Listing[];
     },
     enabled: !!storeId,
   });
@@ -305,7 +305,7 @@ export function useCreateListing() {
           currency: "NPR",
           is_featured: false,
           rejected_reason: null,
-        } as Listing;
+        } as unknown as Listing;
       }
 
       const { data, error } = await supabase
@@ -333,7 +333,7 @@ export function useCreateListing() {
 
       if (error) throw error;
       void queryClient.invalidateQueries({ queryKey: ["marketplace-listings"] });
-      return data as Listing;
+      return data as unknown as Listing;
     },
   });
 }
@@ -381,7 +381,7 @@ export function useUpdateListing() {
 
       const { data: updated, error } = await supabase
         .from(table)
-        .update(payload)
+        .update(payload as any)
         .eq("id", id)
         .select()
         .single();
@@ -390,7 +390,7 @@ export function useUpdateListing() {
 
       void queryClient.invalidateQueries({ queryKey: ["marketplace-listings"] });
       void queryClient.invalidateQueries({ queryKey: ["listing-detail", id] });
-      return { ...(updated as Listing), listing_type: table === "store_products" ? "store_product" : (updated as Listing).listing_type };
+      return { ...(updated as any), listing_type: table === "store_products" ? "store_product" : (updated as any).listing_type } as unknown as Listing;
     },
   });
 }
@@ -445,7 +445,7 @@ export function useFeatureListing() {
         .single();
 
       if (error) throw error;
-      return data as Listing;
+      return data as unknown as Listing;
     },
   });
 }
@@ -466,7 +466,7 @@ export function useListingInquiries(listingId: string | null | undefined) {
         .order("created_at", { ascending: false });
 
       if (error) throw error;
-      return data || [];
+      return (data || []) as unknown as ListingInquiry[];
     },
     enabled: !!listingId,
   });
@@ -484,10 +484,10 @@ export function useCreateInquiry() {
         .from("listing_inquiries")
         .insert({
           listing_id: input.listing_id,
-          user_id: user?.id || null,
+          user_id: (user?.id || null) as unknown as never,
           name: input.name,
           phone: input.phone,
-          email: input.email,
+          email: (input.email || null) as unknown as never,
           message: input.message || null,
           status: "new",
         })
@@ -495,7 +495,7 @@ export function useCreateInquiry() {
         .single();
 
       if (error) throw error;
-      return data as ListingInquiry;
+      return data as unknown as ListingInquiry;
     },
   });
 }
@@ -514,7 +514,7 @@ export function useUpdateInquiry() {
         .single();
 
       if (error) throw error;
-      return updated as ListingInquiry;
+      return updated as unknown as ListingInquiry;
     },
   });
 }

@@ -89,7 +89,7 @@ export const priceListService = {
       .update({
         ...updates,
         updated_at: new Date().toISOString()
-      })
+      } as any)
       .eq("id", id)
       .select()
       .single();
@@ -105,7 +105,7 @@ export const priceListService = {
       .update({
         ...updates,
         updated_at: new Date().toISOString()
-      })
+      } as any)
       .in("id", ids);
 
     if (error) throw error;
@@ -116,7 +116,7 @@ export const priceListService = {
   async importCSV(csvData: Array<Record<string, unknown>>) {
     const { data, error } = await supabase
       .from("catalog_products")
-      .insert(csvData)
+      .insert(csvData as any)
       .select();
 
     if (error) throw error;
@@ -125,7 +125,7 @@ export const priceListService = {
 
   // Detect duplicates
   async findDuplicates() {
-    const { data, error } = await supabase
+    const { data, error } = await (supabase as any)
       .rpc("find_duplicate_catalog_products");
 
     if (error) throw error;
@@ -135,7 +135,7 @@ export const priceListService = {
   // Merge duplicates
   async mergeDuplicates(primaryId: string, duplicateIds: string[]) {
     // This would need a custom RPC function
-    const { data, error } = await supabase
+    const { data, error } = await (supabase as any)
       .rpc("merge_catalog_products", {
         primary_id: primaryId,
         duplicate_ids: duplicateIds

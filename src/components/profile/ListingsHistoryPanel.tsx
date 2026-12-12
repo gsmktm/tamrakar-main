@@ -34,7 +34,9 @@ export function ListingsHistoryPanel() {
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-bold">My Listings</h2>
-        <p className="text-muted-foreground">Manage your marketplace listings</p>
+        <p className="text-muted-foreground">
+          Manage your marketplace listings
+        </p>
       </div>
 
       {listings?.length === 0 ? (
@@ -54,12 +56,17 @@ export function ListingsHistoryPanel() {
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-lg">{listing.title}</CardTitle>
-                  <Badge variant={listing.status === "active" ? "default" : "secondary"}>
+                  <Badge
+                    variant={
+                      listing.status === "active" ? "default" : "secondary"
+                    }
+                  >
                     {listing.status}
                   </Badge>
                 </div>
                 <div className="text-sm text-muted-foreground">
-                  {listing.brand} {listing.model} • {format(new Date(listing.created_at), "PPP")}
+                  {listing.brand} {listing.model} •{" "}
+                  {format(new Date(listing.created_at), "PPP")}
                 </div>
               </CardHeader>
               <CardContent>
@@ -90,3 +97,6 @@ export function ListingsHistoryPanel() {
     </div>
   );
 }
+const safeId = (value: unknown) => String(value ?? "");
+const safeText = (value: unknown) =>
+  typeof value === "string" || typeof value === "number" ? String(value) : "";

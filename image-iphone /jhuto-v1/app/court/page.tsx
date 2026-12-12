@@ -1,0 +1,1 @@
+import {Tracker} from "@/components/Tracker";export default function Page(){return <Tracker title="अदालत ट्र्याकर" subtitle="मुद्दा, फैसला, पुनरावेदन र अन्तिम कानुनी अवस्था अलग देखाउने भाग।"/>}

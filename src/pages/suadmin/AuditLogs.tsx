@@ -20,7 +20,7 @@ export default function AuditLogs() {
         .order("created_at", { ascending: false })
         .limit(200);
       if (error) throw error;
-      return data ?? [];
+      return (data ?? []) as unknown as Array<{ id: string; user_id: string; action: string; table_name: string; record_id: string; ip_address: string; created_at: string }>;
     },
   });
 

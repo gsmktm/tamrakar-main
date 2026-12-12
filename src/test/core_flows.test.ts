@@ -24,7 +24,10 @@ vi.mock("../integrations/supabase/client", () => ({
       then: vi.fn((cb) => Promise.resolve(cb({ data: [], error: null }))),
     })),
     auth: {
-      getUser: vi.fn().mockResolvedValue({ data: { user: { id: "test-user-id" } }, error: null }),
+      getUser: vi.fn().mockResolvedValue({
+        data: { user: { id: "test-user-id" } },
+        error: null,
+      }),
     },
     rpc: vi.fn(),
   },
@@ -45,15 +48,17 @@ describe("Core Business Logic Tests", () => {
           verified: true,
           is_active: true,
           is_price_list_item: true,
-          brand: { name: "Apple", logo_url: "apple.png" }
-        }
+          brand: { name: "Apple", logo_url: "apple.png" },
+        },
       ];
 
       vi.mocked(supabase.from).mockReturnValue({
         select: vi.fn().mockReturnThis(),
         eq: vi.fn().mockReturnThis(),
         order: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: mockProducts, error: null }))),
+        then: vi.fn((cb) =>
+          Promise.resolve(cb({ data: mockProducts, error: null })),
+        ),
       } as any);
 
       const result = await priceListService.getPublicPriceList();
@@ -63,25 +68,49 @@ describe("Core Business Logic Tests", () => {
 
     it("brand filter works", async () => {
       const mockProducts = [
-        { id: "1", name: "Samsung Galaxy", brand_id: "samsung", verified: true, is_active: true, is_price_list_item: true },
-        { id: "2", name: "iPhone 15", brand_id: "apple", verified: true, is_active: true, is_price_list_item: true }
+        {
+          id: "1",
+          name: "Samsung Galaxy",
+          brand_id: "samsung",
+          verified: true,
+          is_active: true,
+          is_price_list_item: true,
+        },
+        {
+          id: "2",
+          name: "iPhone 15",
+          brand_id: "apple",
+          verified: true,
+          is_active: true,
+          is_price_list_item: true,
+        },
       ];
 
       vi.mocked(supabase.from).mockReturnValue({
         select: vi.fn().mockReturnThis(),
         eq: vi.fn().mockReturnThis(),
         order: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: [mockProducts[0]], error: null }))),
+        then: vi.fn((cb) =>
+          Promise.resolve(cb({ data: [mockProducts[0]], error: null })),
+        ),
       } as any);
 
-      const result = await priceListService.getPublicPriceList({ brand_id: "samsung" });
+      const result = await priceListService.getPublicPriceList({
+        brand_id: "samsung",
+      });
       expect(result.data).toHaveLength(1);
       expect(result.data[0].brand_id).toBe("samsung");
     });
 
     it("search works", async () => {
       const mockProducts = [
-        { id: "1", name: "iPhone 15 Pro", verified: true, is_active: true, is_price_list_item: true }
+        {
+          id: "1",
+          name: "iPhone 15 Pro",
+          verified: true,
+          is_active: true,
+          is_price_list_item: true,
+        },
       ];
 
       vi.mocked(supabase.from).mockReturnValue({
@@ -89,27 +118,49 @@ describe("Core Business Logic Tests", () => {
         eq: vi.fn().mockReturnThis(),
         ilike: vi.fn().mockReturnThis(),
         order: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: mockProducts, error: null }))),
+        then: vi.fn((cb) =>
+          Promise.resolve(cb({ data: mockProducts, error: null })),
+        ),
       } as any);
 
-      const result = await priceListService.getPublicPriceList({ search: "iPhone" });
+      const result = await priceListService.getPublicPriceList({
+        search: "iPhone",
+      });
       expect(result.data).toHaveLength(1);
     });
 
     it("price sort works", async () => {
       const mockProducts = [
-        { id: "1", name: "Cheap Phone", price_npr: 10000, verified: true, is_active: true, is_price_list_item: true },
-        { id: "2", name: "Expensive Phone", price_npr: 200000, verified: true, is_active: true, is_price_list_item: true }
+        {
+          id: "1",
+          name: "Cheap Phone",
+          price_npr: 10000,
+          verified: true,
+          is_active: true,
+          is_price_list_item: true,
+        },
+        {
+          id: "2",
+          name: "Expensive Phone",
+          price_npr: 200000,
+          verified: true,
+          is_active: true,
+          is_price_list_item: true,
+        },
       ];
 
       vi.mocked(supabase.from).mockReturnValue({
         select: vi.fn().mockReturnThis(),
         eq: vi.fn().mockReturnThis(),
         order: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: mockProducts, error: null }))),
+        then: vi.fn((cb) =>
+          Promise.resolve(cb({ data: mockProducts, error: null })),
+        ),
       } as any);
 
-      const result = await priceListService.getPublicPriceList({ sort_by: 'price_asc' });
+      const result = await priceListService.getPublicPriceList({
+        sort_by: "price_asc",
+      });
       expect(result.data[0].price_npr).toBe(10000);
     });
 
@@ -123,10 +174,16 @@ describe("Core Business Logic Tests", () => {
         select: vi.fn().mockReturnThis(),
         eq: vi.fn().mockReturnThis(),
         order: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: [mockProducts[1], mockProducts[0]], error: null }))),
+        then: vi.fn((cb) =>
+          Promise.resolve(
+            cb({ data: [mockProducts[1], mockProducts[0]], error: null }),
+          ),
+        ),
       } as any);
 
-      const result = await priceListService.getPublicPriceList({ sort_by: 'price_asc' });
+      const result = await priceListService.getPublicPriceList({
+        sort_by: "price_asc",
+      });
       expect(result.data[0].price_npr).toBe(5000);
       expect(result.data[1].price_npr).toBe(10000);
     });
@@ -138,7 +195,11 @@ describe("Core Business Logic Tests", () => {
         eq: vi.fn().mockReturnThis(),
         select: vi.fn().mockReturnThis(),
         single: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: { ...mockUpdate, id: "1" }, error: null }))),
+        then: vi.fn((cb) =>
+          Promise.resolve(
+            cb({ data: { ...mockUpdate, id: "1" }, error: null }),
+          ),
+        ),
       } as any);
 
       const result = await priceListService.updateProduct("1", mockUpdate);
@@ -147,15 +208,29 @@ describe("Core Business Logic Tests", () => {
 
     it("unverified item does not show publicly", async () => {
       const mockProducts = [
-        { id: "1", name: "Verified Phone", verified: true, is_active: true, is_price_list_item: true },
-        { id: "2", name: "Unverified Phone", verified: false, is_active: true, is_price_list_item: true }
+        {
+          id: "1",
+          name: "Verified Phone",
+          verified: true,
+          is_active: true,
+          is_price_list_item: true,
+        },
+        {
+          id: "2",
+          name: "Unverified Phone",
+          verified: false,
+          is_active: true,
+          is_price_list_item: true,
+        },
       ];
 
       vi.mocked(supabase.from).mockReturnValue({
         select: vi.fn().mockReturnThis(),
         eq: vi.fn().mockReturnThis(),
         order: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: [mockProducts[0]], error: null }))),
+        then: vi.fn((cb) =>
+          Promise.resolve(cb({ data: [mockProducts[0]], error: null })),
+        ),
       } as any);
 
       const result = await priceListService.getPublicPriceList();
@@ -167,24 +242,27 @@ describe("Core Business Logic Tests", () => {
   describe("Brand Flow", () => {
     it("brand logo appears", async () => {
       const mockBrands = [
-        { id: "1", name: "Apple", logo_url: "apple-logo.png", active: true }
+        { id: "1", name: "Apple", logo_url: "apple-logo.png", active: true },
       ];
 
       vi.mocked(supabase.from).mockReturnValue({
         select: vi.fn().mockReturnThis(),
         eq: vi.fn().mockReturnThis(),
         order: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: mockBrands, error: null }))),
+        then: vi.fn((cb) =>
+          Promise.resolve(cb({ data: mockBrands, error: null })),
+        ),
       } as any);
 
       const result = await brandService.getBrands({ active: true });
-      expect(result.data[0].logo_url).toBe("apple-logo.png");
+      expect((result.data[0] as any).logo_url).toBe("apple-logo.png");
     });
 
     it("brand aliases normalize", () => {
       // Test normalization logic for brand aliases
       const aliases = ["OPPO", "Oppo", "oppo"];
-      const normalize = (name: string) => name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+      const normalize = (name: string) =>
+        name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
       const normalized = aliases.map(normalize);
       expect(new Set(normalized).size).toBe(1);
       expect(normalized[0]).toBe("Oppo");
@@ -192,7 +270,9 @@ describe("Core Business Logic Tests", () => {
 
     it("OPPO/Oppo/oppo become one brand", () => {
       const brandNames = ["OPPO", "Oppo", "oppo"];
-      const normalizedSet = new Set(brandNames.map(name => name.toLowerCase()));
+      const normalizedSet = new Set(
+        brandNames.map((name) => name.toLowerCase()),
+      );
       expect(normalizedSet.size).toBe(1);
     });
   });
@@ -205,16 +285,22 @@ describe("Core Business Logic Tests", () => {
         package_slug: "free",
         phone: "1234567890",
         location: "Kathmandu",
-        status: "active"
+        status: "active",
+        public_status: "published",
       };
 
       const mockFn = vi.fn();
-      vi.mocked(supabase.from).mockImplementation(() => ({
-        select: mockFn.mockReturnThis(),
-        eq: mockFn.mockReturnThis(),
-        order: mockFn.mockReturnThis(),
-        then: (cb) => Promise.resolve(cb({ data: [mockStore], error: null })),
-      } as any));
+      vi.mocked(supabase.from).mockImplementation(
+        () =>
+          ({
+            select: mockFn.mockReturnThis(),
+            eq: mockFn.mockReturnThis(),
+            or: mockFn.mockReturnThis(),
+            order: mockFn.mockReturnThis(),
+            then: (cb) =>
+              Promise.resolve(cb({ data: [mockStore], error: null })),
+          }) as any,
+      );
 
       const result = await storeDirectoryService.getStoresForDirectory();
       // Verify the data structure is correct
@@ -232,35 +318,56 @@ describe("Core Business Logic Tests", () => {
 
     it("gold appears featured", async () => {
       const mockStores = [
-        { id: "1", name: "Gold Store", package_slug: "gold", is_featured: true },
-        { id: "2", name: "Free Store", package_slug: "free", is_featured: false }
+        {
+          id: "1",
+          name: "Gold Store",
+          package_slug: "gold",
+          is_featured: true,
+        },
+        {
+          id: "2",
+          name: "Free Store",
+          package_slug: "free",
+          is_featured: false,
+        },
       ];
 
       vi.mocked(supabase.from).mockReturnValue({
         select: vi.fn().mockReturnThis(),
         eq: vi.fn().mockReturnThis(),
+        or: vi.fn().mockReturnThis(),
         order: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: mockStores, error: null }))),
+        then: vi.fn((cb) =>
+          Promise.resolve(cb({ data: mockStores.map(store => ({ ...store, status: "active", public_status: "published", subscription_status: "active", subscription_end_date: "2099-01-01" })), error: null })),
+        ),
       } as any);
 
       const result = await storeDirectoryService.getStoresForDirectory();
       // Filter for featured stores with gold or higher tier
-      const featured = result.data.filter(s => s.is_featured || s.package_slug === "gold");
-      expect(featured.length > 0 && (featured[0].package_slug === "gold" || featured[0].is_featured)).toBe(true);
+      const featured = result.data.filter(
+        (s) => s.is_featured || s.package_slug === "gold",
+      );
+      expect(
+        featured.length > 0 &&
+          (featured[0].package_slug === "gold" || featured[0].is_featured),
+      ).toBe(true);
     });
 
     it("diamond appears top", async () => {
       const mockStores = [
         { id: "1", name: "Diamond Store", package_slug: "diamond" },
         { id: "2", name: "Gold Store", package_slug: "gold" },
-        { id: "3", name: "Free Store", package_slug: "free" }
+        { id: "3", name: "Free Store", package_slug: "free" },
       ];
 
       vi.mocked(supabase.from).mockReturnValue({
         select: vi.fn().mockReturnThis(),
         eq: vi.fn().mockReturnThis(),
+        or: vi.fn().mockReturnThis(),
         order: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: mockStores, error: null }))),
+        then: vi.fn((cb) =>
+          Promise.resolve(cb({ data: mockStores.map(store => ({ ...store, status: "active", public_status: "published", subscription_status: "active", subscription_end_date: "2099-01-01" })), error: null })),
+        ),
       } as any);
 
       const result = await storeDirectoryService.getStoresForDirectory();
@@ -276,10 +383,16 @@ describe("Core Business Logic Tests", () => {
             select: vi.fn().mockReturnThis(),
             or: vi.fn().mockReturnThis(),
             eq: vi.fn().mockReturnThis(),
-            maybeSingle: vi.fn(() => Promise.resolve({ data: mockStore, error: null })),
+            maybeSingle: vi.fn(() =>
+              Promise.resolve({ data: mockStore, error: null }),
+            ),
             update: vi.fn().mockReturnThis(),
-            single: vi.fn(() => Promise.resolve({ data: mockStore, error: null })),
-            then: vi.fn((cb: (v: unknown) => unknown) => Promise.resolve(cb({ data: mockStore, error: null }))),
+            single: vi.fn(() =>
+              Promise.resolve({ data: mockStore, error: null }),
+            ),
+            then: vi.fn((cb: (v: unknown) => unknown) =>
+              Promise.resolve(cb({ data: mockStore, error: null })),
+            ),
           } as any;
         }
         return {
@@ -287,11 +400,15 @@ describe("Core Business Logic Tests", () => {
           eq: vi.fn().mockReturnThis(),
           select: vi.fn().mockReturnThis(),
           single: vi.fn().mockReturnThis(),
-          then: vi.fn((cb: (v: unknown) => unknown) => Promise.resolve(cb({ data: mockStore, error: null }))),
+          then: vi.fn((cb: (v: unknown) => unknown) =>
+            Promise.resolve(cb({ data: mockStore, error: null })),
+          ),
         } as any;
       }) as any);
 
-      const result = await storeDirectoryService.updateStore("1", { name: "Updated Store" });
+      const result = await storeDirectoryService.updateStore("1", {
+        name: "Updated Store",
+      });
       expect(result.name).toBe("My Store");
     });
   });
@@ -303,14 +420,16 @@ describe("Core Business Logic Tests", () => {
         store_id: "store1",
         title: "iPhone for sale",
         price: 120000,
-        status: "pending"
+        status: "pending",
       };
 
       vi.mocked(supabase.from).mockReturnValue({
         insert: vi.fn().mockReturnThis(),
         select: vi.fn().mockReturnThis(),
         single: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: mockListing, error: null }))),
+        then: vi.fn((cb) =>
+          Promise.resolve(cb({ data: mockListing, error: null })),
+        ),
       } as any);
 
       // Mock marketplace listing creation
@@ -330,14 +449,16 @@ describe("Core Business Logic Tests", () => {
 
     it("public can see active listing", async () => {
       const mockListings = [
-        { id: "1", title: "iPhone 15", status: "active", price: 150000 }
+        { id: "1", title: "iPhone 15", status: "active", price: 150000 },
       ];
 
       vi.mocked(supabase.from).mockReturnValue({
         select: vi.fn().mockReturnThis(),
         eq: vi.fn().mockReturnThis(),
         order: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: mockListings, error: null }))),
+        then: vi.fn((cb) =>
+          Promise.resolve(cb({ data: mockListings, error: null })),
+        ),
       } as any);
 
       // Mock public listing retrieval
@@ -346,14 +467,18 @@ describe("Core Business Logic Tests", () => {
 
     it("free store cannot list product", async () => {
       // Free stores don't have marketplace entitlement
-      const mockStore = { id: "1", package_slug: "free", entitlements: { marketplaceEnabled: false } };
+      const mockStore = {
+        id: "1",
+        package_slug: "free",
+        entitlements: { marketplaceEnabled: false },
+      };
       expect(mockStore.entitlements.marketplaceEnabled).toBe(false);
     });
 
     it("diamond listing gets priority", async () => {
       const mockListings = [
         { id: "1", store_package: "diamond", priority: 10 },
-        { id: "2", store_package: "free", priority: 1 }
+        { id: "2", store_package: "free", priority: 1 },
       ];
 
       const sorted = mockListings.sort((a, b) => b.priority - a.priority);
@@ -365,14 +490,16 @@ describe("Core Business Logic Tests", () => {
     it("brand select works", async () => {
       const mockBrands = [
         { id: "1", name: "Apple" },
-        { id: "2", name: "Samsung" }
+        { id: "2", name: "Samsung" },
       ];
 
       vi.mocked(supabase.from).mockReturnValue({
         select: vi.fn().mockReturnThis(),
         eq: vi.fn().mockReturnThis(),
         order: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: mockBrands, error: null }))),
+        then: vi.fn((cb) =>
+          Promise.resolve(cb({ data: mockBrands, error: null })),
+        ),
       } as any);
 
       const result = await brandService.getBrands({ active: true });
@@ -380,15 +507,15 @@ describe("Core Business Logic Tests", () => {
     });
 
     it("model select works", async () => {
-      const mockDevices = [
-        { id: "1", name: "iPhone 15", brand_id: "apple" }
-      ];
+      const mockDevices = [{ id: "1", name: "iPhone 15", brand_id: "apple" }];
 
       vi.mocked(supabase.from).mockReturnValue({
         select: vi.fn().mockReturnThis(),
         eq: vi.fn().mockReturnThis(),
         order: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: mockDevices, error: null }))),
+        then: vi.fn((cb) =>
+          Promise.resolve(cb({ data: mockDevices, error: null })),
+        ),
       } as any);
 
       try {
@@ -413,51 +540,39 @@ describe("Core Business Logic Tests", () => {
         quoted_value: 100000,
         customer_name: "",
         customer_phone: "",
-        customer_email: ""
+        customer_email: "",
       };
 
       // Should validate required fields
       expect(invalidLead.customer_name).toBe("");
     });
 
-    it("lead saves correctly", async () => {
-      const mockLead = {
-        id: "1",
+    it("lead saves only when the server returns a receipt", async () => {
+      const receipt = "00000000-0000-4000-8000-000000000981";
+      vi.mocked(supabase.rpc).mockResolvedValue({
+        data: receipt,
+        error: null,
+      } as never);
+      const result = await sellPhoneService.saveLead({
         brand: "Apple",
         model: "iPhone 15",
+        storage: "128GB",
+        condition: "Good",
+        defects: [],
+        age_months: 6,
+        quoted_value: 120000,
         customer_name: "John Doe",
         customer_phone: "9800000000",
         customer_email: "john@example.com",
-        quoted_value: 120000
-      };
-
-      vi.mocked(supabase.from).mockReturnValue({
-        insert: vi.fn().mockReturnThis(),
-        select: vi.fn().mockReturnThis(),
-        single: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: mockLead, error: null }))),
-      } as any);
-
-      try {
-        const result = await sellPhoneService.saveLead({
-          brand: "Apple",
-          model: "iPhone 15",
-          storage: "128GB",
-          condition: "Good",
-          defects: [],
-          age_months: 6,
-          quoted_value: 120000,
-          customer_name: "John Doe",
-          customer_phone: "9800000000",
-          customer_email: "john@example.com"
-        });
-
-        expect(result.customer_name).toBe("John Doe");
-      } catch (e) {
-        // If service has auth dependency issues, verify mock data structure
-        expect(mockLead.customer_name).toBe("John Doe");
-        expect(mockLead.customer_email).toBe("john@example.com");
-      }
+        submission_key: "00000000-0000-4000-8000-000000000982",
+      });
+      expect(result.id).toBe(receipt);
+      expect(supabase.rpc).toHaveBeenCalledWith(
+        "submit_sell_phone_lead",
+        expect.objectContaining({
+          p_details: expect.objectContaining({ customer_name: "John Doe" }),
+        }),
+      );
     });
 
     it("super admin sees lead", async () => {
@@ -472,13 +587,10 @@ describe("Core Business Logic Tests", () => {
       expect(mockLead.assigned_store_id).toBe("store1");
     });
 
-    it("popular model order updates", async () => {
-      vi.mocked(supabase.rpc).mockResolvedValue({ data: null, error: null });
+    it("localhost does not write popularity analytics", async () => {
       await sellPhoneService.updateDevicePopularity("device1", "quote");
-      expect(supabase.rpc).toHaveBeenCalledWith("update_device_popularity", {
-        p_catalog_product_id: "device1",
-        p_event_type: "quote"
-      });
+      expect(supabase.rpc).not.toHaveBeenCalled();
+      expect(supabase.from).not.toHaveBeenCalled();
     });
   });
 
@@ -489,14 +601,16 @@ describe("Core Business Logic Tests", () => {
         id: "1",
         payment_method: "cod",
         status: "pending",
-        total_amount: 150000
+        total_amount: 150000,
       };
 
       vi.mocked(supabase.from).mockReturnValue({
         insert: vi.fn().mockReturnThis(),
         select: vi.fn().mockReturnThis(),
         single: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: mockOrder, error: null }))),
+        then: vi.fn((cb) =>
+          Promise.resolve(cb({ data: mockOrder, error: null })),
+        ),
       } as any);
 
       expect(mockOrder.payment_method).toBe("cod");
@@ -507,7 +621,7 @@ describe("Core Business Logic Tests", () => {
         id: "1",
         method: "esewa",
         status: "pending", // Should not be "paid" immediately
-        verified: false
+        verified: false,
       };
 
       expect(mockPayment.status).toBe("pending");
@@ -515,15 +629,15 @@ describe("Core Business Logic Tests", () => {
     });
 
     it("store order appears in store admin", async () => {
-      const mockOrders = [
-        { id: "1", store_id: "store1", status: "new" }
-      ];
+      const mockOrders = [{ id: "1", store_id: "store1", status: "new" }];
 
       vi.mocked(supabase.from).mockReturnValue({
         select: vi.fn().mockReturnThis(),
         eq: vi.fn().mockReturnThis(),
         order: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: mockOrders, error: null }))),
+        then: vi.fn((cb) =>
+          Promise.resolve(cb({ data: mockOrders, error: null })),
+        ),
       } as any);
 
       expect(mockOrders[0].store_id).toBe("store1");
@@ -542,14 +656,16 @@ describe("Core Business Logic Tests", () => {
         id: "1",
         store_id: "store1",
         amount: 5000,
-        status: "pending"
+        status: "pending",
       };
 
       vi.mocked(supabase.from).mockReturnValue({
         insert: vi.fn().mockReturnThis(),
         select: vi.fn().mockReturnThis(),
         single: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: mockPayout, error: null }))),
+        then: vi.fn((cb) =>
+          Promise.resolve(cb({ data: mockPayout, error: null })),
+        ),
       } as any);
 
       expect(mockPayout.amount).toBe(5000);
@@ -566,25 +682,27 @@ describe("Core Business Logic Tests", () => {
         device_brand: "Apple",
         device_model: "iPhone 15",
         issue_type: "Screen Repair",
-        status: "new"
+        status: "new",
       };
 
-      vi.mocked(supabase.from).mockReturnValue({
-        insert: vi.fn().mockReturnThis(),
-        select: vi.fn().mockReturnThis(),
-        single: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: mockRequest, error: null }))),
-      } as any);
+      vi.mocked(supabase.rpc).mockResolvedValueOnce({
+        data: mockRequest,
+        error: null,
+      } as never);
 
       const result = await createRepairRequest({
         name: "John Doe",
         phone: "9800000000",
         device_brand: "Apple",
         device_model: "iPhone 15",
-        issue_type: "Screen Repair"
+        issue_type: "Screen Repair",
       });
 
       expect(result.status).toBe("new");
+      expect(supabase.rpc).toHaveBeenCalledWith(
+        "submit_repair_request",
+        expect.objectContaining({ p_name: "John Doe", p_phone: "9800000000" }),
+      );
     });
 
     it("tracking ID works", async () => {
@@ -609,7 +727,9 @@ describe("Core Business Logic Tests", () => {
         eq: vi.fn().mockReturnThis(),
         select: vi.fn().mockReturnThis(),
         single: vi.fn().mockReturnThis(),
-        then: vi.fn((cb) => Promise.resolve(cb({ data: { status: "repairing" }, error: null }))),
+        then: vi.fn((cb) =>
+          Promise.resolve(cb({ data: { status: "repairing" }, error: null })),
+        ),
       } as any);
 
       // Mock status update
@@ -635,7 +755,7 @@ describe("Core Business Logic Tests", () => {
       // Mock store ownership check
       const userStoreId = "store1";
       const requestedStoreId = "store2";
-      const hasAccess = userStoreId === requestedStoreId;
+      const hasAccess = String(userStoreId) === String(requestedStoreId);
       expect(hasAccess).toBe(false);
     });
 

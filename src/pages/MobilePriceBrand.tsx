@@ -282,7 +282,7 @@ export default function MobilePriceBrand() {
     itemListElement: items.slice(0, 20).map((p, i) => ({
       "@type": "ListItem",
       position: (page - 1) * pageSize + i + 1,
-      name: `${p.name} — ${p.price}`,
+      name: `${(p as any).name} — ${(p as any).price}`,
       url: `https://tamrakarcomplex.com/product/${p.slug}`,
     })),
   };
@@ -564,7 +564,7 @@ export default function MobilePriceBrand() {
                       </thead>
                       <tbody>
                         {items.map((product, idx) => (
-                          <ProductTableRow key={product.id} product={product} rank={(page - 1) * pageSize + idx + 1} />
+                          <ProductTableRow key={(product as any).id} product={(product as any)} rank={(page - 1) * pageSize + idx + 1} />
                         ))}
                       </tbody>
                     </table>
@@ -573,7 +573,7 @@ export default function MobilePriceBrand() {
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4">
                   {items.map((product) => (
-                    <ProductCard key={product.id} product={product} />
+                    <ProductCard key={(product as any).id} product={(product as any)} />
                   ))}
                 </div>
               )}

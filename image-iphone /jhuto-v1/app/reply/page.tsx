@@ -1,0 +1,1 @@
+import {SimpleForm} from "@/components/ClientForms";export default function Page(){return <main className="wrap page"><div className="pageHead"><p className="kicker">RIGHT OF REPLY</p><h1>जवाफको अधिकार</h1><p>प्रभावित व्यक्ति वा संस्थाले तथ्यगत प्रतिक्रिया र स्रोत पेश गर्न सक्छन्।</p></div><SimpleForm kind="reply"/></main>}

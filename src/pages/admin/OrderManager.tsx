@@ -1,528 +1,422 @@
+import { usePermissions } from "@/hooks/usePermissions";
 import { useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { Textarea } from "@/components/ui/textarea";
-import {
-  Loader2, Search, Eye, Truck, CheckCircle, XCircle, RefreshCw,
-  DollarSign, Package, User, Store, AlertCircle
-} from "lucide-react";
-import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
 import { useStoreMembership } from "@/hooks/useStoreMembership";
-import { getErrorMessage } from "@/lib/utils";
-import { handleSupabaseError } from "@/lib/supabaseErrorHandler";
-import { PAGINATION } from "@/lib/supabaseColumnMaps";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
 import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@/components/ui/pagination";
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Loader2, Package, RefreshCw } from "lucide-react";
+import { toast } from "sonner";
+import { getErrorMessage } from "@/lib/utils";
 
-interface OrderItem {
+type Fulfillment = {
   id: string;
-  order_id: string;
-  product_id: string;
-  quantity: number;
-  unit_price: number;
-  total_price: number;
-  product_name: string;
-  variant_name?: string;
-}
-
-interface Order {
+  store_id: string;
+  status: string;
+  tracking_reference: string | null;
+};
+type Order = {
   id: string;
-  user_id?: string;
-  store_id?: string;
+  user_id: string;
   total_amount: number;
   payment_method: string;
   payment_status: string;
   order_status: string;
-  shipping_address: Record<string, string | number | boolean | null>;
-  contact_info: Record<string, string | number | boolean | null>;
+  contact_info: Record<string, string>;
+  shipping_address: Record<string, string>;
   created_at: string;
-  order_items?: OrderItem[];
-  store?: { name: string };
-  store_order_fulfillments?: Array<{ id: string; store_id: string; status: string }>;
-}
+  order_items: {
+    id: string;
+    store_id: string;
+    product_name: string;
+    quantity: number;
+    total_price: number;
+  }[];
+  store_order_fulfillments: Fulfillment[];
+};
+const nextState: Record<string, string> = {
+  pending: "confirmed",
+  confirmed: "packed",
+  processing: "packed",
+  packed: "shipped",
+  shipped: "delivered",
+};
+const money = (value: number) => `NPR ${Number(value).toLocaleString("en-NP")}`;
+const readable = (value: string) => value.replace(/_/g, " ");
 
 export default function OrderManager() {
   const { user, role } = useAuth();
-  const isPlatformAdmin = role === "suadmin" || role === "staffadmin";
-  const isStoreAdmin = role === "storeadmin";
-  const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
-  const [showOrderDialog, setShowOrderDialog] = useState(false);
-  const [filters, setFilters] = useState({
-    payment_status: 'all',
-    order_status: 'all',
-    search: ''
-  });
-  const [orderPage, setOrderPage] = useState(0);
-
-  const queryClient = useQueryClient();
-  const { storeIds: myStoreIds } = useStoreMembership(user?.id);
-
-  const { data: orders, isLoading, error: ordersError } = useQuery({
-    queryKey: ["orders", filters, user?.id, role, orderPage],
-    queryFn: async () => {
-      try {
-        const from = orderPage * PAGINATION.PAGE_SIZE_SMALL;
-        const to = from + PAGINATION.PAGE_SIZE_SMALL - 1;
-
-        let query = (supabase as any)
-          .from("orders")
-          .select(
-            `id, user_id, store_id, total_amount, payment_method, payment_status, order_status, shipping_address, contact_info, created_at,
-             order_items:order_items!inner(id, order_id, product_id, quantity, unit_price, total_price, product_name, variant_name),
-             store_order_fulfillments:store_order_fulfillments!left(id, store_id, status),
-             store:stores!left(name)`
-          )
-          .order("created_at", { ascending: false })
-          .range(from, to);
-
-        // Store admins can only see orders from their stores
-        if (isStoreAdmin && !isPlatformAdmin) {
-          if (myStoreIds.length === 0) {
-            // Store admin has no stores - return empty
-            return [];
-          }
-
-          // Filter orders where any order_item.store_id is in myStoreIds
-          const { data: relevantOrderIds, error: orderError } = await supabase
-            .from("order_items")
-            .select("order_id")
-            .in("store_id", myStoreIds);
-
-          if (orderError || !relevantOrderIds?.length) {
-            return [];
-          }
-
-          const orderIds = [...new Set(relevantOrderIds.map(oi => oi.order_id))];
-          query = query.in("id", orderIds);
-        }
-
-        if (filters.payment_status && filters.payment_status !== 'all') {
-          query = query.eq("payment_status", filters.payment_status);
-        }
-        if (filters.order_status && filters.order_status !== 'all') {
-          query = query.eq("order_status", filters.order_status);
-        }
-        if (filters.search) {
-          query = query.ilike("id", `%${filters.search}%`);
-        }
-
-        const { data, error } = await query;
-        if (error) throw error;
-        return data as Order[];
-      } catch (err) {
-        handleSupabaseError(err, "OrderManager: Failed to fetch orders list");
-        return [];
-      }
+  const { hasPermission } = usePermissions();
+  const platform = role === "suadmin" || role === "staffadmin";
+  const membership = useStoreMembership(user?.id);
+  const [page, setPage] = useState(0);
+  const [query, setQuery] = useState("");
+  const [payment, setPayment] = useState("all");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [receipt, setReceipt] = useState("");
+  const cache = useQueryClient();
+  const orders = useQuery({
+    queryKey: ["orders", user?.id, role, membership.storeIds, page, payment],
+    enabled: !!user && (platform || !membership.isLoading),
+    queryFn: async (): Promise<Order[]> => {
+      if (!platform && membership.error) throw membership.error;
+      if (!platform && !membership.storeIds.length) return [];
+      let request = supabase
+        .from("orders")
+        .select(
+          "id,user_id,total_amount,payment_method,payment_status,order_status,contact_info,shipping_address,created_at,order_items!inner(id,store_id,product_name,quantity,total_price),store_order_fulfillments(id,store_id,status,tracking_reference)",
+        )
+        .order("created_at", { ascending: false })
+        .range(page * 20, page * 20 + 19);
+      if (!platform)
+        request = request.in("order_items.store_id", membership.storeIds);
+      if (payment !== "all") request = request.eq("payment_status", payment);
+      const { data, error } = await request.returns<Order[]>();
+      if (error) throw error;
+      return data ?? [];
     },
     retry: 1,
   });
-
-  const updateOrderStatusMutation = useMutation({
-    mutationFn: async ({ id, order_status, payment_status }: {
-      id: string;
-      order_status?: string;
-      payment_status?: string;
+  const selected = orders.data?.find((order) => order.id === selectedId);
+  const update = useMutation({
+    mutationFn: async (action: {
+      order: Order;
+      fulfillment?: Fulfillment;
+      status?: string;
+      receipt?: string;
     }) => {
-      if (isStoreAdmin && !isPlatformAdmin && order_status) {
-        const { error: fulfillmentError } = await (supabase as any)
-          .from("store_order_fulfillments")
-          .update({ status: order_status, updated_at: new Date().toISOString() })
-          .eq("order_id", id);
-        if (fulfillmentError) throw fulfillmentError;
-        return;
-      }
-
-      const updates: { order_status?: string; payment_status?: string } = {};
-      if (order_status) updates.order_status = order_status;
-      if (payment_status) updates.payment_status = payment_status;
-
-      const { error } = await supabase
-        .from("orders")
-        .update(updates)
-        .eq("id", id);
-
+      const { error } = action.receipt
+        ? await supabase.rpc(
+            "record_cod_collection" as never,
+            {
+              p_order_id: action.order.id,
+              p_reference: action.receipt,
+            } as never,
+          )
+        : action.fulfillment
+          ? await supabase.rpc(
+              "transition_store_order_fulfillment" as never,
+              {
+                p_fulfillment_id: action.fulfillment.id,
+                p_expected_status: action.fulfillment.status,
+                p_status: action.status,
+                p_tracking_reference: action.fulfillment.tracking_reference,
+              } as never,
+            )
+          : await supabase.rpc(
+              "transition_order_status" as never,
+              {
+                p_order_id: action.order.id,
+                p_expected_status: action.order.order_status,
+                p_status: action.status,
+              } as never,
+            );
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["orders"] });
-      toast.success("Order updated successfully");
+      cache.invalidateQueries({ queryKey: ["orders"] });
+      setReceipt("");
+      toast.success("Order update saved");
     },
-    onError: (error: unknown) => {
-      toast.error("Failed to update order: " + getErrorMessage(error));
-    },
+    onError: (error) => toast.error(getErrorMessage(error)),
   });
-
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'pending':
-      case 'pending_payment': return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300';
-      case 'paid': return 'bg-teal-100 text-teal-800 dark:bg-teal-900/30 dark:text-teal-300';
-      case 'confirmed': return 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300';
-      case 'processing': return 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300';
-      case 'packed': return 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300';
-      case 'shipped': return 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-300';
-      case 'delivered': return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300';
-      case 'completed': return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300';
-      case 'cancelled': return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300';
-      case 'refunded': return 'bg-muted text-muted-foreground';
-      default: return 'bg-muted text-muted-foreground';
-    }
-  };
-
-  const getPaymentStatusColor = (status: string) => {
-    switch (status) {
-      case 'pending': return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300';
-      case 'paid': return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300';
-      case 'failed': return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300';
-      case 'refunded': return 'bg-muted text-muted-foreground';
-      default: return 'bg-muted text-muted-foreground';
-    }
-  };
-
-  const getEffectiveOrderStatus = (order: Order) =>
-    isStoreAdmin ? order.store_order_fulfillments?.[0]?.status || order.order_status : order.order_status;
-
-  if (isLoading) {
-    return <div className="flex justify-center p-8"><Loader2 className="h-8 w-8 animate-spin" /></div>;
-  }
-
-  if (ordersError || !orders) {
-    return (
-      <div className="p-8 text-center space-y-3">
-        <div className="flex justify-center">
-          <AlertCircle className="h-8 w-8 text-amber-500" />
-        </div>
+  const visible = (orders.data ?? []).filter((order) =>
+    `${order.id} ${order.contact_info?.name || ""}`
+      .toLowerCase()
+      .includes(query.toLowerCase()),
+  );
+  const fulfillments = (order: Order) =>
+    (order.store_order_fulfillments ?? []).filter(
+      (item) => platform || membership.storeIds.includes(item.store_id),
+    );
+  return (
+    <div className="container py-8 space-y-6">
+      <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="font-medium text-sm">Unable to load orders</p>
-          <p className="text-xs text-muted-foreground mt-1">Database connection issue. Please try again.</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-primary">
+            Orders & delivery
+          </p>
+          <h1 className="text-3xl font-bold mt-2">Manage orders</h1>
+          <p className="text-muted-foreground mt-2">
+            Track payment confirmation and update each store’s delivery
+            progress.
+          </p>
         </div>
-        <Button variant="outline" size="sm" onClick={() => window.location.reload()}>
-          Retry
+        <Button variant="outline" onClick={() => orders.refetch()}>
+          <RefreshCw size={16} /> Refresh
         </Button>
       </div>
-    );
-  }
-
-  return (
-    <div className="p-6 space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Total Orders</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{orders?.length || 0}</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Pending Payment</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-yellow-600">
-              {orders?.filter(o => o.payment_status === 'pending').length || 0}
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Processing</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-blue-600">
-              {orders?.filter(o => o.order_status === 'processing').length || 0}
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Completed</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-green-600">
-              {orders?.filter(o => o.order_status === 'completed').length || 0}
-            </div>
-          </CardContent>
-        </Card>
+      <div className="flex flex-wrap gap-3">
+        <label className="flex-1 min-w-48 text-sm">
+          Search this page
+          <Input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Order reference or customer"
+          />
+        </label>
+        <label className="text-sm">
+          Payment status
+          <select
+            className="block h-11 border rounded-md bg-background px-3"
+            value={payment}
+            onChange={(event) => {
+              setPayment(event.target.value);
+              setPage(0);
+            }}
+          >
+            <option value="all">All payments</option>
+            {["pending", "paid", "failed", "refunded"].map((status) => (
+              <option key={status} value={status}>
+                {readable(status)}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Order Management</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {/* Filters */}
-          <div className="flex gap-4 mb-6">
-            <Input
-              placeholder="Search by order ID..."
-              value={filters.search}
-              onChange={(e) => setFilters({ ...filters, search: e.target.value })}
-              className="max-w-sm"
-            />
-            <Select value={filters.payment_status || 'all'} onValueChange={(value) => setFilters({ ...filters, payment_status: value })}>
-              <SelectTrigger>
-                <SelectValue placeholder="Payment status" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Payment Status</SelectItem>
-                <SelectItem value="pending">Pending</SelectItem>
-                <SelectItem value="paid">Paid</SelectItem>
-                <SelectItem value="failed">Failed</SelectItem>
-                <SelectItem value="refunded">Refunded</SelectItem>
-              </SelectContent>
-            </Select>
-            <Select value={filters.order_status || 'all'} onValueChange={(value) => setFilters({ ...filters, order_status: value })}>
-              <SelectTrigger>
-                <SelectValue placeholder="Order status" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Order Status</SelectItem>
-                <SelectItem value="pending_payment">Pending Payment</SelectItem>
-                <SelectItem value="paid">Paid</SelectItem>
-                <SelectItem value="confirmed">Confirmed</SelectItem>
-                <SelectItem value="processing">Processing</SelectItem>
-                <SelectItem value="packed">Packed</SelectItem>
-                <SelectItem value="shipped">Shipped</SelectItem>
-                <SelectItem value="delivered">Delivered</SelectItem>
-                <SelectItem value="completed">Completed</SelectItem>
-                <SelectItem value="cancelled">Cancelled</SelectItem>
-                <SelectItem value="refunded">Refunded</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-
-          {/* Table */}
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Order ID</TableHead>
-                <TableHead>Customer</TableHead>
-                <TableHead>Store</TableHead>
-                <TableHead>Total</TableHead>
-                <TableHead>Payment</TableHead>
-                <TableHead>Order Status</TableHead>
-                <TableHead>Date</TableHead>
-                <TableHead>Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {orders?.map((order) => (
-                <TableRow key={order.id}>
-                  <TableCell className="font-mono text-sm">
-                    {order.id.slice(0, 8)}...
-                  </TableCell>
-                  <TableCell>
-                    {order.contact_info?.name || 'N/A'}
-                  </TableCell>
-                  <TableCell>
-                    {order.store?.name || 'Direct'}
-                  </TableCell>
-                  <TableCell>Rs. {order.total_amount.toLocaleString()}</TableCell>
-                  <TableCell>
-                    <Badge className={getPaymentStatusColor(order.payment_status)}>
-                      {order.payment_status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    <Badge className={getStatusColor(getEffectiveOrderStatus(order))}>
-                      {getEffectiveOrderStatus(order)}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    {new Date(order.created_at).toLocaleDateString()}
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex gap-2">
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => {
-                          setSelectedOrder(order);
-                          setShowOrderDialog(true);
-                        }}
-                      >
-                        <Eye className="h-4 w-4" />
-                      </Button>
-                      {['paid', 'pending'].includes(getEffectiveOrderStatus(order)) && (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          title="Confirm order"
-                          onClick={() => updateOrderStatusMutation.mutate({
-                            id: order.id,
-                            order_status: 'confirmed'
-                          })}
-                        >
-                          <CheckCircle className="h-4 w-4" />
-                        </Button>
-                      )}
-                      {getEffectiveOrderStatus(order) === 'confirmed' && (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          title="Mark processing"
-                          onClick={() => updateOrderStatusMutation.mutate({
-                            id: order.id,
-                            order_status: 'processing'
-                          })}
-                        >
-                          <Truck className="h-4 w-4" />
-                        </Button>
-                      )}
-                      {getEffectiveOrderStatus(order) === 'processing' && (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          title="Mark packed"
-                          onClick={() => updateOrderStatusMutation.mutate({
-                            id: order.id,
-                            order_status: 'packed'
-                          })}
-                        >
-                          <Package className="h-4 w-4" />
-                        </Button>
-                      )}
-                      {getEffectiveOrderStatus(order) === 'packed' && (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          title="Mark shipped"
-                          onClick={() => updateOrderStatusMutation.mutate({
-                            id: order.id,
-                            order_status: 'shipped'
-                          })}
-                        >
-                          <Truck className="h-4 w-4" />
-                        </Button>
-                      )}
-                    </div>
-                  </TableCell>
-                </TableRow>
-              ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-
-        {orders && orders.length === PAGINATION.PAGE_SIZE_SMALL && (
-          <div className="flex justify-center mt-4">
-            <nav aria-label="Order pagination">
-              <Pagination>
-                <PaginationContent>
-                  <PaginationItem>
-                    <PaginationPrevious
-                      aria-disabled={orderPage === 0}
-                      tabIndex={orderPage === 0 ? -1 : undefined}
-                      onClick={() => orderPage > 0 && setOrderPage(orderPage - 1)}
-                    />
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationLink isActive aria-label={`Current page, page ${orderPage + 1}`}>
-                      Page {orderPage + 1}
-                    </PaginationLink>
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationNext
-                      aria-disabled={orders.length < PAGINATION.PAGE_SIZE_SMALL}
-                      tabIndex={orders.length < PAGINATION.PAGE_SIZE_SMALL ? -1 : undefined}
-                      onClick={() => orders.length === PAGINATION.PAGE_SIZE_SMALL && setOrderPage(orderPage + 1)}
-                    />
-                  </PaginationItem>
-                </PaginationContent>
-              </Pagination>
-            </nav>
-          </div>
-        )}
-
-        {/* Order Details Dialog */}
-      <Dialog open={showOrderDialog} onOpenChange={setShowOrderDialog}>
-        <DialogContent className="max-w-4xl">
-          <DialogHeader>
-            <DialogTitle>Order Details - {selectedOrder?.id.slice(0, 8)}...</DialogTitle>
-          </DialogHeader>
-          {selectedOrder && (
-            <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <h4 className="font-semibold">Customer Information</h4>
-                  <p>Name: {selectedOrder.contact_info?.name}</p>
-                  <p>Phone: {selectedOrder.contact_info?.phone}</p>
-                  <p>Email: {selectedOrder.contact_info?.email}</p>
-                </div>
-                <div>
-                  <h4 className="font-semibold">Shipping Address</h4>
-                  <p>{selectedOrder.shipping_address?.street}</p>
-                  <p>{selectedOrder.shipping_address?.city}, {selectedOrder.shipping_address?.state}</p>
-                  <p>{selectedOrder.shipping_address?.country} {selectedOrder.shipping_address?.postal_code}</p>
-                </div>
-              </div>
-
+      {orders.isLoading || (!platform && membership.isLoading) ? (
+        <div className="py-12 flex justify-center" role="status">
+          <Loader2 className="animate-spin" />
+          <span className="sr-only">Loading orders</span>
+        </div>
+      ) : orders.error || (!platform && membership.error) ? (
+        <div role="alert" className="border rounded-lg p-6">
+          <h2 className="font-bold">Orders could not load</h2>
+          <p className="my-3">
+            {getErrorMessage(orders.error || membership.error)}
+          </p>
+          <Button onClick={() => orders.refetch()}>Retry</Button>
+        </div>
+      ) : !visible.length ? (
+        <div className="border rounded-lg text-center p-12">
+          <Package className="mx-auto mb-3" />
+          <h2 className="font-bold">No orders match</h2>
+          <p className="text-muted-foreground">
+            Change your search or payment filter.
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {visible.map((order) => (
+            <article
+              key={order.id}
+              className="rounded-lg border bg-card p-5 flex flex-wrap justify-between items-center gap-4"
+            >
               <div>
-                <h4 className="font-semibold">Order Items</h4>
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Product</TableHead>
-                      <TableHead>Quantity</TableHead>
-                      <TableHead>Price</TableHead>
-                      <TableHead>Total</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {selectedOrder.order_items?.map((item) => (
-                      <TableRow key={item.id}>
-                        <TableCell>{item.product_name}</TableCell>
-                        <TableCell>{item.quantity}</TableCell>
-                        <TableCell>Rs. {item.unit_price}</TableCell>
-                        <TableCell>Rs. {item.total_price}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-
-              <div className="flex justify-between items-center">
-                <div>
-                  <p className="font-semibold">Total: Rs. {selectedOrder.total_amount.toLocaleString()}</p>
-                  <p>Payment: {selectedOrder.payment_method} - {selectedOrder.payment_status}</p>
-                </div>
-                <div className="flex gap-2">
-                  {selectedOrder.order_status === 'pending' && (
-                    <Button
-                      onClick={() => updateOrderStatusMutation.mutate({
-                        id: selectedOrder.id,
-                        order_status: 'confirmed'
-                      })}
-                    >
-                      Confirm Order
-                    </Button>
-                  )}
-                  {selectedOrder.order_status === 'confirmed' && selectedOrder.payment_status === 'paid' && (
-                    <Button
-                      onClick={() => updateOrderStatusMutation.mutate({
-                        id: selectedOrder.id,
-                        order_status: 'processing'
-                      })}
-                    >
-                      Start Processing
-                    </Button>
-                  )}
+                <h2 className="font-bold">Order {order.id.slice(0, 8)}</h2>
+                <p className="text-sm text-muted-foreground mt-1">
+                  {order.contact_info?.name || "Customer"} ·{" "}
+                  {new Date(order.created_at).toLocaleDateString()}
+                </p>
+                <div className="flex gap-2 mt-3">
+                  <Badge variant="secondary">
+                    {readable(order.order_status)}
+                  </Badge>
+                  <Badge variant="outline">
+                    {order.payment_method.toUpperCase()} ·{" "}
+                    {order.payment_status}
+                  </Badge>
                 </div>
               </div>
+              <div className="text-right">
+                <p className="font-bold">{money(order.total_amount)}</p>
+                <Button
+                  variant="outline"
+                  className="mt-3"
+                  onClick={() => {
+                    setSelectedId(order.id);
+                    setReceipt("");
+                  }}
+                >
+                  View order
+                </Button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+      <nav
+        aria-label="Order pages"
+        className="flex justify-center items-center gap-4"
+      >
+        <Button
+          variant="outline"
+          disabled={page === 0 || orders.isFetching}
+          onClick={() => setPage((value) => value - 1)}
+        >
+          Previous
+        </Button>
+        <span>Page {page + 1}</span>
+        <Button
+          variant="outline"
+          disabled={(orders.data?.length || 0) < 20 || orders.isFetching}
+          onClick={() => setPage((value) => value + 1)}
+        >
+          Next
+        </Button>
+      </nav>
+      <Dialog
+        open={!!selectedId}
+        onOpenChange={(open) => {
+          if (!open) setSelectedId(null);
+        }}
+      >
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Order {selectedId?.slice(0, 8)}</DialogTitle>
+            <DialogDescription>
+              Payment confirmation is separate from store delivery progress.
+            </DialogDescription>
+          </DialogHeader>
+          {selected && (
+            <div className="space-y-5">
+              <div className="text-sm space-y-1">
+                <p>
+                  {selected.contact_info?.name} · {selected.contact_info?.phone}
+                </p>
+                <p>
+                  {Object.values(selected.shipping_address || {})
+                    .filter(Boolean)
+                    .join(", ")}
+                </p>
+                <p className="font-bold">
+                  {money(selected.total_amount)} ·{" "}
+                  {selected.payment_method.toUpperCase()} ·{" "}
+                  {selected.payment_status}
+                </p>
+              </div>
+              <ul className="divide-y">
+                {selected.order_items
+                  .filter(
+                    (item) =>
+                      platform || membership.storeIds.includes(item.store_id),
+                  )
+                  .map((item) => (
+                    <li
+                      className="py-3 flex justify-between gap-4"
+                      key={item.id}
+                    >
+                      <span>
+                        {item.product_name} × {item.quantity}
+                      </span>
+                      <span>{money(item.total_price)}</span>
+                    </li>
+                  ))}
+              </ul>
+              <h3 className="font-bold">Store fulfillments</h3>
+              {!fulfillments(selected).length && (
+                <p className="text-sm text-muted-foreground">
+                  No fulfillment record is available. Contact platform support.
+                </p>
+              )}
+              {fulfillments(selected).map((item) => (
+                <div
+                  key={item.id}
+                  className="border rounded-md p-4 flex flex-wrap items-center justify-between gap-3"
+                >
+                  <div>
+                    <p className="font-medium">
+                      Store {item.store_id.slice(0, 8)}
+                    </p>
+                    <p className="text-sm capitalize">
+                      {readable(item.status)}
+                    </p>
+                  </div>
+                  {nextState[item.status] && (
+                    <Button
+                      disabled={
+                        !hasPermission("orders", "edit") ||
+                        update.isPending ||
+                        (selected.payment_method !== "cod" &&
+                          selected.payment_status !== "paid") ||
+                        ["cancelled", "refunded", "failed"].includes(
+                          selected.order_status,
+                        )
+                      }
+                      onClick={() =>
+                        update.mutate({
+                          order: selected,
+                          fulfillment: item,
+                          status: nextState[item.status],
+                        })
+                      }
+                    >
+                      Mark {readable(nextState[item.status])}
+                    </Button>
+                  )}
+                </div>
+              ))}
+              {platform &&
+                hasPermission("payments", "approve") &&
+                selected.payment_method === "cod" &&
+                selected.order_status === "delivered" &&
+                selected.payment_status === "pending" && (
+                  <div className="space-y-2 border-t pt-4">
+                    <Label htmlFor="cash-receipt">
+                      Cash collection receipt reference
+                    </Label>
+                    <Input
+                      id="cash-receipt"
+                      value={receipt}
+                      maxLength={120}
+                      onChange={(event) => setReceipt(event.target.value)}
+                    />
+                    <Button
+                      disabled={update.isPending || !receipt.trim()}
+                      onClick={() =>
+                        update.mutate({
+                          order: selected,
+                          receipt: receipt.trim(),
+                        })
+                      }
+                    >
+                      Record collected cash
+                    </Button>
+                    <p className="text-xs text-muted-foreground">
+                      Requires payment approval permission.
+                    </p>
+                  </div>
+                )}
+              {platform &&
+                hasPermission("orders", "edit") &&
+                selected.order_status === "delivered" &&
+                selected.payment_status === "paid" && (
+                  <Button
+                    disabled={update.isPending}
+                    onClick={() =>
+                      update.mutate({ order: selected, status: "completed" })
+                    }
+                  >
+                    Complete order
+                  </Button>
+                )}
+              {platform &&
+                hasPermission("orders", "edit") &&
+                ["pending_payment", "paid", "confirmed"].includes(
+                  selected.order_status,
+                ) && (
+                  <Button
+                    variant="outline"
+                    disabled={
+                      update.isPending || selected.payment_status === "paid"
+                    }
+                    onClick={() =>
+                      update.mutate({ order: selected, status: "cancelled" })
+                    }
+                  >
+                    Cancel before dispatch
+                  </Button>
+                )}
             </div>
           )}
         </DialogContent>

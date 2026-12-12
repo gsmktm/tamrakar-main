@@ -42,7 +42,7 @@ export default function StaffDashboard() {
     enabled: !!user?.id,
   });
 
-  const permissions = (staffRecord?.permissions as string[]) || [];
+  const permissions = ((staffRecord as any)?.permissions as string[]) || [];
   const store = staffRecord?.store;
 
   const { data: stats, isLoading: statsLoading } = useQuery({
@@ -112,7 +112,7 @@ export default function StaffDashboard() {
           </div>
           <div>
             <h1 className="text-2xl font-bold tracking-tight">Staff Portal: {store?.name}</h1>
-            <p className="text-sm text-muted-foreground">Logged in as {staffRecord.role}</p>
+            <p className="text-sm text-muted-foreground">Logged in as {(staffRecord as any).role}</p>
           </div>
         </div>
         <Badge variant="secondary" className="px-3 py-1">

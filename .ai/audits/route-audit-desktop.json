@@ -1,0 +1,5333 @@
+{
+  "generatedAt": "2026-12-09T06:27:35.970Z",
+  "baseUrl": "http://localhost:8080",
+  "routesDiscovered": 175,
+  "passes": [
+    1440
+  ],
+  "summary": {
+    "errors": 0,
+    "httpErrors": 0,
+    "overflow": 0,
+    "consoleErrors": 38,
+    "failedRequests": 0,
+    "brokenImages": 1,
+    "defaultLinks": 0,
+    "missingTokens": 173,
+    "leakedValues": 0
+  },
+  "routes": [
+    {
+      "route": "/",
+      "width": 1440
+    },
+    {
+      "route": "/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/about",
+      "width": 1440
+    },
+    {
+      "route": "/about-us",
+      "width": 1440
+    },
+    {
+      "route": "/account",
+      "width": 1440
+    },
+    {
+      "route": "/admin",
+      "width": 1440
+    },
+    {
+      "route": "/apply-store",
+      "width": 1440
+    },
+    {
+      "route": "/article",
+      "width": 1440
+    },
+    {
+      "route": "/article/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/auth",
+      "width": 1440
+    },
+    {
+      "route": "/blog",
+      "width": 1440
+    },
+    {
+      "route": "/blog/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/brand/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/brands",
+      "width": 1440
+    },
+    {
+      "route": "/brands/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/buy",
+      "width": 1440
+    },
+    {
+      "route": "/cart",
+      "width": 1440
+    },
+    {
+      "route": "/cat/mobiles",
+      "width": 1440
+    },
+    {
+      "route": "/cat/mobiles/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/categories/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/checkout",
+      "width": 1440
+    },
+    {
+      "route": "/compare",
+      "width": 1440
+    },
+    {
+      "route": "/contact",
+      "width": 1440
+    },
+    {
+      "route": "/contact-us",
+      "width": 1440
+    },
+    {
+      "route": "/dashboard",
+      "width": 1440
+    },
+    {
+      "route": "/deals",
+      "width": 1440
+    },
+    {
+      "route": "/emi",
+      "width": 1440
+    },
+    {
+      "route": "/emi-calculator",
+      "width": 1440
+    },
+    {
+      "route": "/exchange",
+      "width": 1440
+    },
+    {
+      "route": "/exchange-your-phone",
+      "width": 1440
+    },
+    {
+      "route": "/explore",
+      "width": 1440
+    },
+    {
+      "route": "/guide/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/guides",
+      "width": 1440
+    },
+    {
+      "route": "/laptop-guides",
+      "width": 1440
+    },
+    {
+      "route": "/laptop-price",
+      "width": 1440
+    },
+    {
+      "route": "/laptop-trends",
+      "width": 1440
+    },
+    {
+      "route": "/laptops/trend",
+      "width": 1440
+    },
+    {
+      "route": "/listing/00000000-0000-0000-0000-000000000000",
+      "width": 1440
+    },
+    {
+      "route": "/login",
+      "width": 1440
+    },
+    {
+      "route": "/map",
+      "width": 1440
+    },
+    {
+      "route": "/marketplace",
+      "width": 1440
+    },
+    {
+      "route": "/marketplace-disclosure",
+      "width": 1440
+    },
+    {
+      "route": "/marketplace/edit/00000000-0000-0000-0000-000000000000",
+      "width": 1440
+    },
+    {
+      "route": "/marketplace/listing/00000000-0000-0000-0000-000000000000",
+      "width": 1440
+    },
+    {
+      "route": "/marketplace/sell",
+      "width": 1440
+    },
+    {
+      "route": "/mobile-guides",
+      "width": 1440
+    },
+    {
+      "route": "/mobile-price",
+      "width": 1440
+    },
+    {
+      "route": "/mobile-price/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/mobile-price/brand/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/mobile/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/my-subscription",
+      "width": 1440
+    },
+    {
+      "route": "/news",
+      "width": 1440
+    },
+    {
+      "route": "/newsroom",
+      "width": 1440
+    },
+    {
+      "route": "/order-failed",
+      "width": 1440
+    },
+    {
+      "route": "/order-success",
+      "width": 1440
+    },
+    {
+      "route": "/orders",
+      "width": 1440
+    },
+    {
+      "route": "/pre-book",
+      "width": 1440
+    },
+    {
+      "route": "/prices",
+      "width": 1440
+    },
+    {
+      "route": "/privacy",
+      "width": 1440
+    },
+    {
+      "route": "/privacy-policy",
+      "width": 1440
+    },
+    {
+      "route": "/product/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/products",
+      "width": 1440
+    },
+    {
+      "route": "/products/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/profile",
+      "width": 1440
+    },
+    {
+      "route": "/register",
+      "width": 1440
+    },
+    {
+      "route": "/repair",
+      "width": 1440
+    },
+    {
+      "route": "/repair-tracking",
+      "width": 1440
+    },
+    {
+      "route": "/repair/book",
+      "width": 1440
+    },
+    {
+      "route": "/repair/custom",
+      "width": 1440
+    },
+    {
+      "route": "/repair/device/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/repair/guide/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/repair/success",
+      "width": 1440
+    },
+    {
+      "route": "/repair/track",
+      "width": 1440
+    },
+    {
+      "route": "/repairs",
+      "width": 1440
+    },
+    {
+      "route": "/returns-refunds",
+      "width": 1440
+    },
+    {
+      "route": "/reviews",
+      "width": 1440
+    },
+    {
+      "route": "/search/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/sell",
+      "width": 1440
+    },
+    {
+      "route": "/sell-your-phone",
+      "width": 1440
+    },
+    {
+      "route": "/services",
+      "width": 1440
+    },
+    {
+      "route": "/shipping-delivery",
+      "width": 1440
+    },
+    {
+      "route": "/shop",
+      "width": 1440
+    },
+    {
+      "route": "/sign-in",
+      "width": 1440
+    },
+    {
+      "route": "/sign-up",
+      "width": 1440
+    },
+    {
+      "route": "/signup",
+      "width": 1440
+    },
+    {
+      "route": "/staff",
+      "width": 1440
+    },
+    {
+      "route": "/staffadmin",
+      "width": 1440
+    },
+    {
+      "route": "/store/00000000-0000-0000-0000-000000000000",
+      "width": 1440
+    },
+    {
+      "route": "/storeadmin",
+      "width": 1440
+    },
+    {
+      "route": "/stores",
+      "width": 1440
+    },
+    {
+      "route": "/stores/00000000-0000-0000-0000-000000000000/manage",
+      "width": 1440
+    },
+    {
+      "route": "/stores/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/stores/apply",
+      "width": 1440
+    },
+    {
+      "route": "/stores/article",
+      "width": 1440
+    },
+    {
+      "route": "/stores/article/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/stores/inside/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/stores/outside/sample-value",
+      "width": 1440
+    },
+    {
+      "route": "/stores/pricing",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/analytics",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/articles",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/audit",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/billing",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/brands",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/campaigns",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/catalog",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/chatbot",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/commerce",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/console",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/content",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/customers",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/device-verification",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/emi-plans",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/engagement",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/exchanges",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/festival-offers",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/growth",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/guides",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/health",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/leads",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/listings",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/maintenance",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/master-data",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/me",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/messages",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/operations",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/orders",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/payment-methods",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/payouts",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/polls",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/price-list",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/price-list-simple",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/products",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/publishing",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/repairs",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/seo",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/service-desk",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/settings",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/staff-admins",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/staff-performance",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/staff-permissions",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/staff-tasks",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/store-admin-permissions",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/store-admin-tasks",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/store-admins",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/store-applications",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/store-network",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/store-staff",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/stores",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/subscriptions",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/system",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/team-access",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/unlocking",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/user-rewards",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/user-risk",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/users",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/users/00000000-0000-0000-0000-000000000000",
+      "width": 1440
+    },
+    {
+      "route": "/suadmin/valuation",
+      "width": 1440
+    },
+    {
+      "route": "/support",
+      "width": 1440
+    },
+    {
+      "route": "/terms",
+      "width": 1440
+    },
+    {
+      "route": "/terms-of-service",
+      "width": 1440
+    },
+    {
+      "route": "/unauthorized",
+      "width": 1440
+    },
+    {
+      "route": "/unlocking",
+      "width": 1440
+    },
+    {
+      "route": "/user",
+      "width": 1440
+    },
+    {
+      "route": "/user/exchanges",
+      "width": 1440
+    },
+    {
+      "route": "/user/history",
+      "width": 1440
+    },
+    {
+      "route": "/user/listings",
+      "width": 1440
+    },
+    {
+      "route": "/user/me",
+      "width": 1440
+    },
+    {
+      "route": "/user/notifications",
+      "width": 1440
+    },
+    {
+      "route": "/user/orders",
+      "width": 1440
+    },
+    {
+      "route": "/user/repairs",
+      "width": 1440
+    },
+    {
+      "route": "/user/settings",
+      "width": 1440
+    },
+    {
+      "route": "/user/unlocking",
+      "width": 1440
+    },
+    {
+      "route": "/valuation-estimator",
+      "width": 1440
+    },
+    {
+      "route": "/wishlist",
+      "width": 1440
+    }
+  ],
+  "results": [
+    {
+      "route": "/",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority \n    at "
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 13113
+    },
+    {
+      "route": "/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/stores/sample-value",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4646
+    },
+    {
+      "route": "/about",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/about-us",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5274
+    },
+    {
+      "route": "/about-us",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/about-us",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5979
+    },
+    {
+      "route": "/account",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4890
+    },
+    {
+      "route": "/admin",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fstaffadmin",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5532
+    },
+    {
+      "route": "/apply-store",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/stores/apply",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5621
+    },
+    {
+      "route": "/article",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/stores/article",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority \n    at "
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5404
+    },
+    {
+      "route": "/article/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/stores/article/sample-value",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4960
+    },
+    {
+      "route": "/auth",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5446
+    },
+    {
+      "route": "/blog",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/stores/article",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5303
+    },
+    {
+      "route": "/blog/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/stores/article/sample-value",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5629
+    },
+    {
+      "route": "/brand/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/brand/sample-value",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 6869
+    },
+    {
+      "route": "/brands",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/brands",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5107
+    },
+    {
+      "route": "/brands/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/products?brand=sample-value",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4013
+    },
+    {
+      "route": "/buy",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/cat/mobiles?tab=buy",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4012
+    },
+    {
+      "route": "/cart",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/cart",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5669
+    },
+    {
+      "route": "/cat/mobiles",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/cat/mobiles",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4410
+    },
+    {
+      "route": "/cat/mobiles/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/cat/mobiles/sample-value",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 6789
+    },
+    {
+      "route": "/categories/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/products?category=sample-value",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4770
+    },
+    {
+      "route": "/checkout",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/checkout",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 3508
+    },
+    {
+      "route": "/compare",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/compare",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4775
+    },
+    {
+      "route": "/contact",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/contact-us",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4775
+    },
+    {
+      "route": "/contact-us",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/contact-us",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4981
+    },
+    {
+      "route": "/dashboard",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 6432
+    },
+    {
+      "route": "/deals",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/deals",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4636
+    },
+    {
+      "route": "/emi",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/emi-calculator",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5858
+    },
+    {
+      "route": "/emi-calculator",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/emi-calculator",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4269
+    },
+    {
+      "route": "/exchange",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/sell-your-phone?mode=exchange",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5311
+    },
+    {
+      "route": "/exchange-your-phone",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/sell-your-phone?mode=exchange",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4510
+    },
+    {
+      "route": "/explore",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/cat/mobiles?tab=buy",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5424
+    },
+    {
+      "route": "/guide/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/guide/sample-value",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4789
+    },
+    {
+      "route": "/guides",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/mobile-guides",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5398
+    },
+    {
+      "route": "/laptop-guides",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/laptop-guides",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5956
+    },
+    {
+      "route": "/laptop-price",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/laptop-price",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4958
+    },
+    {
+      "route": "/laptop-trends",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/laptop-trends",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5265
+    },
+    {
+      "route": "/laptops/trend",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/laptops/trend",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5608
+    },
+    {
+      "route": "/listing/00000000-0000-0000-0000-000000000000",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/marketplace/listing/00000000-0000-0000-0000-000000000000",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 6107
+    },
+    {
+      "route": "/login",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?mode=login",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5760
+    },
+    {
+      "route": "/map",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/map",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5711
+    },
+    {
+      "route": "/marketplace",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/marketplace",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5378
+    },
+    {
+      "route": "/marketplace-disclosure",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/marketplace-disclosure",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4614
+    },
+    {
+      "route": "/marketplace/edit/00000000-0000-0000-0000-000000000000",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/marketplace/edit/00000000-0000-0000-0000-000000000000",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5009
+    },
+    {
+      "route": "/marketplace/listing/00000000-0000-0000-0000-000000000000",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/marketplace/listing/00000000-0000-0000-0000-000000000000",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5562
+    },
+    {
+      "route": "/marketplace/sell",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/marketplace/sell",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5287
+    },
+    {
+      "route": "/mobile-guides",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/mobile-guides",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority \n    at "
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 6406
+    },
+    {
+      "route": "/mobile-price",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/cat/mobiles",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4632
+    },
+    {
+      "route": "/mobile-price/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/mobile/sample-value",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5169
+    },
+    {
+      "route": "/mobile-price/brand/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/cat/mobiles/sample-value",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 3870
+    },
+    {
+      "route": "/mobile/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/mobile/sample-value",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 6332
+    },
+    {
+      "route": "/my-subscription",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/my-subscription",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 7464
+    },
+    {
+      "route": "/news",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/stores/article",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority \n    at "
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5894
+    },
+    {
+      "route": "/newsroom",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/stores/article",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 6593
+    },
+    {
+      "route": "/order-failed",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/order-failed",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4572
+    },
+    {
+      "route": "/order-success",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/order-success",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 6199
+    },
+    {
+      "route": "/orders",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/user/orders",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5928
+    },
+    {
+      "route": "/pre-book",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/pre-book",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority \n    at "
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5292
+    },
+    {
+      "route": "/prices",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/cat/mobiles",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5530
+    },
+    {
+      "route": "/privacy",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/privacy-policy",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5466
+    },
+    {
+      "route": "/privacy-policy",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/privacy-policy",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5813
+    },
+    {
+      "route": "/product/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/product/sample-value",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5848
+    },
+    {
+      "route": "/products",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/products",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 6441
+    },
+    {
+      "route": "/products/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/product/sample-value",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4636
+    },
+    {
+      "route": "/profile",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4636
+    },
+    {
+      "route": "/register",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?mode=signup",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5593
+    },
+    {
+      "route": "/repair",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/repair",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority \n    at "
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5313
+    },
+    {
+      "route": "/repair-tracking",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/repair-tracking",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4649
+    },
+    {
+      "route": "/repair/book",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/repair/book",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5705
+    },
+    {
+      "route": "/repair/custom",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/repair/custom",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5142
+    },
+    {
+      "route": "/repair/device/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/repair/device/sample-value",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5066
+    },
+    {
+      "route": "/repair/guide/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/repair/guide/sample-value",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5736
+    },
+    {
+      "route": "/repair/success",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/repair/success",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5940
+    },
+    {
+      "route": "/repair/track",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/repair/track",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4220
+    },
+    {
+      "route": "/repairs",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/repair",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4265
+    },
+    {
+      "route": "/returns-refunds",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/returns-refunds",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5170
+    },
+    {
+      "route": "/reviews",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/reviews",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 6249
+    },
+    {
+      "route": "/search/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/search/sample-value",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4146
+    },
+    {
+      "route": "/sell",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/sell-your-phone",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority \n    at "
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4859
+    },
+    {
+      "route": "/sell-your-phone",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/sell-your-phone",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4044
+    },
+    {
+      "route": "/services",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/services",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5377
+    },
+    {
+      "route": "/shipping-delivery",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/shipping-delivery",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5242
+    },
+    {
+      "route": "/shop",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/cat/mobiles?tab=buy",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5614
+    },
+    {
+      "route": "/sign-in",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?mode=login",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5113
+    },
+    {
+      "route": "/sign-up",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?mode=signup",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5090
+    },
+    {
+      "route": "/signup",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?mode=signup",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4853
+    },
+    {
+      "route": "/staff",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fstaff",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5579
+    },
+    {
+      "route": "/staffadmin",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fstaffadmin",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4770
+    },
+    {
+      "route": "/store/00000000-0000-0000-0000-000000000000",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/stores/00000000-0000-0000-0000-000000000000",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4645
+    },
+    {
+      "route": "/storeadmin",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fstoreadmin",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4526
+    },
+    {
+      "route": "/stores",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/stores",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5316
+    },
+    {
+      "route": "/stores/00000000-0000-0000-0000-000000000000/manage",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/stores/00000000-0000-0000-0000-000000000000/manage",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 7819
+    },
+    {
+      "route": "/stores/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/stores/sample-value",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 7756
+    },
+    {
+      "route": "/stores/apply",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/stores/apply",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 7787
+    },
+    {
+      "route": "/stores/article",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/stores/article",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5068
+    },
+    {
+      "route": "/stores/article/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/stores/article/sample-value",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4958
+    },
+    {
+      "route": "/stores/inside/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/stores/inside/sample-value",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 6110
+    },
+    {
+      "route": "/stores/outside/sample-value",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/stores/outside/sample-value",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5354
+    },
+    {
+      "route": "/stores/pricing",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/stores/pricing",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4846
+    },
+    {
+      "route": "/suadmin",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4267
+    },
+    {
+      "route": "/suadmin/analytics",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fanalytics",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 3267
+    },
+    {
+      "route": "/suadmin/articles",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Farticles",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 3620
+    },
+    {
+      "route": "/suadmin/audit",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Faudit",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 19602
+    },
+    {
+      "route": "/suadmin/billing",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fbilling",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4091
+    },
+    {
+      "route": "/suadmin/brands",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fbrands",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5175
+    },
+    {
+      "route": "/suadmin/campaigns",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fcampaigns",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5097
+    },
+    {
+      "route": "/suadmin/catalog",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fcatalog",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5577
+    },
+    {
+      "route": "/suadmin/chatbot",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fchatbot",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4383
+    },
+    {
+      "route": "/suadmin/commerce",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fcommerce",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4762
+    },
+    {
+      "route": "/suadmin/console",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fconsole",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4339
+    },
+    {
+      "route": "/suadmin/content",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fcontent",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4536
+    },
+    {
+      "route": "/suadmin/customers",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fcustomers",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4928
+    },
+    {
+      "route": "/suadmin/device-verification",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fdevice-verification",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4412
+    },
+    {
+      "route": "/suadmin/emi-plans",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Femi-plans",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4947
+    },
+    {
+      "route": "/suadmin/engagement",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fengagement",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 17442
+    },
+    {
+      "route": "/suadmin/exchanges",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fexchanges",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4774
+    },
+    {
+      "route": "/suadmin/festival-offers",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Ffestival-offers",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5128
+    },
+    {
+      "route": "/suadmin/growth",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/suadmin/growth",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_NETWORK_CHANGED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [],
+      "leakedValues": [],
+      "ms": 2977
+    },
+    {
+      "route": "/suadmin/guides",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fguides",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4820
+    },
+    {
+      "route": "/suadmin/health",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fhealth",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4636
+    },
+    {
+      "route": "/suadmin/leads",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fleads",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5062
+    },
+    {
+      "route": "/suadmin/listings",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Flistings",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5570
+    },
+    {
+      "route": "/suadmin/maintenance",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fmaintenance",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 6115
+    },
+    {
+      "route": "/suadmin/master-data",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fmaster-data",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 9456
+    },
+    {
+      "route": "/suadmin/me",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fme",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 8157
+    },
+    {
+      "route": "/suadmin/messages",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fmessages",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5519
+    },
+    {
+      "route": "/suadmin/operations",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Foperations",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5991
+    },
+    {
+      "route": "/suadmin/orders",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Forders",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 7302
+    },
+    {
+      "route": "/suadmin/payment-methods",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fpayment-methods",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5089
+    },
+    {
+      "route": "/suadmin/payouts",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fpayouts",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 3427
+    },
+    {
+      "route": "/suadmin/polls",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fpolls",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5855
+    },
+    {
+      "route": "/suadmin/price-list",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fprice-list",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 6177
+    },
+    {
+      "route": "/suadmin/price-list-simple",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fprice-list-simple",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5411
+    },
+    {
+      "route": "/suadmin/products",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fproducts",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4322
+    },
+    {
+      "route": "/suadmin/publishing",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fpublishing",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 3444
+    },
+    {
+      "route": "/suadmin/repairs",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Frepairs",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5894
+    },
+    {
+      "route": "/suadmin/seo",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fseo",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4969
+    },
+    {
+      "route": "/suadmin/service-desk",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fservice-desk",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5360
+    },
+    {
+      "route": "/suadmin/settings",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fsettings",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5401
+    },
+    {
+      "route": "/suadmin/staff-admins",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fstaff-admins",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5465
+    },
+    {
+      "route": "/suadmin/staff-performance",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fstaff-performance",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 6448
+    },
+    {
+      "route": "/suadmin/staff-permissions",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/suadmin/staff-permissions",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_NETWORK_CHANGED"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [],
+      "leakedValues": [],
+      "ms": 3207
+    },
+    {
+      "route": "/suadmin/staff-tasks",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fstaff-tasks",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4795
+    },
+    {
+      "route": "/suadmin/store-admin-permissions",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fstore-admin-permissions",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 3740
+    },
+    {
+      "route": "/suadmin/store-admin-tasks",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fstore-admin-tasks",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4423
+    },
+    {
+      "route": "/suadmin/store-admins",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fstore-admins",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5035
+    },
+    {
+      "route": "/suadmin/store-applications",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fstore-applications",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5890
+    },
+    {
+      "route": "/suadmin/store-network",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fstore-network",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 3773
+    },
+    {
+      "route": "/suadmin/store-staff",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fstore-staff",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 3565
+    },
+    {
+      "route": "/suadmin/stores",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fstores",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4325
+    },
+    {
+      "route": "/suadmin/subscriptions",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fsubscriptions",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+      ],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 6041
+    },
+    {
+      "route": "/suadmin/system",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fsystem",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5485
+    },
+    {
+      "route": "/suadmin/team-access",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fteam-access",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4824
+    },
+    {
+      "route": "/suadmin/unlocking",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Funlocking",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 9448
+    },
+    {
+      "route": "/suadmin/user-rewards",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fuser-rewards",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5671
+    },
+    {
+      "route": "/suadmin/user-risk",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fuser-risk",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4507
+    },
+    {
+      "route": "/suadmin/users",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fusers",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5646
+    },
+    {
+      "route": "/suadmin/users/00000000-0000-0000-0000-000000000000",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fusers%2F00000000-0000-0000-0000-000000000000",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5371
+    },
+    {
+      "route": "/suadmin/valuation",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/auth?redirect=%2Fsuadmin%2Fvaluation",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4724
+    },
+    {
+      "route": "/support",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/contact-us",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 3734
+    },
+    {
+      "route": "/terms",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/terms-of-service",
+      "redirected": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4387
+    },
+    {
+      "route": "/terms-of-service",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/terms-of-service",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5595
+    },
+    {
+      "route": "/unauthorized",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/unauthorized",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5026
+    },
+    {
+      "route": "/unlocking",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/unlocking",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 3728
+    },
+    {
+      "route": "/user",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/user",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 3627
+    },
+    {
+      "route": "/user/exchanges",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/user/exchanges",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4519
+    },
+    {
+      "route": "/user/history",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/user/history",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4491
+    },
+    {
+      "route": "/user/listings",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/user/listings",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4498
+    },
+    {
+      "route": "/user/me",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/user/me",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4241
+    },
+    {
+      "route": "/user/notifications",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/user/notifications",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4047
+    },
+    {
+      "route": "/user/orders",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/user/orders",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 4742
+    },
+    {
+      "route": "/user/repairs",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/user/repairs",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5014
+    },
+    {
+      "route": "/user/settings",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/user/settings",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5445
+    },
+    {
+      "route": "/user/unlocking",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/user/unlocking",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5001
+    },
+    {
+      "route": "/valuation-estimator",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/valuation-estimator",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [
+        "console: Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority \n    at "
+      ],
+      "failedRequests": [],
+      "brokenImages": [
+        "https://upload.wikimedia.org/wikipedia/commons/2/24/Samsung_Logo.svg",
+        "https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_2021.svg",
+        "https://upload.wikimedia.org/wikipedia/commons/1/13/Realme_logo.svg",
+        "https://upload.wikimedia.org/wikipedia/commons/d/de/Asus_Logo.svg",
+        "https://upload.wikimedia.org/wikipedia/commons/8/80/Honor_Logo.svg"
+      ],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 5021
+    },
+    {
+      "route": "/wishlist",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/wishlist",
+      "redirected": false,
+      "overflow": 0,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "brokenImages": [],
+      "defaultLinks": [],
+      "missingTokens": [
+        "--width",
+        "--offset-right",
+        "--offset-left",
+        "--offset-top",
+        "--offset-bottom",
+        "--lift",
+        "--gap",
+        "--z-index",
+        "--y",
+        "--normal-bg"
+      ],
+      "leakedValues": [],
+      "ms": 3225
+    }
+  ]
+}

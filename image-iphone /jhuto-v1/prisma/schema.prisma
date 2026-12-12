@@ -1,0 +1,27 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql" url = env("DATABASE_URL") }
+
+enum Role { SUPER_ADMIN EDITOR_IN_CHIEF INVESTIGATIVE_EDITOR LEGAL_REVIEWER FACT_CHECKER RESEARCHER DATA_EDITOR TRANSLATOR MODERATOR CONTRIBUTOR VIEW_ONLY }
+enum EditorialStage { DRAFT RESEARCH FACT_CHECK LEGAL_REVIEW EDITOR_APPROVAL PUBLISHED UPDATED ARCHIVED }
+enum LegalStatus { UNVERIFIED_SUBMISSION PUBLIC_ALLEGATION DOCUMENTED_CLAIM MEDIA_REPORTED OFFICIAL_INQUIRY INVESTIGATION_OPEN CIAA_CHARGE_SHEET COURT_CASE_PENDING TRIAL_PENDING CONVICTED ACQUITTED APPEAL_PENDING FINAL_JUDGMENT CLOSED_NO_ACTION CORRECTED RETRACTED DISPUTED }
+enum EvidenceLevel { E0 E1 E2 E3 E4 E5 E6 }
+enum ClaimKind { VERIFIED ALLEGED DISPUTED }
+enum SubmissionMode { NAMED CONFIDENTIAL ANONYMOUS }
+enum ModerationStatus { RECEIVED SCREENING VERIFYING ACCEPTED REJECTED }
+
+model User { id String @id @default(cuid()) email String @unique name String? role Role @default(VIEW_ONLY) createdAt DateTime @default(now()) auditLogs AuditLog[] }
+model Person { id String @id @default(cuid()) slug String @unique nameNe String nameEn String aliases Json? publicRoleNe String? publicRoleEn String? createdAt DateTime @default(now()) caseActors CaseActor[] }
+model Party { id String @id @default(cuid()) slug String @unique nameNe String nameEn String descriptionNe String? descriptionEn String? caseActors CaseActor[] }
+model Organization { id String @id @default(cuid()) slug String @unique name String orgType String? caseActors CaseActor[] }
+model Case { id String @id @default(cuid()) slug String @unique titleNe String titleEn String summaryNe String summaryEn String category String legalStatus LegalStatus evidenceLevel EvidenceLevel lastVerifiedAt DateTime? publishedAt DateTime? updatedAt DateTime @updatedAt claims Claim[] sources Source[] evidence Evidence[] timeline TimelineEvent[] actors CaseActor[] corrections Correction[] replies RightOfReply[] }
+model Claim { id String @id @default(cuid()) caseId String case Case @relation(fields:[caseId],references:[id],onDelete:Cascade) textNe String textEn String kind ClaimKind evidenceLevel EvidenceLevel createdAt DateTime @default(now()) citations Citation[] }
+model Source { id String @id @default(cuid()) caseId String? case Case? @relation(fields:[caseId],references:[id],onDelete:SetNull) title String publisher String sourceType String url String publishedAt DateTime? retrievedAt DateTime @default(now()) archivedUrl String? pageRef String? sha256 String? citations Citation[] }
+model Citation { id String @id @default(cuid()) claimId String claim Claim @relation(fields:[claimId],references:[id],onDelete:Cascade) sourceId String source Source @relation(fields:[sourceId],references:[id],onDelete:Restrict) exactRef String? }
+model Evidence { id String @id @default(cuid()) caseId String case Case @relation(fields:[caseId],references:[id],onDelete:Cascade) title String kind String level EvidenceLevel privateOriginalKey String? publicRedactedKey String? sha256 String? createdAt DateTime @default(now()) }
+model TimelineEvent { id String @id @default(cuid()) caseId String case Case @relation(fields:[caseId],references:[id],onDelete:Cascade) eventDate DateTime dateBS String? eventType String textNe String textEn String }
+model CaseActor { id String @id @default(cuid()) caseId String case Case @relation(fields:[caseId],references:[id],onDelete:Cascade) personId String? person Person? @relation(fields:[personId],references:[id]) partyId String? party Party? @relation(fields:[partyId],references:[id]) organizationId String? organization Organization? @relation(fields:[organizationId],references:[id]) actorRole String relationshipNote String? }
+model Submission { id String @id @default(cuid()) mode SubmissionMode title String details String links String? status ModerationStatus @default(RECEIVED) publicContactRef String? protectedIdentityRef String? createdAt DateTime @default(now()) }
+model RightOfReply { id String @id @default(cuid()) caseId String case Case @relation(fields:[caseId],references:[id],onDelete:Cascade) responseText String status ModerationStatus @default(RECEIVED) createdAt DateTime @default(now()) publishedAt DateTime? }
+model Correction { id String @id @default(cuid()) caseId String case Case @relation(fields:[caseId],references:[id],onDelete:Cascade) previousText String correctedText String reason String createdAt DateTime @default(now()) publishedAt DateTime? }
+model EditorialItem { id String @id @default(cuid()) title String stage EditorialStage @default(DRAFT) seriousClaim Boolean @default(false) sourceCount Int @default(0) assignedRole Role? createdAt DateTime @default(now()) updatedAt DateTime @updatedAt }
+model AuditLog { id String @id @default(cuid()) userId String? user User? @relation(fields:[userId],references:[id]) action String entityType String? entityId String? createdAt DateTime @default(now()) metadata Json? }

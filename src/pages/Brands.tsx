@@ -1,75 +1,96 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { PageIntro, PageSupport } from "@/components/marketplace/PageIntro";
+import { PageState } from "@/components/marketplace/PageState";
 import { SEO } from "@/components/common/SEO";
-import { Link } from "react-router-dom";
-import { Card, CardContent } from "@/components/ui/card";
-import { ChevronRight } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { useBrandsByCategory } from "@/hooks/useProducts";
+import { marketplaceBrands } from "@/components/marketplace/catalog";
 
-const BRANDS = [
-  { name: "Apple", logo: "🍎" },
-  { name: "Asus", logo: "🎮" },
-  { name: "Dell", logo: "💻" },
-  { name: "Google", logo: "🌈" },
-  { name: "Honor", logo: "⚪" },
-  { name: "Huawei", logo: "🌸" },
-  { name: "Infinix", logo: "🟩" },
-  { name: "Lenovo", logo: "🖥️" },
-  { name: "Motorola", logo: "Ⓜ️" },
-  { name: "Nokia", logo: "🟦" },
-  { name: "Nothing", logo: "⬛" },
-  { name: "OnePlus", logo: "🔴" },
-  { name: "Oppo", logo: "🟢" },
-  { name: "Poco", logo: "🐯" },
-  { name: "Realme", logo: "🟡" },
-  { name: "Samsung", logo: "📱" },
-  { name: "Sony", logo: "🎧" },
-  { name: "Tecno", logo: "🔲" },
-  { name: "Vivo", logo: "🔵" },
-  { name: "Xiaomi", logo: "🟠" },
-  { name: "ZTE", logo: "📡" },
-];
-
+const localLogos = new Set([
+  "apple",
+  "samsung",
+  "xiaomi",
+  "oneplus",
+  "vivo",
+  "oppo",
+]);
 export default function Brands() {
+  const [query, setQuery] = useState("");
+  const { data: catalogBrands = [] } = useBrandsByCategory("All");
+  const brands = Array.from(
+    new Map(
+      [...marketplaceBrands.map((b) => b.name), ...catalogBrands].map(
+        (name) => [name.toLowerCase(), name],
+      ),
+    ).values(),
+  )
+    .sort((a, b) => a.localeCompare(b))
+    .filter((name) => name.toLowerCase().includes(query.toLowerCase()));
   return (
-    <div className="min-h-screen bg-background">
-      <SEO 
-        title="Mobile Brands in Nepal | Tamrakar Complex"
-        description="Browse all mobile phone brands available in Tamrakar Complex. View latest prices and models."
+    <div className="min-h-screen flex flex-col">
+      <SEO
+        title="Explore Brands"
+        description="Discover phones, laptops, and accessories by brand at Tamrakar Complex."
         url="/brands"
       />
       <Header />
-      
-      <main className="container mx-auto px-4 py-10 md:py-16">
-        <div className="mb-10 text-center">
-          <h1 className="text-4xl font-bold tracking-tight md:text-5xl mb-4">Mobile Brands</h1>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Explore the latest smartphones and devices from top global and local brands available at Tamrakar Complex.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {BRANDS.map((brand) => (
-            <Link 
-              key={brand.name} 
-              to={`/mobile-price/brand/${brand.name.toLowerCase()}`}
-              className="group"
-            >
-              <Card className="hover:shadow-md transition-shadow duration-300 border-2 hover:border-primary/20">
-                <CardContent className="p-6 flex flex-col items-center justify-center text-center">
-                  <div className="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">
-                    {brand.logo}
-                  </div>
-                  <h3 className="text-xl font-semibold mb-2">{brand.name}</h3>
-                  <div className="flex items-center text-sm text-primary font-medium">
-                    View Prices <ChevronRight className="ml-1 h-4 w-4" />
-                  </div>
-                </CardContent>
-              </Card>
-            </Link>
-          ))}
-        </div>
+      <main className="flex-1">
+        <PageIntro
+          title="The brands you love. All in one place."
+          eyebrow="EXPLORE BY BRAND"
+          description="Find your favourite brand, compare devices, and explore the catalog."
+          breadcrumbs={[{ label: "Brands" }]}
+        />
+        <section className="container py-8">
+          <label
+            htmlFor="brand-search"
+            className="text-sm font-semibold block mb-2"
+          >
+            Find a brand
+          </label>
+          <Input
+            id="brand-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search brands"
+            className="max-w-sm mb-6 h-11"
+          />
+          {brands.length ? (
+            <div className="market-brand-grid">
+              {brands.map((name) => (
+                <Link
+                  key={name}
+                  to={`/products?brand=${encodeURIComponent(name)}`}
+                  className="market-brand-tile"
+                >
+                  {localLogos.has(name.toLowerCase()) ? (
+                    <img
+                      src={`/marketplace/${name.toLowerCase()}.svg`}
+                      alt={name}
+                    />
+                  ) : (
+                    <strong>{name}</strong>
+                  )}
+                  <span>
+                    Explore devices <ArrowRight size={14} aria-hidden />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <PageState
+              title="No matching brands"
+              description="Try a shorter name or a different spelling."
+            />
+          )}
+        </section>
+        <PageSupport />
       </main>
-
       <Footer />
     </div>
   );

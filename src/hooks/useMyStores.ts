@@ -27,28 +27,40 @@ export function useMyStores() {
       if (!user?.id) return [];
 
       // 1. Stores owned directly (owner_id OR owner_user_id)
-      const { data: ownedStores } = await supabase
+      const { data: ownedStores, error: ownedError } = await supabase
         .from("stores")
-        .select("id, name, package_slug, subscription_status, subscription_end_date")
+        .select(
+          "id, name, package_slug, subscription_status, subscription_end_date",
+        )
         .or(`owner_id.eq.${user.id},owner_user_id.eq.${user.id}`)
         .order("name");
 
-      // 2. Stores assigned as an administrator or active store staff member.
-      const [{ data: adminRows }, { data: staffRows }] = await Promise.all([
-        supabase.from("store_admins").select("store_id").eq("user_id", user.id).eq("status", "active"),
-        (supabase as any).from("store_staff").select("store_id").eq("user_id", user.id).eq("status", "active"),
-      ]);
+      if (ownedError) throw ownedError;
+      // Authorization memberships are distinct from the personnel directory.
+      const { data: adminRows, error: membershipError } = await supabase
+        .from("store_admins")
+        .select("store_id")
+        .eq("user_id", user.id)
+        .eq("status", "active");
+      if (membershipError) throw membershipError;
 
       let assignedStores: typeof ownedStores = [];
 
-      const membershipRows = [...(adminRows ?? []), ...(staffRows ?? [])];
+      const membershipRows = adminRows ?? [];
       if (membershipRows.length > 0) {
-        const assignedIds = [...new Set(membershipRows.map((r: { store_id: string }) => r.store_id))];
-        const { data: assigned } = await supabase
+        const assignedIds = [
+          ...new Set(
+            membershipRows.map((r: { store_id: string }) => r.store_id),
+          ),
+        ];
+        const { data: assigned, error: assignedError } = await supabase
           .from("stores")
-          .select("id, name, package_slug, subscription_status, subscription_end_date")
+          .select(
+            "id, name, package_slug, subscription_status, subscription_end_date",
+          )
           .in("id", assignedIds)
           .order("name");
+        if (assignedError) throw assignedError;
         assignedStores = assigned ?? [];
       }
 
@@ -67,7 +79,7 @@ export function useMyStores() {
         name: s.name,
         package_slug: resolveEffectiveStorePackage(s),
         subscription_status: s.subscription_status,
-      })) as MyStore[];
+      }));
     },
     enabled: !!user?.id,
   });

@@ -18,6 +18,7 @@ const ContactManager = lazy(() => import("@/pages/admin/ContactManager"));
 const SubscriptionManager = lazy(() => import("@/pages/admin/SubscriptionManager"));
 const StoreApplicationManager = lazy(() => import("@/pages/admin/StoreApplicationManager"));
 const LeadManager = lazy(() => import("@/pages/admin/LeadManager"));
+const FestivalOfferManager = lazy(() => import("@/pages/admin/FestivalOfferManager"));
 
 export const adminRoutes = (
   <Route
@@ -46,5 +47,6 @@ export const adminRoutes = (
     <Route path="subscriptions" element={<Suspense fallback={<RouteFallback />}><SubscriptionManager /></Suspense>} />
     <Route path="settings" element={<Suspense fallback={<RouteFallback />}><Settings /></Suspense>} />
     <Route path="articles" element={<Suspense fallback={<RouteFallback />}><ArticleManager /></Suspense>} />
+    <Route path="festival-offers" element={<Suspense fallback={<RouteFallback />}><FestivalOfferManager /></Suspense>} />
   </Route>
 );

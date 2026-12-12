@@ -1,0 +1,1 @@
+import {Tracker} from "@/components/Tracker";export default function Page(){return <Tracker title="निर्वाचन अभिलेख" subtitle="उम्मेदवार, खर्च, घोषणापत्र र परिणाम स्रोतसहित राख्ने संरचना।"/>}

@@ -1,0 +1,1 @@
+import {SimpleForm} from "@/components/ClientForms";export default function Page(){return <main className="wrap page"><div className="pageHead"><p className="kicker">CORRECTIONS</p><h1>सच्याइ अनुरोध</h1><p>पुरानो सामग्री चुपचाप परिवर्तन नगरी सार्वजनिक correction history राख्ने नीति।</p></div><SimpleForm kind="correction"/></main>}

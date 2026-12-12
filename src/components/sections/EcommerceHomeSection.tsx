@@ -404,7 +404,7 @@ export function EcommerceHomeSection() {
   return (
     <div className="home-world pb-20">
       {/* ── HERO ──────────────────────────────────────────────────────────── */}
-      {(enabledSections.hero || enabledSections.search_box) && (
+      {((enabledSections as any).hero || (enabledSections as any).search_box) && (
         <HeroSection products={products} />
       )}
 
@@ -412,33 +412,33 @@ export function EcommerceHomeSection() {
       <FlagshipShowcase />
 
       {/* ── OFFERS & DEALS ───────────────────────────────────────────────── */}
-      {enabledSections.offers && <HomeOffers />}
+      {(enabledSections as any).offers && <HomeOffers />}
 
       {/* ── PRICE FINDER ─────────────────────────────────────────────────── */}
-      {enabledSections.price_finder && <HomePriceFinder />}
+      {(enabledSections as any).price_finder && <HomePriceFinder />}
 
       {/* ── SERVICE MATRIX ───────────────────────────────────────────────── */}
-      {enabledSections.serviceMatrix && <ServiceMatrix />}
+      {(enabledSections as any).serviceMatrix && <ServiceMatrix />}
 
       {/* ── MARKETPLACE FEED ─────────────────────────────────────────────── */}
-      {enabledSections.marketplace_feed && <HomeMarketplaceFeed />}
+      {(enabledSections as any).marketplace_feed && <HomeMarketplaceFeed />}
 
       {/* ── PHONE FINDER QUIZ ────────────────────────────────────────────── */}
-      {enabledSections.phone_finder && <PhoneFinderQuiz />}
+      {(enabledSections as any).phone_finder && <PhoneFinderQuiz />}
 
       {/* ── PRICE DISCOVERY DESK (OLD) ────────────────────────────────────── */}
-      {enabledSections.priceDesk && <PriceDesk allProducts={allProductsList} />}
+      {(enabledSections as any).priceDesk && <PriceDesk allProducts={allProductsList} />}
 
       {/* ── FEATURED PRODUCTS ────────────────────────────────────────────── */}
-      {enabledSections.featured && (
+      {(enabledSections as any).featured && (
         <FeaturedSection products={allProductsList} isLoading={latestProductsLoading} />
       )}
 
       {/* ── COMPARE MINI ─────────────────────────────────────────────────── */}
-      {enabledSections.compare_mini && <HomeCompareMini />}
+      {(enabledSections as any).compare_mini && <HomeCompareMini />}
 
       {/* ── REPAIR MINI FORM ─────────────────────────────────────────────── */}
-      {enabledSections.repair_form && <HomeRepairMiniForm />}
+      {(enabledSections as any).repair_form && <HomeRepairMiniForm />}
 
       {/* ── PRE-BOOKING + EMI ────────────────────────────────────────────── */}
       <DeviceAccessSection />
@@ -449,7 +449,7 @@ export function EcommerceHomeSection() {
       {/* Store Spotlight — removed */}
 
       {/* ── TRUST STATS ──────────────────────────────────────────────────── */}
-      {enabledSections.trust_stats && <HomeTrustStats />}
+      {(enabledSections as any).trust_stats && <HomeTrustStats />}
 
       {/* ── SELL CTA BANNER ──────────────────────────────────────────────── */}
       <SellCtaBanner />
@@ -457,7 +457,7 @@ export function EcommerceHomeSection() {
       {/* Community Poll — removed */}
 
       {/* ── CHAT WIDGET ──────────────────────────────────────────────────── */}
-      {enabledSections.chat && <ChatWidget />}
+      {(enabledSections as any).chat && <ChatWidget />}
       {/* Global mobile bottom nav (BottomNav) replaces the old homepage-only sticky CTA */}
     </div>
   );

@@ -30,8 +30,8 @@ export async function writeAuditLog(payload: AuditPayload): Promise<void> {
       action: payload.action,
       module: payload.module,
       target_id: payload.targetId ?? null,
-      old_data: payload.oldData ?? null,
-      new_data: payload.newData ?? null,
+      old_data: payload.oldData ?? null as any,
+      new_data: payload.newData ?? null as any,
       user_agent: typeof navigator !== "undefined" ? navigator.userAgent : null,
     });
 

@@ -4,19 +4,35 @@ import { cn } from "@/lib/utils";
 
 const ITEMS = [
   { to: "/", label: "Home", icon: Home, exact: true },
-  { to: "/cat/mobiles?tab=buy", label: "Buy", icon: ShoppingBag, matchPrefix: "/cat/mobiles" },
+  {
+    to: "/products",
+    label: "Shop",
+    icon: ShoppingBag,
+    matchPrefix: "/product",
+  },
   { to: "/sell-your-phone", label: "Sell", icon: Tag },
   { to: "/stores", label: "Stores", icon: Store },
   { to: "/profile", label: "Account", icon: User },
 ];
 
 // Routes where the sticky bottom nav should be hidden (focused flows / admin shells).
-const HIDDEN_PREFIXES = ["/checkout", "/auth", "/admin", "/suadmin", "/staffadmin", "/storeadmin", "/staff", "/store-admin"];
+const HIDDEN_PREFIXES = [
+  "/checkout",
+  "/auth",
+  "/admin",
+  "/suadmin",
+  "/staffadmin",
+  "/storeadmin",
+  "/staff",
+  "/store-admin",
+];
 
 export function BottomNav() {
   const { pathname } = useLocation();
 
-  if (HIDDEN_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + "/"))) {
+  if (
+    HIDDEN_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + "/"))
+  ) {
     return null;
   }
 
@@ -38,15 +54,23 @@ export function BottomNav() {
                 className={({ isActive }) =>
                   cn(
                     "flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors",
-                    (isActive || active) ? "text-primary" : "text-muted-foreground hover:text-foreground",
+                    isActive || active
+                      ? "text-primary"
+                      : "text-muted-foreground hover:text-foreground",
                   )
                 }
                 aria-label={label}
-                aria-current={(active || (exact && pathname === "/")) ? "page" : undefined}
+                aria-current={
+                  active || (exact && pathname === "/") ? "page" : undefined
+                }
               >
                 {({ isActive }) => (
                   <>
-                    <Icon className="h-5 w-5" aria-hidden="true" strokeWidth={(isActive || active) ? 2.4 : 1.8} />
+                    <Icon
+                      className="h-5 w-5"
+                      aria-hidden="true"
+                      strokeWidth={isActive || active ? 2.4 : 1.8}
+                    />
                     <span>{label}</span>
                   </>
                 )}

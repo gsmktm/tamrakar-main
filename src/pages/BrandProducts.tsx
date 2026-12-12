@@ -1,3 +1,4 @@
+import { PageIntro } from "@/components/marketplace/PageIntro";
 import { useParams, Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Header } from "@/components/layout/Header";
@@ -10,15 +11,18 @@ import { SEO } from "@/components/common/SEO";
 const brandInfo: Record<string, { name: string; description: string }> = {
   samsung: {
     name: "Samsung",
-    description: "Explore the latest Samsung smartphones with cutting-edge technology",
+    description:
+      "Explore the latest Samsung smartphones with cutting-edge technology",
   },
   apple: {
     name: "Apple",
-    description: "Discover Apple iPhone lineup with premium build and ecosystem",
+    description:
+      "Discover Apple iPhone lineup with premium build and ecosystem",
   },
   xiaomi: {
     name: "Xiaomi",
-    description: "Best value smartphones with flagship features at mid-range prices",
+    description:
+      "Best value smartphones with flagship features at mid-range prices",
   },
   oneplus: {
     name: "OnePlus",
@@ -67,7 +71,9 @@ export default function BrandProducts() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("products")
-        .select("id, name, slug, brand, price, image, rating, reviews_count, category, in_stock, featured")
+        .select(
+          "id, name, slug, brand, price, price_value, image, rating, reviews_count, category, specs, in_stock, featured",
+        )
         .ilike("brand", `%${brand}%`)
         .order("created_at", { ascending: false });
 
@@ -83,22 +89,35 @@ export default function BrandProducts() {
     <div className="min-h-screen flex flex-col">
       <SEO
         title={`${brandData?.name || brand} Prices in Nepal`}
-        description={brandData?.description || `Browse ${brand} products and prices in Nepal.`}
+        description={
+          brandData?.description ||
+          `Browse ${brand} products and prices in Nepal.`
+        }
         url={brand ? `/brand/${brand}` : undefined}
-        keywords={[`${brandData?.name || brand} Nepal`, "mobile price Nepal", "brand products"]}
+        keywords={[
+          `${brandData?.name || brand} Nepal`,
+          "mobile price Nepal",
+          "brand products",
+        ]}
       />
       <Header />
-      
+
       <main className="flex-1">
         {/* Breadcrumb */}
         <div className="bg-secondary/30 border-b">
           <div className="container py-3">
             <nav className="flex items-center gap-2 text-sm">
-              <Link to="/" className="text-muted-foreground hover:text-foreground">
+              <Link
+                to="/"
+                className="text-muted-foreground hover:text-foreground"
+              >
                 Home
               </Link>
               <ChevronRight className="h-4 w-4 text-muted-foreground" />
-              <Link to="/mobile-price" className="text-muted-foreground hover:text-foreground">
+              <Link
+                to="/mobile-price"
+                className="text-muted-foreground hover:text-foreground"
+              >
                 Mobile Price
               </Link>
               <ChevronRight className="h-4 w-4 text-muted-foreground" />
@@ -108,23 +127,18 @@ export default function BrandProducts() {
         </div>
 
         {/* Brand Header */}
-        <section className="py-8 bg-gradient-to-br from-primary/5 to-secondary/50">
-          <div className="container">
-            <div className="flex items-center gap-6">
-              <div className="w-20 h-20 rounded-3xl hero-gradient shadow-glow flex items-center justify-center text-primary-foreground font-display font-bold text-xl">
-                {(brandData?.name || brand || "").slice(0, 2).toUpperCase()}
-              </div>
-              <div>
-                <h1 className="text-3xl font-display font-bold">
-                  {brandData?.name || brand} Mobiles Price in Nepal
-                </h1>
-                <p className="text-muted-foreground mt-1">
-                  {brandData?.description || `Browse all ${brand} products`}
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PageIntro
+          title={brandData?.name || brand || "Brand catalog"}
+          eyebrow="EXPLORE THE BRAND"
+          description={
+            brandData?.description ||
+            "Explore published models, specifications, and prices."
+          }
+          breadcrumbs={[
+            { label: "Brands", to: "/brands" },
+            { label: brandData?.name || brand || "Products" },
+          ]}
+        />
 
         {/* Products Grid */}
         <section className="py-8">
@@ -142,18 +156,20 @@ export default function BrandProducts() {
             ) : products && products.length > 0 ? (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                 {products.map((product) => (
-                  <ProductCard key={product.id} product={product} />
+                  <ProductCard key={product.id} product={(product as any)} />
                 ))}
               </div>
             ) : (
               <div className="text-center py-12">
-                <p className="text-muted-foreground">No products found for {brand}</p>
+                <p className="text-muted-foreground">
+                  No products found for {brand}
+                </p>
               </div>
             )}
           </div>
         </section>
       </main>
-      
+
       <Footer />
     </div>
   );

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
@@ -27,6 +28,7 @@ import { MaintenanceGate } from "@/components/system/MaintenanceGate";
 import { ErrorBoundary } from "@/components/system/ErrorBoundary";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { WildcardRedirect } from "@/components/routing/WildcardRedirect";
+import { MarketplaceRouteFrame } from "@/components/marketplace/MarketplaceRouteFrame";
 
 import "@/styles/dynamic-theme.css";
 import "@/styles/design-system.css";
@@ -102,7 +104,7 @@ const AppContent = () => {
   }, []);
 
   return (
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <BrowserRouter>
       <SkipToContent />
       <VisitorTracker />
       <SiteSettingsHydrator />
@@ -113,36 +115,46 @@ const AppContent = () => {
       <ChatWidget />
       <ErrorBoundary>
         <MaintenanceGate>
-          <Routes>
-            {publicRoutes}
-            {staffAdminRoutes}
-            {/* Redirect from legacy /admin to /staffadmin */}
-            <Route path="/admin" element={<Navigate to="/staffadmin" replace />} />
-            <Route path="/admin/*" element={<WildcardRedirect from="/admin" to="/staffadmin" />} />
-            <Route
-              path="/suadmin"
-              element={
-                <RequireSuperAdmin>
-                  <SuperAdminLayout />
-                </RequireSuperAdmin>
-              }
-            >
-              {superAdminRoutes.map((route) => {
-                const relativePath = route.path.replace("/suadmin", "").replace(/^\//, "");
-                return (
-                  <Route
-                    key={route.path}
-                    index={!relativePath}
-                    path={relativePath || undefined}
-                    element={route.element}
-                  />
-                );
-              })}
-            </Route>
-            {storeAdminRoutes}
-            {staffRoutes}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <MarketplaceRouteFrame>
+            <Routes>
+              {publicRoutes}
+              {staffAdminRoutes}
+              {/* Redirect from legacy /admin to /staffadmin */}
+              <Route
+                path="/admin"
+                element={<Navigate to="/staffadmin" replace />}
+              />
+              <Route
+                path="/admin/*"
+                element={<WildcardRedirect from="/admin" to="/staffadmin" />}
+              />
+              <Route
+                path="/suadmin"
+                element={
+                  <RequireSuperAdmin>
+                    <SuperAdminLayout />
+                  </RequireSuperAdmin>
+                }
+              >
+                {superAdminRoutes.map((route) => {
+                  const relativePath = route.path
+                    .replace("/suadmin", "")
+                    .replace(/^\//, "");
+                  return (
+                    <Route
+                      key={route.path}
+                      index={!relativePath}
+                      path={relativePath || undefined}
+                      element={route.element}
+                    />
+                  );
+                })}
+              </Route>
+              {storeAdminRoutes}
+              {staffRoutes}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </MarketplaceRouteFrame>
         </MaintenanceGate>
         <BottomNav />
       </ErrorBoundary>
@@ -159,6 +171,7 @@ const App = () => {
             <CartProvider>
               <TooltipProvider>
                 <Toaster />
+                <Sonner />
                 <AppContent />
               </TooltipProvider>
             </CartProvider>

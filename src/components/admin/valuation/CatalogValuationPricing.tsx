@@ -38,12 +38,16 @@ export function CatalogValuationPricing() {
       if (productsResult.error) throw productsResult.error;
       if (rulesResult.error) throw rulesResult.error;
       const rules = new Map((rulesResult.data ?? []).filter((rule: any) => rule.catalog_product_id).map((rule: any) => [rule.catalog_product_id, rule]));
-      return (productsResult.data ?? []).map((product: any) => ({
-        ...product,
-        ruleId: rules.get(product.id)?.id ?? null,
-        basePrice: rules.get(product.id)?.base_price ?? null,
-        active: rules.get(product.id)?.active ?? false,
-      }));
+      return ((productsResult.data ?? []) as any[]).map((product: any) => {
+        const p = product as any;
+        const rule = rules.get(p.id) as any;
+        return ({
+          ...p,
+          ruleId: rule?.id ?? null,
+          basePrice: rule?.base_price ?? null,
+          active: rule?.active ?? false,
+        });
+      });
     },
   });
 

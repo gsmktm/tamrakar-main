@@ -16,7 +16,7 @@ export function SharedProfileSettings() {
     display_name: profile?.display_name || "",
     bio: profile?.bio || "",
     phone: profile?.phone || "",
-    location: profile?.location || "",
+    location: (profile as any)?.location || "",
   });
 
   const handleSave = async () => {
@@ -30,8 +30,8 @@ export function SharedProfileSettings() {
           phone: formData.phone,
           location: formData.location,
           updated_at: new Date().toISOString(),
-        })
-        .eq("user_id", profile.user_id);
+        } as any)
+        .eq("user_id", (profile as any).user_id);
 
       if (error) throw error;
       toast.success("Profile updated successfully");

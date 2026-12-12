@@ -19,7 +19,7 @@ export function useCrudResource<T extends { id?: string }>(options: CrudOptions)
     // Callers can override via options.staleTime.
     staleTime: options.staleTime ?? 5 * 60 * 1000,
     queryFn: async () => {
-      let request = supabase.from(options.table).select("*");
+      let request = (supabase as any).from(options.table).select("*");
       if (options.orderBy) {
         request = request.order(options.orderBy, { ascending: false });
       }
@@ -29,13 +29,13 @@ export function useCrudResource<T extends { id?: string }>(options: CrudOptions)
         if ((error as any).code === "PGRST205" || (error as any).code === "42P01") return [] as T[];
         throw error;
       }
-      return (data as T[]) ?? [];
+      return (data as unknown as T[]) ?? [];
     },
   });
 
   const createMutation = useMutation({
     mutationFn: async (payload: Partial<T>) => {
-      const { data, error } = await supabase.from(options.table).insert(payload).select("*").single();
+      const { data, error } = await (supabase as any).from(options.table).insert(payload as any).select("*").single();
       if (error) throw error;
       return data as T;
     },
@@ -46,7 +46,7 @@ export function useCrudResource<T extends { id?: string }>(options: CrudOptions)
 
   const updateMutation = useMutation({
     mutationFn: async ({ id, payload }: { id: string; payload: Partial<T> }) => {
-      const { data, error } = await supabase.from(options.table).update(payload).eq("id", id).select("*").single();
+      const { data, error } = await (supabase as any).from(options.table).update(payload as any).eq("id", id).select("*").single();
       if (error) throw error;
       return data as T;
     },
@@ -57,7 +57,7 @@ export function useCrudResource<T extends { id?: string }>(options: CrudOptions)
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from(options.table).delete().eq("id", id);
+      const { error } = await (supabase as any).from(options.table).delete().eq("id", id);
       if (error) throw error;
     },
     onSuccess: async () => {

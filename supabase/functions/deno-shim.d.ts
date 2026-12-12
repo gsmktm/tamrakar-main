@@ -10,3 +10,11 @@ declare const Deno: {
 declare module "https://esm.sh/@supabase/supabase-js@2.56.0" {
   export * from "@supabase/supabase-js";
 }
+
+declare module "https://esm.sh/@supabase/supabase-js@2" {
+  export { createClient } from "@supabase/supabase-js";
+}
+
+declare module "jsr:@supabase/supabase-js@2" {
+  export { createClient } from "@supabase/supabase-js";
+}

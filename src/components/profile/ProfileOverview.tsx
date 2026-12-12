@@ -29,12 +29,26 @@ export function ProfileOverview() {
   const { data: profile, isLoading } = useQuery({
     queryKey: ["my-profile-overview", user?.id],
     queryFn: async () => {
-      const [profileRes, ordersRes, repairsRes, listingsRes] = await Promise.all([
-        supabase.from("profiles").select("*").eq("user_id", user!.id).maybeSingle(),
-        supabase.from("orders").select("id", { count: "exact", head: true }).eq("user_id", user!.id),
-        supabase.from("repair_requests").select("id", { count: "exact", head: true }).eq("user_id", user!.id),
-        supabase.from("sell_listings").select("id", { count: "exact", head: true }).eq("user_id", user!.id),
-      ]);
+      const [profileRes, ordersRes, repairsRes, listingsRes] =
+        await Promise.all([
+          supabase
+            .from("profiles")
+            .select("*")
+            .eq("user_id", user!.id)
+            .maybeSingle(),
+          supabase
+            .from("orders")
+            .select("id", { count: "exact", head: true })
+            .eq("user_id", user!.id),
+          supabase
+            .from("repair_requests")
+            .select("id", { count: "exact", head: true })
+            .eq("user_id", user!.id),
+          supabase
+            .from("sell_listings")
+            .select("id", { count: "exact", head: true })
+            .eq("user_id", user!.id),
+        ]);
 
       if (profileRes.error) throw profileRes.error;
 
@@ -44,7 +58,7 @@ export function ProfileOverview() {
           total_orders: ordersRes.count ?? 0,
           total_repairs: repairsRes.count ?? 0,
           total_listings: listingsRes.count ?? 0,
-          total_points: profileRes.data?.referral_points || 0,
+          total_points: (profileRes.data as any)?.referral_points || 0,
           member_since: user?.created_at,
         },
       };
@@ -56,7 +70,7 @@ export function ProfileOverview() {
     return <div>Loading profile...</div>;
   }
 
-  const profileData = profile?.profile;
+  const profileData = profile?.profile as any;
   const stats = profile?.stats;
 
   const displayName = getSafeDisplayName(user);
@@ -68,36 +82,37 @@ export function ProfileOverview() {
       <Card>
         <CardContent className="p-6">
           <div className="flex flex-col md:flex-row gap-6">
-             <Avatar className="h-24 w-24">
-               <AvatarImage src={safeText(profileData?.avatar_url) || undefined} />
-               <AvatarFallback className="text-2xl">
-                 {initials}
-               </AvatarFallback>
-             </Avatar>
+            <Avatar className="h-24 w-24">
+              <AvatarImage
+                src={safeText(profileData?.avatar_url) || undefined}
+              />
+              <AvatarFallback className="text-2xl">{initials}</AvatarFallback>
+            </Avatar>
 
             <div className="flex-1 space-y-4">
-            <div>
-              <h2 className="text-2xl font-bold">
-                {displayName}
-              </h2>
-              <div className="flex items-center gap-4 text-muted-foreground">
-                <div className="flex items-center gap-1">
-                  <Mail className="h-4 w-4" />
-                  {safeText(user?.email)}
-                </div>
-                {safeText(profileData?.phone) && (
+              <div>
+                <h2 className="text-2xl font-bold">{displayName}</h2>
+                <div className="flex items-center gap-4 text-muted-foreground">
                   <div className="flex items-center gap-1">
-                    <Phone className="h-4 w-4" />
-                    {safeText(profileData.phone)}
+                    <Mail className="h-4 w-4" />
+                    {safeText(user?.email)}
                   </div>
-                )}
+                  {safeText(profileData?.phone) && (
+                    <div className="flex items-center gap-1">
+                      <Phone className="h-4 w-4" />
+                      {safeText(profileData.phone)}
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
 
               <div className="flex flex-wrap gap-2">
                 <Badge variant="secondary" className="flex items-center gap-1">
                   <Calendar className="h-3 w-3" />
-                  Joined {stats?.member_since ? format(new Date(stats.member_since), "MMM yyyy") : "Recently"}
+                  Joined{" "}
+                  {stats?.member_since
+                    ? format(new Date(stats.member_since), "MMM yyyy")
+                    : "Recently"}
                 </Badge>
                 <Badge variant="outline" className="flex items-center gap-1">
                   <Shield className="h-3 w-3" />
@@ -138,25 +153,33 @@ export function ProfileOverview() {
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardContent className="p-4 text-center">
-            <div className="text-2xl font-bold text-primary">{stats?.total_orders || 0}</div>
+            <div className="text-2xl font-bold text-primary">
+              {stats?.total_orders || 0}
+            </div>
             <div className="text-sm text-muted-foreground">Orders</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4 text-center">
-            <div className="text-2xl font-bold text-primary">{stats?.total_repairs || 0}</div>
+            <div className="text-2xl font-bold text-primary">
+              {stats?.total_repairs || 0}
+            </div>
             <div className="text-sm text-muted-foreground">Repairs</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4 text-center">
-            <div className="text-2xl font-bold text-primary">{stats?.total_listings || 0}</div>
+            <div className="text-2xl font-bold text-primary">
+              {stats?.total_listings || 0}
+            </div>
             <div className="text-sm text-muted-foreground">Listings</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4 text-center">
-            <div className="text-2xl font-bold text-primary">{stats?.total_points || 0}</div>
+            <div className="text-2xl font-bold text-primary">
+              {stats?.total_points || 0}
+            </div>
             <div className="text-sm text-muted-foreground">Points</div>
           </CardContent>
         </Card>
@@ -178,12 +201,18 @@ export function ProfileOverview() {
             </div>
             <div className="flex justify-between">
               <span className="text-sm text-muted-foreground">Phone</span>
-              <span className="text-sm">{safeText(profileData?.phone) || "Not set"}</span>
+              <span className="text-sm">
+                {safeText(profileData?.phone) || "Not set"}
+              </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-sm text-muted-foreground">Member Since</span>
+              <span className="text-sm text-muted-foreground">
+                Member Since
+              </span>
               <span className="text-sm">
-                {stats?.member_since ? format(new Date(stats.member_since), "MMM d, yyyy") : "N/A"}
+                {stats?.member_since
+                  ? format(new Date(stats.member_since), "MMM d, yyyy")
+                  : "N/A"}
               </span>
             </div>
             <div className="flex justify-between">
@@ -215,11 +244,19 @@ export function ProfileOverview() {
             </div>
             <Separator />
             <div className="space-y-2">
-              <Button variant="outline" size="sm" className="w-full justify-start">
+              <Button
+                variant="outline"
+                size="sm"
+                className="w-full justify-start"
+              >
                 <MapPin className="h-4 w-4 mr-2" />
                 Manage Addresses
               </Button>
-              <Button variant="outline" size="sm" className="w-full justify-start">
+              <Button
+                variant="outline"
+                size="sm"
+                className="w-full justify-start"
+              >
                 <Key className="h-4 w-4 mr-2" />
                 Change Password
               </Button>
@@ -230,3 +267,4 @@ export function ProfileOverview() {
     </div>
   );
 }
+

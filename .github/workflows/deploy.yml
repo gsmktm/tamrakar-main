@@ -27,6 +27,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Validate before deployment
+        run: |
+          npm run typecheck
+          npm run lint
+          npm test
+          npm run check-routes
+          npm run check:migrations
+
       - name: Build
         run: npm run build
         env:

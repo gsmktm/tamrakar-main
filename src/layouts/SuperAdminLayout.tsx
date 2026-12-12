@@ -17,10 +17,20 @@ import { usePermissions } from "@/hooks/usePermissions";
 import { getFilteredMenu } from "@/lib/permissions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetTitle,
+  SheetDescription,
+} from "@/components/ui/sheet";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -40,7 +50,7 @@ export default function SuperAdminLayout() {
 
   const menuGroups = useMemo(
     () => getFilteredMenu("suadmin", role === "suadmin" ? permissions : null),
-    [role, permissions]
+    [role, permissions],
   );
 
   const filteredGroups = useMemo(() => {
@@ -50,32 +60,93 @@ export default function SuperAdminLayout() {
       .map((group) => ({
         ...group,
         items: group.items.filter((item) =>
-          item.label.toLowerCase().includes(q)
+          item.label.toLowerCase().includes(q),
         ),
       }))
       .filter((group) => group.items.length > 0);
   }, [menuGroups, navQuery]);
 
-  const sectionAliases = useMemo<Record<string, string[]>>(() => ({
-    "/suadmin": ["/suadmin", "/suadmin/me"],
-    "/suadmin/team-access": ["/suadmin/team-access", "/suadmin/staff-admins", "/suadmin/staff-permissions", "/suadmin/staff-tasks", "/suadmin/staff-performance"],
-    "/suadmin/customers": ["/suadmin/customers", "/suadmin/users", "/suadmin/user-rewards", "/suadmin/user-risk"],
-    "/suadmin/operations": ["/suadmin/operations", "/suadmin/catalog", "/suadmin/master-data", "/suadmin/brands", "/suadmin/products", "/suadmin/price-list", "/suadmin/price-list-simple", "/suadmin/emi-plans", "/suadmin/device-verification", "/suadmin/commerce", "/suadmin/orders", "/suadmin/leads", "/suadmin/listings", "/suadmin/exchanges", "/suadmin/campaigns", "/suadmin/service-desk", "/suadmin/repairs", "/suadmin/unlocking", "/suadmin/valuation"],
-    "/suadmin/store-network": ["/suadmin/store-network", "/suadmin/stores", "/suadmin/store-applications", "/suadmin/store-admins", "/suadmin/store-admin-permissions", "/suadmin/store-admin-tasks", "/suadmin/store-staff"],
-    "/suadmin/billing": ["/suadmin/billing", "/suadmin/payouts", "/suadmin/subscriptions"],
-    "/suadmin/publishing": ["/suadmin/publishing", "/suadmin/articles", "/suadmin/guides", "/suadmin/content"],
-    "/suadmin/engagement": ["/suadmin/engagement", "/suadmin/messages", "/suadmin/chatbot", "/suadmin/polls"],
-    "/suadmin/growth": ["/suadmin/growth", "/suadmin/analytics", "/suadmin/seo"],
-    "/suadmin/system": ["/suadmin/system", "/suadmin/console", "/suadmin/audit", "/suadmin/maintenance", "/suadmin/health", "/suadmin/settings"],
-  }), []);
+  const sectionAliases = useMemo<Record<string, string[]>>(
+    () => ({
+      "/suadmin": ["/suadmin", "/suadmin/me"],
+      "/suadmin/team-access": [
+        "/suadmin/team-access",
+        "/suadmin/staff-admins",
+        "/suadmin/staff-permissions",
+        "/suadmin/staff-tasks",
+        "/suadmin/staff-performance",
+      ],
+      "/suadmin/customers": [
+        "/suadmin/customers",
+        "/suadmin/users",
+        "/suadmin/user-rewards",
+        "/suadmin/user-risk",
+      ],
+      "/suadmin/operations": ["/suadmin/operations", "/suadmin/commerce", "/suadmin/leads", "/suadmin/listings", "/suadmin/exchanges", "/suadmin/campaigns"],
+      "/suadmin/products": ["/suadmin/products", "/suadmin/catalog", "/suadmin/master-data", "/suadmin/brands", "/suadmin/price-list", "/suadmin/price-list-simple", "/suadmin/emi-plans", "/suadmin/device-verification"],
+      "/suadmin/orders": ["/suadmin/orders"],
+      "/suadmin/service-desk": ["/suadmin/service-desk", "/suadmin/repairs", "/suadmin/unlocking", "/suadmin/valuation"],
+      "/suadmin/store-network": [
+        "/suadmin/store-network",
+        "/suadmin/stores",
+        "/suadmin/store-applications",
+        "/suadmin/store-admins",
+        "/suadmin/store-admin-permissions",
+        "/suadmin/store-admin-tasks",
+        "/suadmin/store-staff",
+      ],
+      "/suadmin/billing": [
+        "/suadmin/billing",
+        "/suadmin/payouts",
+        "/suadmin/subscriptions",
+        "/suadmin/payment-methods",
+      ],
+      "/suadmin/publishing": [
+        "/suadmin/publishing",
+        "/suadmin/articles",
+        "/suadmin/guides",
+        "/suadmin/content",
+      ],
+      "/suadmin/engagement": [
+        "/suadmin/engagement",
+        "/suadmin/messages",
+        "/suadmin/chatbot",
+        "/suadmin/polls",
+      ],
+      "/suadmin/growth": [
+        "/suadmin/growth",
+        "/suadmin/analytics",
+        "/suadmin/seo",
+      ],
+      "/suadmin/system": [
+        "/suadmin/system",
+        "/suadmin/console",
+        "/suadmin/audit",
+        "/suadmin/maintenance",
+        "/suadmin/health",
+        "/suadmin/settings",
+      ],
+    }),
+    [],
+  );
 
-  const isItemActive = useCallback((href: string) => {
-    const aliases = sectionAliases[href];
-    if (aliases) {
-      return aliases.some((alias) => location.pathname === alias || (alias !== "/suadmin" && location.pathname.startsWith(`${alias}/`)));
-    }
-    return location.pathname === href || (href !== "/suadmin" && location.pathname.startsWith(href));
-  }, [location.pathname, sectionAliases]);
+  const isItemActive = useCallback(
+    (href: string) => {
+      const aliases = sectionAliases[href];
+      if (aliases) {
+        return aliases.some(
+          (alias) =>
+            location.pathname === alias ||
+            (alias !== "/suadmin" && location.pathname.startsWith(`${alias}/`)),
+        );
+      }
+      return (
+        location.pathname === href ||
+        (href !== "/suadmin" && location.pathname.startsWith(href))
+      );
+    },
+    [location.pathname, sectionAliases],
+  );
 
   // Derive current page label + section for topbar breadcrumb
   const { currentLabel, currentSection } = useMemo(() => {
@@ -100,10 +171,7 @@ export default function SuperAdminLayout() {
   }, [currentSection]);
 
   const userInitials = useMemo(() => {
-    const name =
-      user?.user_metadata?.full_name ||
-      user?.email ||
-      "SA";
+    const name = user?.user_metadata?.full_name || user?.email || "SA";
     return name
       .split(/\s+/)
       .map((w: string) => w[0]?.toUpperCase())
@@ -111,7 +179,7 @@ export default function SuperAdminLayout() {
       .join("");
   }, [user]);
 
-  const NavContent = ({ onNavigate }: { onNavigate?: () => void }) => (
+  const renderNavigation = ({ onNavigate }: { onNavigate?: () => void }) => (
     <div className="flex flex-col h-full">
       {/* Sidebar header */}
       <div className="px-5 py-4 border-b">
@@ -145,10 +213,13 @@ export default function SuperAdminLayout() {
       {/* Nav groups */}
       <nav className="flex-1 overflow-y-auto px-3 py-2 space-y-1 scrollbar-hide">
         {filteredGroups.map((group) => {
-          const hasActiveItem = group.items.some((item) => isItemActive(item.href));
+          const hasActiveItem = group.items.some((item) =>
+            isItemActive(item.href),
+          );
           const isOpen = navQuery.trim()
             ? true
-            : (openGroups[group.title] ?? (group.title === "Command Center" || hasActiveItem));
+            : (openGroups[group.title] ??
+              (group.title === "Command Center" || hasActiveItem));
 
           if (group.items.length === 1) {
             const item = group.items[0];
@@ -159,12 +230,13 @@ export default function SuperAdminLayout() {
               <Link
                 key={group.title}
                 to={item.href}
+                aria-current={isActive ? "page" : undefined}
                 onClick={onNavigate}
                 className={cn(
                   "flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-semibold transition-all duration-150",
                   isActive
                     ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
-                    : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                    : "text-muted-foreground hover:bg-secondary hover:text-foreground",
                 )}
               >
                 <Icon className="h-4 w-4 shrink-0" />
@@ -178,7 +250,10 @@ export default function SuperAdminLayout() {
               key={group.title}
               open={isOpen}
               onOpenChange={(open) =>
-                setOpenGroups((current) => ({ ...current, [group.title]: open }))
+                setOpenGroups((current) => ({
+                  ...current,
+                  [group.title]: open,
+                }))
               }
               className="rounded-lg"
             >
@@ -189,17 +264,20 @@ export default function SuperAdminLayout() {
                     "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-bold uppercase tracking-[0.1em] transition-colors",
                     hasActiveItem
                       ? "bg-primary/10 text-primary"
-                      : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                      : "text-muted-foreground hover:bg-secondary hover:text-foreground",
                   )}
                 >
                   <ChevronDown
                     className={cn(
                       "h-3.5 w-3.5 shrink-0 transition-transform",
-                      !isOpen && "-rotate-90"
+                      !isOpen && "-rotate-90",
                     )}
                   />
                   <span className="min-w-0 flex-1 truncate">{group.title}</span>
-                  <Badge variant="secondary" className="h-5 px-1.5 text-[10px] font-semibold">
+                  <Badge
+                    variant="secondary"
+                    className="h-5 px-1.5 text-[10px] font-semibold"
+                  >
                     {group.items.length}
                   </Badge>
                 </button>
@@ -213,12 +291,13 @@ export default function SuperAdminLayout() {
                       <li key={item.href}>
                         <Link
                           to={item.href}
+                          aria-current={isActive ? "page" : undefined}
                           onClick={onNavigate}
                           className={cn(
                             "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150",
                             isActive
                               ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
-                              : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                              : "text-muted-foreground hover:bg-secondary hover:text-foreground",
                           )}
                         >
                           <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -255,13 +334,13 @@ export default function SuperAdminLayout() {
   );
 
   return (
-    <div className="flex min-h-screen bg-muted/30">
+    <div className="market-admin-shell flex min-h-screen bg-muted/30">
       {/* Desktop sidebar */}
       <aside className="hidden w-64 border-r border-border bg-background md:flex md:flex-col fixed inset-y-0">
-        <NavContent />
+        {renderNavigation({})}
       </aside>
 
-      <div className="flex flex-1 flex-col md:pl-64">
+      <div className="min-w-0 flex flex-1 flex-col md:pl-64">
         {/* Topbar */}
         <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
           <div className="flex items-center justify-between px-4 py-3 md:px-6">
@@ -270,12 +349,23 @@ export default function SuperAdminLayout() {
               <div className="md:hidden">
                 <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
                   <SheetTrigger asChild>
-                    <Button variant="outline" size="icon" className="h-8 w-8">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-11 w-11"
+                      aria-label="Open administration navigation"
+                    >
                       <Menu className="h-4 w-4" />
                     </Button>
                   </SheetTrigger>
                   <SheetContent side="left" className="w-64 p-0">
-                    <NavContent onNavigate={() => setMobileNavOpen(false)} />
+                    <SheetTitle className="sr-only">
+                      Administration navigation
+                    </SheetTitle>
+                    <SheetDescription className="sr-only">
+                      Choose a workspace or management page.
+                    </SheetDescription>
+                    {renderNavigation({ onNavigate: () => setMobileNavOpen(false) })}
                   </SheetContent>
                 </Sheet>
               </div>
@@ -311,12 +401,18 @@ export default function SuperAdminLayout() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-44">
-                  <DropdownMenuItem disabled className="text-xs font-semibold text-muted-foreground">
+                  <DropdownMenuItem
+                    disabled
+                    className="text-xs font-semibold text-muted-foreground"
+                  >
                     Switch Panel
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild>
-                    <Link to="/staffadmin" className="flex items-center gap-2 cursor-pointer">
+                    <Link
+                      to="/staffadmin"
+                      className="flex items-center gap-2 cursor-pointer"
+                    >
                       <Users className="h-3.5 w-3.5" />
                       Staff Admin
                     </Link>
@@ -362,7 +458,9 @@ export default function SuperAdminLayout() {
                       </AvatarFallback>
                     </Avatar>
                     <span className="hidden md:inline text-xs font-medium max-w-[120px] truncate">
-                      {user?.user_metadata?.full_name || user?.email?.split("@")[0] || "Admin"}
+                      {user?.user_metadata?.full_name ||
+                        user?.email?.split("@")[0] ||
+                        "Admin"}
                     </span>
                   </Button>
                 </DropdownMenuTrigger>
@@ -379,7 +477,10 @@ export default function SuperAdminLayout() {
                     </Badge>
                   </div>
                   <DropdownMenuItem asChild>
-                    <Link to="/suadmin/me" className="flex items-center gap-2 cursor-pointer">
+                    <Link
+                      to="/suadmin/me"
+                      className="flex items-center gap-2 cursor-pointer"
+                    >
                       <User className="h-3.5 w-3.5" />
                       My Profile
                     </Link>

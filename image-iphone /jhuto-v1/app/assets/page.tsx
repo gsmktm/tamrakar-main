@@ -1,0 +1,1 @@
+import {Tracker} from "@/components/Tracker";export default function Page(){return <Tracker title="सम्पत्ति घोषणा अभिलेख" subtitle="कानुनी रूपमा सार्वजनिक विवरण मात्र।"/>}

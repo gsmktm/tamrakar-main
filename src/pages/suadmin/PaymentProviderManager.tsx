@@ -183,7 +183,7 @@ export default function PaymentProviderManager() {
         p_fee_percent: draft.fee_percent === "" ? null : Number(draft.fee_percent),
         p_icon_url: draft.icon_url || null,
         p_display_order: Number(draft.display_order || 0),
-        p_config: config,
+        p_config: config as any,
       });
       if (error) throw error;
     },

@@ -65,7 +65,7 @@ export async function getCurrentProfile(): Promise<ProfileRecord | null> {
     .maybeSingle();
 
   if (error) throw error;
-  return (data as ProfileRecord | null) ?? null;
+  return (data as unknown as ProfileRecord | null) ?? null;
 }
 
 type UpdateProfilePayload = Partial<ProfileRecord> & { id?: string };
@@ -78,17 +78,13 @@ export async function updateProfile(payload: UpdateProfilePayload): Promise<Prof
   const targetId = payload.id ?? authData.user.id;
   const { data, error } = await supabase
     .from("profiles")
-    .update({
-      ...payload,
-      id: undefined,
-      updated_at: new Date().toISOString(),
-    })
-    .eq("id", targetId)
-    .select("*")
-    .single();
+      .update(payload as any)
+      .eq("id", targetId)
+      .select("*")
+      .single();
 
-  if (error) throw error;
-  return data as ProfileRecord;
+    if (error) throw error;
+    return data as unknown as ProfileRecord;
 }
 
 export async function uploadAvatar(file: File): Promise<string> {

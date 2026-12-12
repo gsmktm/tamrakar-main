@@ -36,7 +36,7 @@ export const DEFAULT_THEME_SETTINGS: StoreThemeSettings = {
   secondaryColor: "",
   fontFamily: "",
   radius: 4,
-  buttonStyle: "sharp",
+  buttonStyle: "sharp" as any,
   containerMaxWidth: 1400,
   maintenance: false,
   menuItems: [

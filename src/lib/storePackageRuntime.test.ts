@@ -13,8 +13,18 @@ describe("resolveStorePackageContext", () => {
   });
 
   it("downgrades expired and disabled paid subscriptions to free", () => {
-    expect(resolveStorePackageContext({ package: { slug: "diamond" }, subscription_status: "expired" }).effectivePackageSlug).toBe("free");
-    expect(resolveStorePackageContext({ package: { slug: "gold" }, store_subscriptions: { status: "active", is_enabled: false } }).effectivePackageSlug).toBe("free");
+    expect(
+      resolveStorePackageContext({
+        package: { slug: "diamond" },
+        subscription_status: "expired",
+      }).effectivePackageSlug,
+    ).toBe("free");
+    expect(
+      resolveStorePackageContext({
+        package: { slug: "gold" },
+        store_subscriptions: { status: "active", is_enabled: false },
+      }).effectivePackageSlug,
+    ).toBe("free");
   });
 
   it("keeps the free package usable without a paid subscription record", () => {
@@ -24,22 +34,36 @@ describe("resolveStorePackageContext", () => {
   });
 
   it("exposes the Silver theme set from the shared theme policy", () => {
-    const result = resolveStorePackageContext({ package: { slug: "silver" }, subscription_status: "active" });
-    expect(result.entitlements.availableThemes).toEqual(["default", "basic", "modern", "editorial", "premium"]);
+    const result = resolveStorePackageContext({
+      package: { slug: "silver" },
+      subscription_status: "active",
+    });
+    expect(result.entitlements.availableThemes).toEqual([
+      "default",
+      "basic",
+      "modern",
+      "editorial",
+      "premium",
+    ]);
   });
 
-  it("does not let a legacy disabled row override canonical active status", () => {
+  it("fails closed when an explicitly disabled subscription conflicts with stale active fields", () => {
     const result = resolveStorePackageContext({
       package: { slug: "silver" },
       subscription_status: "active",
       store_subscriptions: { status: "inactive", is_enabled: false },
     });
-    expect(result.effectivePackageSlug).toBe("silver");
+    expect(result.effectivePackageSlug).toBe("free");
   });
 
   it("applies live package limits and treats a negative catalog limit as unlimited", () => {
     const result = resolveStorePackageContext({
-      package: { slug: "gold", product_limit: 42, accessory_limit: 17, staff_limit: -1 },
+      package: {
+        slug: "gold",
+        product_limit: 42,
+        accessory_limit: 17,
+        staff_limit: -1,
+      },
       subscription_status: "active",
     });
     expect(result.entitlements.productListingLimit).toBe(42);
@@ -48,10 +72,12 @@ describe("resolveStorePackageContext", () => {
   });
 
   it("fails closed when a paid subscription has an invalid expiry", () => {
-    expect(resolveStorePackageContext({
-      package: { slug: "diamond" },
-      subscription_status: "active",
-      subscription_end_date: "not-a-date",
-    }).effectivePackageSlug).toBe("free");
+    expect(
+      resolveStorePackageContext({
+        package: { slug: "diamond" },
+        subscription_status: "active",
+        subscription_end_date: "not-a-date",
+      }).effectivePackageSlug,
+    ).toBe("free");
   });
 });

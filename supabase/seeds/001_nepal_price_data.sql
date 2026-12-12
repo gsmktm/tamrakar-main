@@ -5,7 +5,7 @@
 -- ============================================================
 
 -- Step 1: Upsert brands
-INSERT INTO public.brands (name, slug, logo_url, active, sort_order) VALUES
+INSERT INTO public.brands (name, slug, logo_url, is_active, sort_order) VALUES
   ('Samsung',  'samsung',  'https://upload.wikimedia.org/wikipedia/commons/2/24/Samsung_Logo.svg',        true, 1),
   ('Apple',    'apple',    'https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg',    true, 2),
   ('Xiaomi',   'xiaomi',   'https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_2021.svg',    true, 3),
@@ -27,7 +27,7 @@ INSERT INTO public.brands (name, slug, logo_url, active, sort_order) VALUES
 ON CONFLICT (slug) DO UPDATE SET
   name     = EXCLUDED.name,
   logo_url = COALESCE(EXCLUDED.logo_url, brands.logo_url),
-  active   = true,
+  is_active = true,
   updated_at = now();
 
 -- Step 2: Upsert catalog_products via JOIN on brand slug

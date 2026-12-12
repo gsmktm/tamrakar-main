@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -13,6 +14,27 @@ interface SEOProps {
   keywords?: string[];
   noindex?: boolean;
   structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
+  /** Page category for additional structured data */
+  category?: "product" | "article" | "store" | "collection" | "faq" | "breadcrumb";
+  /** Author information for articles */
+  author?: { name: string; url?: string };
+  /** Publication date for articles */
+  datePublished?: string;
+  /** Date modified for articles */
+  dateModified?: string;
+  /** Price for products */
+  price?: number;
+  /** Currency for price */
+  priceCurrency?: string;
+  /** Availability for products */
+  availability?: "InStock" | "OutOfStock" | "PreOrder";
+  /** Brand for products */
+  brand?: string;
+  /** SKU for products */
+  sku?: string;
+  /** Review rating for products */
+  ratingValue?: number;
+  reviewCount?: number;
 }
 
 export function SEO({
@@ -24,9 +46,26 @@ export function SEO({
   keywords,
   noindex = false,
   structuredData,
+  category,
+  author,
+  datePublished,
+  dateModified,
+  price,
+  priceCurrency = "NPR",
+  availability = "InStock",
+  brand,
+  sku,
+  ratingValue,
+  reviewCount,
 }: SEOProps) {
   const location = useLocation();
   const path = url || location.pathname;
+  // Prerendered static pages ship head tags marked data-prerender-seo so
+  // crawlers without JS see them. Once the app hydrates, Helmet owns the
+  // head — drop the static copies to avoid duplicate tags.
+  useEffect(() => {
+    document.querySelectorAll('[data-prerender-seo="1"]').forEach((el) => el.remove());
+  }, []);
   const { data: override } = useQuery({
     queryKey: ["seo-page-override", path],
     queryFn: async () => {
@@ -67,45 +106,102 @@ export function SEO({
   const imageUrl = effectiveImage.startsWith("http") ? effectiveImage : `${siteUrl}${effectiveImage}`;
   const schemas = Array.isArray(structuredData) ? structuredData : structuredData ? [structuredData] : [];
 
-  // Default Organization Schema for AI SEO
-  const defaultOrgSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Tamrakar Complex",
-    "url": siteUrl,
-    "logo": `${siteUrl}/logo.png`,
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Pako, New Road",
-      "addressLocality": "Kathmandu",
-      "addressCountry": "NP"
-    },
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+977-015351731",
-      "contactType": "customer service",
-      "areaServed": "NP",
-      "availableLanguage": ["Nepali", "English"]
-    }
-  };
+  const finalSchemas = schemas.filter((schema) => schema["@type"] !== "Organization");
 
-  // Default WebSite Schema for Search & AI
-  const defaultWebSiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Tamrakar Complex",
-    "url": siteUrl,
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": `${siteUrl}/cat/mobiles?search={search_term_string}`
+  // Add category-specific structured data
+  const additionalSchemas: Record<string, unknown>[] = [];
+
+  if (category === "product" && price) {
+    additionalSchemas.push({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: effectiveTitle,
+      image: imageUrl,
+      description: effectiveDescription,
+      brand: brand ? { "@type": "Brand", name: brand } : undefined,
+      sku,
+      offers: {
+        "@type": "Offer",
+        priceCurrency,
+        price,
+        availability: `https://schema.org/${availability}`,
+        url: fullUrl,
+        seller: { "@type": "Organization", name: "Tamrakar Complex" },
       },
-      "query-input": "required name=search_term_string"
-    }
-  };
+      ...(ratingValue ? {
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue,
+          reviewCount: reviewCount || 0,
+        }
+      } : {}),
+    });
+  }
 
-  const finalSchemas = [defaultOrgSchema, defaultWebSiteSchema, ...schemas];
+  if (category === "article" && datePublished) {
+    additionalSchemas.push({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: effectiveTitle,
+      description: effectiveDescription,
+      image: imageUrl,
+      datePublished,
+      dateModified: dateModified || datePublished,
+      author: author ? {
+        "@type": "Person",
+        name: author.name,
+        url: author.url,
+      } : undefined,
+      publisher: {
+        "@type": "Organization",
+        name: "Tamrakar Complex",
+        logo: {
+          "@type": "ImageObject",
+          url: `${siteUrl}/favicon.png`,
+        },
+      },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": fullUrl,
+      },
+    });
+  }
+
+  if (category === "store") {
+    additionalSchemas.push({
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      name: effectiveTitle,
+      description: effectiveDescription,
+      image: imageUrl,
+      url: fullUrl,
+      address: {
+        "@type": "PostalAddress",
+        addressCountry: "NP",
+      },
+    });
+  }
+
+  // Always add WebSite schema for search action
+  if (!schemas.some(s => s["@type"] === "WebSite")) {
+    additionalSchemas.push({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": `${siteUrl}#website`,
+      url: siteUrl,
+      name: "Tamrakar Complex",
+      potentialAction: {
+        "@type": "SearchAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: `${siteUrl}/search?q={search_term_string}`,
+        },
+        "query-input": "required name=search_term_string",
+      },
+    });
+  }
+
+  const allSchemas = [...finalSchemas, ...additionalSchemas];
 
   return (
     <Helmet>
@@ -115,6 +211,8 @@ export function SEO({
       <meta name="googlebot" content={robots} />
       <meta property="og:site_name" content="Tamrakar Complex" />
       <link rel="canonical" href={fullUrl} />
+      <link rel="alternate" href={fullUrl} hrefLang="en" />
+      <link rel="alternate" href={fullUrl} hrefLang="x-default" />
       {effectiveKeywords?.length ? <meta name="keywords" content={effectiveKeywords.join(", ")} /> : null}
 
       <meta property="og:type" content={type} />
@@ -122,14 +220,18 @@ export function SEO({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={effectiveDescription} />
       <meta property="og:image" content={imageUrl} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={effectiveTitle} />
 
-      <meta property="twitter:card" content="summary_large_image" />
-      <meta property="twitter:url" content={fullUrl} />
-      <meta property="twitter:title" content={fullTitle} />
-      <meta property="twitter:description" content={effectiveDescription} />
-      <meta property="twitter:image" content={imageUrl} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:url" content={fullUrl} />
+      <meta name="twitter:title" content={fullTitle} />
+      <meta name="twitter:description" content={effectiveDescription} />
+      <meta name="twitter:image" content={imageUrl} />
+      <meta name="twitter:image:alt" content={effectiveTitle} />
 
-      {finalSchemas.map((schema, index) => (
+      {allSchemas.map((schema, index) => (
         <script key={index} type="application/ld+json">
           {JSON.stringify(schema)}
         </script>

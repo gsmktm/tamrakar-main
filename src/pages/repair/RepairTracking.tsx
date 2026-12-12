@@ -1,10 +1,33 @@
-import { useState, useEffect } from "react";
+import { z } from "zod";
+import type { Json } from "@/integrations/supabase/types";
+import { useState, useEffect, useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Search, Loader2, CheckCircle2, Clock, Wrench, ShieldCheck, AlertCircle, ChevronRight, MapPin, Calendar, Smartphone, ThumbsUp, ThumbsDown, BadgeCheck } from "lucide-react";
+import {
+  Search,
+  Loader2,
+  CheckCircle2,
+  Clock,
+  Wrench,
+  ShieldCheck,
+  AlertCircle,
+  ChevronRight,
+  MapPin,
+  Calendar,
+  Smartphone,
+  ThumbsUp,
+  ThumbsDown,
+  BadgeCheck,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SEO } from "@/components/common/SEO";
@@ -16,6 +39,25 @@ import { cn } from "@/lib/utils";
 import { repairStatusLabel } from "@/services/repairService";
 import { SafeImage } from "@/components/common/SafeImage";
 
+const storeSummary = z.object({
+  name: z.string(),
+  location: z
+    .string()
+    .nullish()
+    .transform((v) => v || ""),
+  shop_no: z
+    .string()
+    .nullish()
+    .transform((v) => v || ""),
+  phone: z
+    .string()
+    .nullish()
+    .transform((v) => v || undefined),
+});
+const deviceSummary = z.object({
+  name: z.string(),
+  image: z.string().nullable(),
+});
 type DbError = { code?: string; message?: string };
 type RepairTrackingRpcRow = {
   tracking_id: string;
@@ -27,8 +69,8 @@ type RepairTrackingRpcRow = {
   final_cost: number | null;
   warranty_days: number | null;
   created_at: string;
-  assigned_store: RepairRequest["stores"];
-  repair_device: RepairRequest["repair_devices"];
+  assigned_store: Json;
+  repair_device: Json;
 };
 
 function isSchemaMissingError(error: DbError | null | undefined) {
@@ -70,27 +112,45 @@ interface RepairRequest {
 
 export default function RepairTracking() {
   const [searchParams] = useSearchParams();
-  const [trackingId, setTrackingId] = useState(searchParams.get("id") || searchParams.get("code") || "");
+  const [trackingId, setTrackingId] = useState(
+    searchParams.get("id") || searchParams.get("code") || "",
+  );
   const [loading, setLoading] = useState(false);
   const [repair, setRepair] = useState<RepairRequest | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const requestVersion = useRef(0);
+  const [loadedReference, setLoadedReference] = useState("");
   const [quoteResponding, setQuoteResponding] = useState(false);
 
   const fetchRepair = async (id: string) => {
-    if (!id) return;
+    if (!id.trim()) return;
+    const version = ++requestVersion.current;
+    setRepair(null);
     setLoading(true);
     setError(null);
     try {
       // Preferred (secure): single-row RPC. Works without public SELECT policy.
-      const rpc = await supabase.rpc("get_repair_tracking", { p_tracking_id: id.toUpperCase() });
+      const rpc = await supabase.rpc("get_repair_tracking", {
+        p_tracking_id: id.toUpperCase(),
+      });
+      if (version !== requestVersion.current) return;
       if (!rpc.error) {
-        const rows = Array.isArray(rpc.data) ? rpc.data : rpc.data ? [rpc.data] : [];
+        setLoadedReference(id.trim().toUpperCase());
+        const rows = Array.isArray(rpc.data)
+          ? rpc.data
+          : rpc.data
+            ? [rpc.data]
+            : [];
         const row = rows[0] as RepairTrackingRpcRow | undefined;
         if (!row) {
           setRepair(null);
-          setError("We couldn't find a repair request with that tracking ID. Please check and try again.");
+          setError(
+            "We couldn't find a repair request with that tracking ID. Please check and try again.",
+          );
           return;
         }
+        const store = storeSummary.safeParse(row.assigned_store);
+        const device = deviceSummary.safeParse(row.repair_device);
         setRepair({
           tracking_id: row.tracking_id,
           status: row.status,
@@ -101,22 +161,36 @@ export default function RepairTracking() {
           final_cost: row.final_cost ?? null,
           warranty_days: row.warranty_days ?? null,
           created_at: row.created_at,
-          stores: row.assigned_store ?? null,
-          repair_devices: row.repair_device ?? null,
+          stores: store.success
+            ? {
+                name: store.data.name,
+                location: store.data.location,
+                shop_no: store.data.shop_no,
+                phone: store.data.phone,
+              }
+            : null,
+          repair_devices: device.success
+            ? { name: device.data.name, image: device.data.image }
+            : null,
         });
         return;
       }
       throw rpc.error;
     } catch (err: unknown) {
+      if (version !== requestVersion.current) return;
       console.error(err);
       if (isSchemaMissingError(err)) {
-        setError("Repair tracking is not configured on the database yet. Apply the Repair module migrations and try again.");
+        setError(
+          "Repair tracking is temporarily unavailable. Please contact support or try again later.",
+        );
       } else {
-        setError("We couldn't find a repair request with that tracking ID. Please check and try again.");
+        setError(
+          "We couldn't find a repair request with that tracking ID. Please check and try again.",
+        );
       }
       setRepair(null);
     } finally {
-      setLoading(false);
+      if (version === requestVersion.current) setLoading(false);
     }
   };
 
@@ -137,40 +211,120 @@ export default function RepairTracking() {
   // Authorization is enforced server-side (owner via auth.uid(), or the
   // exact tracking id for anonymous bookings).
   const respondToQuote = async (approve: boolean) => {
-    if (!repair) return;
+    if (!repair || quoteResponding || loading) return;
     setQuoteResponding(true);
     try {
-      const { error: rpcError } = await supabase.rpc("respond_to_repair_quote", {
-        p_tracking_id: repair.tracking_id,
-        p_approve: approve,
-      });
+      const { data: decision, error: rpcError } = await supabase.rpc(
+        "respond_to_repair_quote" as never,
+        {
+          p_tracking_id: loadedReference,
+          p_approve: approve,
+          p_expected_amount: repair.final_cost,
+        } as never,
+      );
       if (rpcError) throw rpcError;
-      toast.success(approve ? "Quote approved — the repair will begin shortly." : "Quote declined. The store has been notified.");
-      await fetchRepair(repair.tracking_id);
+      const confirmed = z
+        .object({ status: z.literal(approve ? "quote_approved" : "cancelled") })
+        .safeParse(decision);
+      if (!confirmed.success)
+        throw new Error(
+          "We did not receive confirmation. Refresh the tracking result before trying again.",
+        );
+      toast.success(
+        approve
+          ? "Quote approved — your decision has been saved."
+          : "Quote declined. Your decision has been saved.",
+      );
+      await fetchRepair(loadedReference);
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "We couldn't record your decision.";
-      toast.error(message.includes("quote_response_forbidden")
-        ? "Only the person who booked this repair can respond to the quote."
-        : message);
+      const message =
+        err && typeof err === "object" && "message" in err
+          ? String(err.message)
+          : "We couldn't record your decision.";
+      if (message.includes("quote_changed_refresh_required")) {
+        toast.error(
+          "The quote has changed. Review the updated price before approving.",
+        );
+        await fetchRepair(loadedReference);
+        return;
+      }
+      toast.error(
+        message.includes("quote_response_forbidden")
+          ? "Only the person who booked this repair can respond to the quote."
+          : message,
+      );
     } finally {
       setQuoteResponding(false);
     }
   };
 
   const steps = [
-    { id: 'new', label: 'Received', icon: CheckCircle2, description: 'We have received your request.' },
-    { id: 'assigned', label: 'Assigned', icon: ShieldCheck, description: 'A repair store has accepted the lead.' },
-    { id: 'inspection', label: 'Inspection', icon: Search, description: 'The device is being checked.' },
-    { id: 'quote_pending', label: 'Quote', icon: Clock, description: 'Your repair quote is awaiting approval.' },
-    { id: 'quote_approved', label: 'Approved', icon: CheckCircle2, description: 'The repair quote has been approved.' },
-    { id: 'repairing', label: 'Repairing', icon: Wrench, description: 'A technician is working on it.' },
-    { id: 'quality_check', label: 'Quality check', icon: ShieldCheck, description: 'The completed work is being checked.' },
-    { id: 'ready', label: 'Ready', icon: Smartphone, description: 'Ready for pickup or handover.' },
-    { id: 'completed', label: 'Completed', icon: CheckCircle2, description: 'The repair is complete.' },
+    {
+      id: "new",
+      label: "Received",
+      icon: CheckCircle2,
+      description: "We have received your request.",
+    },
+    {
+      id: "assigned",
+      label: "Assigned",
+      icon: ShieldCheck,
+      description: "A repair store has accepted the lead.",
+    },
+    {
+      id: "inspection",
+      label: "Inspection",
+      icon: Search,
+      description: "The device is being checked.",
+    },
+    {
+      id: "quote_pending",
+      label: "Quote",
+      icon: Clock,
+      description: "Your repair quote is awaiting approval.",
+    },
+    {
+      id: "quote_approved",
+      label: "Approved",
+      icon: CheckCircle2,
+      description: "The repair quote has been approved.",
+    },
+    {
+      id: "repairing",
+      label: "Repairing",
+      icon: Wrench,
+      description: "A technician is working on it.",
+    },
+    {
+      id: "quality_check",
+      label: "Quality check",
+      icon: ShieldCheck,
+      description: "The completed work is being checked.",
+    },
+    {
+      id: "ready",
+      label: "Ready",
+      icon: Smartphone,
+      description: "Ready for pickup or handover.",
+    },
+    {
+      id: "completed",
+      label: "Completed",
+      icon: CheckCircle2,
+      description: "The repair is complete.",
+    },
   ];
 
-  const normalizedStatus = repair?.status === "pending" ? "new" : repair?.status === "in_progress" ? "repairing" : repair?.status;
-  const currentStepIndex = Math.max(0, steps.findIndex(s => s.id === normalizedStatus));
+  const normalizedStatus =
+    repair?.status === "pending"
+      ? "new"
+      : repair?.status === "in_progress"
+        ? "repairing"
+        : repair?.status;
+  const currentStepIndex = Math.max(
+    0,
+    steps.findIndex((s) => s.id === normalizedStatus),
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -184,9 +338,11 @@ export default function RepairTracking() {
       <main className="flex-1 py-12">
         <div className="container max-w-3xl space-y-8">
           <div className="text-center space-y-4">
-            <h1 className="text-4xl font-bold tracking-tight">Track Your Repair</h1>
+            <h1 className="text-4xl font-bold tracking-tight">
+              Track Your Repair
+            </h1>
             <p className="text-lg text-muted-foreground">
-              Enter the tracking ID provided in your confirmation email or SMS.
+              Enter the private tracking reference shown when you submitted your repair request.
             </p>
           </div>
 
@@ -194,22 +350,41 @@ export default function RepairTracking() {
             <CardContent className="p-8">
               <form onSubmit={handleTrack} className="flex gap-4">
                 <div className="relative flex-1">
-                  <label htmlFor="repair-tracking-id" className="sr-only">Repair tracking ID</label>
+                  <label htmlFor="repair-tracking-id" className="sr-only">
+                    Repair tracking ID
+                  </label>
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground h-5 w-5" />
                   <Input
                     id="repair-tracking-id"
                     className="pl-12 h-14 text-lg rounded-xl border-border focus-visible:ring-primary"
                     placeholder="e.g. TR-A1B2C3"
                     value={trackingId}
-                    onChange={(e) => setTrackingId(e.target.value.toUpperCase())}
+                    onChange={(e) =>
+                      setTrackingId(e.target.value.toUpperCase())
+                    }
                   />
                 </div>
-                <Button type="submit" size="lg" className="h-14 px-8 rounded-xl font-bold" disabled={loading}>
-                  {loading ? <><Loader2 className="h-5 w-5 animate-spin" /><span className="sr-only">Searching</span></> : "Track Status"}
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="h-14 px-8 rounded-xl font-bold"
+                  disabled={loading}
+                >
+                  {loading ? (
+                    <>
+                      <Loader2 className="h-5 w-5 animate-spin" />
+                      <span className="sr-only">Searching</span>
+                    </>
+                  ) : (
+                    "Track Status"
+                  )}
                 </Button>
               </form>
               {error && (
-                <div role="alert" className="mt-4 p-4 bg-red-50 text-red-700 rounded-xl flex items-center gap-3 text-sm">
+                <div
+                  role="alert"
+                  className="mt-4 p-4 bg-red-50 text-red-700 rounded-xl flex items-center gap-3 text-sm"
+                >
                   <AlertCircle className="h-5 w-5" />
                   {error}
                 </div>
@@ -225,7 +400,9 @@ export default function RepairTracking() {
                   <div className="flex justify-between items-start">
                     <div>
                       <CardTitle className="text-2xl">Repair Status</CardTitle>
-                      <CardDescription className="text-white/70 mt-1">Tracking ID: {repair.tracking_id}</CardDescription>
+                      <CardDescription className="text-white/70 mt-1">
+                        Tracking ID: {repair.tracking_id}
+                      </CardDescription>
                     </div>
                     <Badge className="bg-primary hover:bg-primary text-white px-4 py-1 rounded-full text-sm capitalize">
                       {repairStatusLabel(repair.status)}
@@ -237,27 +414,43 @@ export default function RepairTracking() {
                     {/* Progress Bar Background */}
                     <div className="absolute top-5 left-0 w-full h-0.5 bg-border -z-10" />
                     {/* Active Progress Bar */}
-                    <div 
-                      className="absolute top-5 left-0 h-0.5 bg-primary transition-all duration-1000 -z-10" 
-                      style={{ width: `${(currentStepIndex / (steps.length - 1)) * 100}%` }}
+                    <div
+                      className="absolute top-5 left-0 h-0.5 bg-primary transition-all duration-1000 -z-10"
+                      style={{
+                        width: `${(currentStepIndex / (steps.length - 1)) * 100}%`,
+                      }}
                     />
-                    
+
                     {steps.map((step, index) => {
                       const Icon = step.icon;
                       const isCompleted = index <= currentStepIndex;
                       const isActive = index === currentStepIndex;
-                      
+
                       return (
-                        <div key={step.id} className="flex flex-col items-center text-center space-y-3 min-w-0 flex-1">
-                          <div className={cn(
-                            "w-10 h-10 rounded-full flex items-center justify-center border-2 transition-colors duration-500 bg-card",
-                            isCompleted ? "border-primary text-primary" : "border-border text-muted-foreground/30",
-                            isActive && "ring-4 ring-primary/20"
-                          )}>
+                        <div
+                          key={step.id}
+                          className="flex flex-col items-center text-center space-y-3 min-w-0 flex-1"
+                        >
+                          <div
+                            className={cn(
+                              "w-10 h-10 rounded-full flex items-center justify-center border-2 transition-colors duration-500 bg-card",
+                              isCompleted
+                                ? "border-primary text-primary"
+                                : "border-border text-muted-foreground/30",
+                              isActive && "ring-4 ring-primary/20",
+                            )}
+                          >
                             <Icon className="h-5 w-5" />
                           </div>
                           <div className="space-y-1">
-                            <p className={cn("font-bold text-sm", isCompleted ? "text-foreground" : "text-muted-foreground")}>
+                            <p
+                              className={cn(
+                                "font-bold text-sm",
+                                isCompleted
+                                  ? "text-foreground"
+                                  : "text-muted-foreground",
+                              )}
+                            >
                               {step.label}
                             </p>
                             <p className="text-[10px] text-muted-foreground leading-tight hidden md:block max-w-[120px]">
@@ -273,27 +466,42 @@ export default function RepairTracking() {
 
               {/* Quote approval panel — shown only while the quote awaits the customer */}
               {normalizedStatus === "quote_pending" && (
-                <Card className="border-amber-500/40 bg-amber-500/5 rounded-2xl" data-testid="quote-approval-panel">
+                <Card
+                  className="border-amber-500/40 bg-amber-500/5 rounded-2xl"
+                  data-testid="quote-approval-panel"
+                >
                   <CardHeader>
                     <CardTitle className="text-lg flex items-center gap-2">
                       <Clock className="h-5 w-5 text-amber-600" />
                       Your approval is needed
                     </CardTitle>
                     <CardDescription>
-                      The service center quoted{' '}
+                      The service center quoted{" "}
                       <span className="font-bold text-foreground">
-                        Rs. {repair.estimated_cost?.toLocaleString()}
-                      </span>{' '}
-                      for this repair. Approve to let the technician start, or decline to cancel.
+                        {repair.final_cost != null
+                          ? `Rs. ${repair.final_cost.toLocaleString()}`
+                          : "Price not confirmed"}
+                      </span>{" "}
+                      for this repair. Approve to let the technician start, or
+                      decline to cancel.
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="flex flex-wrap gap-3">
                     <Button
                       onClick={() => respondToQuote(true)}
-                      disabled={quoteResponding}
+                      disabled={
+                        quoteResponding ||
+                        repair.final_cost == null ||
+                        !Number.isFinite(repair.final_cost) ||
+                        repair.final_cost < 0
+                      }
                       className="gap-2"
                     >
-                      {quoteResponding ? <Loader2 className="h-4 w-4 animate-spin" /> : <ThumbsUp className="h-4 w-4" />}
+                      {quoteResponding ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                      ) : (
+                        <ThumbsUp className="h-4 w-4" />
+                      )}
                       Approve quote
                     </Button>
                     <Button
@@ -322,31 +530,41 @@ export default function RepairTracking() {
                     <div className="flex items-center gap-4 p-4 bg-muted rounded-xl">
                       <div className="h-16 w-16 bg-background rounded-lg p-2 border border-border">
                         <SafeImage
-                          src={repair.repair_devices?.image || "/placeholder.svg"} 
-                          alt={repair.device_model} 
+                          src={
+                            repair.repair_devices?.image || "/placeholder.svg"
+                          }
+                          alt={repair.device_model}
                           className="w-full h-full object-contain"
                         />
                       </div>
                       <div>
                         <p className="font-bold">{repair.device_model}</p>
-                        <p className="text-sm text-muted-foreground">{repair.device_brand}</p>
+                        <p className="text-sm text-muted-foreground">
+                          {repair.device_brand}
+                        </p>
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-4 text-sm">
                       <div className="space-y-1">
                         <p className="text-muted-foreground">Issue Type</p>
-                        <p className="font-medium capitalize">{repair.issue_type?.replace('_', ' ')}</p>
+                        <p className="font-medium capitalize">
+                          {repair.issue_type?.replace("_", " ")}
+                        </p>
                       </div>
                       <div className="space-y-1">
                         <p className="text-muted-foreground">Est. Cost</p>
                         <p className="font-bold text-primary">
-                          {repair.estimated_cost ? `Rs. ${repair.estimated_cost}` : "Pending Quote"}
+                          {repair.estimated_cost != null
+                            ? `Rs. ${repair.estimated_cost}`
+                            : "Pending Quote"}
                         </p>
                       </div>
                       <div className="space-y-1">
                         <p className="text-muted-foreground">Final Cost</p>
                         <p className="font-bold text-primary">
-                          {repair.final_cost ? `Rs. ${repair.final_cost}` : "Not finalized"}
+                          {repair.final_cost != null
+                            ? `Rs. ${repair.final_cost}`
+                            : "Not finalized"}
                         </p>
                       </div>
                       {repair.warranty_days ? (
@@ -373,19 +591,39 @@ export default function RepairTracking() {
                     {repair.stores ? (
                       <>
                         <div className="space-y-1">
-                          <p className="font-bold text-lg">{repair.stores.name}</p>
-                          <p className="text-sm text-muted-foreground">{repair.stores.location}</p>
-                          <p className="text-sm text-muted-foreground">Shop No. {repair.stores.shop_no}</p>
+                          <p className="font-bold text-lg">
+                            {repair.stores.name}
+                          </p>
+                          <p className="text-sm text-muted-foreground">
+                            {repair.stores.location}
+                          </p>
+                          <p className="text-sm text-muted-foreground">
+                            Shop No. {repair.stores.shop_no}
+                          </p>
                         </div>
                         <Separator />
                         <div className="flex items-center justify-between text-sm">
                           <div className="flex items-center gap-2">
                             <Calendar className="h-4 w-4 text-muted-foreground" />
-                            <span>Received: {format(new Date(repair.created_at), "MMM d, yyyy")}</span>
+                            <span>
+                              Received:{" "}
+                              {format(
+                                new Date(repair.created_at),
+                                "MMM d, yyyy",
+                              )}
+                            </span>
                           </div>
-                          <Button variant="link" className="p-0 h-auto text-primary" asChild>
-                            <a href={`tel:${repair.stores.phone}`}>Call Store</a>
-                          </Button>
+                          {repair.stores.phone && (
+                            <Button
+                              variant="link"
+                              className="p-0 h-auto text-primary"
+                              asChild
+                            >
+                              <a href={`tel:${repair.stores.phone}`}>
+                                Call Store
+                              </a>
+                            </Button>
+                          )}
                         </div>
                       </>
                     ) : (
@@ -394,7 +632,8 @@ export default function RepairTracking() {
                           <Clock className="h-6 w-6 text-muted-foreground" />
                         </div>
                         <p className="text-sm text-muted-foreground">
-                          Assigning your repair to the best available service center...
+                          Assigning your repair to the best available service
+                          center...
                         </p>
                       </div>
                     )}
@@ -404,13 +643,19 @@ export default function RepairTracking() {
 
               <div className="bg-blue-600 text-white rounded-[2rem] p-10 flex flex-col md:flex-row items-center gap-8 justify-between shadow-xl shadow-blue-500/20">
                 <div className="space-y-4 text-center md:text-left">
-                  <h3 className="text-2xl font-bold">Need help with your repair?</h3>
+                  <h3 className="text-2xl font-bold">
+                    Need help with your repair?
+                  </h3>
                   <p className="text-blue-100 max-w-md">
-                    Our support team is available 24/7 to answer any questions regarding your service status.
+                    Contact your assigned store or our support team for help with your repair status.
                   </p>
                 </div>
                 <div className="flex gap-4">
-                  <Button variant="outline" className="rounded-full px-8 bg-card/10 border-white/20 hover:bg-card/20 text-white" asChild>
+                  <Button
+                    variant="outline"
+                    className="rounded-full px-8 bg-card/10 border-white/20 hover:bg-card/20 text-white"
+                    asChild
+                  >
                     <Link to="/contact-us">Contact Support</Link>
                   </Button>
                 </div>

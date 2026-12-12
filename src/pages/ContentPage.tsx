@@ -1,3 +1,4 @@
+import { PageIntro } from "@/components/marketplace/PageIntro";
 import DOMPurify from "dompurify";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router-dom";
@@ -20,10 +21,14 @@ type ContentPageModel = {
   og_image?: string | null;
 };
 
-const fallbackPages: Record<string, { title: string; content: string; description: string }> = {
+const fallbackPages: Record<
+  string,
+  { title: string; content: string; description: string }
+> = {
   "shipping-delivery": {
     title: "Shipping & Delivery Policy",
-    description: "How delivery, pickup, charges, timing, and order confirmation work for Tamrakar Complex marketplace purchases.",
+    description:
+      "How delivery, pickup, charges, timing, and order confirmation work for Tamrakar Complex marketplace purchases.",
     content: `
       <section>
         <p className="text-sm text-muted-foreground mb-6">Last updated: July 27, 2026</p>
@@ -41,7 +46,8 @@ const fallbackPages: Record<string, { title: string; content: string; descriptio
   },
   "returns-refunds": {
     title: "Returns, Refunds & Cancellations",
-    description: "Clear return, refund, cancellation, and dispute information for purchases made through Tamrakar Complex sellers.",
+    description:
+      "Clear return, refund, cancellation, and dispute information for purchases made through Tamrakar Complex sellers.",
     content: `
       <section>
         <p className="text-sm text-muted-foreground mb-6">Last updated: July 27, 2026</p>
@@ -63,7 +69,8 @@ const fallbackPages: Record<string, { title: string; content: string; descriptio
   },
   "marketplace-disclosure": {
     title: "Marketplace & Pricing Disclosure",
-    description: "Understand Tamrakar Complex product listings, reference prices, independent sellers, and purchase availability.",
+    description:
+      "Understand Tamrakar Complex product listings, reference prices, independent sellers, and purchase availability.",
     content: `
       <section>
         <p className="text-sm text-muted-foreground mb-6">Last updated: July 27, 2026</p>
@@ -79,7 +86,8 @@ const fallbackPages: Record<string, { title: string; content: string; descriptio
   },
   "privacy-policy": {
     title: "Privacy Policy | Tamrakar Complex Official",
-    description: "Official Privacy Policy for Tamrakar Complex. Learn how we protect your data, manage marketplace transactions, and ensure secure gadget repairs in Nepal.",
+    description:
+      "Official Privacy Policy for Tamrakar Complex. Learn how we protect your data, manage marketplace transactions, and ensure secure gadget repairs in Nepal.",
     content: `
       <section>
         <p className="text-sm text-muted-foreground mb-6">Last Updated: April 21, 2026 | Version 2.4</p>
@@ -135,7 +143,8 @@ const fallbackPages: Record<string, { title: string; content: string; descriptio
   },
   "terms-of-service": {
     title: "Terms of Service | Tamrakar Complex Usage Agreement",
-    description: "Official Terms of Service for Tamrakar Complex. Covers marketplace rules, repair service agreements, valuation terms, and user conduct in Nepal.",
+    description:
+      "Official Terms of Service for Tamrakar Complex. Covers marketplace rules, repair service agreements, valuation terms, and user conduct in Nepal.",
     content: `
       <section>
         <p className="text-sm text-muted-foreground mb-6">Last Updated: April 21, 2026 | Version 3.1</p>
@@ -186,7 +195,8 @@ const fallbackPages: Record<string, { title: string; content: string; descriptio
   },
   "about-us": {
     title: "About Tamrakar Complex | Nepal's Premier Gadget Destination",
-    description: "Discover the history and digital mission of Tamrakar Complex, the landmark tech hub of Nepal. From physical store excellence to digital platform innovation.",
+    description:
+      "Discover the history and digital mission of Tamrakar Complex, the landmark tech hub of Nepal. From physical store excellence to digital platform innovation.",
     content: `
       <section>
         <div className="mb-10 text-center">
@@ -282,7 +292,13 @@ export default function ContentPage({ slug: propSlug }: ContentPageProps) {
       }
 
       const fallback = slug ? fallbackPages[slug] : null;
-      return fallback ? { title: fallback.title, content: fallback.content, description: fallback.description } : null;
+      return fallback
+        ? {
+            title: fallback.title,
+            content: fallback.content,
+            description: fallback.description,
+          }
+        : null;
     },
     enabled: !!slug,
   });
@@ -302,11 +318,17 @@ export default function ContentPage({ slug: propSlug }: ContentPageProps) {
   if (!page) {
     return (
       <div className="min-h-screen flex flex-col">
-        <SEO title="Page Not Found" description="The page you are looking for does not exist." noindex />
+        <SEO
+          title="Page Not Found"
+          description="The page you are looking for does not exist."
+          noindex
+        />
         <Header />
         <div className="container flex-1 py-20 text-center">
           <h1 className="text-2xl font-bold">Page Not Found</h1>
-          <p className="mt-2 text-muted-foreground">The page you are looking for does not exist.</p>
+          <p className="mt-2 text-muted-foreground">
+            The page you are looking for does not exist.
+          </p>
         </div>
         <Footer />
       </div>
@@ -322,9 +344,18 @@ export default function ContentPage({ slug: propSlug }: ContentPageProps) {
         url={slug ? `/${slug}` : undefined}
       />
       <Header />
+      <PageIntro
+        title={page.title}
+        eyebrow="INFORMATION & POLICIES"
+        breadcrumbs={[{ label: page.title }]}
+      />
       <main className="container max-w-4xl flex-1 py-10">
-        <h1 className="mb-6 text-4xl font-bold">{page.title}</h1>
-        <div className="prose max-w-none dark:prose-invert" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(page.content || "") }} />
+        <div
+          className="prose max-w-none dark:prose-invert"
+          dangerouslySetInnerHTML={{
+            __html: DOMPurify.sanitize(page.content || ""),
+          }}
+        />
       </main>
       <Footer />
     </div>

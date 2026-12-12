@@ -21,9 +21,16 @@ export function usePaymentMethods() {
   return useQuery<CheckoutPaymentMethod[]>({
     queryKey: ["checkout-payment-methods"],
     queryFn: async () => {
-      const { data, error } = await supabase.rpc("list_active_payment_providers");
+      const { data, error } = await supabase.rpc(
+        "list_active_payment_providers",
+      );
       if (error) throw error;
-      return (data ?? []) as unknown as CheckoutPaymentMethod[];
+      return ((data ?? []) as unknown as CheckoutPaymentMethod[]).filter(
+        (method) =>
+          ["cod", "esewa", "khalti"].includes(method.slug) &&
+          method.is_ready &&
+          (method.slug === "cod" || method.mode === "production"),
+      );
     },
     staleTime: 2 * 60 * 1000,
     retry: 1,

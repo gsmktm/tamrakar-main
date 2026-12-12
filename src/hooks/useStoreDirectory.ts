@@ -1,25 +1,35 @@
 // Store Directory Hook
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { storeDirectoryService, type StoreDirectoryFilters, type StoreDirectoryItem } from "@/services/storeDirectoryService";
+import { resetSupabaseRestCircuit } from "@/integrations/supabase/client";
+import {
+  storeDirectoryService,
+  type StoreDirectoryFilters,
+  type StoreProfileUpdate,
+} from "@/services/storeDirectoryService";
 
 // Cache TTLs (ms)
-const STORE_LIST_STALE   = 5  * 60 * 1000; // 5 min  — list changes infrequently
+const STORE_LIST_STALE = 5 * 60 * 1000; // 5 min  — list changes infrequently
 const STORE_DETAIL_STALE = 10 * 60 * 1000; // 10 min — detail even less so
 const STORE_PRODUCTS_STALE = 3 * 60 * 1000; // 3 min  — products/listings change more
 
 export function useStoreDirectory(filters?: StoreDirectoryFilters) {
-  return useQuery({
+  const query = useQuery({
     queryKey: ["store-directory", filters ?? null],
     queryFn: () => storeDirectoryService.getStoresForDirectory(filters),
     staleTime: STORE_LIST_STALE,
     placeholderData: (prev) => prev, // keep showing old list while refetching
   });
+  return { ...query, refetch: () => { resetSupabaseRestCircuit(); return query.refetch(); } };
 }
 
-export function useStoreDetail(identifier: { type: 'id' | 'slug' | 'shop_no'; value: string; complex_zone?: string }) {
+export function useStoreDetail(identifier: {
+  type: "id" | "slug" | "shop_no";
+  value: string;
+  complex_zone?: string;
+}) {
   return useQuery({
-    queryKey: ["store-detail", identifier.type, identifier.value],
+    queryKey: ["store-detail", identifier.type, identifier.value, identifier.complex_zone],
     queryFn: () => storeDirectoryService.getStoreByIdentifier(identifier),
     enabled: !!identifier.value,
     staleTime: STORE_DETAIL_STALE,
@@ -50,8 +60,13 @@ export function useUpdateStore() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ storeId, updates }: { storeId: string; updates: Partial<StoreDirectoryItem> }) =>
-      storeDirectoryService.updateStore(storeId, updates),
+    mutationFn: ({
+      storeId,
+      updates,
+    }: {
+      storeId: string;
+      updates: StoreProfileUpdate;
+    }) => storeDirectoryService.updateStore(storeId, updates),
     onSuccess: (_, { storeId }) => {
       // Invalidate list + the specific detail entry
       queryClient.invalidateQueries({ queryKey: ["store-directory"] });

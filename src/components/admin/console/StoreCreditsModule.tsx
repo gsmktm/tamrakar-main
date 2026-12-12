@@ -6,10 +6,23 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Select,
@@ -30,11 +43,11 @@ type AdminUserRecord = {
 
 type StoreLite = { id: string; name: string };
 
-
-
 function formatAmount(value: number) {
   if (Number.isNaN(value)) return "0";
-  return new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(value);
+  return new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(
+    value,
+  );
 }
 
 function isMissingTable(error: { code?: string; message?: string } | null) {
@@ -63,17 +76,23 @@ export function StoreCreditsModule() {
 
   const isAdmin = role === "suadmin" || role === "staffadmin";
 
-  const { data: users, isLoading: usersLoading, error: usersError } = useQuery<AdminUserRecord[]>({
+  const {
+    data: users,
+    isLoading: usersLoading,
+    error: usersError,
+  } = useQuery<AdminUserRecord[]>({
     queryKey: ["console-store-credits-users"],
     queryFn: async () => {
-      const { data, error } = await supabase.rpc("get_admin_users_list_secure");
+      const { data, error } = await (supabase as any).rpc("get_admin_users_list_secure");
       if (!error) {
-        return (data || []).map((u: { id: string; full_name?: string; email?: string; role?: string }) => ({
-          id: u.id,
-          full_name: u.full_name ?? null,
-          email: u.email ?? null,
-          role: (u.role ?? "public_user") as AppRole,
-        }));
+        return (data || []).map(
+          (u: any) => ({
+            id: u.id,
+            full_name: u.full_name ?? null,
+            email: u.email ?? null,
+            role: (u.role ?? "public_user") as AppRole,
+          }),
+        );
       }
 
       const { data: fallback, error: fallbackError } = await supabase
@@ -81,12 +100,14 @@ export function StoreCreditsModule() {
         .select("user_id, display_name")
         .order("created_at", { ascending: false });
       if (fallbackError) throw fallbackError;
-      return (fallback || []).map((p: { user_id: string; display_name?: string }) => ({
-        id: p.user_id,
-        full_name: p.display_name ?? "Unknown",
-        email: null,
-        role: "public_user",
-      }));
+      return (fallback || []).map(
+        (p: { user_id: string; display_name: string | null }): { id: string; full_name: string; email: null; role: "public_user" } => ({
+          id: p.user_id,
+          full_name: p.display_name ?? "Unknown",
+          email: null,
+          role: "public_user",
+        }),
+      );
     },
     staleTime: 30_000,
   });
@@ -94,7 +115,10 @@ export function StoreCreditsModule() {
   const { data: stores } = useQuery<StoreLite[]>({
     queryKey: ["console-stores-lite"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("stores").select("id, name").order("created_at", { ascending: false });
+      const { data, error } = await supabase
+        .from("stores")
+        .select("id, name")
+        .order("created_at", { ascending: false });
       if (error) throw error;
       return (data || []) as StoreLite[];
     },
@@ -102,29 +126,53 @@ export function StoreCreditsModule() {
     staleTime: 30_000,
   });
 
-  const { data: balances, error: balancesError } = useQuery<Array<{ user_id: string; store_id: string | null; balance: number }>>({
+  const { data: balances, error: balancesError } = useQuery<
+    Array<{ user_id: string; store_id: string | null; balance: number }>
+  >({
     queryKey: ["console-store-credit-balances"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("store_credit_balances").select("user_id, store_id, balance");
+      const { data, error } = await supabase
+        .from("store_credit_balances")
+        .select("user_id, store_id, balance");
       if (error) throw error;
-      return (data || []) as Array<{ user_id: string; store_id: string | null; balance: number }>;
+      return (data || []) as unknown as Array<{
+        user_id: string;
+        store_id: string | null;
+        balance: number;
+      }>;
     },
     enabled: isAdmin,
     staleTime: 10_000,
   });
 
   const { data: recent, error: recentError } = useQuery<
-    Array<{ id: string; user_id: string; store_id: string | null; amount: number; reason: string | null; created_at: string; created_by: string | null }>
+    Array<{
+      id: string;
+      user_id: string;
+      store_id: string | null;
+      amount: number;
+      reason: string | null;
+      created_at: string;
+      created_by: string | null;
+    }>
   >({
     queryKey: ["console-store-credit-recent"],
     queryFn: async () => {
-      const { data, error } = await sb
+      const { data, error } = await supabase
         .from("store_credit_transactions")
         .select("id, user_id, store_id, amount, reason, created_at, created_by")
         .order("created_at", { ascending: false })
         .limit(50);
       if (error) throw error;
-      return (data || []);
+      return (data || []) as unknown as Array<{
+        id: string;
+        user_id: string;
+        store_id: string | null;
+        amount: number;
+        reason: string;
+        created_at: string;
+        created_by: string | null;
+      }>;
     },
     enabled: isAdmin,
     staleTime: 5_000,
@@ -157,7 +205,9 @@ export function StoreCreditsModule() {
     return (users || []).filter((u) => {
       const name = (u.full_name ?? "").toLowerCase();
       const email = (u.email ?? "").toLowerCase();
-      return u.id.toLowerCase().includes(q) || name.includes(q) || email.includes(q);
+      return (
+        u.id.toLowerCase().includes(q) || name.includes(q) || email.includes(q)
+      );
     });
   }, [search, users]);
 
@@ -166,7 +216,8 @@ export function StoreCreditsModule() {
       if (!user?.id) throw new Error("Not logged in");
       if (!targetUserId) throw new Error("Select a user");
       const raw = Number(amount);
-      if (!Number.isFinite(raw) || raw <= 0) throw new Error("Enter a positive amount");
+      if (!Number.isFinite(raw) || raw <= 0)
+        throw new Error("Enter a positive amount");
 
       const signedAmount = mode === "debit" ? -Math.abs(raw) : Math.abs(raw);
       const payload = {
@@ -177,7 +228,9 @@ export function StoreCreditsModule() {
         created_by: user.id,
       };
 
-      const { error } = await supabase.from("store_credit_transactions").insert(payload);
+      const { error } = await supabase
+        .from("store_credit_transactions")
+        .insert(payload as any);
       if (error) throw error;
     },
     onSuccess: async () => {
@@ -185,8 +238,12 @@ export function StoreCreditsModule() {
       setDialogOpen(false);
       setAmount("");
       setReason("");
-      await queryClient.invalidateQueries({ queryKey: ["console-store-credit-balances"] });
-      await queryClient.invalidateQueries({ queryKey: ["console-store-credit-recent"] });
+      await queryClient.invalidateQueries({
+        queryKey: ["console-store-credit-balances"],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ["console-store-credit-recent"],
+      });
     },
     onError: (e) => toast.error(getErrorMessage(e)),
   });
@@ -234,7 +291,10 @@ export function StoreCreditsModule() {
 
                     <div className="space-y-2">
                       <Label>User</Label>
-                      <Select value={targetUserId} onValueChange={setTargetUserId}>
+                      <Select
+                        value={targetUserId}
+                        onValueChange={setTargetUserId}
+                      >
                         <SelectTrigger>
                           <SelectValue placeholder="Select a user" />
                         </SelectTrigger>
@@ -246,7 +306,9 @@ export function StoreCreditsModule() {
                           ))}
                         </SelectContent>
                       </Select>
-                      <div className="text-xs text-muted-foreground font-mono">{targetUserId || "—"}</div>
+                      <div className="text-xs text-muted-foreground font-mono">
+                        {targetUserId || "—"}
+                      </div>
                     </div>
 
                     <div className="space-y-2">
@@ -256,7 +318,9 @@ export function StoreCreditsModule() {
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="global">Global (no store)</SelectItem>
+                          <SelectItem value="global">
+                            Global (no store)
+                          </SelectItem>
                           {(stores || []).map((s) => (
                             <SelectItem key={s.id} value={s.id}>
                               {s.name}
@@ -268,8 +332,20 @@ export function StoreCreditsModule() {
 
                     <div className="space-y-2">
                       <Label>Amount</Label>
-                      <Input value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" placeholder="e.g. 500" />
-                      <div className={cn("text-xs", mode === "debit" ? "text-destructive" : "text-muted-foreground")}>
+                      <Input
+                        value={amount}
+                        onChange={(e) => setAmount(e.target.value)}
+                        inputMode="decimal"
+                        placeholder="e.g. 500"
+                      />
+                      <div
+                        className={cn(
+                          "text-xs",
+                          mode === "debit"
+                            ? "text-destructive"
+                            : "text-muted-foreground",
+                        )}
+                      >
                         Stored as: {mode === "debit" ? "-" : "+"}
                         {amount || "0"}
                       </div>
@@ -277,15 +353,29 @@ export function StoreCreditsModule() {
 
                     <div className="space-y-2">
                       <Label>Reason (optional)</Label>
-                      <Textarea value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Manual adjustment, refund, promotion, etc." />
+                      <Textarea
+                        value={reason}
+                        onChange={(e) => setReason(e.target.value)}
+                        placeholder="Manual adjustment, refund, promotion, etc."
+                      />
                     </div>
 
                     <div className="flex justify-end gap-2">
-                      <Button variant="outline" onClick={() => setDialogOpen(false)} type="button">
+                      <Button
+                        variant="outline"
+                        onClick={() => setDialogOpen(false)}
+                        type="button"
+                      >
                         Cancel
                       </Button>
-                      <Button onClick={() => upsertMutation.mutate()} disabled={upsertMutation.isPending} type="button">
-                        {upsertMutation.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                      <Button
+                        onClick={() => upsertMutation.mutate()}
+                        disabled={upsertMutation.isPending}
+                        type="button"
+                      >
+                        {upsertMutation.isPending ? (
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        ) : null}
                         Save
                       </Button>
                     </div>
@@ -298,9 +388,12 @@ export function StoreCreditsModule() {
         <CardContent className="space-y-4">
           {missingDb ? (
             <div className="rounded-xl border bg-muted/30 p-4 text-sm">
-              <div className="font-semibold">Store credits backend not installed</div>
+              <div className="font-semibold">
+                Store credits backend not installed
+              </div>
               <div className="mt-1 text-muted-foreground">
-                Apply the latest Supabase migrations (adds `store_credit_transactions`) then refresh.
+                Apply the latest Supabase migrations (adds
+                `store_credit_transactions`) then refresh.
               </div>
             </div>
           ) : null}
@@ -319,7 +412,9 @@ export function StoreCreditsModule() {
               className="max-w-sm"
             />
             <div className="text-xs text-muted-foreground">
-              {usersLoading ? "Loading users…" : `${filteredUsers.length} users`}
+              {usersLoading
+                ? "Loading users…"
+                : `${filteredUsers.length} users`}
             </div>
           </div>
 
@@ -338,10 +433,16 @@ export function StoreCreditsModule() {
                   return (
                     <TableRow key={u.id}>
                       <TableCell>
-                        <div className="font-medium">{u.full_name || u.email || u.id}</div>
-                        <div className="text-xs text-muted-foreground">{u.email || u.id}</div>
+                        <div className="font-medium">
+                          {u.full_name || u.email || u.id}
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          {u.email || u.id}
+                        </div>
                       </TableCell>
-                      <TableCell className="text-right font-mono">{formatAmount(balance)}</TableCell>
+                      <TableCell className="text-right font-mono">
+                        {formatAmount(balance)}
+                      </TableCell>
                       <TableCell className="text-right">
                         <Button
                           size="sm"
@@ -360,7 +461,10 @@ export function StoreCreditsModule() {
                 })}
                 {filteredUsers.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={3} className="py-10 text-center text-sm text-muted-foreground">
+                    <TableCell
+                      colSpan={3}
+                      className="py-10 text-center text-sm text-muted-foreground"
+                    >
                       No users found.
                     </TableCell>
                   </TableRow>
@@ -394,20 +498,30 @@ export function StoreCreditsModule() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {(recent || []).map((t) => {
+                  {(recent ?? []).map((t) => {
                     const u = userById.get(t.user_id);
-                    const storeName = t.store_id ? (storeNameById.get(t.store_id) ?? t.store_id) : "Global";
+                    const storeName = t.store_id
+                      ? (storeNameById.get(t.store_id) ?? t.store_id)
+                      : "Global";
                     return (
                       <TableRow key={t.id}>
                         <TableCell className="max-w-[260px]">
-                          <div className="truncate font-medium">{u?.full_name || u?.email || t.user_id}</div>
-                          <div className="truncate text-xs text-muted-foreground">{u?.email || t.user_id}</div>
+                          <div className="truncate font-medium">
+                            {u?.full_name || u?.email || t.user_id}
+                          </div>
+                          <div className="truncate text-xs text-muted-foreground">
+                            {u?.email || t.user_id}
+                          </div>
                         </TableCell>
-                        <TableCell className="max-w-[220px] truncate">{storeName}</TableCell>
+                        <TableCell className="max-w-[220px] truncate">
+                          {storeName}
+                        </TableCell>
                         <TableCell
                           className={cn(
                             "text-right font-mono",
-                            t.amount < 0 ? "text-destructive" : "text-foreground",
+                            t.amount < 0
+                              ? "text-destructive"
+                              : "text-foreground",
                           )}
                         >
                           {t.amount < 0 ? "-" : "+"}
@@ -419,9 +533,12 @@ export function StoreCreditsModule() {
                       </TableRow>
                     );
                   })}
-                  {(recent || []).length === 0 ? (
+                  {(recent ?? []).length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={4} className="py-10 text-center text-sm text-muted-foreground">
+                      <TableCell
+                        colSpan={4}
+                        className="py-10 text-center text-sm text-muted-foreground"
+                      >
                         No transactions yet.
                       </TableCell>
                     </TableRow>

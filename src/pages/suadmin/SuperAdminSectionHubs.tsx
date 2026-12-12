@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, useRef, useEffect } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -1157,6 +1157,8 @@ function SectionHub({
   const location = useLocation();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  const lastNavigation = useRef({ key: "", target: "" });
+  const tabStrip = useRef<HTMLDivElement>(null);
 
   const activeTab = useMemo(() => {
     const requested = searchParams.get(queryParam);
@@ -1165,23 +1167,24 @@ function SectionHub({
   }, [location.pathname, queryParam, searchParams, tabs]);
 
   useEffect(() => {
-    if (searchParams.get(queryParam)) return;
-    const matched = tabs.find((tab) => [tab.path, ...(tab.aliases ?? [])].includes(location.pathname));
-    if (!matched || matched.value === tabs[0].value) return;
-    const next = new URLSearchParams(searchParams);
-    next.set(queryParam, matched.value);
-    setSearchParams(next, { replace: true });
-  }, [location.pathname, queryParam, searchParams, setSearchParams, tabs]);
+    const strip = tabStrip.current;
+    const active = strip?.querySelector<HTMLElement>('[role="tab"][data-state="active"]');
+    if (strip && active) {
+      const bounds = strip.getBoundingClientRect(), selected = active.getBoundingClientRect();
+      if (selected.left < bounds.left || selected.right > bounds.right) strip.scrollLeft += selected.left - bounds.left;
+    }
+  }, [activeTab]);
 
   const handleTabChange = (value: string) => {
+    if (value === activeTab || (lastNavigation.current.key === location.key && lastNavigation.current.target === value)) return;
+    lastNavigation.current = { key: location.key, target: value };
     const destination = tabs.find((tab) => tab.value === value);
     if (navigateOnTabChange && destination) {
       navigate(destination.path);
       return;
     }
     const next = new URLSearchParams(searchParams);
-    if (value === tabs[0].value) next.delete(queryParam);
-    else next.set(queryParam, value);
+    next.set(queryParam, value);
     setSearchParams(next);
   };
 
@@ -1195,7 +1198,7 @@ function SectionHub({
       {headerAfter}
 
       <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-6">
-        <div className={navigationStyle === "primary" ? "rounded-2xl border bg-muted/20 p-2" : "overflow-x-auto border-b pb-2"}>
+        <div ref={tabStrip} className={navigationStyle === "primary" ? "rounded-2xl border bg-muted/20 p-2" : "overflow-x-auto border-b pb-2"}>
           <TabsList className={navigationStyle === "primary" ? "grid h-auto w-full gap-2 bg-transparent p-0 md:grid-cols-3" : "inline-flex h-auto min-w-max gap-1 bg-transparent p-0"}>
             {tabs.map((tab) => {
               const Icon = tab.icon;
@@ -1254,9 +1257,9 @@ export function CatalogPricingHub({ embedded = false }: { embedded?: boolean } =
       embedded={embedded}
       tabs={[
         { value: "overview", label: "Overview", path: "/suadmin/catalog", icon: LayoutDashboard, element: <CatalogOverview /> },
+        { value: "products", label: "Products", path: "/suadmin/products", icon: Package, element: <ProductManager /> },
         { value: "master", label: "Mobile Master", path: "/suadmin/master-data", icon: Database, element: <MobileMasterManager /> },
         { value: "brands", label: "Brands", path: "/suadmin/brands", icon: Tag, element: <BrandManager /> },
-        { value: "products", label: "Products", path: "/suadmin/products", icon: Package, element: <ProductManager /> },
         { value: "prices", label: "Price List", path: "/suadmin/price-list", aliases: ["/suadmin/price-list-simple"], icon: DollarSign, element: <PriceListManager /> },
         { value: "emi", label: "EMI Plans", path: "/suadmin/emi-plans", icon: CreditCard, element: <EmiPlanManager /> },
         { value: "verification", label: "Verification", path: "/suadmin/device-verification", icon: CheckCircle, element: <DeviceVerificationManager /> },
@@ -1264,6 +1267,9 @@ export function CatalogPricingHub({ embedded = false }: { embedded?: boolean } =
     />
   );
 }
+
+import InventoryMonitoring from "./InventoryMonitoring";
+import CommissionConfig from "./CommissionConfig";
 
 export function StoreNetworkHub() {
   return (
@@ -1278,6 +1284,8 @@ export function StoreNetworkHub() {
         { value: "permissions", label: "Permissions", path: "/suadmin/store-admin-permissions", icon: ShieldAlert, element: <StoreAdminPermissionManager /> },
         { value: "tasks", label: "Tasks", path: "/suadmin/store-admin-tasks", icon: Calendar, element: <StoreAdminTaskManager /> },
         { value: "staff", label: "Store Staff", path: "/suadmin/store-staff", icon: Users, element: <StoreStaffManager /> },
+        { value: "inventory", label: "Inventory", path: "/suadmin/store-network?tab=inventory", icon: Warehouse, element: <InventoryMonitoring /> },
+        { value: "commissions", label: "Commissions", path: "/suadmin/store-network?tab=commissions", icon: DollarSign, element: <CommissionConfig /> },
       ]}
     />
   );
@@ -1366,11 +1374,11 @@ export function PlatformOperationsHub() {
   return (
     <SectionHub
       title="Platform Operations"
-      description="Manage the complete product-to-purchase-to-after-sales flow from one workspace. Catalog supplies trusted products and prices, Commerce converts demand, and Service Desk handles post-purchase support."
+      description="Manage the catalog, purchases and after-sales services."
       queryParam="area"
       navigateOnTabChange
       navigationStyle="primary"
-      headerAfter={<CustomerJourneyPipeline />}
+
       tabs={[
         {
           value: "catalog",

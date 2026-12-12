@@ -1,0 +1,79 @@
+-- ============================================================
+-- Set brand fallback images for laptop products without images
+-- Required for SEO eligibility trigger (in_stock depends on image being non-null)
+-- Idempotent: only updates where image IS NULL
+-- ============================================================
+
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-ideapad-1-14amn7-2023-ryzen-5-7520u-16gb-512gb-14-fhd-82fbe1' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-ideapad-slim-3-14amn8-2023-amd-athlon-7120u-8gb-256gb-59abde' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-ideapad-slim-3-15amn8-2023-ryzen-5-40-8gb-512gb-15-6--4092a9' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-ideapad-slim-5-16iru9-2024-intel-core-7-150u-16gb-1tb-0728db' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-ideapad-1-15iru7-2025-intel-core-i5-1335u-16gb-256gb--fdb74d' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-ideapad-5-2-in-1-14ial10-2025-intel-core-ultra-5-225u-2e2fc7' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-ideapad-slim-3-15irh10r-2025-intel-core-ultra-7-240h--c03de8' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-ideapad-slim-3-14irh10r-2025-intel-core-5-210h-16gb-5-125d75' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-ideapad-pro-5-16iah10-2025-intel-core-ultra-9-285h-rt-6786c2' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-v14-g4-2023-intel-i3-1315u-8gb-512-14-fhd-ae69be' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-v14-g4-2023-intel-i5-13420h-16gb-512gb-14-fhd-b16d08' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-v14-g4-iru-2023-intel-core-i7-13620h-16gb-512gb-14-fh-604d20' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-v14-g5-2025-intel-core-7-240h-8gb-512gb-14-fhd-ef3685' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-v15-g6-2025-intel-n100-8gb-256gb-15-6-fhd-3d0d7d' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-thinkbook-14-g7-arp-2024-amd-ryzen-7-7735hs-16gb-512g-5942ae' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-thinkbook-14-g8ial-2025-intel-core-ultra-7-255h-16gb--c27acd' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-thinkbook-14-g8ial-2025-intel-core-ultra-5-255h-16gb--d1a1e5' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-thinkpad-z13-gen1-2022-ryzen-7-pro-6850u-16gb-512gb-1-443b96' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-thinkpad-z16-gen-1-2022-ryzen-7-pro-6850h-rx-6500m-16-5aebf5' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-thinkpad-l13-yoga-gen-5-2024-core-ultra-5-135u-16gb-5-49162f' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-thinkpad-l14-gen-6-2025-intel-core-ultra-7-255u-16gb--4eec0a' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-thinkpad-x9-14-gen-1-2025-intel-core-ultra-7-258v-32g-79f194' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-thinkpad-p14s-gen-6-2025-ryzen-ai-9-hx-pro-370-64gb-1-f8cf9b' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-thinkpad-l16-gen-2-2025-intel-core-ultra-7-255h-16gb--49c685' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-thinkpad-e14-gen-7-2025-intel-core-ultra-5-255u-16gb--aef280' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-thinkpad-e16-gen-3-2025-intel-core-ultra-7-256v-16gb--760e15' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-yoga-slim-7-carbon-13iap7-2022-12th-gen-i5-1240p-16gb-30cd4d' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-yoga-9-gen-51-4ill10-2025-intel-core-ultra-7-258v-32g-bb2ab8' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-legion-5-15irx10-2025-intel-core-i9-14900hx-rtx-5070--0777d7' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-legion-5-15irx10-2025-intel-core-i7-14700hx-rtx-5060--92e902' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/lenovo-laptop.jpg' WHERE slug = 'lenovo-legion-5-15irx10-2025-intel-core-i7-14700hx-rtx-5050--031cb2' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/acer-laptop.jpg' WHERE slug = 'acer-aspire-lite-16-al16-52p-2024-intel-core-i5-1334u-16gb-5-745316' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/acer-laptop.jpg' WHERE slug = 'acer-aspire-go-15-ag15-32p-39r2-2025-intel-core-3-n355-8gb-2-681550' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/acer-laptop.jpg' WHERE slug = 'acer-predator-helios-neo-16s-ai-phn16s-71-91hr-2025-ultra-9--61fb6e' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/asus-laptop.jpg' WHERE slug = 'asus-vivobook-14-x1404va-2023-intel-core-i3-1315u-8gb-256gb--71de7b' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/asus-laptop.jpg' WHERE slug = 'asus-rog-zephyrus-g16-gu605cm-2025-intel-core-ultra-7-255h-r-4036f0' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/dell-laptop.jpg' WHERE slug = 'dell-xps-13-9350-2024-intel-core-ultra-7-258v-32gb-1tb-13-4--b0c556' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/msi-laptop.jpg' WHERE slug = 'msi-modern-14-h-d2rmg-2025-intel-core-9-270h-16gb-512gb-14-f-dae551' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/razer-laptop.jpg' WHERE slug = 'razer-blade-14-rz09-05306es3-r3u1-2025-ryzen-ai-9-365-rtx-50-0a46d9' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/acer-laptop.jpg' WHERE slug = 'acer-aspire-lite-16-al16-52p-2024-intel-core-i5-1334u-16gb-5-7e4168' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/acer-laptop.jpg' WHERE slug = 'acer-aspire-go-15-ag15-32p-39r2-2025-intel-core-3-n355-8gb-2-b91a87' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/acer-laptop.jpg' WHERE slug = 'acer-aspire-go-14-ag14-71m-55l0-2025-intel-core-ultra-5-115u-bc1d39' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/acer-laptop.jpg' WHERE slug = 'acer-aspire-14-ai-a14-52mt-94h5-2025-intel-core-ultra-9-288v-64036d' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/acer-laptop.jpg' WHERE slug = 'acer-aspire-7-a715-59g-76rm-2026-intel-core-7-240h-rtx-3050--b2e3ab' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/acer-laptop.jpg' WHERE slug = 'acer-swift-14-ai-51-55j3-intel-core-ultra-5-226v-16gb-ram-51-c831bf' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/acer-laptop.jpg' WHERE slug = 'acer-predator-helios-neo-16s-ai-phn16s-71-91hr-2025-ultra-9--d2d0eb' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/asus-laptop.jpg' WHERE slug = 'asus-vivobook-14-x1404va-2023-intel-core-i3-1315u-8gb-256gb--697f1b' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/asus-laptop.jpg' WHERE slug = 'asus-vivobook-go-15-e1504ga-2023-intel-core-i3-n305-8gb-256g-367d63' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/asus-laptop.jpg' WHERE slug = 'asus-vivobook-15-x1504vap-2024-intel-core-5-120u-8gb-512gb-1-baac78' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/asus-laptop.jpg' WHERE slug = 'asus-rog-zephyrus-g16-gu605cm-2025-intel-core-ultra-7-255h-r-f6e311' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/asus-laptop.jpg' WHERE slug = 'asus-rog-strix-scar-16-g635lw-2025-intel-core-ultra-9-275hx--f796b9' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/dell-laptop.jpg' WHERE slug = 'dell-xps-13-9350-2024-intel-core-ultra-7-258v-32gb-1tb-13-4--3110d7' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/dell-laptop.jpg' WHERE slug = 'dell-xps-16-9640-2024-intel-core-ultra-7-155h-rtx-4050-16gb--47fba6' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/dell-laptop.jpg' WHERE slug = 'dell-alienware-16x-aurora-ac16251-2025-intel-core-ultra-9-27-ad5537' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/dell-laptop.jpg' WHERE slug = 'dell-inspiron-14-plus-7440-intel-core-ultra-9-185h-32gb-1tb--4f49d5' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/dell-laptop.jpg' WHERE slug = 'dell-vostro-15-3530-2023-intel-core-i7-1355u-8gb-512gb-15-6--641ef1' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/dell-laptop.jpg' WHERE slug = 'dell-latitude-14-3440-2023-intel-core-i5-1335u-8gb-512gb-14--e9fd23' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/dell-laptop.jpg' WHERE slug = 'dell-pro-14-pc14250-2025-intel-core-5-120u-8gb-512gb-14-fhd-02ac56' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/hp-laptop.jpg' WHERE slug = 'hp-15-fd0154wm-2024-intel-core-ultra-5-125h-8gb-512gb-15-6-f-df5ed0' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/hp-laptop.jpg' WHERE slug = 'hp-pavilion-x360-dv2053tu-2022-intel-core-i5-1235u-8gb-512gb-e2212f' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/hp-laptop.jpg' WHERE slug = 'hp-envy-x360-es1023dx-2024-intel-core-7-150u-16gb-512gb-14-f-4c146b' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/hp-laptop.jpg' WHERE slug = 'hp-victus-15-fa1093dx-2023-intel-core-i5-13420h-rtx-3050-8gb-69b6b6' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/hp-laptop.jpg' WHERE slug = 'hp-spectre-x360-16t-aa000-2024-intel-core-ultra-7-155h-16gb--1eaa53' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/hp-laptop.jpg' WHERE slug = 'hp-probook-440-g10-2023-intel-core-i7-1355u-16gb-ram-512gb-s-533417' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/hp-laptop.jpg' WHERE slug = 'hp-elitebook-ultra-g1q-b16xzua-2025-snapdragon-x-elite-x1e-7-40a7e5' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/msi-laptop.jpg' WHERE slug = 'msi-modern-14-h-d2rmg-2025-intel-core-9-270h-16gb-512gb-14-f-2ae2c2' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/msi-laptop.jpg' WHERE slug = 'msi-modern-15-h-b13m-2023-intel-core-i7-13700h-16gb-512gb-15-23c230' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/msi-laptop.jpg' WHERE slug = 'msi-summit-e16-flip-evo-a11uct-2023-intel-core-i7-1360p-16gb-715ba6' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/msi-laptop.jpg' WHERE slug = 'msi-vector-16-hx-ai-a2xwhg-2025-intel-core-ultra-7-255hx-rtx-0a3ae6' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/msi-laptop.jpg' WHERE slug = 'msi-cyborg-15-ai-a1vfk-2024-intel-core-ultra-7-155h-rtx-4060-80a3ed' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/msi-laptop.jpg' WHERE slug = 'msi-stealth-16-ai-studio-a1vfg-2024-intel-core-ultra-7-155h--944387' AND image IS NULL;
+UPDATE public.products SET image = '/images/products/razer-laptop.jpg' WHERE slug = 'razer-blade-14-rz09-05306es3-r3u1-2025-ryzen-ai-9-365-rtx-50-8258b7' AND image IS NULL;
+-- End of migration

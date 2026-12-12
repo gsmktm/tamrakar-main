@@ -74,7 +74,10 @@ export default function MobileInventoryManager({ storeId }: { storeId: string })
   });
 
   const deleteMutation = useMutation({
-    mutationFn: (id: string) => supabase.from('store_products').delete().eq('id', id),
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from('store_products').delete().eq('id', id);
+      if (error) throw error;
+    },
     onSuccess: () => {
       toast.success("Item removed");
       queryClient.invalidateQueries({ queryKey: ['store-inventory', storeId] });

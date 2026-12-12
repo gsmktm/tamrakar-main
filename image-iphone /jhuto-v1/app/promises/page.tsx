@@ -1,0 +1,1 @@
+import {Tracker} from "@/components/Tracker";export default function Page(){return <Tracker title="वाचा ट्र्याकर" subtitle="ANNOUNCED देखि COMPLETED/DELAYED सम्म evidence-backed status।"/>}

@@ -22,7 +22,7 @@ export default function NotificationSettings() {
         .single();
 
       if (error) throw error;
-      return data?.notification_settings || {
+      return (data as any)?.notification_settings || {
         order_alerts: true,
         repair_alerts: true,
         unlock_alerts: true,
@@ -33,7 +33,7 @@ export default function NotificationSettings() {
 
   const updateNotificationsMutation = useMutation({
     mutationFn: async (updates: any) => {
-      const { error } = await supabase
+      const { error } = await (supabase as any)
         .from("stores")
         .update({ notification_settings: updates })
         .or(`owner_id.eq.${user?.id},owner_user_id.eq.${user?.id}`);

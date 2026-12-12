@@ -1,7 +1,15 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  ReactNode,
+} from "react";
 import { User, Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
-import { getRoleFromEmail, normalizeRole } from "@/lib/roles";
+import { resolveAssignedRole } from "@/lib/roles";
 import type { AppRole } from "@/types/app";
 import { normalizeEmail, sanitizeOptionalText } from "@/lib/security";
 
@@ -11,9 +19,21 @@ interface AuthContextType {
   role: AppRole | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
-  signUp: (email: string, password: string, name?: string, phone?: string, referralCode?: string) => Promise<{ data?: { user?: { id: string } | null }; error: Error | null }>;
+  signUp: (
+    email: string,
+    password: string,
+    name?: string,
+    phone?: string,
+    referralCode?: string,
+  ) => Promise<{
+    data?: { user?: { id: string } | null };
+    error: Error | null;
+  }>;
   signOut: () => Promise<void>;
-  signInWithProvider: (provider: "google", redirectTo?: string) => Promise<void>;
+  signInWithProvider: (
+    provider: "google",
+    redirectTo?: string,
+  ) => Promise<void>;
   refreshRole: () => Promise<void>;
   roleError: string | null;
   // Dev mode quick sign in
@@ -30,32 +50,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [roleError, setRoleError] = useState<string | null>(null);
   const fetchingRoleForRef = useRef<string | null>(null);
   const fetchingRolePromiseRef = useRef<Promise<void> | null>(null);
+  const activeUserIdRef = useRef<string | null>(null);
 
   const fetchUserRole = useCallback(async (authUser: User) => {
     // Reuse in-flight role fetches for the same user. Supabase can emit multiple
     // auth events on reload; returning early here can leave role=null forever.
-    if (fetchingRoleForRef.current === authUser.id && fetchingRolePromiseRef.current) {
+    if (
+      fetchingRoleForRef.current === authUser.id &&
+      fetchingRolePromiseRef.current
+    ) {
       return fetchingRolePromiseRef.current;
     }
 
     fetchingRoleForRef.current = authUser.id;
     const rolePromise = (async () => {
       setRoleError(null);
-      const rawMetadataRole =
-        typeof authUser.app_metadata?.role === "string"
-          ? authUser.app_metadata.role
-          : typeof authUser.user_metadata?.role === "string"
-            ? authUser.user_metadata.role
-            : null;
-      const metadataRole = rawMetadataRole ? normalizeRole(rawMetadataRole) : null;
-      const emailRole = getRoleFromEmail(authUser.email);
-
-      // Dev mode: if email role is present, use it without DB query
-      if (import.meta.env.DEV && emailRole) {
-        setRole(emailRole);
-        return;
-      }
-
       try {
         // Read the role assignment. A transient network/RLS failure must not
         // silently demote an admin to "user" — retry once before giving up.
@@ -72,33 +81,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           if (attempt === 0) await new Promise((r) => setTimeout(r, 600));
         }
 
-        if (!tableError && tableData && tableData.length > 0) {
-          const roles = tableData.map((row) => normalizeRole(row.role));
-          if (roles.includes("suadmin")) setRole("suadmin");
-          else if (roles.includes("staffadmin")) setRole("staffadmin");
-          else if (roles.includes("storeadmin")) setRole("storeadmin");
-          else if (roles.includes("storestaff")) setRole("storestaff");
-          else setRole("user");
-          return;
-        }
-
-        // 3. Last resort: metadata heuristics only - no email-based bypass
-        const finalRole = emailRole ?? metadataRole ?? "user";
-
-        setRole(finalRole);
-        if (!emailRole && !metadataRole && finalRole === "user") {
-          const reason = tableError
-            ? "Role lookup failed after retry. Please sign out and sign back in."
-            : "No role assigned. Using guest access.";
-          setRoleError(reason);
-          console.error("Auth: user_roles lookup failed:", tableError);
+        if (activeUserIdRef.current !== authUser.id) return;
+        setRole(resolveAssignedRole(tableData, tableError));
+        if (tableError) {
+          setRoleError(
+            "We could not verify your account permissions. Please retry before using management tools.",
+          );
         }
       } catch (error) {
         console.error("Auth: Role resolution failed:", error);
-        setRole(emailRole ?? metadataRole ?? "user");
+        if (activeUserIdRef.current === authUser.id) {
+          setRole("user");
+          setRoleError(
+            "We could not verify your account permissions. Please retry.",
+          );
+        }
       } finally {
-        fetchingRoleForRef.current = null;
-        fetchingRolePromiseRef.current = null;
+        if (fetchingRoleForRef.current === authUser.id) {
+          fetchingRoleForRef.current = null;
+          fetchingRolePromiseRef.current = null;
+        }
       }
     })();
 
@@ -108,6 +110,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const resolveAuthState = useCallback(
     async (nextSession: Session | null) => {
+      if (activeUserIdRef.current !== (nextSession?.user.id ?? null)) {
+        setRole(null);
+        setLoading(true);
+      }
+      activeUserIdRef.current = nextSession?.user.id ?? null;
       try {
         if (nextSession?.user) {
           setUser(nextSession.user);
@@ -124,7 +131,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(nextSession?.user ?? null);
         setSession(nextSession);
         setRole(nextSession?.user ? "user" : null);
-        setRoleError(nextSession?.user ? "Auth state could not be resolved." : null);
+        setRoleError(
+          nextSession?.user ? "Auth state could not be resolved." : null,
+        );
       } finally {
         setLoading(false);
       }
@@ -135,7 +144,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session }, error }) => {
       if (error) {
-        if (error.message.includes("refresh_token") || error.message.includes("Refresh Token")) {
+        if (
+          error.message.includes("refresh_token") ||
+          error.message.includes("Refresh Token")
+        ) {
           void supabase.auth.signOut();
           void resolveAuthState(null);
           return;
@@ -147,7 +159,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_OUT' || (event === 'TOKEN_REFRESHED' && !session)) {
+      if (event === "SIGNED_OUT" || (event === "TOKEN_REFRESHED" && !session)) {
         void resolveAuthState(null);
       } else {
         void resolveAuthState(session);
@@ -159,15 +171,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signIn = async (email: string, password: string) => {
     const normalizedEmail = normalizeEmail(email);
-    const { data, error } = await supabase.auth.signInWithPassword({ email: normalizedEmail, password });
-    
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: normalizedEmail,
+      password,
+    });
+
     if (!error && data.session) {
       await resolveAuthState(data.session);
     }
     return { error: error as Error | null };
   };
 
-  const signUp = async (email: string, password: string, name?: string, phone?: string, referralCode?: string) => {
+  const signUp = async (
+    email: string,
+    password: string,
+    name?: string,
+    phone?: string,
+    referralCode?: string,
+  ) => {
     const trimmedEmail = normalizeEmail(email);
 
     const result = await supabase.auth.signUp({
@@ -186,10 +207,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { error: result.error };
     }
 
-    return { data: { user: result.data?.user ? { id: result.data.user.id } : null }, error: null };
+    return {
+      data: { user: result.data?.user ? { id: result.data.user.id } : null },
+      error: null,
+    };
   };
 
   const signOut = async () => {
+    activeUserIdRef.current = null;
     setUser(null);
     setSession(null);
     setRole(null);
@@ -197,7 +222,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await supabase.auth.signOut();
   };
 
-  const signInWithProvider = async (provider: "google", redirectTo?: string) => {
+  const signInWithProvider = async (
+    provider: "google",
+    redirectTo?: string,
+  ) => {
     const { error } = await supabase.auth.signInWithOAuth({
       provider,
       options: {
@@ -218,15 +246,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const signInAsDev = async (devRole: AppRole) => {
+    if (
+      !import.meta.env.DEV ||
+      import.meta.env.VITE_ENABLE_DEV_AUTH_PREVIEW !== "true"
+    ) {
+      throw new Error(
+        "Development panel preview is disabled. Sign in with an authorized account.",
+      );
+    }
     const mockUser = {
       id: `dev-${devRole}-id-123`,
       email: `dev-${devRole}@tamrakarcomplex.com`,
       app_metadata: { role: devRole },
-      user_metadata: { full_name: `Dev ${devRole.charAt(0).toUpperCase() + devRole.slice(1)}` },
+      user_metadata: {
+        full_name: `Dev ${devRole.charAt(0).toUpperCase() + devRole.slice(1)}`,
+      },
       aud: "authenticated",
       created_at: new Date().toISOString(),
     } as User;
-    
+
     const mockSession = {
       user: mockUser,
       access_token: "dev-access-token",
@@ -243,19 +281,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ 
-      user, 
-      session, 
-      role, 
-      loading, 
-      signIn, 
-      signUp, 
-      signOut, 
-      signInWithProvider, 
-      refreshRole,
-      roleError,
-      signInAsDev,
-    }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        session,
+        role,
+        loading,
+        signIn,
+        signUp,
+        signOut,
+        signInWithProvider,
+        refreshRole,
+        roleError,
+        signInAsDev,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

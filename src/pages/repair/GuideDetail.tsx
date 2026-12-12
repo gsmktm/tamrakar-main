@@ -70,8 +70,8 @@ export default function GuideDetail() {
               "@type": "HowToStep",
               position: index + 1,
               name: step.title,
-              text: step.instruction,
-              image: step.image,
+              text: (step as any).instruction,
+              image: (step as any).image,
             })),
           },
           faqSchema([

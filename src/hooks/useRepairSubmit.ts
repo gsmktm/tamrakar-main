@@ -22,6 +22,7 @@ export const useRepairSubmit = () => {
   const { user } = useAuth();
 
   return useMutation({
+    retry: false,
     mutationFn: async (input: RepairRequestInput) => {
       return createRepairRequest({
         user_id: user?.id ?? null,

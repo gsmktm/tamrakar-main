@@ -80,8 +80,8 @@ export const unifiedSearchService = {
           type: 'product',
           title: i.title || [i.brand, i.model].filter(Boolean).join(" ") || 'Product',
           subtitle: `Available at ${store?.name}`,
-          image: images[0] || undefined,
-          price: i.discount_price ?? i.price,
+          image: (images[0] as any) || undefined,
+          price: ((i as any).discount_price ?? (i as any).price) as any,
           link: `/marketplace/listing/${i.id}`
         });
       });

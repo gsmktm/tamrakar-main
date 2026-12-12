@@ -1,3 +1,4 @@
+import { isDemoStore } from "@/lib/storeAuthenticity";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -66,7 +67,7 @@ export function useStoresDirectory() {
       const { data, error } = await supabase.rpc("get_stores_directory");
 
       if (!error && data) {
-        return data as StoreDirectoryItem[];
+        return (data as StoreDirectoryItem[]).filter(store => !isDemoStore(store));
       }
 
       console.error("Error fetching stores directory via RPC:", error);
@@ -75,16 +76,17 @@ export function useStoresDirectory() {
       const { data: fallback, error: fallbackErr } = await supabase
         .from("stores")
         .select("*")
+        .eq("status", "active").eq("public_status", "published")
         .order("is_verified", { ascending: false });
 
       if (fallbackErr) throw fallbackErr;
 
-      return (fallback || []).map((s) => ({
+      return (fallback || []).filter(store => !isDemoStore(store)).map((s) => ({
         id: String(s.id),
         name: String(s.name),
         shop_no: (s.shop_no ?? null) as string | null,
         location: String(s.location),
-        address: (s.address ?? null) as string | null,
+        address: ((s as any).address ?? null) as string | null,
         is_verified: !!s.is_verified,
         logo_url: (s.logo_url ?? null) as string | null,
         description: (s.description ?? null) as string | null,
@@ -95,7 +97,7 @@ export function useStoresDirectory() {
         services: (s.services ?? null) as string[] | null,
         owner_id: (s.owner_id ?? null) as string | null,
         subscription_tier: (s.subscription_status === "active" ? s.package_slug : "free") as SubscriptionTier,
-        subscription_tier_name: s.plan_name || (s.subscription_status === "active" ? "Active" : "Basic"),
+        subscription_tier_name: (s as any).plan_name || ((s as any).subscription_status === "active" ? "Active" : "Basic"),
         has_active_subscription: s.subscription_status === "active",
         subscription_end_date: s.subscription_end_date ?? null,
         tier_order: s.package_slug === "diamond" ? 1 : s.package_slug === "gold" ? 2 : s.package_slug === "silver" ? 3 : 4,

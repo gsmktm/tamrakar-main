@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Header } from "@/components/layout/Header";
+import { SEO } from "@/components/common/SEO";
 import { Footer } from "@/components/layout/Footer";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,12 @@ import { Button } from "@/components/ui/button";
 export default function OrderFailed() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <SEO
+        title="Order Payment Failed"
+        description="Your payment could not be completed. Please try checkout again at Tamrakar Complex."
+        url="/order-failed"
+        noindex
+      />
       <Header />
       <main className="container mx-auto flex-1 px-4 py-16">
         <Card className="mx-auto max-w-xl p-8 text-center">
@@ -14,7 +21,7 @@ export default function OrderFailed() {
           <p className="mt-3 text-muted-foreground">
             We could not complete your payment. Please try checkout again.
           </p>
-          <div className="mt-6 flex items-center justify-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Button asChild>
               <Link to="/checkout">Retry Checkout</Link>
             </Button>

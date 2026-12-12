@@ -1,6 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { getFallbackBrands, getFallbackProducts, queryFallbackProducts } from "@/services/publicFallbackData";
+import {
+  getFallbackBrands,
+  getFallbackProducts,
+  queryFallbackProducts,
+} from "@/services/publicFallbackData";
 
 export interface Product {
   id: string;
@@ -48,18 +52,49 @@ export interface ProductsQueryOptions {
 export interface ProductsQueryResult {
   items: Product[];
   total: number;
+  isFallback?: boolean;
 }
 
 const CATEGORY_ALIASES: Record<string, string[]> = {
-  smartphones: ["smartphones", "smartphone", "mobile", "mobiles", "phones", "phone"],
+  accessories: [
+    "accessories",
+    "accessory",
+    "earbuds",
+    "headphones",
+    "charger",
+    "cases",
+    "audio",
+  ],
+  smartphones: [
+    "smartphones",
+    "smartphone",
+    "mobile",
+    "mobiles",
+    "phones",
+    "phone",
+  ],
   laptops: ["laptops", "laptop", "notebook", "notebooks", "macbook"],
   tablets: ["tablets", "tablet", "ipad", "ipads"],
   earbuds: ["earbuds", "earbud", "tws"],
   headphones: ["headphones", "headphone", "headset", "headsets"],
-  smartwatches: ["smartwatches", "smartwatch", "watch", "watches", "wearable", "wearables"],
+  smartwatches: [
+    "smartwatches",
+    "smartwatch",
+    "watch",
+    "watches",
+    "wearable",
+    "wearables",
+  ],
   monitors: ["monitors", "monitor", "display", "displays"],
   speakers: ["speakers", "speaker", "bluetooth speaker", "audio speaker"],
-  "pc builds": ["pc builds", "pc build", "desktop", "desktops", "gaming pc", "gaming pcs"],
+  "pc builds": [
+    "pc builds",
+    "pc build",
+    "desktop",
+    "desktops",
+    "gaming pc",
+    "gaming pcs",
+  ],
   gaming: ["gaming", "console", "consoles", "controller", "controllers"],
   drones: ["drones", "drone"],
 };
@@ -73,16 +108,18 @@ function getCategoryAliases(category?: string) {
 function matchesCategory(product: Product, category?: string) {
   if (!category || category === "All") return true;
   const productCategory = product.category.toLowerCase();
-  return getCategoryAliases(category).some((alias) => productCategory.includes(alias));
+  return getCategoryAliases(category).some((alias) =>
+    productCategory.includes(alias),
+  );
 }
 
-const PRODUCT_FIELDS = "id,name,slug,brand,price,price_value,image,images,rating,reviews_count,category,specs,highlights,description,in_stock,featured,source_url,source_site,created_at,updated_at";
+const PRODUCT_FIELDS =
+  "id,name,store_id,slug,brand,price,price_value,image,images,rating,reviews_count,category,specs,highlights,description,in_stock,featured,source_url,source_site,created_at,updated_at";
 
 export function useProducts(limit: number = 20) {
   return useQuery({
     queryKey: ["products", limit],
     staleTime: 5 * 60 * 1000,
-    initialData: () => getFallbackProducts().slice(0, limit),
     retry: false,
     queryFn: async () => {
       const { data, error } = await supabase
@@ -95,7 +132,9 @@ export function useProducts(limit: number = 20) {
       if (error) return getFallbackProducts().slice(0, limit);
 
       const products = (data || []) as Product[];
-      return products.length > 0 ? products : getFallbackProducts().slice(0, limit);
+      return products.length > 0
+        ? products
+        : getFallbackProducts().slice(0, limit);
     },
   });
 }
@@ -104,7 +143,6 @@ export function useFeaturedProducts() {
   return useQuery({
     queryKey: ["products", "featured"],
     staleTime: 5 * 60 * 1000,
-    initialData: () => queryFallbackProducts({ pageSize: 12 }).items,
     retry: false,
     queryFn: async () => {
       const { data, error } = await supabase
@@ -118,23 +156,30 @@ export function useFeaturedProducts() {
       if (error) return queryFallbackProducts({ pageSize: 12 }).items;
 
       const products = (data || []) as Product[];
-      return products.length > 0 ? products : queryFallbackProducts({ pageSize: 12 }).items;
+      return products.length > 0
+        ? products
+        : queryFallbackProducts({ pageSize: 12 }).items;
     },
   });
 }
 
 export function useProduct(slug: string) {
-  const fallbackProduct = getFallbackProducts().find((product) => product.slug === slug);
+  const fallbackProduct = getFallbackProducts().find(
+    (product) => product.slug === slug,
+  );
 
   return useQuery({
     queryKey: ["product", slug],
     staleTime: 10 * 60 * 1000, // 10 min — individual product pages
     // Do not seed a missing fallback as `null`: React Query treats initial data
     // as a successful, fresh result and would skip the live lookup for 10 minutes.
-    initialData: fallbackProduct,
     retry: false,
     queryFn: async () => {
-      const { data, error } = await supabase.from("products").select("*").eq("slug", slug).maybeSingle();
+      const { data, error } = await supabase
+        .from("products")
+        .select("*")
+        .eq("slug", slug)
+        .maybeSingle();
 
       if (error) return fallbackProduct ?? null;
 
@@ -147,7 +192,6 @@ export function useProduct(slug: string) {
 export function useProductsByCategory(category: string) {
   return useQuery({
     queryKey: ["products", "category", category],
-    initialData: () => queryFallbackProducts({ category, pageSize: 100 }).items,
     retry: false,
     queryFn: async () => {
       const { data, error } = await supabase
@@ -156,10 +200,13 @@ export function useProductsByCategory(category: string) {
         .eq("category", category)
         .order("created_at", { ascending: false });
 
-      if (error) return queryFallbackProducts({ category, pageSize: 100 }).items;
+      if (error)
+        return queryFallbackProducts({ category, pageSize: 100 }).items;
 
       const products = (data || []) as Product[];
-      return products.length > 0 ? products : queryFallbackProducts({ category, pageSize: 100 }).items;
+      return products.length > 0
+        ? products
+        : queryFallbackProducts({ category, pageSize: 100 }).items;
     },
     enabled: !!category,
   });
@@ -180,8 +227,22 @@ export function useProductsQuery(options: ProductsQueryOptions = {}) {
   } = options;
 
   return useQuery<ProductsQueryResult, Error>({
-    queryKey: ["products", "query", { category, search, brand, sort, order, page, pageSize, inStockOnly, minPrice, maxPrice }],
-    initialData: () => queryFallbackProducts({ category, search, brand, sort, order, page, pageSize, minPrice, maxPrice }),
+    queryKey: [
+      "products",
+      "query",
+      {
+        category,
+        search,
+        brand,
+        sort,
+        order,
+        page,
+        pageSize,
+        inStockOnly,
+        minPrice,
+        maxPrice,
+      },
+    ],
     retry: false,
     queryFn: async () => {
       const from = Math.max(0, (page - 1) * pageSize);
@@ -194,7 +255,9 @@ export function useProductsQuery(options: ProductsQueryOptions = {}) {
         if (aliases.length === 1) {
           query = query.ilike("category", `%${aliases[0]}%`);
         } else {
-          query = query.or(aliases.map((alias) => `category.ilike.%${alias}%`).join(","));
+          query = query.or(
+            aliases.map((alias) => `category.ilike.%${alias}%`).join(","),
+          );
         }
       }
 
@@ -211,18 +274,34 @@ export function useProductsQuery(options: ProductsQueryOptions = {}) {
       }
 
       if (brand && brand !== "all") {
-        query = query.eq("brand", brand);
+        query = query.ilike("brand", brand);
       }
 
       if (search && search.trim()) {
         query = query.ilike("name", `%${search.trim()}%`);
       }
 
-      query = query.order(sort, { ascending: order === "asc", nullsFirst: false }).range(from, to);
+      query = query
+        .order(sort, { ascending: order === "asc", nullsFirst: false })
+        .range(from, to);
 
       const { data, error, count } = await query;
       if (error) {
-        return queryFallbackProducts({ category, search, brand, sort, order, page, pageSize, minPrice, maxPrice });
+        if (inStockOnly) return { items: [], total: 0, isFallback: true };
+        return {
+          ...queryFallbackProducts({
+            category,
+            search,
+            brand,
+            sort,
+            order,
+            page,
+            pageSize,
+            minPrice,
+            maxPrice,
+          }),
+          isFallback: true,
+        };
       }
 
       return {
@@ -233,24 +312,31 @@ export function useProductsQuery(options: ProductsQueryOptions = {}) {
   });
 }
 
-export function useProductsByCategoryQuery(category: string, options: ProductsQueryOptions = {}) {
+export function useProductsByCategoryQuery(
+  category: string,
+  options: ProductsQueryOptions = {},
+) {
   return useProductsQuery({ ...options, category });
 }
 
 export function useBrandsByCategory(category: string) {
   return useQuery<string[], Error>({
     queryKey: ["products", "brands", category],
-    initialData: () => getFallbackBrands(category),
     retry: false,
     queryFn: async () => {
-      let query = supabase.from("products").select("brand").not("brand", "is", null);
+      let query = supabase
+        .from("products")
+        .select("brand")
+        .not("brand", "is", null);
 
       if (category && category !== "All") {
         const aliases = getCategoryAliases(category);
         if (aliases.length === 1) {
           query = query.ilike("category", `%${aliases[0]}%`);
         } else {
-          query = query.or(aliases.map((alias) => `category.ilike.%${alias}%`).join(","));
+          query = query.or(
+            aliases.map((alias) => `category.ilike.%${alias}%`).join(","),
+          );
         }
       }
 
@@ -259,10 +345,17 @@ export function useBrandsByCategory(category: string) {
 
       const brands = (data ?? [])
         .map((row: { brand: unknown }) => row.brand)
-        .filter((value): value is string => typeof value === "string" && value.trim().length > 0);
+        .filter(
+          (value): value is string =>
+            typeof value === "string" && value.trim().length > 0,
+        );
 
-      const uniqueBrands = Array.from(new Set(brands)).sort((a: string, b: string) => a.localeCompare(b));
-      return uniqueBrands.length > 0 ? uniqueBrands : getFallbackBrands(category);
+      const uniqueBrands = Array.from(new Set(brands)).sort(
+        (a: string, b: string) => a.localeCompare(b),
+      );
+      return uniqueBrands.length > 0
+        ? uniqueBrands
+        : getFallbackBrands(category);
     },
     enabled: !!category,
     staleTime: 60_000,

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ext-resource-dependency" content="./img/trishul.png" data-resource-id="trishul" />
+<meta name="ext-resource-dependency" content="./img/shreepech.png" data-resource-id="shree" />
+<meta name="ext-resource-dependency" content="./img/flag-nepal.png" data-resource-id="flag" />
+<meta name="ext-resource-dependency" content="./img/khukuri.png" data-resource-id="khukuri" />
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#050308">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#050308"/>
+    <circle cx="600" cy="400" r="150" fill="none" stroke="#b8923c" stroke-width="3" opacity="0.6"/>
+    <circle cx="600" cy="400" r="240" fill="none" stroke="#b8923c" stroke-width="2" opacity="0.35"/>
+    <circle cx="600" cy="400" r="46" fill="#d4233e"/>
+    <circle cx="600" cy="400" r="20" fill="#ffe9b8"/>
+    <g stroke="#e8c876" stroke-width="2.5" opacity="0.7">
+      <line x1="600" y1="400" x2="320" y2="250"/>
+      <line x1="600" y1="400" x2="900" y2="270"/>
+      <line x1="600" y1="400" x2="350" y2="560"/>
+      <line x1="600" y1="400" x2="880" y2="540"/>
+    </g>
+    <text x="600" y="200" font-family="Georgia, serif" font-size="86" fill="#e8c876" text-anchor="middle">ॐ</text>
+  </svg>
+</template>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Tiro+Devanagari+Hindi&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; background: #050308; overflow: hidden; }
+    @keyframes grain { 0% { transform: translate(0,0); } 100% { transform: translate(-6px,4px); } }
+    @keyframes flagwave { 0%,100% { transform: perspective(560px) rotateY(0deg) skewY(0deg); } 50% { transform: perspective(560px) rotateY(-13deg) skewY(-1.4deg); } }
+  </style>
+</helmet>
+<div style="position:absolute; inset:0; background:#050308;">
+  <x-import component="NepalVideo" from="./nepal-video.jsx" hint-size="100%,100%"></x-import>
+</div>
+</x-dc>
+</body>
+</html>

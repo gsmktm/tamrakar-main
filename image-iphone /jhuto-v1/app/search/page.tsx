@@ -1,0 +1,1 @@
+import { SearchClient } from "@/components/SearchClient";export default function Page(){return <main className="wrap page"><div className="pageHead"><p className="kicker">GLOBAL SEARCH</p><h1>खोज</h1><p>नाम, केस, विषय र कानुनी अवस्थाबाट demo अभिलेख खोज्नुहोस्।</p></div><SearchClient/></main>}

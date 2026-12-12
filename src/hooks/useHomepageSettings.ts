@@ -9,7 +9,27 @@ export type HomepageSetting = {
   updated_at: string;
 };
 
-const DEFAULT_SETTINGS: Record<string, JsonValue> = {
+export type HomepageSettingsRecord = Record<string, JsonValue> & {
+  trust_stats?: JsonValue;
+  hero?: JsonValue;
+  search_box?: JsonValue;
+  quick_actions?: JsonValue;
+  offers?: JsonValue;
+  price_finder?: JsonValue;
+  serviceMatrix?: JsonValue;
+  marketplace_feed?: JsonValue;
+  phone_finder?: JsonValue;
+  priceDesk?: JsonValue;
+  featured?: JsonValue;
+  compare_mini?: JsonValue;
+  repair_form?: JsonValue;
+  storesAndStories?: JsonValue;
+  store_spotlight?: JsonValue;
+  poll?: JsonValue;
+  chat?: JsonValue;
+};
+
+const DEFAULT_SETTINGS: HomepageSettingsRecord = {
   hero: true,
   search_box: true,
   quick_actions: true,
@@ -30,7 +50,7 @@ const DEFAULT_SETTINGS: Record<string, JsonValue> = {
 };
 
 export const useHomepageSettings = () => {
-  return useQuery({
+  return useQuery<HomepageSettingsRecord | undefined>({
     queryKey: ["homepage_settings"],
     queryFn: async () => {
       try {
@@ -40,10 +60,10 @@ export const useHomepageSettings = () => {
           .select("*");
 
         if (!error && data?.length) {
-          return data.reduce((acc: Record<string, JsonValue>, item: HomepageSetting) => {
+          return data.reduce((acc: HomepageSettingsRecord, item: HomepageSetting) => {
             acc[item.key] = item.value;
             return acc;
-          }, {});
+          }, {} as HomepageSettingsRecord);
         }
 
         // Fall back to app_settings key "sections_control"
@@ -54,7 +74,7 @@ export const useHomepageSettings = () => {
           .maybeSingle();
 
         if (appData?.value && typeof appData.value === "object") {
-          return appData.value as Record<string, JsonValue>;
+          return appData.value as HomepageSettingsRecord;
         }
 
         return DEFAULT_SETTINGS;

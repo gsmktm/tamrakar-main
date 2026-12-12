@@ -21,8 +21,10 @@ export function canonicalProductKey(product: Pick<CatalogProductLike, "brand" | 
 }
 
 export function parseNprPrice(value: string) {
-  const numeric = Number(value.replace(/[^0-9.]/g, ""));
-  if (!Number.isFinite(numeric) || numeric <= 0) throw new Error("Enter a valid price greater than zero");
+  const cleaned = value.trim().replace(/^(?:NPR|Rs\.?)\s*/i, "");
+  if (!/^[0-9][0-9,]*(?:\.[0-9]{1,2})?$/.test(cleaned)) throw new Error("Enter a valid positive NPR amount");
+  const numeric = Number(cleaned.replace(/,/g, ""));
+  if (!Number.isFinite(numeric) || numeric <= 0 || numeric > 1_000_000_000) throw new Error("Enter a valid price greater than zero");
   return Math.round(numeric);
 }
 

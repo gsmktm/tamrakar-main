@@ -38,7 +38,7 @@ export function useSubscriptionLimits() {
 
       let storeQuery = supabase
         .from("stores")
-        .select("id, package_slug, subscription_status, subscription_end_date, package:store_packages(slug, product_limit, accessory_limit, staff_limit)");
+        .select("id, package_slug, subscription_status, subscription_start_date, subscription_end_date, package:store_packages(*), store_subscriptions(status,is_enabled,start_date,end_date)");
       storeQuery = membership?.store_id
         ? storeQuery.eq("id", membership.store_id)
         : storeQuery.or(`owner_id.eq.${user!.id},owner_user_id.eq.${user!.id}`).limit(1);

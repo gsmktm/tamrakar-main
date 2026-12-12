@@ -6,9 +6,9 @@ import type { AppRole } from "@/types/app";
  */
 export function normalizeRole(role?: string | null): AppRole {
   if (!role) return "user";
-  
+
   const normalized = role.toLowerCase().trim();
-  
+
   switch (normalized) {
     case "suadmin":
     case "admin":
@@ -32,23 +32,18 @@ export function normalizeRole(role?: string | null): AppRole {
   }
 }
 
-export function getRoleFromEmail(email?: string | null): AppRole | null {
-  if (!email) return null;
-  
-  // Dev mode quick test emails
-  if (import.meta.env.DEV) {
-    if (email.toLowerCase().includes("suadmin") || email.toLowerCase().includes("admin")) {
-      return "suadmin";
-    }
-    if (email.toLowerCase().includes("staff")) {
-      return "staffadmin";
-    }
-    if (email.toLowerCase().includes("store")) {
-      return "storeadmin";
-    }
-  }
-  
-  return null;
+/** Only canonical, successfully fetched role assignments grant panel access. */
+export function resolveAssignedRole(
+  rows: readonly { role: string }[] | null,
+  error?: unknown,
+): AppRole {
+  if (error || !rows) return "user";
+  const roles = rows.map((row) => normalizeRole(row.role));
+  return (
+    (["suadmin", "staffadmin", "storeadmin", "storestaff"] as const).find(
+      (role) => roles.includes(role),
+    ) ?? "user"
+  );
 }
 
 /**
@@ -73,7 +68,11 @@ export function isSuperAdminRole(role?: string | null) {
 export function isStoreAdminRole(role?: string | null) {
   const normalized = normalizeRole(role);
   // Super admins and Staff admins can also manage stores globally
-  return normalized === "suadmin" || normalized === "staffadmin" || normalized === "storeadmin";
+  return (
+    normalized === "suadmin" ||
+    normalized === "staffadmin" ||
+    normalized === "storeadmin"
+  );
 }
 
 /**
@@ -113,7 +112,9 @@ export function getRoleLabel(role?: string | null) {
 /**
  * Returns the badge variant color based on the role.
  */
-export function getRoleBadgeVariant(role?: string | null): "destructive" | "default" | "secondary" | "outline" {
+export function getRoleBadgeVariant(
+  role?: string | null,
+): "destructive" | "default" | "secondary" | "outline" {
   switch (normalizeRole(role)) {
     case "suadmin":
       return "destructive";

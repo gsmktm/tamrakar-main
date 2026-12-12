@@ -1,0 +1,1 @@
+import {Tracker} from "@/components/Tracker";export default function Page(){return <Tracker title="सार्वजनिक खरिद Watch" subtitle="Tender, contract, blacklisting र audit linkage छुट्टै राख्ने भाग।"/>}

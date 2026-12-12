@@ -1,16 +1,40 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { ACCESSORIES_COLUMNS } from "@/lib/supabaseColumnMaps";
+
 import { handleSupabaseError } from "@/lib/supabaseErrorHandler";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
-import { Plus, Tag, Pencil, Trash2, Smartphone, Search, Filter, AlertTriangle, Loader2 } from "lucide-react";
+import {
+  Plus,
+  Tag,
+  Pencil,
+  Trash2,
+  Smartphone,
+  Search,
+  Filter,
+  AlertTriangle,
+  Loader2,
+} from "lucide-react";
 import { toast } from "sonner";
 import { ModelPicker } from "@/components/admin/ModelPicker";
 
@@ -35,7 +59,7 @@ export default function AccessoryManager() {
     queryFn: async () => {
       return storeIds[0] ? { id: storeIds[0] } : null;
     },
-    enabled: !!user?.id && !isSuperAdmin && storeIds.length > 0
+    enabled: !!user?.id && !isSuperAdmin && storeIds.length > 0,
   });
 
   const activeStoreId = isSuperAdmin ? storeId : userStore?.id;
@@ -45,35 +69,46 @@ export default function AccessoryManager() {
     queryFn: async () => {
       const { data } = await supabase
         .from("stores")
-        .select("id, name, package_slug, subscription_status, subscription_end_date, package:store_packages(slug, product_limit, accessory_limit, staff_limit)")
+        .select(
+          "id, name, package_slug, subscription_status, subscription_end_date, package:store_packages(slug, product_limit, accessory_limit, staff_limit)",
+        )
         .eq("id", activeStoreId)
         .maybeSingle();
       return data;
     },
-    enabled: !!activeStoreId
+    enabled: !!activeStoreId,
   });
 
-  const { data: accessories, isLoading, error: accessoriesError } = useQuery({
+  const {
+    data: accessories,
+    isLoading,
+    error: accessoriesError,
+  } = useQuery({
     queryKey: ["admin_accessories", searchTerm, activeStoreId],
     queryFn: async () => {
       try {
-         let query = supabase.from("store_accessories").select(ACCESSORIES_COLUMNS.join(","));
+        let query = supabase.from("store_accessories").select("*");
         if (searchTerm) {
           query = query.ilike("title", `%${searchTerm}%`);
         }
         if (activeStoreId) {
           query = query.eq("store_id", activeStoreId);
         }
-        const { data, error } = await query.order("created_at", { ascending: false });
+        const { data, error } = await query.order("created_at", {
+          ascending: false,
+        });
         if (error) throw error;
         return data;
       } catch (err) {
-        handleSupabaseError(err, "AccessoryManager: Failed to fetch accessories");
+        handleSupabaseError(
+          err,
+          "AccessoryManager: Failed to fetch accessories",
+        );
         return [];
       }
     },
     retry: 1,
-    enabled: isSuperAdmin || !!activeStoreId
+    enabled: isSuperAdmin || !!activeStoreId,
   });
 
   const packageContext = resolveStorePackageContext(storeWithPackage ?? {});
@@ -83,20 +118,29 @@ export default function AccessoryManager() {
 
   const createAccessory = useMutation({
     mutationFn: async (data: any) => {
-      if (!activeStoreId) throw new Error("Please select or assign a store first.");
-      if (!packageContext.entitlements.canListAccessories) throw new Error("Accessories are not enabled for this store package.");
+      if (!activeStoreId)
+        throw new Error("Please select or assign a store first.");
+      if (!packageContext.entitlements.canListAccessories)
+        throw new Error("Accessories are not enabled for this store package.");
       const { count, error: countError } = await supabase
         .from("store_accessories")
         .select("id", { count: "exact", head: true })
         .eq("store_id", activeStoreId);
       if (countError) throw countError;
       if ((count ?? 0) >= accessoryLimit) {
-        throw new Error(`Accessory limit reached for the ${packageContext.effectivePackageSlug} package (${accessoryLimit}).`);
+        throw new Error(
+          `Accessory limit reached for the ${packageContext.effectivePackageSlug} package (${accessoryLimit}).`,
+        );
       }
       const { error } = await supabase.from("store_accessories").insert({
         ...data,
         store_id: activeStoreId,
-        slug: (data.title || "accessory").toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Math.random().toString(36).substring(2, 7)
+        slug:
+          (data.title || "accessory")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-") +
+          "-" +
+          Math.random().toString(36).substring(2, 7),
       });
       if (error) throw error;
     },
@@ -107,38 +151,51 @@ export default function AccessoryManager() {
     },
     onError: (error: any) => {
       toast.error(error.message || "Failed to create accessory");
-    }
+    },
   });
 
   const { data: allStores } = useQuery({
     queryKey: ["all-stores-for-selector"],
     queryFn: async () => {
-      const { data } = await supabase.from("stores").select("id, name").eq("status", "active");
+      const { data } = await supabase
+        .from("stores")
+        .select("id, name")
+        .eq("status", "active");
       return data || [];
     },
-    enabled: isSuperAdmin
+    enabled: isSuperAdmin,
   });
 
   const addCompatibility = useMutation({
-    mutationFn: async ({ accessoryId, modelId }: { accessoryId: string, modelId: string }) => {
+    mutationFn: async ({
+      accessoryId,
+      modelId,
+    }: {
+      accessoryId: string;
+      modelId: string;
+    }) => {
       const { error } = await supabase.from("accessory_compatibility").insert({
         accessory_id: accessoryId,
-        model_id: modelId
+        model_id: modelId,
       });
       if (error) throw error;
     },
     onSuccess: () => {
       toast.success("Compatibility linked");
       setIsCompOpen(false);
-    }
+    },
   });
 
   return (
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Accessory Manager</h1>
-          <p className="text-muted-foreground">Manage phone cases, chargers, and tempered glass.</p>
+          <h1 className="text-3xl font-bold tracking-tight">
+            Accessory Manager
+          </h1>
+          <p className="text-muted-foreground">
+            Manage phone cases, chargers, and tempered glass.
+          </p>
         </div>
         <Button onClick={() => setIsAddOpen(true)}>
           <Plus className="h-4 w-4 mr-2" /> Add Accessory
@@ -148,9 +205,9 @@ export default function AccessoryManager() {
       <div className="flex items-center gap-4">
         <div className="relative flex-1 max-w-sm">
           <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-          <Input 
-            placeholder="Search accessories..." 
-            className="pl-8" 
+          <Input
+            placeholder="Search accessories..."
+            className="pl-8"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -158,14 +215,16 @@ export default function AccessoryManager() {
         {isSuperAdmin && (
           <div className="flex items-center gap-2">
             <Label className="whitespace-nowrap">Filter by Store:</Label>
-            <select 
+            <select
               className="h-10 border rounded-md px-3 min-w-[200px]"
               value={storeId || ""}
               onChange={(e) => setStoreId(e.target.value || null)}
             >
               <option value="">All Stores</option>
-              {allStores?.map(s => (
-                <option key={s.id} value={s.id}>{s.name}</option>
+              {allStores?.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
               ))}
             </select>
           </div>
@@ -191,19 +250,27 @@ export default function AccessoryManager() {
             {accessories?.map((acc) => (
               <TableRow key={acc.id}>
                 <TableCell className="font-medium">{acc.title}</TableCell>
-                <TableCell><Badge variant="outline">{acc.category}</Badge></TableCell>
+                <TableCell>
+                  <Badge variant="outline">{acc.category}</Badge>
+                </TableCell>
                 <TableCell>NPR {acc.price.toLocaleString()}</TableCell>
                 <TableCell>{acc.stock_quantity}</TableCell>
                 <TableCell>
-                  <Badge variant={acc.status === 'active' ? "default" : "secondary"}>
+                  <Badge
+                    variant={acc.status === "active" ? "default" : "secondary"}
+                  >
                     {acc.status}
                   </Badge>
                 </TableCell>
                 <TableCell className="text-right space-x-2">
-                  <Button variant="ghost" size="sm" onClick={() => {
-                    setSelectedAccessory(acc);
-                    setIsCompOpen(true);
-                  }}>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setSelectedAccessory(acc);
+                      setIsCompOpen(true);
+                    }}
+                  >
                     <Smartphone className="h-4 w-4 mr-1" /> Link Models
                   </Button>
                   <Button variant="ghost" size="sm">
@@ -222,25 +289,35 @@ export default function AccessoryManager() {
           <DialogHeader>
             <DialogTitle>Add New Accessory</DialogTitle>
           </DialogHeader>
-          <form className="space-y-4 py-4" onSubmit={(e) => {
-            e.preventDefault();
-            const formData = new FormData(e.currentTarget);
-            createAccessory.mutate({
-              title: formData.get("title"),
-              category: formData.get("category"),
-              price: parseInt(formData.get("price") as string),
-              stock_quantity: parseInt(formData.get("stock") as string),
-              status: "active"
-            });
-          }}>
+          <form
+            className="space-y-4 py-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const formData = new FormData(e.currentTarget);
+              createAccessory.mutate({
+                title: formData.get("title"),
+                category: formData.get("category"),
+                price: parseInt(formData.get("price") as string),
+                stock_quantity: parseInt(formData.get("stock") as string),
+                status: "active",
+              });
+            }}
+          >
             <div className="space-y-2">
               <Label>Name</Label>
-              <Input name="title" placeholder="e.g. iPhone 17 Pro Silicone Case" required />
+              <Input
+                name="title"
+                placeholder="e.g. iPhone 17 Pro Silicone Case"
+                required
+              />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Category</Label>
-                <select name="category" className="w-full h-10 border rounded-md px-3">
+                <select
+                  name="category"
+                  className="w-full h-10 border rounded-md px-3"
+                >
                   <option value="Cover">Cover / Case</option>
                   <option value="Charger">Charger</option>
                   <option value="Glass">Tempered Glass</option>
@@ -262,14 +339,22 @@ export default function AccessoryManager() {
                 <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />
                 <div>
                   <p className="font-semibold">Accessory Limit Reached</p>
-                  <p>Your plan is limited to {accessoryLimit} accessories. Upgrade to add more.</p>
+                  <p>
+                    Your plan is limited to {accessoryLimit} accessories.
+                    Upgrade to add more.
+                  </p>
                 </div>
               </div>
             )}
 
             <DialogFooter>
-              <Button type="submit" disabled={createAccessory.isPending || isAtLimit}>
-                {createAccessory.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              <Button
+                type="submit"
+                disabled={createAccessory.isPending || isAtLimit}
+              >
+                {createAccessory.isPending && (
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                )}
                 Save Accessory
               </Button>
             </DialogFooter>
@@ -285,12 +370,14 @@ export default function AccessoryManager() {
           </DialogHeader>
           <div className="space-y-4 py-4">
             <Label>Select Compatible Model</Label>
-            <ModelPicker onSelect={(model) => {
-              addCompatibility.mutate({
-                accessoryId: selectedAccessory.id,
-                modelId: model.id
-              });
-            }} />
+            <ModelPicker
+              onSelect={(model) => {
+                addCompatibility.mutate({
+                  accessoryId: selectedAccessory.id,
+                  modelId: model.id,
+                });
+              }}
+            />
           </div>
         </DialogContent>
       </Dialog>

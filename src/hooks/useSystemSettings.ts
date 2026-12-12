@@ -71,7 +71,7 @@ export async function updateSetting(
 ): Promise<SystemSettingRow> {
   const { data, error } = await supabase
     .from("app_settings")
-    .upsert({ key, value, updated_at: new Date().toISOString() }, { onConflict: "key" })
+    .upsert({ key, value: value as any, updated_at: new Date().toISOString() }, { onConflict: "key" })
     .select("key, value, updated_at")
     .single();
 

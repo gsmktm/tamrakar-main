@@ -79,7 +79,7 @@ export default function PayoutSettings() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="method">Payout Method</Label>
-              <Select name="method" defaultValue={payoutSettings?.payout_method}>
+              <Select name="method"               defaultValue={(payoutSettings as any)?.payout_method}>
                 <SelectTrigger>
                   <SelectValue placeholder="Select payout method" />
                 </SelectTrigger>
@@ -93,15 +93,15 @@ export default function PayoutSettings() {
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="account_number">Account Number</Label>
-                <Input id="account_number" name="account_number" defaultValue={payoutSettings?.payout_details?.account_number} />
+                <Input id="account_number" name="account_number"               defaultValue={(payoutSettings as any)?.payout_details?.account_number} />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="bank_name">Bank Name</Label>
-                <Input id="bank_name" name="bank_name" defaultValue={payoutSettings?.payout_details?.bank_name} />
+                <Input id="bank_name" name="bank_name"               defaultValue={(payoutSettings as any)?.payout_details?.bank_name} />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="account_name">Account Name</Label>
-                <Input id="account_name" name="account_name" defaultValue={payoutSettings?.payout_details?.account_name} />
+                <Input id="account_name" name="account_name"               defaultValue={(payoutSettings as any)?.payout_details?.account_name} />
               </div>
             </div>
             <Button type="submit" disabled={updatePayoutMutation.isPending}>

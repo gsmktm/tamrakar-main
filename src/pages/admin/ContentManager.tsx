@@ -2,8 +2,15 @@ import DOMPurify from "dompurify";
 import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { CONTENT_PAGES_COLUMNS } from "@/lib/supabaseColumnMaps";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
@@ -28,7 +35,13 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { useForm } from "react-hook-form";
 import { ImageUpload } from "@/components/ui/image-upload";
@@ -351,24 +364,104 @@ const getPageTemplate = (title: string, slug: string): string => {
 };
 
 const DEFAULT_PAGES: Partial<ContentPageForm>[] = [
-  { title: "About Us", slug: "about-us", category: "information", order_index: 1 },
+  {
+    title: "About Us",
+    slug: "about-us",
+    category: "information",
+    order_index: 1,
+  },
   { title: "Contact Us", slug: "contact", category: "support", order_index: 2 },
-  { title: "Privacy Policy", slug: "privacy-policy", category: "legal", order_index: 3 },
-  { title: "Terms of Service", slug: "terms", category: "legal", order_index: 4 },
-  { title: "Return & Refund Policy", slug: "returns", category: "legal", order_index: 5 },
-  { title: "EMI Information", slug: "emi-info", category: "information", order_index: 6 },
-  { title: "Store Locator", slug: "store-locator", category: "information", order_index: 7 },
-  { title: "Careers", slug: "careers", category: "information", order_index: 8 },
-  { title: "Press & Media", slug: "press", category: "information", order_index: 9 },
-  { title: "Repair Services", slug: "repair-services", category: "services", order_index: 10 },
-  { title: "Exchange & Trade-in", slug: "exchange-tradein", category: "services", order_index: 11 },
-  { title: "Unlocking Services", slug: "unlocking-services", category: "services", order_index: 12 },
-  { title: "Current Offers", slug: "current-offers", category: "offers", order_index: 13 },
+  {
+    title: "Privacy Policy",
+    slug: "privacy-policy",
+    category: "legal",
+    order_index: 3,
+  },
+  {
+    title: "Terms of Service",
+    slug: "terms",
+    category: "legal",
+    order_index: 4,
+  },
+  {
+    title: "Return & Refund Policy",
+    slug: "returns",
+    category: "legal",
+    order_index: 5,
+  },
+  {
+    title: "EMI Information",
+    slug: "emi-info",
+    category: "information",
+    order_index: 6,
+  },
+  {
+    title: "Store Locator",
+    slug: "store-locator",
+    category: "information",
+    order_index: 7,
+  },
+  {
+    title: "Careers",
+    slug: "careers",
+    category: "information",
+    order_index: 8,
+  },
+  {
+    title: "Press & Media",
+    slug: "press",
+    category: "information",
+    order_index: 9,
+  },
+  {
+    title: "Repair Services",
+    slug: "repair-services",
+    category: "services",
+    order_index: 10,
+  },
+  {
+    title: "Exchange & Trade-in",
+    slug: "exchange-tradein",
+    category: "services",
+    order_index: 11,
+  },
+  {
+    title: "Unlocking Services",
+    slug: "unlocking-services",
+    category: "services",
+    order_index: 12,
+  },
+  {
+    title: "Current Offers",
+    slug: "current-offers",
+    category: "offers",
+    order_index: 13,
+  },
   { title: "FAQ", slug: "faq", category: "faq", order_index: 14 },
-  { title: "Shipping & Delivery", slug: "shipping-delivery", category: "support", order_index: 15 },
-  { title: "Warranty & Guarantee", slug: "warranty-guarantee", category: "information", order_index: 16 },
-  { title: "Payment Methods", slug: "payment-methods", category: "information", order_index: 17 },
-  { title: "Track Your Repair", slug: "track-repair", category: "support", order_index: 18 },
+  {
+    title: "Shipping & Delivery",
+    slug: "shipping-delivery",
+    category: "support",
+    order_index: 15,
+  },
+  {
+    title: "Warranty & Guarantee",
+    slug: "warranty-guarantee",
+    category: "information",
+    order_index: 16,
+  },
+  {
+    title: "Payment Methods",
+    slug: "payment-methods",
+    category: "information",
+    order_index: 17,
+  },
+  {
+    title: "Track Your Repair",
+    slug: "track-repair",
+    category: "support",
+    order_index: 18,
+  },
 ];
 
 const ContentManager = () => {
@@ -382,13 +475,17 @@ const ContentManager = () => {
   const { register, handleSubmit, setValue, reset, watch } =
     useForm<ContentPageForm>();
 
-  const { data: pages, isLoading, error: pagesError } = useQuery<ContentPage[]>({
+  const {
+    data: pages,
+    isLoading,
+    error: pagesError,
+  } = useQuery<ContentPage[]>({
     queryKey: ["admin_content_pages"],
     queryFn: async () => {
       try {
         const { data, error } = await supabase
           .from("content_pages")
-          .select(CONTENT_PAGES_COLUMNS.join(","))
+          .select("*")
           .order("order_index", { ascending: true })
           .order("title", { ascending: true });
 
@@ -403,9 +500,11 @@ const ContentManager = () => {
   });
 
   const filteredPages = pages?.filter((page) => {
-    const matchesSearch = page.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    const matchesSearch =
+      page.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       page.slug.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCategory = selectedCategory === "All" || page.category === selectedCategory;
+    const matchesCategory =
+      selectedCategory === "All" || page.category === selectedCategory;
     return matchesSearch && matchesCategory;
   });
 
@@ -418,9 +517,7 @@ const ContentManager = () => {
           .eq("id", editingPage.id);
         if (error) throw error;
       } else {
-        const { error } = await supabase
-          .from("content_pages")
-          .insert([values]);
+        const { error } = await supabase.from("content_pages").insert([values]);
         if (error) throw error;
       }
     },
@@ -429,7 +526,7 @@ const ContentManager = () => {
       setIsOpen(false);
       reset();
       toast.success(
-        editingPage ? "Page updated successfully" : "Page created successfully"
+        editingPage ? "Page updated successfully" : "Page created successfully",
       );
     },
     onError: (error) => {
@@ -455,13 +552,16 @@ const ContentManager = () => {
   });
 
   const movePage = async (page: ContentPage, direction: "up" | "down") => {
-    const currentIndex = filteredPages?.findIndex(p => p.id === page.id);
+    const currentIndex = filteredPages?.findIndex((p) => p.id === page.id);
     if (currentIndex === undefined || currentIndex === -1) return;
 
     let targetPage;
     if (direction === "up" && currentIndex > 0) {
       targetPage = filteredPages[currentIndex - 1];
-    } else if (direction === "down" && currentIndex < (filteredPages?.length || 0) - 1) {
+    } else if (
+      direction === "down" &&
+      currentIndex < (filteredPages?.length || 0) - 1
+    ) {
       targetPage = filteredPages[currentIndex + 1];
     } else {
       return;
@@ -469,9 +569,15 @@ const ContentManager = () => {
 
     if (targetPage) {
       const tempOrder = page.order_index;
-      const { error: error1 } = await supabase.from("content_pages").update({ order_index: targetPage.order_index }).eq("id", page.id);
-      const { error: error2 } = await supabase.from("content_pages").update({ order_index: tempOrder }).eq("id", targetPage.id);
-      
+      const { error: error1 } = await supabase
+        .from("content_pages")
+        .update({ order_index: targetPage.order_index })
+        .eq("id", page.id);
+      const { error: error2 } = await supabase
+        .from("content_pages")
+        .update({ order_index: tempOrder })
+        .eq("id", targetPage.id);
+
       if (error1 || error2) {
         toast.error("Failed to reorder pages");
         return;
@@ -571,9 +677,9 @@ const ContentManager = () => {
   };
 
   const insertImageTag = (url: string) => {
-    const contentEl = document.getElementById("content") as
-      | HTMLTextAreaElement
-      | null;
+    const contentEl = document.getElementById(
+      "content",
+    ) as HTMLTextAreaElement | null;
     if (!contentEl) return;
     const tag = `<img src="${url}" alt="" />`;
     const start = contentEl.selectionStart ?? contentEl.value.length;
@@ -586,7 +692,7 @@ const ContentManager = () => {
   const createDefaultPages = async () => {
     const existingSlugs = new Set(pages?.map((p) => p.slug));
     const toCreate = DEFAULT_PAGES.filter(
-      (p) => p.slug && !existingSlugs.has(p.slug)
+      (p) => p.slug && !existingSlugs.has(p.slug),
     );
 
     if (toCreate.length === 0) {
@@ -598,7 +704,8 @@ const ContentManager = () => {
       try {
         await supabase.from("content_pages").insert([
           {
-            ...page,
+            ...(page as any),
+            slug: page.slug || "",
             content: getPageTemplate(page.title || "", page.slug || ""),
             is_published: false,
             meta_title: `${page.title} | Tamrakar Complex`,
@@ -620,7 +727,8 @@ const ContentManager = () => {
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Content Pages</h1>
           <p className="text-muted-foreground">
-            Manage static pages like About Us, Contact, Privacy Policy, and more.
+            Manage static pages like About Us, Contact, Privacy Policy, and
+            more.
           </p>
         </div>
         <div className="flex gap-2">
@@ -652,7 +760,9 @@ const ContentManager = () => {
           <SelectContent>
             <SelectItem value="All">All Categories</SelectItem>
             {CATEGORIES.map((cat) => (
-              <SelectItem key={cat.value} value={cat.value}>{cat.label}</SelectItem>
+              <SelectItem key={cat.value} value={cat.value}>
+                {cat.label}
+              </SelectItem>
             ))}
           </SelectContent>
         </Select>
@@ -660,7 +770,9 @@ const ContentManager = () => {
 
       {pagesError ? (
         <div className="border rounded-md p-8 text-center">
-          <div className="text-red-600 font-semibold mb-2">Error loading content pages</div>
+          <div className="text-red-600 font-semibold mb-2">
+            Error loading content pages
+          </div>
           <div className="text-sm text-muted-foreground mb-4">
             {(pagesError as any)?.message || String(pagesError)}
           </div>
@@ -691,11 +803,13 @@ const ContentManager = () => {
                   <TableRow key={page.id}>
                     <TableCell className="font-medium">{index + 1}</TableCell>
                     <TableCell className="font-medium">{page.title}</TableCell>
-                    <TableCell className="font-mono text-sm">{page.slug}</TableCell>
+                    <TableCell className="font-mono text-sm">
+                      {page.slug}
+                    </TableCell>
                     <TableCell>
                       <span className="capitalize">
-                        {CATEGORIES.find((c) => c.value === page.category)?.label ||
-                          page.category}
+                        {CATEGORIES.find((c) => c.value === page.category)
+                          ?.label || page.category}
                       </span>
                     </TableCell>
                     <TableCell>
@@ -769,7 +883,8 @@ const ContentManager = () => {
                 <TableRow>
                   <TableCell colSpan={7} className="text-center h-32">
                     <div className="text-muted-foreground">
-                      No content pages yet. Click "Add Default Pages" to get started!
+                      No content pages yet. Click "Add Default Pages" to get
+                      started!
                     </div>
                   </TableCell>
                 </TableRow>
@@ -783,7 +898,9 @@ const ContentManager = () => {
         <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>
-              {editingPage ? `Edit Page: ${editingPage.title}` : "Create New Page"}
+              {editingPage
+                ? `Edit Page: ${editingPage.title}`
+                : "Create New Page"}
             </DialogTitle>
           </DialogHeader>
           <form
@@ -794,7 +911,10 @@ const ContentManager = () => {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2 grid gap-2">
                 <Label htmlFor="page-title">Title</Label>
-                <Input id="page-title" {...register("title", { required: true })} />
+                <Input
+                  id="page-title"
+                  {...register("title", { required: true })}
+                />
               </div>
 
               <div className="grid gap-2">
@@ -864,11 +984,7 @@ const ContentManager = () => {
                 }}
                 disabled={saveMutation.isPending}
               />
-              <Input
-                id="og_image"
-                type="hidden"
-                {...register("og_image")}
-              />
+              <Input id="og_image" type="hidden" {...register("og_image")} />
             </div>
 
             <div className="space-y-2">

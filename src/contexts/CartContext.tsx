@@ -1,7 +1,18 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+} from "react";
 import { toast } from "sonner";
 import { Product } from "@/hooks/useProducts";
 import { parseProductPrice } from "@/lib/utils";
+import {
+  canPurchaseProduct,
+  cartQuantity,
+  readStoredCart,
+} from "@/lib/cartValidation";
 
 export interface CartItem {
   product: Product;
@@ -10,7 +21,7 @@ export interface CartItem {
 
 interface CartContextType {
   cart: CartItem[];
-  addToCart: (product: Product, quantity?: number) => void;
+  addToCart: (product: Product, quantity?: number) => boolean;
   removeFromCart: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
@@ -24,30 +35,43 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem("cart");
-      return saved ? JSON.parse(saved) : [];
+      return saved ? readStoredCart(JSON.parse(saved)) : [];
     } catch {
       return [];
     }
   });
 
   useEffect(() => {
-    localStorage.setItem("cart", JSON.stringify(cart));
+    try {
+      localStorage.setItem("cart", JSON.stringify(cart));
+    } catch {
+      /* Cart remains available in this tab. */
+    }
   }, [cart]);
 
   const addToCart = (product: Product, quantity = 1) => {
+    if (!canPurchaseProduct(product)) {
+      toast.error(
+        "This device cannot be ordered right now. Please confirm availability with a store.",
+      );
+      return false;
+    }
     setCart((prev) => {
       const existing = prev.find((item) => item.product.id === product.id);
       if (existing) {
-        toast.success("Updated quantity in cart");
         return prev.map((item) =>
           item.product.id === product.id
-            ? { ...item, quantity: item.quantity + quantity }
-            : item
+            ? {
+                product,
+                quantity: cartQuantity(product, item.quantity + quantity),
+              }
+            : item,
         );
       }
-      toast.success("Added to cart");
-      return [...prev, { product, quantity }];
+      return [...prev, { product, quantity: cartQuantity(product, quantity) }];
     });
+    toast.success("Added to cart");
+    return true;
   };
 
   const removeFromCart = (productId: string) => {
@@ -62,18 +86,27 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     }
     setCart((prev) =>
       prev.map((item) =>
-        item.product.id === productId ? { ...item, quantity } : item
-      )
+        item.product.id === productId
+          ? { ...item, quantity: cartQuantity(item.product, quantity) }
+          : item,
+      ),
     );
   };
 
-  const clearCart = () => {
+  const clearCart = useCallback(() => {
     setCart([]);
-    localStorage.removeItem("cart");
-  };
+    try {
+      localStorage.removeItem("cart");
+    } catch {
+      /* State has already been cleared. */
+    }
+  }, []);
 
   const cartTotal = cart.reduce((total, item) => {
-    const price = parseProductPrice(item.product.price_value, item.product.price);
+    const price = parseProductPrice(
+      item.product.price_value,
+      item.product.price,
+    );
     return total + price * item.quantity;
   }, 0);
 

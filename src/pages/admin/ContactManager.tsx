@@ -1,8 +1,16 @@
+import { handleSupabaseError } from "@/lib/supabaseErrorHandler";
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { CONTACT_MESSAGES_COLUMNS } from "@/lib/supabaseColumnMaps";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Loader2, Trash2, MailOpen, Mail } from "lucide-react";
@@ -20,18 +28,24 @@ import type { Tables } from "@/integrations/supabase/types";
 type ContactMessage = Tables<"contact_messages">;
 
 const ContactManager = () => {
-  const [selectedMessage, setSelectedMessage] = useState<ContactMessage | null>(null);
+  const [selectedMessage, setSelectedMessage] = useState<ContactMessage | null>(
+    null,
+  );
   const queryClient = useQueryClient();
 
-  const { data: messages, isLoading, error: messagesError } = useQuery({
+  const {
+    data: messages,
+    isLoading,
+    error: messagesError,
+  } = useQuery({
     queryKey: ["admin_contact_messages"],
     queryFn: async () => {
       try {
         const { data, error } = await supabase
           .from("contact_messages")
-          .select(CONTACT_MESSAGES_COLUMNS.join(","))
+          .select("*")
           .order("created_at", { ascending: false });
-        
+
         if (error) throw error;
         return data;
       } catch (err) {
@@ -57,7 +71,10 @@ const ContactManager = () => {
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("contact_messages").delete().eq("id", id);
+      const { error } = await supabase
+        .from("contact_messages")
+        .delete()
+        .eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -109,8 +126,8 @@ const ContactManager = () => {
               </TableRow>
             ) : (
               messages?.map((msg) => (
-                <TableRow 
-                  key={msg.id} 
+                <TableRow
+                  key={msg.id}
                   className={!msg.is_read ? "bg-muted/50 font-medium" : ""}
                   onClick={() => handleView(msg)}
                 >
@@ -127,7 +144,9 @@ const ContactManager = () => {
                   <TableCell>
                     <div className="flex flex-col">
                       <span>{msg.name}</span>
-                      <span className="text-xs text-muted-foreground">{msg.email}</span>
+                      <span className="text-xs text-muted-foreground">
+                        {msg.email}
+                      </span>
                     </div>
                   </TableCell>
                   <TableCell>{msg.subject}</TableCell>
@@ -153,14 +172,19 @@ const ContactManager = () => {
         </Table>
       </div>
 
-      <Dialog open={!!selectedMessage} onOpenChange={(open) => !open && setSelectedMessage(null)}>
+      <Dialog
+        open={!!selectedMessage}
+        onOpenChange={(open) => !open && setSelectedMessage(null)}
+      >
         <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle>{selectedMessage?.subject}</DialogTitle>
             <DialogDescription>
               From: {selectedMessage?.name} &lt;{selectedMessage?.email}&gt;
               <br />
-              Received: {selectedMessage && format(new Date(selectedMessage.created_at), "PPP p")}
+              Received:{" "}
+              {selectedMessage &&
+                format(new Date(selectedMessage.created_at), "PPP p")}
             </DialogDescription>
           </DialogHeader>
           <div className="mt-4 p-4 bg-muted rounded-md whitespace-pre-wrap">
@@ -170,8 +194,8 @@ const ContactManager = () => {
             <Button variant="outline" asChild>
               <a href={`mailto:${selectedMessage?.email}`}>Reply via Email</a>
             </Button>
-            <Button 
-              variant="destructive" 
+            <Button
+              variant="destructive"
               onClick={() => deleteMutation.mutate(selectedMessage.id)}
             >
               Delete

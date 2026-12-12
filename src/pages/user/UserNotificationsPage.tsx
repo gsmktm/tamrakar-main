@@ -1,3 +1,4 @@
+import { AccountNav } from "@/components/marketplace/AccountNav";
 import { formatDistanceToNow } from "date-fns";
 import { Bell, Check, Clock, ExternalLink, Loader2 } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -10,19 +11,25 @@ import { useNotifications } from "@/hooks/useNotifications";
 import { cn } from "@/lib/utils";
 
 export default function UserNotificationsPage() {
-  const { notifications, unreadCount, isLoading, markAsRead, markAllAsRead } = useNotifications();
+  const { notifications, unreadCount, isLoading, markAsRead, markAllAsRead } =
+    useNotifications();
 
   return (
     <div className="flex min-h-screen flex-col">
       <SEO title="Notifications" noindex />
       <Header />
+      <AccountNav />
       <main className="flex-1 bg-secondary/20 py-8">
         <div className="container max-w-4xl space-y-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-3xl font-bold tracking-tight">Notifications</h1>
+              <h1 className="text-3xl font-bold tracking-tight">
+                Notifications
+              </h1>
               <p className="mt-1 text-muted-foreground">
-                {unreadCount > 0 ? `${unreadCount} unread update${unreadCount === 1 ? "" : "s"}` : "You are all caught up."}
+                {unreadCount > 0
+                  ? `${unreadCount} unread update${unreadCount === 1 ? "" : "s"}`
+                  : "You are all caught up."}
               </p>
             </div>
             {unreadCount > 0 ? (
@@ -45,7 +52,8 @@ export default function UserNotificationsPage() {
                 </div>
                 <h2 className="text-xl font-semibold">No notifications yet</h2>
                 <p className="mt-1 max-w-md text-sm text-muted-foreground">
-                  Important account, order, repair, and marketplace updates will appear here.
+                  Important account, order, repair, and marketplace updates will
+                  appear here.
                 </p>
               </CardContent>
             </Card>
@@ -56,7 +64,9 @@ export default function UserNotificationsPage() {
                   key={notification.id}
                   className={cn(
                     "overflow-hidden transition-colors",
-                    !notification.read_at ? "border-primary/30 bg-primary/5" : "bg-background",
+                    !notification.read_at
+                      ? "border-primary/30 bg-primary/5"
+                      : "bg-background",
                   )}
                 >
                   <CardContent className="p-5">
@@ -64,21 +74,34 @@ export default function UserNotificationsPage() {
                       <div
                         className={cn(
                           "mt-1 h-2.5 w-2.5 shrink-0 rounded-full",
-                          !notification.read_at ? "bg-primary" : "bg-muted-foreground/20",
+                          !notification.read_at
+                            ? "bg-primary"
+                            : "bg-muted-foreground/20",
                         )}
                       />
                       <div className="min-w-0 flex-1 space-y-2">
                         <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
-                          <h2 className="font-semibold leading-tight">{notification.title}</h2>
+                          <h2 className="font-semibold leading-tight">
+                            {notification.title}
+                          </h2>
                           <span className="inline-flex shrink-0 items-center gap-1 text-xs text-muted-foreground">
                             <Clock className="h-3.5 w-3.5" />
-                            {formatDistanceToNow(new Date(notification.created_at), { addSuffix: true })}
+                            {formatDistanceToNow(
+                              new Date(notification.created_at),
+                              { addSuffix: true },
+                            )}
                           </span>
                         </div>
-                        <p className="text-sm leading-6 text-muted-foreground">{notification.message}</p>
+                        <p className="text-sm leading-6 text-muted-foreground">
+                          {notification.message}
+                        </p>
                         <div className="flex flex-wrap gap-2 pt-1">
                           {notification.link ? (
-                            <Button size="sm" asChild onClick={() => markAsRead(notification.id)}>
+                            <Button
+                              size="sm"
+                              asChild
+                              onClick={() => markAsRead(notification.id)}
+                            >
                               <Link to={notification.link}>
                                 View details
                                 <ExternalLink className="ml-2 h-3.5 w-3.5" />
@@ -86,7 +109,11 @@ export default function UserNotificationsPage() {
                             </Button>
                           ) : null}
                           {!notification.read_at ? (
-                            <Button size="sm" variant="outline" onClick={() => markAsRead(notification.id)}>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => markAsRead(notification.id)}
+                            >
                               <Check className="mr-2 h-3.5 w-3.5" />
                               Mark read
                             </Button>

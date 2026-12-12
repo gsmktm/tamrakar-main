@@ -141,7 +141,7 @@ export const HomePriceFinder = () => {
                 >
                   <div className="relative aspect-square rounded-2xl overflow-hidden bg-muted">
                     <img 
-                      src={product.image} 
+                      src={product.image ?? ""} 
                       alt={product.name}
                       className="object-cover w-full h-full group-hover:scale-110 transition-transform duration-500"
                     />

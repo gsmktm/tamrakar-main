@@ -37,6 +37,7 @@ deer-flow/
 graphify-out/
 workspacememory.md
 workspace.json
+.tmp/
 .kilo/
 .playwright-mcp/
 .claude/
@@ -82,3 +83,6 @@ hero
 section2
 server.js
 app.js
+
+# OAuth client secret files
+client_secret_*.json

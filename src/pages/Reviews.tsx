@@ -1,3 +1,4 @@
+import { PageIntro } from "@/components/marketplace/PageIntro";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { useArticlesList } from "@/hooks/useArticles";
@@ -14,25 +15,22 @@ export default function Reviews() {
         title="Tech Reviews in Nepal"
         description="Read hands-on gadget reviews, long-term impressions, and buying verdicts before you spend."
         url="/reviews"
-        keywords={["tech reviews Nepal", "mobile review Nepal", "laptop reviews", "gadget verdicts"]}
+        keywords={[
+          "tech reviews Nepal",
+          "mobile review Nepal",
+          "laptop reviews",
+          "gadget verdicts",
+        ]}
       />
       <Header />
 
       <main className="flex-1">
-        <div className="bg-secondary/25 py-12 border-b border-border/60">
-          <div className="container">
-            <div className="text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-2">
-              Hands-on
-            </div>
-            <h1 className="font-display text-4xl font-bold mb-4 flex items-center gap-3">
-              <span className="w-1.5 h-10 rounded-full hero-gradient" />
-              Reviews
-            </h1>
-            <p className="text-muted-foreground text-lg max-w-2xl">
-              Hands-on reviews, long-term tests, and buying advice for the latest gadgets.
-            </p>
-          </div>
-        </div>
+        <PageIntro
+          title="A closer look at your next device."
+          eyebrow="REVIEWS & OPINIONS"
+          description="Explore published reviews before making your shortlist."
+          breadcrumbs={[{ label: "Reviews" }]}
+        />
 
         <section className="py-12">
           <div className="container">

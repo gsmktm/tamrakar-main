@@ -60,13 +60,13 @@ export const HomeMarketplaceFeed = () => {
                   onClick={() => navigate(`/marketplace/listing/${item.id}`)}
                 >
                   <img
-                    src={item.image_url || "/placeholder.svg"}
+                    src={(item as any).image_url || "/placeholder.svg"}
                     alt={item.title}
                     loading="lazy"
                     className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
                     style={{ transitionTimingFunction: "var(--ease-out-expo)" }}
                   />
-                  {item.is_verified && (
+                  {(item as any).is_verified && (
                     <div className="absolute top-2 left-2">
                       <Badge className="bg-accent text-accent-foreground border-none text-[10px] rounded-sm px-2 py-0.5 gap-1 font-bold uppercase">
                         <BadgeCheck className="h-3 w-3" />

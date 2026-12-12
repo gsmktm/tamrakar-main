@@ -1,17 +1,18 @@
 import { useMemo, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import {
-  LogOut,
-  Menu,
-  ExternalLink,
-  ShieldCheck,
-} from "lucide-react";
+import { LogOut, Menu, ExternalLink, ShieldCheck } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { usePermissions } from "@/hooks/usePermissions";
 import { getFilteredMenu } from "@/lib/permissions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetTitle,
+  SheetDescription,
+} from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 export default function StaffAdminLayout() {
@@ -22,17 +23,22 @@ export default function StaffAdminLayout() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const menuGroups = useMemo(
-    () => getFilteredMenu("staffadmin", role === "staffadmin" ? permissions : null),
-    [role, permissions]
+    () =>
+      getFilteredMenu("staffadmin", role === "staffadmin" ? permissions : null),
+    [role, permissions],
   );
 
   const filteredGroups = useMemo(() => {
     const q = navQuery.trim().toLowerCase();
     if (!q) return menuGroups;
-    return menuGroups.map(group => ({
-      ...group,
-      items: group.items.filter(item => item.label.toLowerCase().includes(q))
-    })).filter(group => group.items.length > 0);
+    return menuGroups
+      .map((group) => ({
+        ...group,
+        items: group.items.filter((item) =>
+          item.label.toLowerCase().includes(q),
+        ),
+      }))
+      .filter((group) => group.items.length > 0);
   }, [menuGroups, navQuery]);
 
   const NavContent = ({ onNavigate }: { onNavigate?: () => void }) => (
@@ -44,7 +50,9 @@ export default function StaffAdminLayout() {
           </div>
           <div>
             <h1 className="font-bold text-lg leading-none">Staff Admin</h1>
-            <p className="text-xs text-muted-foreground mt-1 uppercase tracking-wider">Operations</p>
+            <p className="text-xs text-muted-foreground mt-1 uppercase tracking-wider">
+              Operations
+            </p>
           </div>
         </div>
       </div>
@@ -68,17 +76,21 @@ export default function StaffAdminLayout() {
             <ul className="space-y-1">
               {group.items.map((item) => {
                 const Icon = item.icon;
-                const isActive = location.pathname === item.href || (item.href !== "/staffadmin" && location.pathname.startsWith(`${item.href}/`));
+                const isActive =
+                  location.pathname === item.href ||
+                  (item.href !== "/staffadmin" &&
+                    location.pathname.startsWith(`${item.href}/`));
                 return (
                   <li key={item.href}>
                     <Link
                       to={item.href}
+                      aria-current={isActive ? "page" : undefined}
                       onClick={onNavigate}
                       className={cn(
                         "flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200",
                         isActive
                           ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25"
-                          : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                          : "text-muted-foreground hover:bg-secondary hover:text-foreground",
                       )}
                     >
                       <Icon className="h-4 w-4 shrink-0" />
@@ -99,7 +111,11 @@ export default function StaffAdminLayout() {
 
       <div className="p-4 border-t">
         <div className="flex flex-col gap-2">
-          <Button variant="ghost" className="w-full justify-start gap-2" onClick={() => signOut()}>
+          <Button
+            variant="ghost"
+            className="w-full justify-start gap-2"
+            onClick={() => signOut()}
+          >
             <LogOut className="h-4 w-4" />
             Sign Out
           </Button>
@@ -109,25 +125,35 @@ export default function StaffAdminLayout() {
   );
 
   return (
-    <div className="flex min-h-screen bg-muted/30">
+    <div className="market-admin-shell flex min-h-screen bg-muted/30">
       {/* Desktop Sidebar */}
       <aside className="hidden w-72 border-r border-border bg-background md:flex md:flex-col fixed inset-y-0">
         <NavContent />
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex flex-1 flex-col md:pl-72">
+      <div className="min-w-0 flex flex-1 flex-col md:pl-72">
         <header className="sticky top-0 z-30 border-b border-border bg-background/92 backdrop-blur supports-[backdrop-filter]:bg-background/80">
           <div className="flex items-center justify-between px-4 py-4 md:px-8">
             <div className="flex items-center gap-4">
               <div className="md:hidden">
                 <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
                   <SheetTrigger asChild>
-                    <Button variant="outline" size="icon">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      aria-label="Open administration navigation"
+                    >
                       <Menu className="h-5 w-5" />
                     </Button>
                   </SheetTrigger>
                   <SheetContent side="left" className="w-72 p-0">
+                    <SheetTitle className="sr-only">
+                      Administration navigation
+                    </SheetTitle>
+                    <SheetDescription className="sr-only">
+                      Choose a workspace or management page.
+                    </SheetDescription>
                     <NavContent onNavigate={() => setMobileNavOpen(false)} />
                   </SheetContent>
                 </Sheet>
@@ -136,9 +162,14 @@ export default function StaffAdminLayout() {
                 Platform Operations
               </h2>
             </div>
-            
+
             <div className="flex items-center gap-2">
-              <Button variant="ghost" size="icon" asChild title="View Live Site">
+              <Button
+                variant="ghost"
+                size="icon"
+                asChild
+                title="View Live Site"
+              >
                 <Link to="/" target="_blank">
                   <ExternalLink className="h-5 w-5" />
                 </Link>

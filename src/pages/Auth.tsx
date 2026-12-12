@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/marketplace/BrandLogo";
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -10,7 +11,11 @@ import { Eye, EyeOff, Mail, Lock, User, Phone, Loader2 } from "lucide-react";
 import { SEO } from "@/components/common/SEO";
 import { getErrorMessage } from "@/lib/utils";
 import { normalizeEmail, normalizePhone, sanitizeText } from "@/lib/security";
-import { getDashboardPathForRole, getPostLoginRedirectPath, getSafeLocalRedirectPath } from "@/lib/authRedirects";
+import {
+  getDashboardPathForRole,
+  getPostLoginRedirectPath,
+  getSafeLocalRedirectPath,
+} from "@/lib/authRedirects";
 
 const AUTH_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const AUTH_RATE_LIMIT_MAX_ATTEMPTS = 8;
@@ -23,13 +28,16 @@ function checkAuthRateLimit(identifier: string) {
   const raw = window.localStorage.getItem(key);
   let current: { count: number; startedAt: number } | null = null;
   try {
-    current = raw ? JSON.parse(raw) as { count: number; startedAt: number } : null;
+    current = raw
+      ? (JSON.parse(raw) as { count: number; startedAt: number })
+      : null;
   } catch {
     current = null;
   }
-  const next = !current || now - current.startedAt > AUTH_RATE_LIMIT_WINDOW_MS
-    ? { count: 1, startedAt: now }
-    : { count: current.count + 1, startedAt: current.startedAt };
+  const next =
+    !current || now - current.startedAt > AUTH_RATE_LIMIT_WINDOW_MS
+      ? { count: 1, startedAt: now }
+      : { count: current.count + 1, startedAt: current.startedAt };
 
   window.localStorage.setItem(key, JSON.stringify(next));
   return next.count <= AUTH_RATE_LIMIT_MAX_ATTEMPTS;
@@ -47,20 +55,22 @@ export default function Auth() {
   const [resetPassword, setResetPassword] = useState("");
   const [confirmResetPassword, setConfirmResetPassword] = useState("");
 
-  const { 
-    signIn, 
-    signUp, 
-    signInWithProvider, 
+  const {
+    signIn,
+    signUp,
+    signInWithProvider,
     refreshRole,
-    user, 
-    role, 
+    user,
+    role,
     loading: authLoading,
     signInAsDev,
   } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const { toast } = useToast();
-  const locationState = location.state as { from?: string | { pathname?: string; search?: string; hash?: string } } | null;
+  const locationState = location.state as {
+    from?: string | { pathname?: string; search?: string; hash?: string };
+  } | null;
   const stateRedirect =
     typeof locationState?.from === "string"
       ? locationState.from
@@ -70,7 +80,10 @@ export default function Auth() {
   const queryRedirect = new URLSearchParams(location.search).get("redirect");
   const authMode = new URLSearchParams(location.search).get("mode");
   const referralCodeFromUrl = new URLSearchParams(location.search).get("ref");
-  const from = getSafeLocalRedirectPath(stateRedirect) ?? getSafeLocalRedirectPath(queryRedirect) ?? "/";
+  const from =
+    getSafeLocalRedirectPath(stateRedirect) ??
+    getSafeLocalRedirectPath(queryRedirect) ??
+    "/";
   const isRecoveryMode = location.hash.includes("type=recovery");
 
   useEffect(() => {
@@ -81,14 +94,22 @@ export default function Auth() {
   useEffect(() => {
     // Wait for BOTH user and role to be present before auto-redirecting from Auth page
     if (user && !authLoading && role && !isRecoveryMode) {
-      const storedRedirect = getSafeLocalRedirectPath(window.localStorage.getItem("tc_oauth_redirect"));
+      const storedRedirect = getSafeLocalRedirectPath(
+        window.localStorage.getItem("tc_oauth_redirect"),
+      );
       if (storedRedirect) window.localStorage.removeItem("tc_oauth_redirect");
-      console.info("Auth: Redirecting user based on role.", { email: user.email, role, from: storedRedirect ?? from });
+      console.info("Auth: Redirecting user based on role.", {
+        email: user.email,
+        role,
+        from: storedRedirect ?? from,
+      });
       const targetPath = getPostLoginRedirectPath(role, storedRedirect ?? from);
       console.info("Auth: Target path resolved to:", targetPath);
       navigate(targetPath, { replace: true });
     } else if (user && !authLoading && !role && !isRecoveryMode) {
-      console.warn("User authenticated but NO ROLE FOUND. Attempting auto-bootstrap...");
+      console.warn(
+        "User authenticated but NO ROLE FOUND. Attempting auto-bootstrap...",
+      );
       // If user has no role, they might be a newly confirmed admin or a new user
       // RequireSuperAdmin or RequireAdmin will handle the bootstrap UI if they navigate there
     }
@@ -111,7 +132,8 @@ export default function Auth() {
         if (!checkAuthRateLimit(trimmedEmail || "anonymous")) {
           toast({
             title: "Too Many Attempts",
-            description: "Please wait a few minutes before trying to sign in again.",
+            description:
+              "Please wait a few minutes before trying to sign in again.",
             variant: "destructive",
           });
           return;
@@ -135,12 +157,19 @@ export default function Auth() {
         if (!checkAuthRateLimit(signupEmail || "signup")) {
           toast({
             title: "Too Many Attempts",
-            description: "Please wait a few minutes before creating another account.",
+            description:
+              "Please wait a few minutes before creating another account.",
             variant: "destructive",
           });
           return;
         }
-        const { error } = await signUp(signupEmail, password, sanitizeText(name, 120), normalizePhone(phone), referralCodeFromUrl || undefined);
+        const { error } = await signUp(
+          signupEmail,
+          password,
+          sanitizeText(name, 120),
+          normalizePhone(phone),
+          referralCodeFromUrl || undefined,
+        );
         if (error) {
           toast({
             title: "Sign Up Failed",
@@ -168,7 +197,8 @@ export default function Auth() {
       if (!checkAuthRateLimit(`reset:${resetEmail || "anonymous"}`)) {
         toast({
           title: "Too Many Attempts",
-          description: "Please wait a few minutes before requesting another reset link.",
+          description:
+            "Please wait a few minutes before requesting another reset link.",
           variant: "destructive",
         });
         return;
@@ -222,7 +252,9 @@ export default function Auth() {
     setLoading(true);
 
     try {
-      const { error } = await supabase.auth.updateUser({ password: resetPassword });
+      const { error } = await supabase.auth.updateUser({
+        password: resetPassword,
+      });
 
       if (error) {
         toast({
@@ -235,7 +267,8 @@ export default function Auth() {
 
       toast({
         title: "Password Updated",
-        description: "Your password has been updated successfully. Redirecting you now.",
+        description:
+          "Your password has been updated successfully. Redirecting you now.",
       });
 
       setResetPassword("");
@@ -248,24 +281,42 @@ export default function Auth() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-secondary/30 px-4">
+    <main className="market-auth-page">
+      <aside className="market-auth-story">
+        <Link to="/">Back to the marketplace</Link>
+        <div>
+          <p>YOUR TECH. YOUR MARKETPLACE.</p>
+          <h2>
+            One account.
+            <br />
+            More possibilities.
+          </h2>
+          <p>
+            Save devices, manage your orders, and keep your service requests
+            together.
+          </p>
+        </div>
+        <span>New Road, Kathmandu · Tamrakar Complex</span>
+      </aside>
       <SEO
         title={isLogin ? "Sign In" : "Create Account"}
         description="Sign in or create your Tamrakar Complex account to manage orders, listings, and device requests."
         url="/auth"
         noindex
       />
-      <div className="w-full max-w-md">
-        <div className="article-card p-8 shadow-2xl border-primary/10 bg-background/80 backdrop-blur-sm">
+      <div className="market-auth-form">
+        <div className="market-auth-card">
           {/* Logo */}
           <div className="text-center mb-8">
-            <Link to="/" className="inline-flex items-center gap-2">
-              <div className="w-12 h-12 rounded-xl hero-gradient flex items-center justify-center">
-                <span className="text-primary-foreground font-display font-bold text-xl">TC</span>
-              </div>
-            </Link>
+            <BrandLogo />
             <h1 className="font-display text-2xl font-bold mt-4">
-              {isRecoveryMode ? "Set New Password" : isResetRequestMode ? "Reset Password" : isLogin ? "Welcome Back" : "Create Account"}
+              {isRecoveryMode
+                ? "Set New Password"
+                : isResetRequestMode
+                  ? "Reset Password"
+                  : isLogin
+                    ? "Welcome Back"
+                    : "Create Account"}
             </h1>
             <p className="text-muted-foreground mt-2">
               {isRecoveryMode
@@ -278,7 +329,8 @@ export default function Auth() {
             </p>
             {!isRecoveryMode && !isResetRequestMode && from !== "/" ? (
               <p className="mt-3 rounded-md border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
-                After sign in, you will return to <span className="font-mono text-foreground">{from}</span>.
+                After sign in, you will return to{" "}
+                <span className="font-mono text-foreground">{from}</span>.
               </p>
             ) : null}
           </div>
@@ -298,7 +350,10 @@ export default function Auth() {
                     window.localStorage.removeItem("tc_oauth_redirect");
                     toast({
                       title: "Google Login Failed",
-                      description: getErrorMessage(error, "An error occurred while connecting to Google."),
+                      description: getErrorMessage(
+                        error,
+                        "An error occurred while connecting to Google.",
+                      ),
                       variant: "destructive",
                     });
                     setLoading(false);
@@ -309,60 +364,63 @@ export default function Auth() {
               >
                 Continue with Google
               </Button>
-              
-              {import.meta.env.DEV && (
-                <>
-                  <div className="flex items-center gap-2">
-                    <div className="flex-1 h-px bg-border" />
-                    <span className="text-xs text-muted-foreground">dev mode quick sign in</span>
-                    <div className="flex-1 h-px bg-border" />
-                  </div>
-                  <div className="grid grid-cols-3 gap-2">
-                    <Button
-                      type="button"
-                      variant="destructive"
-                      onClick={async () => {
-                        setLoading(true);
-                        await signInAsDev("suadmin");
-                        setLoading(false);
-                        toast({ title: "Signed in as Super Admin!" });
-                      }}
-                      disabled={loading}
-                      className="w-full"
-                    >
-                      SuAdmin
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="default"
-                      onClick={async () => {
-                        setLoading(true);
-                        await signInAsDev("staffadmin");
-                        setLoading(false);
-                        toast({ title: "Signed in as Staff Admin!" });
-                      }}
-                      disabled={loading}
-                      className="w-full"
-                    >
-                      StaffAdmin
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="secondary"
-                      onClick={async () => {
-                        setLoading(true);
-                        await signInAsDev("storeadmin");
-                        setLoading(false);
-                        toast({ title: "Signed in as Store Admin!" });
-                      }}
-                      disabled={loading}
-                      className="w-full"
-                    >
-                      StoreAdmin
-                    </Button>
-                  </div>
-                </>
-              )}
+
+              {import.meta.env.DEV &&
+                import.meta.env.VITE_ENABLE_DEV_AUTH_PREVIEW === "true" && (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <div className="flex-1 h-px bg-border" />
+                      <span className="text-xs text-muted-foreground">
+                        dev mode quick sign in
+                      </span>
+                      <div className="flex-1 h-px bg-border" />
+                    </div>
+                    <div className="grid grid-cols-3 gap-2">
+                      <Button
+                        type="button"
+                        variant="destructive"
+                        onClick={async () => {
+                          setLoading(true);
+                          await signInAsDev("suadmin");
+                          setLoading(false);
+                          toast({ title: "Signed in as Super Admin!" });
+                        }}
+                        disabled={loading}
+                        className="w-full"
+                      >
+                        SuAdmin
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="default"
+                        onClick={async () => {
+                          setLoading(true);
+                          await signInAsDev("staffadmin");
+                          setLoading(false);
+                          toast({ title: "Signed in as Staff Admin!" });
+                        }}
+                        disabled={loading}
+                        className="w-full"
+                      >
+                        StaffAdmin
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        onClick={async () => {
+                          setLoading(true);
+                          await signInAsDev("storeadmin");
+                          setLoading(false);
+                          toast({ title: "Signed in as Store Admin!" });
+                        }}
+                        disabled={loading}
+                        className="w-full"
+                      >
+                        StoreAdmin
+                      </Button>
+                    </div>
+                  </>
+                )}
 
               <div className="flex items-center gap-2">
                 <div className="flex-1 h-px bg-border" />
@@ -387,7 +445,9 @@ export default function Auth() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="confirm-reset-password">Confirm New Password</Label>
+                <Label htmlFor="confirm-reset-password">
+                  Confirm New Password
+                </Label>
                 <Input
                   id="confirm-reset-password"
                   type="password"
@@ -398,8 +458,14 @@ export default function Auth() {
                   required
                 />
               </div>
-              <Button type="submit" className="w-full hero-gradient" disabled={loading || !user}>
-                {loading ? <Loader2 className="animate-spin mr-2 h-4 w-4" /> : null}
+              <Button
+                type="submit"
+                className="w-full hero-gradient"
+                disabled={loading || !user}
+              >
+                {loading ? (
+                  <Loader2 className="animate-spin mr-2 h-4 w-4" />
+                ) : null}
                 {loading ? "Updating..." : "Update Password"}
               </Button>
             </form>
@@ -420,10 +486,20 @@ export default function Auth() {
                   />
                 </div>
               </div>
-              <Button type="submit" className="w-full hero-gradient" disabled={loading}>
+              <Button
+                type="submit"
+                className="w-full hero-gradient"
+                disabled={loading}
+              >
                 {loading ? "Sending..." : "Send Reset Link"}
               </Button>
-              <Button type="button" variant="ghost" className="w-full" onClick={() => setIsResetRequestMode(false)} disabled={loading}>
+              <Button
+                type="button"
+                variant="ghost"
+                className="w-full"
+                onClick={() => setIsResetRequestMode(false)}
+                disabled={loading}
+              >
                 Back to Sign In
               </Button>
             </form>
@@ -497,16 +573,34 @@ export default function Auth() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
+                    aria-pressed={showPassword}
+                    className="absolute right-0 top-1/2 -translate-y-1/2 h-11 w-11 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
                   </button>
                 </div>
               </div>
 
-              <Button type="submit" className="w-full h-11 hero-gradient font-bold text-base" disabled={loading}>
-                {loading ? <Loader2 className="animate-spin mr-2 h-4 w-4" /> : null}
-                {loading ? "Please wait..." : isLogin ? "Sign In" : "Create Account"}
+              <Button
+                type="submit"
+                className="w-full h-11 hero-gradient font-bold text-base"
+                disabled={loading}
+              >
+                {loading ? (
+                  <Loader2 className="animate-spin mr-2 h-4 w-4" />
+                ) : null}
+                {loading
+                  ? "Please wait..."
+                  : isLogin
+                    ? "Sign In"
+                    : "Create Account"}
               </Button>
               {isLogin ? (
                 <div className="text-center">
@@ -526,7 +620,9 @@ export default function Auth() {
           {!isRecoveryMode && !isResetRequestMode ? (
             <div className="mt-6 text-center">
               <p className="text-muted-foreground">
-                {isLogin ? "Don't have an account?" : "Already have an account?"}{" "}
+                {isLogin
+                  ? "Don't have an account?"
+                  : "Already have an account?"}{" "}
                 <button
                   type="button"
                   onClick={() => {
@@ -541,9 +637,8 @@ export default function Auth() {
               </p>
             </div>
           ) : null}
-
         </div>
       </div>
-    </div>
+    </main>
   );
 }

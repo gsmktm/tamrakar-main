@@ -1,0 +1,1 @@
+export default function Page(){return <main className="wrap page"><div className="pageHead"><p className="kicker">FOLLOWING</p><h1>पछ्याइएका विषय</h1><p>Production version मा व्यक्ति, केस, परियोजना, मन्त्रालय र topic follow गरी court/CIAA/audit updates लिन सकिन्छ।</p></div></main>}

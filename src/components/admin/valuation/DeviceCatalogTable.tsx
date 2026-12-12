@@ -63,7 +63,7 @@ export const DeviceCatalogTable = () => {
 
       type RuleRow = { id: string; device_id: string; base_price: number | null };
       const ruleMap = new Map(
-        ((rulesResult.data ?? []) as RuleRow[]).map((r) => [r.device_id, { id: r.id, base_price: r.base_price }])
+        ((rulesResult.data ?? []) as unknown as RuleRow[]).map((r) => [r.device_id, { id: r.id, base_price: r.base_price }])
       );
 
       return ((catalogResult.data ?? []) as DeviceCatalogRow[]).map((d) => ({
@@ -129,7 +129,7 @@ export const DeviceCatalogTable = () => {
         // upsert on device_id prevents duplicate rows on double-save
         const { error } = await supabase
           .from("valuation_rules")
-          .upsert(payload, { onConflict: "device_id" });
+          .upsert(payload as any, { onConflict: "device_id" });
         if (error) throw error;
       }
     },

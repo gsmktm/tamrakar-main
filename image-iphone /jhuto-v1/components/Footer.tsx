@@ -1,0 +1,1 @@
+export function Footer(){return <footer className="footer"><div className="wrap"><strong>दाबी होइन। प्रमाण।</strong><p>Evidence levels describe documentary strength, not guilt. आरोपपत्र ≠ दोषसिद्धि।</p></div></footer>}

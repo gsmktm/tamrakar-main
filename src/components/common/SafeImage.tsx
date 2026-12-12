@@ -8,6 +8,10 @@ type Props = {
   aspect?: "square" | "video" | "free";
   /** Defaults to "lazy". Set "eager" for above-the-fold hero images. */
   loading?: "lazy" | "eager";
+  /** Set "high" for above-the-fold hero images to improve LCP */
+  fetchPriority?: "high" | "low" | "auto";
+  /** Image sizes for responsive images */
+  sizes?: string;
   width?: number;
   height?: number;
 };
@@ -49,7 +53,18 @@ function toProxy(url: string): string {
   }
 }
 
-export function SafeImage({ src, alt, className, style, aspect = "free", loading = "lazy", width, height }: Props) {
+export function SafeImage({ 
+  src, 
+  alt, 
+  className, 
+  style, 
+  aspect = "free", 
+  loading = "lazy", 
+  fetchPriority = "auto",
+  sizes,
+  width, 
+  height 
+}: Props) {
   const initial = useMemo(() => (src ? toProxy(src) : "/default-product.svg"), [src]);
   const [current, setCurrent] = useState<string>(initial);
   const [attempt, setAttempt] = useState<number>(isGsmArenaUrl(src) ? 0 : -1);
@@ -96,6 +111,8 @@ export function SafeImage({ src, alt, className, style, aspect = "free", loading
       onError={onError}
       loading={loading}
       decoding="async"
+      fetchPriority={fetchPriority}
+      sizes={sizes}
       {...(width ? { width } : {})}
       {...(height ? { height } : {})}
       referrerPolicy="no-referrer"

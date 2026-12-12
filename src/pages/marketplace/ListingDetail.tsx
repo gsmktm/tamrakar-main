@@ -1,3 +1,4 @@
+import { isDemoStore } from "@/lib/storeAuthenticity";
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useParams, Link, useNavigate } from "react-router-dom";
@@ -23,7 +24,6 @@ import { SafeImage } from "@/components/common/SafeImage";
 import { decodeListingDescription, formatCondition, toCoarseLocation } from "@/lib/listingMeta";
 import { absoluteUrl, breadcrumbSchema } from "@/lib/seo";
 import { getPublicStorePath } from "@/lib/storeRoutes";
-import { getFallbackMarketplaceListings } from "@/services/publicFallbackData";
 import { useCart } from "@/contexts/CartContext";
 import { canShowPhoneNumber } from "@/lib/storePackages";
 import { buildWhatsAppPurchaseUrl } from "@/lib/marketplaceContact";
@@ -87,7 +87,7 @@ export default function ListingDetail() {
         .eq("id", id)
         .maybeSingle();
 
-      if (unifiedData) {
+      if (unifiedData && unifiedData.status === "active" && !isDemoStore({name: unifiedData.store_name, slug: unifiedData.store_slug, seo_slug: unifiedData.store_seo_slug})) {
         const rawImages = Array.isArray(unifiedData.images)
           ? unifiedData.images
           : unifiedData.images
@@ -108,67 +108,43 @@ export default function ListingDetail() {
           owner_user_id: unifiedData.created_by,
           listing_type: unifiedData.source_type,
           images,
-          contact_info: null,
+          contact_info: unifiedData.contact_info ?? null,
         } as ListingDetailRecord;
       }
 
-      const { data, error } = await supabase
-        .from("sell_listings")
-        .select("*")
-        .eq("id", id)
-        .maybeSingle();
-
-      if (data) {
-        const rawImgs = Array.isArray(data.images) ? data.images as string[] : [];
-        const resolvedFirst = resolveListingImage(
-          data.title ?? null,
-          (data as any).brand ?? null,
-          rawImgs,
-          (data as any).model ?? null,
-        );
-        const resolvedImgs: string[] = resolvedFirst
-          ? [resolvedFirst, ...rawImgs.filter((u) => u !== resolvedFirst)]
-          : rawImgs;
-        return { ...data, images: resolvedImgs } as ListingDetailRecord;
-      }
-
-      const { data: marketplaceData, error: marketplaceError } = await supabase
-        .from("marketplace_listings")
-        .select("*")
-        .eq("id", id)
-        .maybeSingle();
-
-      if (marketplaceData) {
-        return {
-          ...marketplaceData,
-          user_id: marketplaceData.owner_user_id,
-          contact_info: null,
-        } as ListingDetailRecord;
-      }
-
-      if (error || marketplaceError || !data) {
-        const fallback = getFallbackMarketplaceListings().find((item) => item.id === id);
-        if (fallback) return fallback as ListingDetailRecord;
-        throw error || marketplaceError || new Error("Listing not found");
-      }
-      return data as ListingDetailRecord;
+      throw new Error("Listing is unavailable or no longer active");
     },
     enabled: !!id,
   });
 
+  const { data: sellerContact } = useQuery({
+    queryKey: ["listing-contact", id, session?.user.id],
+    enabled: !!session?.user && !!listing && listing.source_type !== "store_product" && !listing.store_id,
+    queryFn: async () => {
+      const { data, error } = await supabase.from("sell_listings").select("contact_info").eq("id", id).eq("status", "active").maybeSingle();
+      if (error) throw error;
+      return data?.contact_info ?? null;
+    },
+    retry: false,
+  });
+  useEffect(() => { setActiveImage(null); }, [id]);
+
   // Fetch store if store_id exists in listing
   useEffect(() => {
+    let cancelled = false;
+    setStore(null);
     async function fetchStore() {
       if (listing?.store_id) {
         const { data } = await supabase
           .from("stores")
           .select("id, name, slug, seo_slug, logo_url, shop_no, location, is_verified, phone, whatsapp, package_slug, is_featured, subscription_status")
-          .eq("id", listing.store_id)
+          .eq("id", listing.store_id).eq("status", "active").eq("public_status", "published")
           .single();
-        if (data) setStore(data as StoreInfo);
+        if (!cancelled && data && !isDemoStore(data)) setStore(data as StoreInfo);
       }
     }
-    fetchStore();
+    void fetchStore();
+    return () => { cancelled = true; };
   }, [listing?.store_id]);
 
   if (isLoading) {
@@ -207,7 +183,7 @@ export default function ListingDetail() {
   const shownLocation = meta?.hide_precise_location ? toCoarseLocation(locationLabel) : locationLabel;
   const availableDate =
     meta?.available_date ? new Date(meta.available_date).toLocaleDateString() : null;
-  const contactInfo = listing.contact_info || "";
+  const contactInfo = session?.user ? sellerContact || listing.contact_info || "" : "";
   const isCatalogProduct = listing.source_type === "store_product";
   const canCheckout = isCatalogProduct && Boolean(listing.store_id) && Number(listing.stock ?? 0) > 0;
   const checkoutProduct = {

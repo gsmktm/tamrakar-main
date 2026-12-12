@@ -1,0 +1,1 @@
+import {Tracker} from "@/components/Tracker";export default function Page(){return <Tracker title="अख्तियार ट्र्याकर" subtitle="आरोपपत्रलाई दोषसिद्धि नमान्ने structured tracker।"/>}

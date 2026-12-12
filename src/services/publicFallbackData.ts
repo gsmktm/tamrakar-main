@@ -32,15 +32,45 @@ const CATEGORY_BY_BRAND: Record<string, string> = {
 };
 
 const CATEGORY_ALIASES: Record<string, string[]> = {
-  smartphones: ["smartphones", "smartphone", "mobile", "mobiles", "phones", "phone"],
+  accessories: [
+    "accessories",
+    "accessory",
+    "earbuds",
+    "headphones",
+    "charger",
+    "cases",
+    "audio",
+  ],
+  smartphones: [
+    "smartphones",
+    "smartphone",
+    "mobile",
+    "mobiles",
+    "phones",
+    "phone",
+  ],
   laptops: ["laptops", "laptop", "notebook", "notebooks", "macbook"],
   tablets: ["tablets", "tablet", "ipad", "ipads"],
   earbuds: ["earbuds", "earbud", "tws"],
   headphones: ["headphones", "headphone", "headset", "headsets"],
-  smartwatches: ["smartwatches", "smartwatch", "watch", "watches", "wearable", "wearables"],
+  smartwatches: [
+    "smartwatches",
+    "smartwatch",
+    "watch",
+    "watches",
+    "wearable",
+    "wearables",
+  ],
   monitors: ["monitors", "monitor", "display", "displays"],
   speakers: ["speakers", "speaker", "bluetooth speaker", "audio speaker"],
-  "pc builds": ["pc builds", "pc build", "desktop", "desktops", "gaming pc", "gaming pcs"],
+  "pc builds": [
+    "pc builds",
+    "pc build",
+    "desktop",
+    "desktops",
+    "gaming pc",
+    "gaming pcs",
+  ],
   gaming: ["gaming", "console", "consoles", "controller", "controllers"],
   drones: ["drones", "drone"],
 };
@@ -69,32 +99,34 @@ export function getFallbackProducts(): Product[] {
       price_value: item.retail_npr ?? null,
       image: item.image,
       images: [item.image],
-      rating: 4.5,
+      rating: null,
       reviews_count: 0,
       category: CATEGORY_BY_BRAND[item.brand] || "Smartphones",
       specs: null,
       highlights: ["Nepal market price", "Tamrakar fallback catalog"],
       description: `${name} Nepal market reference listing.`,
-      in_stock: true,
-      featured: item.id % 7 === 0,
+      // A local price reference cannot establish live inventory or ratings.
+      // Keep it out of purchasing flows until the backend confirms a listing.
+      in_stock: false,
+      featured: false,
       source_site: "local-fallback",
-      created_at: new Date(Date.now() - item.id % 30 * 86_400_000).toISOString(),
-      updated_at: new Date().toISOString(),
     };
   });
 }
 
-export function queryFallbackProducts(options: {
-  category?: string;
-  search?: string;
-  brand?: string;
-  sort?: "created_at" | "price_value" | "name";
-  order?: "asc" | "desc";
-  page?: number;
-  pageSize?: number;
-  minPrice?: number;
-  maxPrice?: number;
-} = {}) {
+export function queryFallbackProducts(
+  options: {
+    category?: string;
+    search?: string;
+    brand?: string;
+    sort?: "created_at" | "price_value" | "name";
+    order?: "asc" | "desc";
+    page?: number;
+    pageSize?: number;
+    minPrice?: number;
+    maxPrice?: number;
+  } = {},
+) {
   const page = Math.max(1, options.page || 1);
   const pageSize = Math.max(1, options.pageSize || 20);
   const search = options.search?.trim().toLowerCase();
@@ -121,24 +153,34 @@ export function queryFallbackProducts(options: {
         .filter(Boolean)
         .join(" ")
         .toLowerCase()
-        .includes(search)
+        .includes(search),
     );
   }
 
   if (options.minPrice !== undefined) {
-    list = list.filter((product) => Number(product.price_value || 0) >= Number(options.minPrice));
+    list = list.filter(
+      (product) => Number(product.price_value || 0) >= Number(options.minPrice),
+    );
   }
 
   if (options.maxPrice !== undefined) {
-    list = list.filter((product) => Number(product.price_value || 0) <= Number(options.maxPrice));
+    list = list.filter(
+      (product) => Number(product.price_value || 0) <= Number(options.maxPrice),
+    );
   }
 
   const sort = options.sort || "created_at";
   const direction = options.order === "asc" ? 1 : -1;
   list = [...list].sort((a, b) => {
-    if (sort === "price_value") return (Number(a.price_value || 0) - Number(b.price_value || 0)) * direction;
+    if (sort === "price_value")
+      return (
+        (Number(a.price_value || 0) - Number(b.price_value || 0)) * direction
+      );
     if (sort === "name") return a.name.localeCompare(b.name) * direction;
-    return String(a.created_at || "").localeCompare(String(b.created_at || "")) * direction;
+    return (
+      String(a.created_at || "").localeCompare(String(b.created_at || "")) *
+      direction
+    );
   });
 
   const total = list.length;
@@ -147,8 +189,13 @@ export function queryFallbackProducts(options: {
 }
 
 export function getFallbackBrands(category?: string) {
-  return Array.from(new Set(queryFallbackProducts({ category, pageSize: PRODUCTS.length }).items.map((product) => product.brand).filter(Boolean) as string[]))
-    .sort((a, b) => a.localeCompare(b));
+  return Array.from(
+    new Set(
+      queryFallbackProducts({ category, pageSize: PRODUCTS.length })
+        .items.map((product) => product.brand)
+        .filter(Boolean) as string[],
+    ),
+  ).sort((a, b) => a.localeCompare(b));
 }
 
 export type FallbackStoreCard = {
@@ -162,9 +209,17 @@ export type FallbackStoreCard = {
 };
 
 const EXTRA_STORE_CARDS: FallbackStoreCard[] = [
-  ["suryabinayak-mobile-and-it-solutions", "Suryabinayak Mobile And IT Solutions", "Bhaktapur"],
+  [
+    "suryabinayak-mobile-and-it-solutions",
+    "Suryabinayak Mobile And IT Solutions",
+    "Bhaktapur",
+  ],
   ["mobile-world-capital-naxal", "Mobile World Capital Naxal", "Kathmandu"],
-  ["mobile-world-capital-dillibazar", "Mobile World Capital Dillibazar", "Kathmandu"],
+  [
+    "mobile-world-capital-dillibazar",
+    "Mobile World Capital Dillibazar",
+    "Kathmandu",
+  ],
   ["s-k-mobile-hub", "S.K Mobile Hub", "Tamrakar Complex"],
   ["oliz-store", "Oliz Store", "Kathmandu"],
   ["apple-world-mobile-pvt-ltd", "Apple World Mobile Pvt.Ltd", "Kathmandu"],
@@ -187,7 +242,7 @@ export function getFallbackStoreCards(limit = 12): FallbackStoreCard[] {
     location: store.location,
     logo_url: store.logo_url ?? null,
     is_verified: Boolean(store.is_verified),
-    services: store.services ?? null,
+    services: (store.services ?? null) as unknown as string[] | null,
     subscription_status: store.subscription_status ?? "active",
   }));
   return [...primary, ...EXTRA_STORE_CARDS].slice(0, limit);
@@ -196,12 +251,18 @@ export function getFallbackStoreCards(limit = 12): FallbackStoreCard[] {
 export function getFallbackMarketplaceListings(limit = 48): SellListingRow[] {
   const stores = STORES.length ? STORES : [];
   return PRODUCTS.slice(0, limit).map((product, index) => {
-    const store = stores[index % Math.max(stores.length, 1)] as StoreDirectoryItem | undefined;
+    const store = stores[index % Math.max(stores.length, 1)] as
+      | StoreDirectoryItem
+      | undefined;
     const usedFactor = index % 5 === 0 ? 0.72 : index % 3 === 0 ? 0.82 : 0.92;
-    const price = Math.max(5000, Math.round((product.retail_npr || 30_000) * usedFactor));
+    const price = Math.max(
+      5000,
+      Math.round((product.retail_npr || 30_000) * usedFactor),
+    );
     const brand = product.brand;
     const model = product.model.replace(/\s*\([^)]*\)\s*$/, "");
-    const condition = index % 5 === 0 ? "used" : index % 3 === 0 ? "like_new" : "new";
+    const condition =
+      index % 5 === 0 ? "used" : index % 3 === 0 ? "like_new" : "new";
     return {
       id: `fallback-listing-${product.id}`,
       user_id: null,

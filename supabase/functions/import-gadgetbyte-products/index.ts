@@ -1,15 +1,11 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.56.0";
 import { assertAllowedOrigin, getCorsHeaders } from "../_shared/cors.ts";
+import {
+  canUpdateImportedProduct, fetchSourceText, GADGETBYTE_SOURCE, ImportError,
+  parseImportRequest, requireImporterUser, validateSourceUrl,
+} from "../_shared/gadgetbyteImport.ts";
 
 const jsonHeaders = (req: Request) => ({ ...getCorsHeaders(req), "Content-Type": "application/json" });
-
-type ImportRequest = {
-  sitemapUrl?: string;
-  limit?: number;
-  priceOnly?: boolean;
-  brandFilter?: string;
-  updateMode?: "upsert" | "priceOnly";
-};
 
 type JsonLdProduct = {
   "@type"?: string;
@@ -20,21 +16,6 @@ type JsonLdProduct = {
   offers?: { price?: string | number; priceCurrency?: string; availability?: string } | Array<{ price?: string | number; priceCurrency?: string; availability?: string }>;
   additionalProperty?: Array<{ name?: string; value?: string }>;
 };
-
-function getJwtUserId(authorizationHeader: string | null): string | null {
-  if (!authorizationHeader) return null;
-  const token = authorizationHeader.replace("Bearer ", "").trim();
-  if (!token) return null;
-  const parts = token.split(".");
-  if (parts.length < 2) return null;
-
-  const payload = parts[1];
-  const normalized = payload.replace(/-/g, "+").replace(/_/g, "/");
-  const padded = normalized.padEnd(normalized.length + ((4 - (normalized.length % 4)) % 4), "=");
-  const json = atob(padded);
-  const parsed = JSON.parse(json) as { sub?: string; email?: string };
-  return parsed.sub ?? null;
-}
 
 function categoryFromProduct(name: string, url: string): string {
   const u = `${name} ${url}`.toLowerCase();
@@ -91,32 +72,36 @@ function slugMatchesBrand(slug: string, name: string, brand: string): boolean {
 }
 
 async function fetchStructuredProduct(entry: { loc: string; image: string | null }) {
-  const response = await fetch(entry.loc, {
-    headers: { "User-Agent": "tamrakar-complex-catalog-sync/2.0", Accept: "text/html,application/xhtml+xml" },
-  });
-  if (!response.ok) throw new Error(`Product page returned ${response.status}`);
-  const html = await response.text();
+  entry.loc = validateSourceUrl(entry.loc);
+  const html = await fetchSourceText(entry.loc, "text/html,application/xhtml+xml");
   const product = parseProductJsonLd(html);
-  if (!product?.name) throw new Error("Product structured data is missing");
+  if (typeof product?.name !== "string" || !product.name.trim() || product.name.length > 300) throw new Error("Valid product name is missing");
 
   const offer = Array.isArray(product.offers) ? product.offers[0] : product.offers;
   const priceValue = Math.round(Number(offer?.price));
-  if (!Number.isFinite(priceValue) || priceValue <= 0 || (offer?.priceCurrency && offer.priceCurrency !== "NPR")) {
+  if (!Number.isSafeInteger(priceValue) || priceValue <= 0 || priceValue > 100_000_000 || offer?.priceCurrency !== "NPR") {
     throw new Error("Valid NPR price is missing");
   }
 
   const pathname = new URL(entry.loc).pathname;
   const slug = pathname.replace(/\/+$/, "").split("/").filter(Boolean).pop();
-  if (!slug) throw new Error("Product slug is missing");
-  const brand = typeof product.brand === "string" ? product.brand : product.brand?.name || "";
-  const image = Array.isArray(product.image) ? product.image[0] : product.image || entry.image;
+  if (!slug || !/^[a-z0-9][a-z0-9-]{0,199}$/i.test(slug)) throw new Error("Valid product slug is missing");
+  const brandValue = typeof product.brand === "string" ? product.brand : product.brand?.name;
+  const brand = typeof brandValue === "string" ? brandValue.slice(0, 100) : "";
+  const imageValue = Array.isArray(product.image) ? product.image[0] : product.image || entry.image;
+  let image: string | null = null;
+  if (typeof imageValue === "string") {
+    try {
+      const imageUrl = new URL(imageValue);
+      if (imageUrl.protocol === "https:" && !imageUrl.username && !imageUrl.password) image = imageUrl.href;
+    } catch { /* Ignore invalid image metadata. */ }
+  }
   const specs = Object.fromEntries(
-    (product.additionalProperty || [])
-      .filter((property) => property.name && property.value)
+    (Array.isArray(product.additionalProperty) ? product.additionalProperty : [])
+      .slice(0, 100)
+      .filter((property) => typeof property?.name === "string" && typeof property.value === "string" && property.name.length <= 200 && property.value.length <= 2000)
       .map((property) => [property.name as string, property.value as string]),
   );
-
-  const inStock = String(offer?.availability || "").toLowerCase().endsWith("instock");
 
   return {
     slug,
@@ -129,9 +114,7 @@ async function fetchStructuredProduct(entry: { loc: string; image: string | null
     specs: Object.keys(specs).length ? { "Key specifications": specs } : null,
     description: `${product.name.trim()} Nepal price, availability, and specifications reference. Confirm the final variant and seller offer before purchase.`,
     source_url: entry.loc,
-    source_site: "gadgetbytenepal.com",
-    featured: false,
-    in_stock: inStock,
+    source_site: GADGETBYTE_SOURCE,
     updated_at: new Date().toISOString(),
   };
 }
@@ -150,22 +133,6 @@ Deno.serve(async (req: Request) => {
 
   try {
     assertAllowedOrigin(req);
-    const authorization = req.headers.get("Authorization");
-    const userId = getJwtUserId(authorization);
-
-    if (!userId) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401,
-        headers: jsonHeaders(req),
-      });
-    }
-
-    const { sitemapUrl, limit, priceOnly, brandFilter, updateMode }: ImportRequest = await req.json().catch(() => ({}));
-    const url = sitemapUrl?.trim() || "https://www.gadgetbytenepal.com/sitemaps/products.xml";
-    const max = Math.min(Math.max(Number(limit ?? 50), 1), 500);
-    const priceMode = priceOnly === true || updateMode === "priceOnly";
-    const brand = brandFilter?.trim() || "";
-
     const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 
@@ -176,71 +143,50 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    const admin = createClient(supabaseUrl, serviceRoleKey);
-    const { data: roles, error: roleError } = await admin
-      .from("user_roles")
-      .select("role")
-      .eq("user_id", userId)
-      .in("role", ["suadmin", "staffadmin"])
-      .limit(1);
-
-    const isStaff = roles?.some((row) => row.role === "staffadmin");
-    if (roleError || !roles || roles.length === 0) {
-      return new Response(JSON.stringify({ error: "Forbidden" }), {
-        status: 403,
-        headers: jsonHeaders(req),
-      });
-    }
-    if (isStaff) {
-      const { data: perms } = await admin
-        .from("staffadmin_permissions")
-        .select("can_create, can_edit")
-        .eq("user_id", userId)
-        .eq("module_key", "price_list")
-        .maybeSingle();
-      const canDo = priceMode ? perms?.can_edit : perms?.can_create;
-      if (!canDo) {
-        return new Response(JSON.stringify({ error: "Forbidden" }), {
-          status: 403,
-          headers: jsonHeaders(req),
-        });
-      }
-    }
-
-    const sitemapRes = await fetch(url, {
-      headers: {
-        "User-Agent": "tamrakar-complex-importer/1.0",
-        Accept: "application/xml,text/xml,*/*",
+    const admin = createClient(supabaseUrl, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } });
+    await requireImporterUser(
+      req.headers.get("Authorization"),
+      async (token) => {
+        const { data, error } = await admin.auth.getUser(token);
+        return error ? null : data.user?.id ?? null;
       },
-    });
-
-    if (!sitemapRes.ok) {
-      return new Response(JSON.stringify({ error: `Failed to fetch sitemap: ${sitemapRes.status}` }), {
-        status: 502,
-        headers: jsonHeaders(req),
-      });
-    }
-
-    const xml = await sitemapRes.text();
+      async (userId) => {
+        const { data, error } = await admin.from("user_roles").select("role")
+          .eq("user_id", userId).eq("role", "suadmin").limit(1);
+        return !error && !!data?.length;
+      },
+    );
+    let body: unknown;
+    try { body = await req.json(); } catch { throw new ImportError("Invalid JSON request"); }
+    const { url, max, priceMode, brand } = parseImportRequest(body);
+    const xml = await fetchSourceText(url, "application/xml,text/xml");
     let parsedSitemap = parseSitemap(xml);
 
     if (brand) {
       parsedSitemap = parsedSitemap.filter((e) => {
-        const pathname = new URL(e.loc).pathname.toLowerCase();
-        return pathname.includes(brand.toLowerCase().replace(/\s+/g, "-"));
+        try {
+          const pathname = new URL(e.loc).pathname.toLowerCase();
+          return pathname.includes(brand.toLowerCase().replace(/\s+/g, "-"));
+        } catch { return false; }
       });
     }
-    parsedSitemap = parsedSitemap.slice(0, max);
+    parsedSitemap = Array.from(new Map(parsedSitemap.map((entry) => [entry.loc, entry])).values()).slice(0, max);
+    if (!parsedSitemap.length) throw new ImportError("No matching product URLs found in sitemap", 422);
 
     const products: Awaited<ReturnType<typeof fetchStructuredProduct>>[] = [];
     const failures: Array<{ url: string; error: string }> = [];
+    const sourceDeadline = Date.now() + 60_000;
     for (let index = 0; index < parsedSitemap.length; index += 5) {
+      if (Date.now() >= sourceDeadline) {
+        failures.push(...parsedSitemap.slice(index).map(entry => ({ url: entry.loc, error: "Source time budget reached. Retry a smaller batch." })));
+        break;
+      }
       const batch = parsedSitemap.slice(index, index + 5);
       const results = await Promise.allSettled(batch.map(fetchStructuredProduct));
       results.forEach((result, batchIndex) => {
         if (result.status === "fulfilled") {
           const p = result.value;
-          if (brand && !slugMatchesBrand(p.slug, p.name, p.brand || brand)) return;
+          if (brand && !slugMatchesBrand(p.slug, `${p.name} ${p.brand || ""}`, brand)) return;
           products.push(p);
         } else {
           failures.push({ url: batch[batchIndex].loc, error: result.reason?.message || "Parse failed" });
@@ -256,49 +202,46 @@ Deno.serve(async (req: Request) => {
     let updatedPrices = 0;
     let skippedNewProducts = 0;
 
-    if (priceMode) {
-      const slugs = allSynced.map((product) => product.slug);
-      const existingBySlug = new Map<string, string>();
-      for (let index = 0; index < slugs.length; index += 200) {
-        const { data: rows, error } = await admin
-          .from("products")
-          .select("id, slug")
-          .in("slug", slugs.slice(index, index + 200));
-        if (error) throw error;
-        for (const row of rows || []) {
-          if (row.slug) existingBySlug.set(row.slug, row.id);
+    const slugs = allSynced.map((product) => product.slug);
+    const existingBySlug = new Map<string, { id: string; source_site: string | null; source_url: string | null; store_id: string | null; updated_at: string }>();
+    for (let index = 0; index < slugs.length; index += 200) {
+      const { data: rows, error } = await admin.from("products")
+        .select("id, slug, source_site, source_url, store_id, updated_at").in("slug", slugs.slice(index, index + 200));
+      if (error) throw error;
+      for (const row of rows || []) existingBySlug.set(row.slug, row);
+    }
+
+    // Explicit inserts reject concurrent slug collisions. Updates remain scoped
+    // to platform catalog rows owned by this source, preserving seller controls.
+    for (let index = 0; index < allSynced.length; index += 10) {
+      await Promise.all(allSynced.slice(index, index + 10).map(async (product) => {
+        const existing = existingBySlug.get(product.slug);
+        if (existing && !canUpdateImportedProduct(existing, product.source_url)) {
+          failures.push({ url: product.source_url, error: "Slug belongs to a seller or a different source" });
+          return;
         }
-      }
-
-      const toUpdate = allSynced.filter((product) => existingBySlug.has(product.slug));
-      skippedNewProducts = allSynced.length - toUpdate.length;
-
-      // Use UPDATE statements instead of partial upserts: a partial insert can fail
-      // required-column checks before PostgreSQL resolves the slug conflict.
-      for (let index = 0; index < toUpdate.length; index += 10) {
-        const results = await Promise.all(
-          toUpdate.slice(index, index + 10).map(async (product) => {
-            const { error } = await admin
-              .from("products")
-              .update({
-                price: product.price,
-                price_value: product.price_value,
-                in_stock: product.in_stock,
-                updated_at: product.updated_at,
-                source_url: product.source_url,
-                source_site: product.source_site,
-              })
-              .eq("id", existingBySlug.get(product.slug) as string);
-            if (error) throw error;
-          }),
-        );
-        updatedPrices += results.length;
-      }
-      synced = updatedPrices;
-    } else {
-      const { error: upsertError } = await admin.from("products").upsert(allSynced, { onConflict: "slug" });
-      if (upsertError) throw upsertError;
-      synced = allSynced.length;
+        if (!existing && priceMode) {
+          skippedNewProducts += 1;
+          return;
+        }
+        try {
+          const changes = priceMode
+            ? { price: product.price, price_value: product.price_value, updated_at: product.updated_at }
+            : product;
+          const query = existing
+            ? admin.from("products").update(changes).eq("id", existing.id)
+              .eq("updated_at", existing.updated_at)
+              .eq("source_site", GADGETBYTE_SOURCE).eq("source_url", existing.source_url as string).is("store_id", null)
+            : admin.from("products").insert({ ...product, featured: false, in_stock: false });
+          const { data, error } = await query.select("id");
+          if (error) throw error;
+          if (data?.length !== 1) throw new Error("Product changed during import; no row saved");
+          synced += 1;
+          if (priceMode) updatedPrices += 1;
+        } catch (error) {
+          failures.push({ url: product.source_url, error: error instanceof Error ? error.message : "Product save failed" });
+        }
+      }));
     }
 
     return new Response(
@@ -317,7 +260,7 @@ Deno.serve(async (req: Request) => {
     );
   } catch (e) {
     return new Response(JSON.stringify({ error: (e as Error).message ?? "Unknown error" }), {
-        status: 500,
+        status: e instanceof ImportError ? e.status : 500,
         headers: jsonHeaders(req),
       });
   }

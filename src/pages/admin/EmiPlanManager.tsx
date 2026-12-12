@@ -1,24 +1,71 @@
+import { EmiApplications } from "@/components/admin/EmiApplications";
 import { useMemo, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import {
-  Plus, Pencil, Trash2, Loader2, CreditCard, Calculator, ShieldCheck,
-  Smartphone, IndianRupee, TrendingUp, AlertTriangle, Link2, CheckCircle2, XCircle,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import {
+  Plus,
+  Pencil,
+  Trash2,
+  Loader2,
+  CreditCard,
+  Calculator,
+  ShieldCheck,
+  Smartphone,
+  IndianRupee,
+  TrendingUp,
+  AlertTriangle,
+  Link2,
+  CheckCircle2,
+  XCircle,
 } from "lucide-react";
-import { mobileMasterService, EmiPlan, PhoneModel } from "@/services/mobileMasterService";
+import {
+  mobileMasterService,
+  EmiPlan,
+  PhoneModel,
+} from "@/services/mobileMasterService";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -26,7 +73,6 @@ type EmiPlanExtended = EmiPlan & {
   min_price?: number;
   max_price?: number;
   down_payment_pct?: number;
-  zero_interest?: boolean;
   notes?: string;
 };
 
@@ -39,7 +85,6 @@ const EMPTY: Partial<EmiPlanExtended> = {
   min_price: 15000,
   max_price: 500000,
   down_payment_pct: 10,
-  zero_interest: false,
 };
 
 type ModelLink = {
@@ -47,7 +92,12 @@ type ModelLink = {
   model_id: string;
   emi_plan_id: string;
   created_at?: string;
-  models?: { id: string; name: string; brand_id: string; brands?: { name: string } };
+  models?: {
+    id: string;
+    name: string;
+    brand_id: string;
+    brands?: { name: string };
+  };
 };
 
 function calcEmi(principal: number, rateAnnualPct: number, months: number) {
@@ -71,7 +121,9 @@ export default function EmiPlanManager() {
   const [calcDownPct, setCalcDownPct] = useState<number>(10);
   const [activeTab, setActiveTab] = useState("plans");
   const [linkOpen, setLinkOpen] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState<EmiPlanExtended | null>(null);
+  const [selectedPlan, setSelectedPlan] = useState<EmiPlanExtended | null>(
+    null,
+  );
 
   const { data: plans, isLoading } = useQuery<EmiPlanExtended[]>({
     queryKey: ["all_emi_plans_ext"],
@@ -100,7 +152,9 @@ export default function EmiPlanManager() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("emi_model_links")
-        .select("id, model_id, emi_plan_id, created_at, models:phone_models(id, name, brand_id, brands:brand_id(name))")
+        .select(
+          "id, model_id, emi_plan_id, created_at, models:phone_models(id, name, brand_id, brands:brand_id(name))",
+        )
         .eq("emi_plan_id", selectedPlan!.id);
       if (error) throw error;
       return (data ?? []) as ModelLink[];
@@ -110,16 +164,32 @@ export default function EmiPlanManager() {
   const save = useMutation({
     mutationFn: (p: Partial<EmiPlanExtended>) => {
       const payload = {
+        ...(p.id ? { id: p.id } : {}),
+        min_price: Number(p.min_price ?? 0),
+        max_price: p.max_price == null ? null : Number(p.max_price),
+        down_payment_pct: Number(p.down_payment_pct ?? 0),
+        notes: p.notes || null,
+        terms_verified: p.terms_verified ?? false,
         bank_name: p.bank_name?.trim(),
         duration_months: Number(p.duration_months ?? 0),
         interest_rate: Number(p.interest_rate ?? 0),
         processing_fee: Number(p.processing_fee ?? 0),
         status: p.status ?? "active",
       };
+      if (
+        payload.down_payment_pct < 0 ||
+        payload.down_payment_pct >= 100 ||
+        payload.min_price < 0 ||
+        (payload.max_price != null && payload.max_price < payload.min_price)
+      )
+        throw new Error("Invalid price or deposit limits");
       if (!payload.bank_name) throw new Error("Bank / NBFC name is required");
-      if (!payload.duration_months || payload.duration_months < 1) throw new Error("Duration must be at least 1 month");
-      if (payload.interest_rate < 0) throw new Error("Interest rate cannot be negative");
-      if (payload.processing_fee < 0) throw new Error("Processing fee cannot be negative");
+      if (!payload.duration_months || payload.duration_months < 1)
+        throw new Error("Duration must be at least 1 month");
+      if (payload.interest_rate < 0)
+        throw new Error("Interest rate cannot be negative");
+      if (payload.processing_fee < 0)
+        throw new Error("Processing fee cannot be negative");
       return mobileMasterService.upsertEmiPlan(payload);
     },
     onSuccess: () => {
@@ -143,7 +213,15 @@ export default function EmiPlanManager() {
   });
 
   const toggleLink = useMutation({
-    mutationFn: async ({ planId, modelId, add }: { planId: string; modelId: string; add: boolean }) => {
+    mutationFn: async ({
+      planId,
+      modelId,
+      add,
+    }: {
+      planId: string;
+      modelId: string;
+      add: boolean;
+    }) => {
       if (add) {
         const { error } = await supabase
           .from("emi_model_links")
@@ -167,28 +245,51 @@ export default function EmiPlanManager() {
     onError: (e: any) => toast.error(e.message),
   });
 
-  function openAdd() { setEditing(null); setForm(EMPTY); setOpen(true); }
-  function openEdit(p: EmiPlanExtended) { setEditing(p); setForm(p); setOpen(true); }
-  function openLinks(p: EmiPlanExtended) { setSelectedPlan(p); setLinkOpen(true); }
+  function openAdd() {
+    setEditing(null);
+    setForm(EMPTY);
+    setOpen(true);
+  }
+  function openEdit(p: EmiPlanExtended) {
+    setEditing(p);
+    setForm(p);
+    setOpen(true);
+  }
+  function openLinks(p: EmiPlanExtended) {
+    setSelectedPlan(p);
+    setLinkOpen(true);
+  }
 
-  const activePlans = useMemo(() => (plans ?? []).filter(p => p.status === "active"), [plans]);
+  const activePlans = useMemo(
+    () => (plans ?? []).filter((p) => p.status === "active"),
+    [plans],
+  );
 
   const calcRows = useMemo(() => {
     const downPayment = Math.round(calcPrice * (calcDownPct / 100));
     const loan = calcPrice - downPayment;
-    return activePlans.map(plan => {
-      const rate = plan.zero_interest ? 0 : plan.interest_rate;
+    return activePlans.map((plan) => {
+      const rate = plan.interest_rate;
       const monthly = calcEmi(loan, rate, plan.duration_months);
       const totalPay = monthly * plan.duration_months;
       const interest = totalPay - loan;
       const allIn = totalPay + (plan.processing_fee || 0) + downPayment;
-      return { plan, downPayment, loan, monthly, interest, totalPay, processingFee: plan.processing_fee || 0, allIn };
+      return {
+        plan,
+        downPayment,
+        loan,
+        monthly,
+        interest,
+        totalPay,
+        processingFee: plan.processing_fee || 0,
+        allIn,
+      };
     });
   }, [activePlans, calcPrice, calcDownPct]);
 
   const linkedModelIds = useMemo(
-    () => new Set((existingLinks ?? []).map(l => l.model_id)),
-    [existingLinks]
+    () => new Set((existingLinks ?? []).map((l) => l.model_id)),
+    [existingLinks],
   );
 
   return (
@@ -198,23 +299,34 @@ export default function EmiPlanManager() {
           <CreditCard className="h-5 w-5 text-primary" />
         </div>
         <div className="min-w-0">
-          <h1 className="text-xl font-bold tracking-tight">EMI Plans & Financing</h1>
+          <h1 className="text-xl font-bold tracking-tight">
+            EMI Plans & Financing
+          </h1>
           <p className="text-sm text-muted-foreground">
-            Manage bank/NBFC EMI plans, preview calculator, and link eligible devices.
+            Manage bank/NBFC EMI plans, preview calculator, and link eligible
+            devices.
           </p>
         </div>
         <div className="ml-auto flex items-center gap-2">
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button asChild variant="outline" size="sm" className="gap-1.5" onClick={() => setActiveTab("calculator")}>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="sm"
+                  className="gap-1.5"
+                  onClick={() => setActiveTab("calculator")}
+                >
                   <span>
                     <Calculator className="h-3.5 w-3.5" />
                     Preview Calc
                   </span>
                 </Button>
               </TooltipTrigger>
-              <TooltipContent>Try EMI calculator with current plans</TooltipContent>
+              <TooltipContent>
+                Try EMI calculator with current plans
+              </TooltipContent>
             </Tooltip>
           </TooltipProvider>
           <Button onClick={openAdd} className="gap-1.5">
@@ -224,7 +336,11 @@ export default function EmiPlanManager() {
         </div>
       </div>
 
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+      <Tabs
+        value={activeTab}
+        onValueChange={setActiveTab}
+        className="space-y-6"
+      >
         <TabsList className="grid h-auto grid-flow-col auto-cols-max min-w-max gap-1">
           <TabsTrigger value="plans" className="gap-1.5 px-3">
             <ShieldCheck className="h-3.5 w-3.5" />
@@ -246,8 +362,12 @@ export default function EmiPlanManager() {
               <CardContent className="pt-6">
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Active Plans</p>
-                    <p className="mt-1 text-2xl font-bold">{activePlans.length}</p>
+                    <p className="text-sm text-muted-foreground">
+                      Active Plans
+                    </p>
+                    <p className="mt-1 text-2xl font-bold">
+                      {activePlans.length}
+                    </p>
                   </div>
                   <div className="rounded-lg bg-emerald-500/10 p-2">
                     <CheckCircle2 className="h-4 w-4 text-emerald-600" />
@@ -259,9 +379,19 @@ export default function EmiPlanManager() {
               <CardContent className="pt-6">
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Avg. Interest</p>
+                    <p className="text-sm text-muted-foreground">
+                      Avg. Interest
+                    </p>
                     <p className="mt-1 text-2xl font-bold">
-                      {activePlans.length ? (activePlans.reduce((s, p) => s + (p.interest_rate || 0), 0) / activePlans.length).toFixed(1) : "0"}%
+                      {activePlans.length
+                        ? (
+                            activePlans.reduce(
+                              (s, p) => s + (p.interest_rate || 0),
+                              0,
+                            ) / activePlans.length
+                          ).toFixed(1)
+                        : "0"}
+                      %
                     </p>
                   </div>
                   <div className="rounded-lg bg-amber-500/10 p-2">
@@ -274,9 +404,14 @@ export default function EmiPlanManager() {
               <CardContent className="pt-6">
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Tenure Spread</p>
+                    <p className="text-sm text-muted-foreground">
+                      Tenure Spread
+                    </p>
                     <p className="mt-1 text-2xl font-bold">
-                      {activePlans.length ? `${Math.min(...activePlans.map(p => p.duration_months))}–${Math.max(...activePlans.map(p => p.duration_months))}` : "0"} mo
+                      {activePlans.length
+                        ? `${Math.min(...activePlans.map((p) => p.duration_months))}–${Math.max(...activePlans.map((p) => p.duration_months))}`
+                        : "0"}{" "}
+                      mo
                     </p>
                   </div>
                   <div className="rounded-lg bg-primary/10 p-2">
@@ -307,30 +442,59 @@ export default function EmiPlanManager() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {(plans ?? []).map(p => (
+                    {(plans ?? []).map((p) => (
                       <TableRow key={p.id} className="group">
-                        <TableCell className="font-medium">{p.bank_name}</TableCell>
+                        <TableCell className="font-medium">
+                          {p.bank_name}
+                        </TableCell>
                         <TableCell>{p.duration_months} months</TableCell>
-                        <TableCell className="tabular-nums">{p.interest_rate}%</TableCell>
-                        <TableCell className="tabular-nums">{formatNpr(p.processing_fee)}</TableCell>
+                        <TableCell className="tabular-nums">
+                          {p.interest_rate}%
+                        </TableCell>
+                        <TableCell className="tabular-nums">
+                          {formatNpr(p.processing_fee)}
+                        </TableCell>
                         <TableCell>
-                          {p.zero_interest ? (
-                            <Badge variant="outline" className="bg-emerald-500/10 text-emerald-700 border-emerald-500/20">
+                          {p.interest_rate === 0 ? (
+                            <Badge
+                              variant="outline"
+                              className="bg-emerald-500/10 text-emerald-700 border-emerald-500/20"
+                            >
                               Zero interest
                             </Badge>
                           ) : (
-                            <span className="text-muted-foreground text-xs">Standard</span>
+                            <span className="text-muted-foreground text-xs">
+                              Standard
+                            </span>
                           )}
                         </TableCell>
                         <TableCell>
-                          <Badge variant={p.status === "active" ? "default" : "secondary"}>{p.status}</Badge>
+                          <Badge
+                            variant={
+                              p.status === "active" ? "default" : "secondary"
+                            }
+                          >
+                            {p.status}
+                          </Badge>
                         </TableCell>
                         <TableCell className="text-right">
                           <div className="inline-flex justify-end gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
-                            <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => openLinks(p as EmiPlanExtended)} title="Link models">
+                            <Button
+                              size="icon"
+                              variant="ghost"
+                              className="h-7 w-7"
+                              onClick={() => openLinks(p as EmiPlanExtended)}
+                              title="Link models"
+                            >
                               <Link2 className="h-3.5 w-3.5" />
                             </Button>
-                            <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => openEdit(p as EmiPlanExtended)} title="Edit">
+                            <Button
+                              size="icon"
+                              variant="ghost"
+                              className="h-7 w-7"
+                              onClick={() => openEdit(p as EmiPlanExtended)}
+                              title="Edit"
+                            >
                               <Pencil className="h-3.5 w-3.5" />
                             </Button>
                             <Button
@@ -338,7 +502,8 @@ export default function EmiPlanManager() {
                               variant="ghost"
                               className="h-7 w-7 text-rose-500 hover:text-rose-600"
                               onClick={() => {
-                                if (confirm("Delete this EMI plan?")) del.mutate(p.id);
+                                if (confirm("Delete this EMI plan?"))
+                                  del.mutate(p.id);
                               }}
                               title="Delete"
                             >
@@ -350,10 +515,16 @@ export default function EmiPlanManager() {
                     ))}
                     {!plans?.length && (
                       <TableRow>
-                        <TableCell colSpan={7} className="text-center text-muted-foreground py-12">
+                        <TableCell
+                          colSpan={7}
+                          className="text-center text-muted-foreground py-12"
+                        >
                           <CreditCard className="h-8 w-8 mx-auto mb-2 opacity-40" />
                           <p className="font-medium">No EMI plans yet.</p>
-                          <p className="text-xs">Add plans from NIC Asia, Nabil, Global IME, or finance companies.</p>
+                          <p className="text-xs">
+                            Add plans from NIC Asia, Nabil, Global IME, or
+                            finance companies.
+                          </p>
                         </TableCell>
                       </TableRow>
                     )}
@@ -372,17 +543,21 @@ export default function EmiPlanManager() {
                   <Calculator className="h-4 w-4 text-primary" />
                   Calculator Inputs
                 </CardTitle>
-                <CardDescription>Enter phone price and down payment to preview EMI options.</CardDescription>
+                <CardDescription>
+                  Enter phone price and down payment to preview EMI options.
+                </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <Label>Device Price (NPR)</Label>
-                    <span className="text-sm font-semibold tabular-nums">{formatNpr(calcPrice)}</span>
+                    <span className="text-sm font-semibold tabular-nums">
+                      {formatNpr(calcPrice)}
+                    </span>
                   </div>
                   <Slider
                     value={[calcPrice]}
-                    onValueChange={v => setCalcPrice(v[0])}
+                    onValueChange={(v) => setCalcPrice(v[0])}
                     min={10000}
                     max={500000}
                     step={5000}
@@ -392,7 +567,9 @@ export default function EmiPlanManager() {
                     <Input
                       type="number"
                       value={calcPrice}
-                      onChange={e => setCalcPrice(Number(e.target.value) || 0)}
+                      onChange={(e) =>
+                        setCalcPrice(Number(e.target.value) || 0)
+                      }
                       className="tabular-nums"
                     />
                   </div>
@@ -404,12 +581,13 @@ export default function EmiPlanManager() {
                   <div className="flex items-center justify-between">
                     <Label>Down Payment</Label>
                     <span className="text-sm font-semibold tabular-nums">
-                      {calcDownPct}% · {formatNpr(Math.round(calcPrice * calcDownPct / 100))}
+                      {calcDownPct}% ·{" "}
+                      {formatNpr(Math.round((calcPrice * calcDownPct) / 100))}
                     </span>
                   </div>
                   <Slider
                     value={[calcDownPct]}
-                    onValueChange={v => setCalcDownPct(v[0])}
+                    onValueChange={(v) => setCalcDownPct(v[0])}
                     min={0}
                     max={60}
                     step={5}
@@ -423,12 +601,18 @@ export default function EmiPlanManager() {
                   <div className="rounded-lg border p-3">
                     <p className="text-xs text-muted-foreground">Loan Amount</p>
                     <p className="mt-1 text-lg font-semibold tabular-nums">
-                      {formatNpr(calcPrice - Math.round(calcPrice * calcDownPct / 100))}
+                      {formatNpr(
+                        calcPrice - Math.round((calcPrice * calcDownPct) / 100),
+                      )}
                     </p>
                   </div>
                   <div className="rounded-lg border p-3">
-                    <p className="text-xs text-muted-foreground">Plans Available</p>
-                    <p className="mt-1 text-lg font-semibold">{activePlans.length}</p>
+                    <p className="text-xs text-muted-foreground">
+                      Plans Available
+                    </p>
+                    <p className="mt-1 text-lg font-semibold">
+                      {activePlans.length}
+                    </p>
                   </div>
                 </div>
               </CardContent>
@@ -440,13 +624,17 @@ export default function EmiPlanManager() {
                   <CreditCard className="h-4 w-4 text-primary" />
                   Plan Breakdown
                 </CardTitle>
-                <CardDescription>Per-plan EMI, interest, and all-in cost.</CardDescription>
+                <CardDescription>
+                  Per-plan EMI, interest, and all-in cost.
+                </CardDescription>
               </CardHeader>
               <CardContent className="p-0">
                 {activePlans.length === 0 ? (
                   <div className="py-12 text-center text-muted-foreground">
                     <AlertTriangle className="h-8 w-8 mx-auto mb-2 opacity-40" />
-                    <p className="font-medium">No active EMI plans to display.</p>
+                    <p className="font-medium">
+                      No active EMI plans to display.
+                    </p>
                   </div>
                 ) : (
                   <Table>
@@ -459,17 +647,33 @@ export default function EmiPlanManager() {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {calcRows.map(r => (
+                      {calcRows.map((r) => (
                         <TableRow key={r.plan.id}>
                           <TableCell>
                             <p className="font-medium">{r.plan.bank_name}</p>
-                            <p className="text-xs text-muted-foreground">{r.plan.duration_months} months · {r.plan.interest_rate}%</p>
+                            <p className="text-xs text-muted-foreground">
+                              {r.plan.duration_months} months ·{" "}
+                              {r.plan.interest_rate}%
+                            </p>
                           </TableCell>
-                          <TableCell className="font-semibold tabular-nums">{formatNpr(r.monthly)}</TableCell>
-                          <TableCell className={cn("tabular-nums", r.interest > 0 ? "text-amber-600" : "text-emerald-600")}>
-                            {r.interest > 0 ? `+${formatNpr(r.interest)}` : "Zero"}
+                          <TableCell className="font-semibold tabular-nums">
+                            {formatNpr(r.monthly)}
                           </TableCell>
-                          <TableCell className="font-bold tabular-nums">{formatNpr(r.allIn)}</TableCell>
+                          <TableCell
+                            className={cn(
+                              "tabular-nums",
+                              r.interest > 0
+                                ? "text-amber-600"
+                                : "text-emerald-600",
+                            )}
+                          >
+                            {r.interest > 0
+                              ? `+${formatNpr(r.interest)}`
+                              : "Zero"}
+                          </TableCell>
+                          <TableCell className="font-bold tabular-nums">
+                            {formatNpr(r.allIn)}
+                          </TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -488,7 +692,8 @@ export default function EmiPlanManager() {
                 Eligibility Rules
               </CardTitle>
               <CardDescription>
-                Set price range eligibility per plan. Device-link level constraints are managed via "Link models" on each plan.
+                Set price range eligibility per plan. Device-link level
+                constraints are managed via "Link models" on each plan.
               </CardDescription>
             </CardHeader>
             <CardContent className="p-0">
@@ -508,24 +713,43 @@ export default function EmiPlanManager() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {(plans ?? []).map(p => (
+                    {(plans ?? []).map((p) => (
                       <TableRow key={p.id}>
-                        <TableCell className="font-medium">{p.bank_name}</TableCell>
-                        <TableCell className="tabular-nums">{formatNpr(p.min_price ?? 0)}</TableCell>
-                        <TableCell className="tabular-nums">{formatNpr(p.max_price ?? 0)}</TableCell>
+                        <TableCell className="font-medium">
+                          {p.bank_name}
+                        </TableCell>
+                        <TableCell className="tabular-nums">
+                          {formatNpr(p.min_price ?? 0)}
+                        </TableCell>
+                        <TableCell className="tabular-nums">
+                          {formatNpr(p.max_price ?? 0)}
+                        </TableCell>
                         <TableCell>{p.down_payment_pct ?? 0}%</TableCell>
                         <TableCell>
-                          {p.zero_interest ? (
-                            <Badge variant="outline" className="bg-emerald-500/10 text-emerald-700 border-emerald-500/20">Yes</Badge>
+                          {p.interest_rate === 0 ? (
+                            <Badge
+                              variant="outline"
+                              className="bg-emerald-500/10 text-emerald-700 border-emerald-500/20"
+                            >
+                              Yes
+                            </Badge>
                           ) : (
-                            <Badge variant="outline" className="text-muted-foreground">No</Badge>
+                            <Badge
+                              variant="outline"
+                              className="text-muted-foreground"
+                            >
+                              No
+                            </Badge>
                           )}
                         </TableCell>
                       </TableRow>
                     ))}
                     {!plans?.length && (
                       <TableRow>
-                        <TableCell colSpan={5} className="text-center text-muted-foreground py-10">
+                        <TableCell
+                          colSpan={5}
+                          className="text-center text-muted-foreground py-10"
+                        >
                           No plans to display.
                         </TableCell>
                       </TableRow>
@@ -538,17 +762,22 @@ export default function EmiPlanManager() {
         </TabsContent>
       </Tabs>
 
+      <EmiApplications />
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-xl">
           <DialogHeader>
-            <DialogTitle>{editing ? "Edit EMI Plan" : "Add EMI Plan"}</DialogTitle>
+            <DialogTitle>
+              {editing ? "Edit EMI Plan" : "Add EMI Plan"}
+            </DialogTitle>
           </DialogHeader>
           <div className="grid grid-cols-2 gap-3 py-2">
             <div className="col-span-2 space-y-1">
               <Label>Bank / NBFC Name</Label>
               <Input
                 value={form.bank_name ?? ""}
-                onChange={e => setForm(f => ({ ...f, bank_name: e.target.value }))}
+                onChange={(e) =>
+                  setForm((f) => ({ ...f, bank_name: e.target.value }))
+                }
                 placeholder="e.g. NIC Asia Bank, Nabil Bank, Sipradi Finance"
               />
             </div>
@@ -557,7 +786,12 @@ export default function EmiPlanManager() {
               <Input
                 type="number"
                 value={form.duration_months ?? 12}
-                onChange={e => setForm(f => ({ ...f, duration_months: Number(e.target.value) }))}
+                onChange={(e) =>
+                  setForm((f) => ({
+                    ...f,
+                    duration_months: Number(e.target.value),
+                  }))
+                }
               />
             </div>
             <div className="space-y-1">
@@ -566,7 +800,12 @@ export default function EmiPlanManager() {
                 type="number"
                 step="0.01"
                 value={form.interest_rate ?? 0}
-                onChange={e => setForm(f => ({ ...f, interest_rate: Number(e.target.value) }))}
+                onChange={(e) =>
+                  setForm((f) => ({
+                    ...f,
+                    interest_rate: Number(e.target.value),
+                  }))
+                }
               />
             </div>
             <div className="space-y-1">
@@ -575,13 +814,23 @@ export default function EmiPlanManager() {
                 type="number"
                 step="100"
                 value={form.processing_fee ?? 0}
-                onChange={e => setForm(f => ({ ...f, processing_fee: Number(e.target.value) }))}
+                onChange={(e) =>
+                  setForm((f) => ({
+                    ...f,
+                    processing_fee: Number(e.target.value),
+                  }))
+                }
               />
             </div>
             <div className="space-y-1">
               <Label>Status</Label>
-              <Select value={form.status ?? "active"} onValueChange={status => setForm(f => ({ ...f, status }))}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+              <Select
+                value={form.status ?? "active"}
+                onValueChange={(status) => setForm((f) => ({ ...f, status }))}
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="active">Active</SelectItem>
                   <SelectItem value="inactive">Inactive</SelectItem>
@@ -596,7 +845,9 @@ export default function EmiPlanManager() {
               <Input
                 type="number"
                 value={form.min_price ?? 15000}
-                onChange={e => setForm(f => ({ ...f, min_price: Number(e.target.value) }))}
+                onChange={(e) =>
+                  setForm((f) => ({ ...f, min_price: Number(e.target.value) }))
+                }
               />
             </div>
             <div className="space-y-1">
@@ -604,7 +855,9 @@ export default function EmiPlanManager() {
               <Input
                 type="number"
                 value={form.max_price ?? 500000}
-                onChange={e => setForm(f => ({ ...f, max_price: Number(e.target.value) }))}
+                onChange={(e) =>
+                  setForm((f) => ({ ...f, max_price: Number(e.target.value) }))
+                }
               />
             </div>
             <div className="space-y-1">
@@ -612,31 +865,48 @@ export default function EmiPlanManager() {
               <Input
                 type="number"
                 value={form.down_payment_pct ?? 10}
-                onChange={e => setForm(f => ({ ...f, down_payment_pct: Number(e.target.value) }))}
+                onChange={(e) =>
+                  setForm((f) => ({
+                    ...f,
+                    down_payment_pct: Number(e.target.value),
+                  }))
+                }
               />
             </div>
-            <div className="space-y-1">
-              <div className="flex items-center justify-between h-9">
-                <Label className="cursor-pointer">Zero Interest Offer</Label>
-                <Switch
-                  checked={!!form.zero_interest}
-                  onCheckedChange={v => setForm(f => ({ ...f, zero_interest: v }))}
-                />
-              </div>
-            </div>
             <div className="col-span-2 space-y-1">
-              <Label>Internal Notes</Label>
+              <Label>Eligibility and terms (public)</Label>
               <Input
                 value={form.notes ?? ""}
-                onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
+                onChange={(e) =>
+                  setForm((f) => ({ ...f, notes: e.target.value }))
+                }
                 placeholder="e.g. Debit card EMI, cardholder required, limited-time"
               />
             </div>
           </div>
+          <div className="flex items-center gap-3 py-3">
+            <Switch
+              id="emi-terms-verified"
+              checked={form.terms_verified ?? false}
+              onCheckedChange={(v) =>
+                setForm((f) => ({ ...f, terms_verified: v }))
+              }
+            />
+            <Label htmlFor="emi-terms-verified">
+              Bank terms and merchant eligibility verified for publication
+            </Label>
+          </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
-            <Button onClick={() => save.mutate(form)} disabled={!form.bank_name || save.isPending}>
-              {save.isPending ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+            <Button variant="outline" onClick={() => setOpen(false)}>
+              Cancel
+            </Button>
+            <Button
+              onClick={() => save.mutate(form)}
+              disabled={!form.bank_name || save.isPending}
+            >
+              {save.isPending ? (
+                <Loader2 className="h-4 w-4 animate-spin mr-2" />
+              ) : null}
               Save Plan
             </Button>
           </DialogFooter>
@@ -652,10 +922,7 @@ export default function EmiPlanManager() {
             </DialogTitle>
           </DialogHeader>
           <div className="max-h-[60vh] overflow-y-auto pr-1">
-            <Input
-              placeholder="Search models..."
-              className="mb-3"
-            />
+            <Input placeholder="Search models..." className="mb-3" />
             {!models?.length ? (
               <div className="text-center py-8 text-muted-foreground">
                 <Smartphone className="h-8 w-8 mx-auto mb-2 opacity-40" />
@@ -663,14 +930,14 @@ export default function EmiPlanManager() {
               </div>
             ) : (
               <div className="space-y-1">
-                {models.map(m => {
+                {models.map((m) => {
                   const linked = linkedModelIds.has(m.id);
                   return (
                     <div
                       key={m.id}
                       className={cn(
                         "flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 transition-colors",
-                        linked && "bg-primary/5 border-primary/20"
+                        linked && "bg-primary/5 border-primary/20",
                       )}
                     >
                       <div className="min-w-0">
@@ -682,7 +949,11 @@ export default function EmiPlanManager() {
                       <Button
                         size="sm"
                         variant={linked ? "secondary" : "outline"}
-                        className={cn("gap-1.5 shrink-0", linked && "bg-emerald-500/10 text-emerald-700 border-emerald-500/20 hover:bg-emerald-500/20")}
+                        className={cn(
+                          "gap-1.5 shrink-0",
+                          linked &&
+                            "bg-emerald-500/10 text-emerald-700 border-emerald-500/20 hover:bg-emerald-500/20",
+                        )}
                         disabled={toggleLink.isPending}
                         onClick={() => {
                           if (!selectedPlan) return;
@@ -694,9 +965,13 @@ export default function EmiPlanManager() {
                         }}
                       >
                         {linked ? (
-                          <><CheckCircle2 className="h-3.5 w-3.5" /> Linked</>
+                          <>
+                            <CheckCircle2 className="h-3.5 w-3.5" /> Linked
+                          </>
                         ) : (
-                          <><Plus className="h-3.5 w-3.5" /> Link</>
+                          <>
+                            <Plus className="h-3.5 w-3.5" /> Link
+                          </>
                         )}
                       </Button>
                     </div>
@@ -706,7 +981,9 @@ export default function EmiPlanManager() {
             )}
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setLinkOpen(false)}>Done</Button>
+            <Button variant="outline" onClick={() => setLinkOpen(false)}>
+              Done
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

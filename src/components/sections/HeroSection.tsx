@@ -80,7 +80,7 @@ export function HeroSection({ settings = {} }: HeroSectionProps) {
                   <>
                     <div className="relative aspect-[16/10] overflow-hidden">
                       <img
-                        src={current.image_url || current.thumbnail || current.image || "/og-image.png"}
+                        src={(current as any).image_url || (current as any).thumbnail || (current as any).image || "/og-image.png"}
                         alt={current.title}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                         loading="eager"

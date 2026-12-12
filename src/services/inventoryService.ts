@@ -33,7 +33,7 @@ export const inventoryService = {
   async updateInventoryItem(id: string, updates: Partial<InventoryItem>) {
     const { data, error } = await supabase
       .from('store_products')
-      .update(updates)
+      .update(updates as any)
       .eq('id', id)
       .select()
       .single();
@@ -69,7 +69,7 @@ export const inventoryService = {
         slug,
         title: item.title || item.model_id || "Store product",
         status: item.status || "active",
-      })
+      } as any)
       .select()
       .single();
     if (error) throw error;

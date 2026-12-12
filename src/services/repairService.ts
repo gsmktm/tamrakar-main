@@ -1,5 +1,14 @@
 import { supabase } from "@/integrations/supabase/client";
-import { isValidEmail, isValidNepalPhone, normalizeEmail, normalizePhone, sanitizeOptionalText, sanitizeText } from "@/lib/security";
+import { z } from "zod";
+import { format, isValid, parseISO } from "date-fns";
+import {
+  isValidEmail,
+  isValidNepalPhone,
+  normalizeEmail,
+  normalizePhone,
+  sanitizeOptionalText,
+  sanitizeText,
+} from "@/lib/security";
 
 export const REPAIR_STATUSES = [
   "new",
@@ -40,6 +49,9 @@ export type RepairRequestInput = {
 export type RepairRequestRecord = RepairRequestInput & {
   id: string;
   tracking_id: string;
+  public_tracking_token?: string;
+  internal_notes?: string | null;
+  urgency?: string | null;
   status: RepairStatus;
   created_at: string;
   updated_at: string;
@@ -52,14 +64,28 @@ export type EligibleRepairStore = {
   package_slug: "gold" | "diamond" | string;
 };
 
-function isMissingColumnError(error: { message?: string; code?: string } | null) {
-  const message = (error?.message ?? "").toLowerCase();
-  const code = error?.code ?? "";
-  return code === "42703" || message.includes("does not exist") || message.includes("column");
+// A successful write without a usable receipt must not invite another booking.
+export class RepairConfirmationError extends Error {
+  constructor() {
+    super("Your request may have been saved, but its tracking reference could not be confirmed. Contact support before submitting again.");
+    this.name = "RepairConfirmationError";
+  }
+}
+
+export function isValidRepairDate(value: string) {
+  if (!value) return true;
+  const parsed = parseISO(value);
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) && isValid(parsed)
+    && format(parsed, "yyyy-MM-dd") === value && value >= format(new Date(), "yyyy-MM-dd");
 }
 
 export function repairStatusLabel(status: string | null | undefined) {
-  const normalized = status === "in_progress" ? "repairing" : status === "pending" ? "new" : status;
+  const normalized =
+    status === "in_progress"
+      ? "repairing"
+      : status === "pending"
+        ? "new"
+        : status;
   if (normalized === "new") return "New";
   if (normalized === "assigned") return "Assigned";
   if (normalized === "inspection") return "Inspection";
@@ -76,9 +102,9 @@ export function repairStatusLabel(status: string | null | undefined) {
 const REPAIR_TRANSITIONS: Record<RepairStatus, readonly RepairStatus[]> = {
   new: ["assigned", "inspection", "cancelled"],
   assigned: ["new", "inspection", "cancelled"],
-  inspection: ["quote_pending", "repairing", "cancelled"],
+  inspection: ["quote_pending", "cancelled"],
   quote_pending: ["quote_approved", "inspection", "cancelled"],
-  quote_approved: ["repairing", "cancelled"],
+  quote_approved: ["inspection", "repairing", "cancelled"],
   repairing: ["quality_check", "ready", "cancelled"],
   quality_check: ["repairing", "ready"],
   ready: ["completed", "repairing"],
@@ -86,12 +112,23 @@ const REPAIR_TRANSITIONS: Record<RepairStatus, readonly RepairStatus[]> = {
   cancelled: [],
 };
 
-export function getAllowedRepairTransitions(status: string | null | undefined): readonly RepairStatus[] {
-  const normalized = status === "pending" ? "new" : status === "in_progress" ? "repairing" : status;
+export function getAllowedRepairTransitions(
+  status: string | null | undefined,
+): readonly RepairStatus[] {
+  const normalized =
+    status === "pending"
+      ? "new"
+      : status === "in_progress"
+        ? "repairing"
+        : status;
   return REPAIR_TRANSITIONS[normalized as RepairStatus] ?? [];
 }
 
-export async function transitionRepairStatus(id: string, status: RepairStatus, note?: string | null) {
+export async function transitionRepairStatus(
+  id: string,
+  status: RepairStatus,
+  note?: string | null,
+) {
   const { data, error } = await supabase.rpc("transition_repair_status", {
     p_repair_id: id,
     p_to_status: status,
@@ -101,11 +138,14 @@ export async function transitionRepairStatus(id: string, status: RepairStatus, n
   return data;
 }
 
-export async function createRepairRequest(values: RepairRequestInput): Promise<RepairRequestRecord> {
+export async function createRepairRequest(
+  values: RepairRequestInput,
+): Promise<RepairRequestRecord> {
   const phone = normalizePhone(values.phone);
   if (!isValidNepalPhone(phone)) throw new Error("Invalid Nepal mobile number");
   const email = values.email ? normalizeEmail(values.email) : null;
   if (email && !isValidEmail(email)) throw new Error("Invalid email address");
+  if (!isValidRepairDate(values.preferred_date ?? "")) throw new Error("Choose today or a future visit date");
 
   const payload = {
     ...values,
@@ -125,92 +165,57 @@ export async function createRepairRequest(values: RepairRequestInput): Promise<R
     repair_pricing_id: values.repair_pricing_id ?? null,
     part_quality: values.part_quality ?? null,
   };
-
-  const rpc = await supabase.rpc("submit_repair_request" as any, {
-    p_name: payload.name,
-    p_phone: payload.phone,
-    p_email: payload.email,
-    p_device_brand: payload.device_brand,
-    p_device_model: payload.device_model,
-    p_issue_type: payload.issue_type,
-    p_description: payload.description,
-    p_assigned_store_id: payload.assigned_store_id,
-    p_images: payload.images,
-    p_preferred_date: payload.preferred_date ?? null,
-    p_guide_id: payload.guide_id ?? null,
-    p_device_id: payload.device_id ?? null,
-    p_repair_pricing_id: payload.repair_pricing_id,
-    p_part_quality: payload.part_quality,
-  } as any);
-  if (!rpc.error && rpc.data) {
-    return { ...payload, ...(rpc.data as object) } as RepairRequestRecord;
+  if (payload.name.length < 2) throw new Error("Enter your full name");
+  if (!payload.device_brand || !payload.device_model || !payload.issue_type) {
+    throw new Error("Device brand, model and issue are required");
   }
 
-  // Compatibility while the additive RPC migration is being deployed.
-  const rpcMissing = !rpc.error || rpc.error.code === "PGRST202" || (rpc.error.message ?? "").includes("submit_repair_request");
-  if (!rpcMissing) throw rpc.error;
+  const toOptional = <T>(val: T | null | undefined): T | undefined => val ?? undefined;
 
-  const attempt = await supabase.from("repair_requests").insert(payload).select("*").single();
-  if (!attempt.error) return attempt.data as RepairRequestRecord;
+const rpc = await Promise.resolve(supabase.rpc(
+    "submit_repair_request",
+    {
+      p_name: payload.name,
+      p_phone: payload.phone,
+      p_email: toOptional(payload.email),
+      p_device_brand: payload.device_brand,
+      p_device_model: payload.device_model,
+      p_issue_type: payload.issue_type,
+      p_description: toOptional(payload.description),
+      p_assigned_store_id: toOptional(payload.assigned_store_id),
+      p_images: payload.images,
+      p_preferred_date: toOptional(payload.preferred_date),
+      p_guide_id: toOptional(payload.guide_id),
+      p_device_id: toOptional(payload.device_id),
+      p_repair_pricing_id: toOptional(payload.repair_pricing_id),
+      p_part_quality: toOptional(payload.part_quality),
+    },
+  )).catch(() => { throw new RepairConfirmationError(); });
+  if (!rpc.error && rpc.data) {
+    const confirmation = z.object({
+      id: z.string().trim().min(1),
+      tracking_id: z.string().trim().nullable().optional(),
+      public_tracking_token: z.string().trim().nullable().optional(),
+      status: z.enum(REPAIR_STATUSES),
+    }).passthrough().refine(record => Boolean(record.public_tracking_token || record.tracking_id)).safeParse(rpc.data);
+    if (!confirmation.success) {
+      throw new RepairConfirmationError();
+    }
+    return { ...payload, ...confirmation.data } as RepairRequestRecord;
+  }
 
-  if (!isMissingColumnError(attempt.error)) throw attempt.error;
-
-  const legacyPayload = {
-    user_id: payload.user_id,
-    name: payload.name,
-    phone: payload.phone,
-    email: payload.email,
-    device_brand: payload.device_brand,
-    device_model: payload.device_model,
-    issue_type: payload.issue_type,
-    description: payload.description,
-    preferred_date: payload.preferred_date,
-    status: "pending",
-  };
-
-  const fallback = await supabase.from("repair_requests").insert(legacyPayload).select("*").single();
-  if (fallback.error) throw fallback.error;
-  return fallback.data as RepairRequestRecord;
+  // No direct-write fallback: the booking RPC owns price, customer identity and initial state.
+  if (rpc.error) {
+    if (rpc.status === 0 || rpc.status >= 500) throw new RepairConfirmationError();
+    throw rpc.error;
+  }
+  throw new RepairConfirmationError();
 }
 
-export async function getEligibleRepairStores(): Promise<EligibleRepairStore[]> {
+export async function getEligibleRepairStores(): Promise<
+  EligibleRepairStore[]
+> {
   const rpc = await supabase.rpc("get_eligible_repair_stores");
-  if (!rpc.error) return (rpc.data ?? []) as EligibleRepairStore[];
-
-  // Fallback: Query stores with repair-enabled packages
-  // First try with package join (source of truth)
-  const fallback = await supabase
-    .from("stores")
-    .select(`
-      id,
-      name,
-      package:store_packages(slug)
-    `)
-    .eq("status", "active")
-    .eq("subscription_status", "active")
-    .order("name", { ascending: true });
-
-  if (!fallback.error && fallback.data) {
-    // Filter to only stores with gold/diamond packages (or check repair_enabled flag if available)
-    return fallback.data
-      .filter((s: any) => s.package?.slug && ["gold", "diamond"].includes(s.package.slug))
-      .map((s: any) => ({
-        id: s.id,
-        name: s.name,
-        package_slug: s.package?.slug || "free"
-      })) as EligibleRepairStore[];
-  }
-
-  // Final fallback: use denormalized package_slug column
-  const legacy = await supabase
-    .from("stores")
-    .select("id, name, package_slug")
-    .eq("status", "active")
-    .eq("subscription_status", "active")
-    .in("package_slug", ["gold", "diamond"])
-    .order("package_slug", { ascending: true })
-    .order("name", { ascending: true });
-
-  if (legacy.error) throw legacy.error;
-  return (legacy.data ?? []) as EligibleRepairStore[];
+  if (rpc.error) throw rpc.error;
+  return (rpc.data ?? []) as EligibleRepairStore[];
 }
