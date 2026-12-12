@@ -1,13 +1,58 @@
 const express = require("express");
 const compression = require("compression");
+const crypto = require("crypto");
 const path = require("path");
 const fs = require("fs");
+const { z } = require("zod");
 
 const app = express();
 app.disable("x-powered-by");
 const PORT = process.env.PORT || 3000;
 const DIST = path.join(__dirname, "dist");
 const INDEX = path.join(DIST, "index.html");
+
+const apiError = (res, status, code, message) => res.status(status).json({
+  data: null,
+  error: { code, message, requestId: res.locals.requestId },
+});
+
+const cleanText = (max) => z.string().trim().min(1).max(max);
+const optionalText = (max) => z.string().trim().max(max).optional().nullable();
+const contactSchema = z.object({
+  name: cleanText(120),
+  email: z.string().trim().email().max(320),
+  subject: optionalText(160),
+  message: cleanText(3000),
+}).strict();
+const repairRequestSchema = z.object({
+  name: cleanText(120),
+  phone: z.string().trim().regex(/^(?:\+?977)?9[678]\d{8}$/, "Invalid Nepal mobile number"),
+  email: z.string().trim().email().max(320).optional().nullable(),
+  device_brand: cleanText(80),
+  device_model: cleanText(120),
+  issue_type: cleanText(80),
+  description: optionalText(3000),
+  preferred_date: z.string().date().optional().nullable(),
+}).strict();
+
+function createRateLimiter({ windowMs, max }) {
+  const buckets = new Map();
+  return (req, res, next) => {
+    const now = Date.now();
+    const key = req.ip || req.socket.remoteAddress || "unknown";
+    const current = buckets.get(key);
+    if (!current || current.resetAt <= now) {
+      buckets.set(key, { count: 1, resetAt: now + windowMs });
+      return next();
+    }
+    current.count += 1;
+    if (current.count > max) {
+      res.setHeader("Retry-After", Math.ceil((current.resetAt - now) / 1000));
+      return apiError(res, 429, "RATE_LIMITED", "Too many requests. Please try again later.");
+    }
+    return next();
+  };
+}
 
 // Verify dist exists on startup
 if (!fs.existsSync(INDEX)) {
@@ -17,26 +62,68 @@ if (!fs.existsSync(INDEX)) {
 
 // 1. Compression (before everything)
 app.use(compression());
-
-// 2. Security headers (applied to ALL responses)
+app.set("trust proxy", 1);
 app.use((req, res, next) => {
+  const incoming = req.get("x-request-id");
+  const requestId = incoming && /^[a-zA-Z0-9._-]{8,100}$/.test(incoming)
+    ? incoming
+    : crypto.randomUUID();
+  res.locals.requestId = requestId;
+  res.setHeader("X-Request-Id", requestId);
+  res.setTimeout(15000, () => {
+    if (!res.headersSent) apiError(res, 503, "REQUEST_TIMEOUT", "The request timed out.");
+  });
+  next();
+});
+
+// 2. Health check (cPanel/monitoring probe) — before auth/security so probes work
+app.get("/health", (req, res) => {
+  res.json({
+    status: "ok",
+    uptime: process.uptime(),
+    timestamp: new Date().toISOString(),
+    version: process.env.npm_package_version || "unknown",
+  });
+});
+
+// 3. Constants
+const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "https://tvgmnjuexdgtgtqhrjok.supabase.co";
+const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_4-Yq_PD4j8sVEsn1ZM1-Mw_ZDPUAd5v";
+const BASE_URL = (process.env.SITE_URL || "https://tamrakarcomplex.com").replace(/\/$/, "");
+const SUPABASE_REQUEST_TIMEOUT_MS = 5000;
+
+// 4. Security headers (applied to ALL responses)
+app.use((req, res, next) => {
+  const supabaseHost = new URL(SUPABASE_URL).hostname;
+
+  // Content Security Policy — strict but compatible with the SPA's resource graph
+  const csp = [
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: https:",
+    "font-src 'self' https://fonts.gstatic.com",
+    `connect-src 'self' https://${supabaseHost} wss://${supabaseHost} https://*.supabase.co wss://*.supabase.co https://*.supabase.in`,
+    "media-src 'self' https:",
+    "worker-src 'self' blob:",
+    "frame-src 'self' https://*.supabase.co https://*.esewa.com https://*.khalti.com",
+    "form-action 'self' https://*.esewa.com https://*.khalti.com",
+    "base-uri 'self'",
+    "object-src 'none'",
+    "frame-ancestors 'self'",
+    "upgrade-insecure-requests",
+  ].join("; ");
+  res.setHeader("Content-Security-Policy", csp);
+  res.setHeader("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "SAMEORIGIN");
   res.setHeader("X-XSS-Protection", "1; mode=block");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
+  res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
   next();
 });
-
-// 3. Health check (cPanel/monitoring probe)
-app.get("/health", (req, res) => {
-  res.json({ status: "ok", env: process.env.NODE_ENV || "production", port: PORT });
-});
-
-// 4a. Dynamic sitemap — fetches products + device catalog from Supabase
-const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "https://tvgmnjuexdgtgtqhrjok.supabase.co";
-const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_4-Yq_PD4j8sVEsn1ZM1-Mw_ZDPUAd5v";
-const BASE_URL = (process.env.SITE_URL || "https://tamrakarcomplex.com").replace(/\/$/, "");
 
 const STATIC_URLS = [
   { loc: "/",                  changefreq: "daily",  priority: "1.0" },
@@ -72,7 +159,7 @@ async function supabaseFetch(table, select, filters) {
   let url = `${SUPABASE_URL}/rest/v1/${table}?select=${encodeURIComponent(select)}`;
   if (filters) url += `&${filters}`;
   return new Promise((resolve) => {
-    https.get(url, {
+    const req = https.get(url, {
       headers: {
         apikey: SUPABASE_KEY,
         Authorization: `Bearer ${SUPABASE_KEY}`,
@@ -83,9 +170,12 @@ async function supabaseFetch(table, select, filters) {
       let raw = "";
       res.on("data", (chunk) => { raw += chunk; });
       res.on("end", () => {
+        if (res.statusCode < 200 || res.statusCode >= 300) return resolve([]);
         try { resolve(JSON.parse(raw)); } catch { resolve([]); }
       });
-    }).on("error", () => resolve([]));
+    });
+    req.setTimeout(SUPABASE_REQUEST_TIMEOUT_MS, () => req.destroy(new Error("Supabase request timed out")));
+    req.on("error", () => resolve([]));
   });
 }
 
@@ -118,6 +208,7 @@ async function supabaseRpcPage(functionName, from = 0, to = 999) {
         }
       });
     });
+    req.setTimeout(SUPABASE_REQUEST_TIMEOUT_MS, () => req.destroy(new Error("Supabase RPC timed out")));
     req.on("error", () => resolve([]));
     req.write("{}");
     req.end();
@@ -279,12 +370,11 @@ app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true }));
 
 // API: Contact form submission (proxied to Supabase to avoid exposing anon key)
-app.post("/api/contact", async (req, res) => {
+app.post("/api/contact", createRateLimiter({ windowMs: 60 * 60 * 1000, max: 5 }), async (req, res) => {
   try {
-    const { name, email, subject, message } = req.body;
-    if (!name || !email || !message) {
-      return res.status(400).json({ error: "Missing required fields" });
-    }
+    const parsed = contactSchema.safeParse(req.body);
+    if (!parsed.success) return apiError(res, 422, "INVALID_CONTACT", parsed.error.issues[0].message);
+    const { name, email, subject, message } = parsed.data;
     const response = await fetch(
       `${SUPABASE_URL}/rest/v1/contact_messages`,
       {
@@ -299,59 +389,30 @@ app.post("/api/contact", async (req, res) => {
       }
     );
     if (!response.ok) {
-      return res.status(500).json({ error: "Failed to submit contact form" });
+      return apiError(res, 502, "CONTACT_SUBMISSION_FAILED", "Failed to submit contact form.");
     }
-    res.json({ success: true });
+    res.status(201).json({ data: { success: true }, error: null });
   } catch {
-    res.status(500).json({ error: "Internal server error" });
+    apiError(res, 500, "INTERNAL_ERROR", "Internal server error.");
   }
 });
 
 // API: Order creation (proxied to Supabase RPC for atomicity)
 app.post("/api/orders", async (req, res) => {
-  try {
-    const { user_id, total_amount, payment_method, shipping_address, contact_info, items } =
-      req.body;
-    if (!user_id || !total_amount || !items || !items.length) {
-      return res.status(400).json({ error: "Missing required order fields" });
-    }
-    const response = await fetch(
-      `${SUPABASE_URL}/rest/v1/rpc/create_order`,
-      {
-        method: "POST",
-        headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`,
-          "Content-Type": "application/json",
-          Prefer: "return=representation",
-        },
-        body: JSON.stringify({
-          p_user_id: user_id,
-          p_total_amount: total_amount,
-          p_payment_method: payment_method,
-          p_shipping_address: shipping_address,
-          p_contact_info: contact_info,
-          p_items: items,
-        }),
-      }
-    );
-    if (!response.ok) {
-      return res.status(500).json({ error: "Failed to create order" });
-    }
-    const result = await response.json();
-    res.json({ success: true, orderId: result });
-  } catch {
-    res.status(500).json({ error: "Internal server error" });
-  }
+  return apiError(
+    res,
+    410,
+    "LEGACY_ORDER_ENDPOINT_DISABLED",
+    "Use the authenticated secure checkout service.",
+  );
 });
 
 // API: Repair request submission (proxied to Supabase)
-app.post("/api/repair-requests", async (req, res) => {
+app.post("/api/repair-requests", createRateLimiter({ windowMs: 60 * 60 * 1000, max: 4 }), async (req, res) => {
   try {
-    const { name, phone, email, device_brand, device_model, issue_type, description, preferred_date } = req.body;
-    if (!name || !phone || !device_brand || !device_model || !issue_type) {
-      return res.status(400).json({ error: "Missing required fields" });
-    }
+    const parsed = repairRequestSchema.safeParse(req.body);
+    if (!parsed.success) return apiError(res, 422, "INVALID_REPAIR_REQUEST", parsed.error.issues[0].message);
+    const { name, phone, email, device_brand, device_model, issue_type, description, preferred_date } = parsed.data;
     const response = await fetch(
       `${SUPABASE_URL}/rest/v1/repair_requests`,
       {
@@ -376,69 +437,30 @@ app.post("/api/repair-requests", async (req, res) => {
       }
     );
     if (!response.ok) {
-      const body = await response.text();
-      return res.status(500).json({ error: "Failed to submit repair request" });
+      return apiError(res, 502, "REPAIR_SUBMISSION_FAILED", "Failed to submit repair request.");
     }
-    res.json({ success: true });
+    res.status(201).json({ data: { success: true }, error: null });
   } catch {
-    res.status(500).json({ error: "Internal server error" });
+    apiError(res, 500, "INTERNAL_ERROR", "Internal server error.");
   }
 });
 
 // API: Wishlist toggle (proxied to Supabase)
 app.post("/api/wishlist", async (req, res) => {
-  try {
-    const { user_id, product_id, action } = req.body;
-    if (!user_id || !product_id) {
-      return res.status(400).json({ error: "Missing required fields" });
-    }
-    if (action === "add") {
-      const response = await fetch(
-        `${SUPABASE_URL}/rest/v1/wishlist`,
-        {
-          method: "POST",
-          headers: {
-            apikey: SUPABASE_KEY,
-            Authorization: `Bearer ${SUPABASE_KEY}`,
-            "Content-Type": "application/json",
-            Prefer: "return=representation",
-          },
-          body: JSON.stringify({ user_id, product_id }),
-        }
-      );
-      if (!response.ok) {
-        const body = await response.text();
-        return res.status(500).json({ error: "Failed to add to wishlist" });
-      }
-      res.json({ success: true, action: "added" });
-    } else if (action === "remove") {
-      const response = await fetch(
-        `${SUPABASE_URL}/rest/v1/wishlist?user_id=eq.${encodeURIComponent(user_id)}&product_id=eq.${encodeURIComponent(product_id)}`,
-        {
-          method: "DELETE",
-          headers: {
-            apikey: SUPABASE_KEY,
-            Authorization: `Bearer ${SUPABASE_KEY}`,
-          },
-        }
-      );
-      if (!response.ok) {
-        const body = await response.text();
-        return res.status(500).json({ error: "Failed to remove from wishlist" });
-      }
-      res.json({ success: true, action: "removed" });
-    } else {
-      res.status(400).json({ error: "Invalid action" });
-    }
-  } catch {
-    res.status(500).json({ error: "Internal server error" });
-  }
+  return apiError(
+    res,
+    410,
+    "LEGACY_WISHLIST_ENDPOINT_DISABLED",
+    "Use the authenticated RLS-protected wishlist service.",
+  );
 });
+
+app.use("/api", (req, res) => apiError(res, 404, "API_NOT_FOUND", "API route not found."));
 
 // API error handler middleware
 app.use((err, req, res, next) => {
-  console.error(`[API Error] ${req.method} ${req.path}:`, err.message);
-  res.status(500).json({ error: "Internal server error" });
+  console.error(`[API Error] requestId=${res.locals.requestId} ${req.method} ${req.path}:`, err.message);
+  apiError(res, 500, "INTERNAL_ERROR", "Internal server error.");
 });
 
 // 5. Static assets — 1-year cache for hashed files, no-cache for index.html

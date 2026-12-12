@@ -23,3 +23,4 @@ Tamrakar Complex helps users discover products, compare Nepal market price refer
 
 - [Sitemap](https://tamrakarcomplex.com/sitemap.xml): Full site structure for indexing.
 - [Robots.txt](https://tamrakarcomplex.com/robots.txt): Crawler and AI bot configuration.
+- [Full Product Catalog (llms-full.txt)](https://tamrakarcomplex.com/llms-full.txt): Machine-readable list of in-stock products with NPR price references, grouped by category.
