@@ -1,0 +1,11 @@
+
+ RUN  v3.2.7 /Users/sc/Downloads/tamrakar-main
+
+ ✓ src/lib/festivalOffers.test.ts (8 tests) 24ms
+ ✓ src/lib/emi.test.ts (8 tests) 14ms
+
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Start at  22:45:19
+   Duration  6.66s (transform 121ms, setup 1.47s, collect 214ms, tests 38ms, environment 5.25s, prepare 797ms)
+

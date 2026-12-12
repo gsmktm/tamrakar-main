@@ -1,0 +1,7 @@
+[    1038ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:8080/node_modules/.vite/deps/chunk-MFEZNVIX.js?v=0f81142d:21608
+[    2057ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/auth:0
+[    2308ms] [INFO] Auth: Redirecting user based on role. {email: gsmktm@gmail.com, role: suadmin, from: /} @ http://localhost:8080/src/pages/Auth.tsx:65
+[    2312ms] [INFO] Auth: Target path resolved to: /suadmin @ http://localhost:8080/src/pages/Auth.tsx:71
+[    4076ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/unlocking_requests?select=*:0
+[    4077ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/unlocking_requests?select=*&status=eq.pending:0
+[    4078ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/community_listings?select=*:0

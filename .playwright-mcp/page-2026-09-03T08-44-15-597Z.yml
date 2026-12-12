@@ -1,0 +1,619 @@
+- generic [ref=f1e2]:
+  - region "Notifications (F8)":
+    - list
+  - button "Open Chat" [ref=f1e3] [cursor=pointer]
+  - generic [ref=f1e11]:
+    - banner [ref=f1e12]:
+      - generic [ref=f1e14]:
+        - generic [ref=f1e15]:
+          - generic [ref=f1e16]: Tamrakar Complex, New Road - Verified Mobile Shops
+          - generic [ref=f1e20]: •
+          - generic [ref=f1e21]: Verified Stores Only
+        - generic [ref=f1e25]:
+          - link "Find Stores" [ref=f1e26] [cursor=pointer]:
+            - /url: /stores
+          - generic [ref=f1e27]: •
+          - link "Book Repair" [ref=f1e28] [cursor=pointer]:
+            - /url: /repair
+          - generic [ref=f1e29]: •
+          - link "Sell Phone" [ref=f1e30] [cursor=pointer]:
+            - /url: /sell-your-phone
+      - generic [ref=f1e32]:
+        - link "Tamrakar Complex home" [ref=f1e33] [cursor=pointer]:
+          - /url: /
+          - img "Tamrakar Complex" [ref=f1e35]
+          - generic [ref=f1e36]: Tamrakar.
+        - button "Open search" [ref=f1e37] [cursor=pointer]:
+          - generic [ref=f1e41]: Search iPhone, Samsung, MacBook, shop, repair…
+        - generic [ref=f1e42]:
+          - button "Switch to dark mode" [ref=f1e43] [cursor=pointer]
+          - button [ref=f1e45] [cursor=pointer]
+          - button [ref=f1e46] [cursor=pointer]
+          - link "Wishlist" [ref=f1e47] [cursor=pointer]:
+            - /url: /wishlist
+          - link "WhatsApp" [ref=f1e48] [cursor=pointer]:
+            - /url: https://api.whatsapp.com/send?phone=+9779851091542
+          - button "Account" [ref=f1e51] [cursor=pointer]
+      - navigation "Main" [ref=f1e55]:
+        - list [ref=f1e57]:
+          - listitem [ref=f1e58]:
+            - link "Home" [ref=f1e59] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f1e60]:
+            - link "Stores" [ref=f1e61] [cursor=pointer]:
+              - /url: /stores
+          - listitem [ref=f1e62]:
+            - link "Marketplace" [ref=f1e63] [cursor=pointer]:
+              - /url: /marketplace
+          - listitem [ref=f1e64]:
+            - link "Repair" [ref=f1e65] [cursor=pointer]:
+              - /url: /repair
+          - listitem [ref=f1e66]:
+            - link "Unlocking" [ref=f1e67] [cursor=pointer]:
+              - /url: /unlocking
+          - listitem [ref=f1e68]:
+            - button "Buy" [ref=f1e69] [cursor=pointer]
+          - listitem [ref=f1e72]:
+            - button "Sell & Exchange" [ref=f1e73] [cursor=pointer]
+          - listitem [ref=f1e76]:
+            - button "Company" [ref=f1e77] [cursor=pointer]
+          - listitem [ref=f1e80]:
+            - button "Learn" [ref=f1e81] [cursor=pointer]
+          - listitem [ref=f1e84]:
+            - link "Price List" [ref=f1e85] [cursor=pointer]:
+              - /url: /mobile-price
+    - main [ref=f1e86]:
+      - generic [ref=f1e89]:
+        - generic [ref=f1e90]:
+          - link "Back to Stores" [ref=f1e91] [cursor=pointer]:
+            - /url: /stores
+          - link "Manage Store" [ref=f1e92] [cursor=pointer]:
+            - /url: /stores/i-fix-nepal-shop-25/manage
+        - generic [ref=f1e93]:
+          - generic [ref=f1e94]:
+            - generic [ref=f1e95]:
+              - generic [ref=f1e96]: Diamond Store Experience
+              - generic [ref=f1e97]: Verified Partner
+            - generic [ref=f1e101]:
+              - img "i-fix Nepal" [ref=f1e104]
+              - generic [ref=f1e105]:
+                - heading "i-fix Nepal" [level=1] [ref=f1e107]
+                - paragraph [ref=f1e108]: Apple-focused repair desk at Tamrakar Complex for iPhone, iPad, and Mac diagnostics, service, and parts replacement.
+                - generic [ref=f1e109]:
+                  - generic [ref=f1e110]: Diamond Tier Store
+                  - generic [ref=f1e111]: Premium Experience
+                  - generic [ref=f1e112]: Tamrakar Complex
+            - generic [ref=f1e113]:
+              - generic [ref=f1e114]: Tamrakar Complex, Pakosadak, Newroad
+              - generic [ref=f1e118]: "Shop #25"
+              - generic [ref=f1e124]: 10:00 AM - 8:00 PM (Sun-Fri)
+              - generic [ref=f1e128]: nirollasantosh@gmail.com
+            - generic [ref=f1e132]:
+              - link "Call Store" [ref=f1e133] [cursor=pointer]:
+                - /url: tel:9840051802
+              - link "WhatsApp" [ref=f1e134] [cursor=pointer]:
+                - /url: https://wa.me/9840051802
+              - button "Exchange Phone" [ref=f1e135] [cursor=pointer]
+            - generic [ref=f1e136]:
+              - generic [ref=f1e137]:
+                - link "Shop products Live phones, prices and verified offers Browse products" [ref=f1e138] [cursor=pointer]:
+                  - /url: /marketplace?store=i-fix-nepal-shop-25
+                  - generic [ref=f1e143]:
+                    - generic [ref=f1e144]: Shop products
+                    - generic [ref=f1e145]: Live phones, prices and verified offers
+                    - generic [ref=f1e146]: Browse products
+                - link "Check inventory See current stock and buying prices View stock" [ref=f1e150] [cursor=pointer]:
+                  - /url: "#inventory"
+                  - generic [ref=f1e154]:
+                    - generic [ref=f1e155]: Check inventory
+                    - generic [ref=f1e156]: See current stock and buying prices
+                    - generic [ref=f1e157]: View stock
+                - link "Exchange a phone Value your device and upgrade Start exchange" [ref=f1e161] [cursor=pointer]:
+                  - /url: /exchange-your-phone?store=i-fix-nepal-shop-25
+                  - generic [ref=f1e166]:
+                    - generic [ref=f1e167]: Exchange a phone
+                    - generic [ref=f1e168]: Value your device and upgrade
+                    - generic [ref=f1e169]: Start exchange
+                - link "Book a repair Diagnostics, parts and repair booking Book repair" [ref=f1e173] [cursor=pointer]:
+                  - /url: /repair/custom?store=i-fix-nepal-shop-25
+                  - generic [ref=f1e177]:
+                    - generic [ref=f1e178]: Book a repair
+                    - generic [ref=f1e179]: Diagnostics, parts and repair booking
+                    - generic [ref=f1e180]: Book repair
+                - link "Unlock eligibility Lawful carrier-unlock assessment Check eligibility" [ref=f1e184] [cursor=pointer]:
+                  - /url: /unlocking?store=i-fix-nepal-shop-25
+                  - generic [ref=f1e189]:
+                    - generic [ref=f1e190]: Unlock eligibility
+                    - generic [ref=f1e191]: Lawful carrier-unlock assessment
+                    - generic [ref=f1e192]: Check eligibility
+                - link "Customer reviews Ratings and customer experiences Read reviews" [ref=f1e196] [cursor=pointer]:
+                  - /url: "#reviews"
+                  - generic [ref=f1e200]:
+                    - generic [ref=f1e201]: Customer reviews
+                    - generic [ref=f1e202]: Ratings and customer experiences
+                    - generic [ref=f1e203]: Read reviews
+              - generic [ref=f1e207]:
+                - generic [ref=f1e211]:
+                  - generic [ref=f1e212]: Store management
+                  - generic [ref=f1e213]: Add products and manage your live store inventory.
+                - generic [ref=f1e214]:
+                  - link "Manage inventory" [ref=f1e215] [cursor=pointer]:
+                    - /url: /storeadmin/products
+                  - link "Add product" [ref=f1e216] [cursor=pointer]:
+                    - /url: /marketplace/sell?store=i-fix-nepal-shop-25
+          - generic [ref=f1e217]:
+            - img "i-fix Nepal cover" [ref=f1e219]
+            - generic [ref=f1e221]:
+              - generic [ref=f1e223]:
+                - generic [ref=f1e224]: Store Pulse
+                - generic [ref=f1e225]: iPhone Repair
+                - paragraph [ref=f1e226]: Apple-focused repair desk at Tamrakar Complex for iPhone, iPad, and Mac diagnostics, service, and parts replacement.
+              - generic [ref=f1e230]:
+                - generic [ref=f1e231]: Verified store — trust-first profile
+                - generic [ref=f1e232]: Direct repair line in hero & CTA
+                - generic [ref=f1e233]: Focused in-platform journey
+                - generic [ref=f1e234]: 5 active listings on-page
+            - generic [ref=f1e235]:
+              - generic [ref=f1e237]:
+                - generic [ref=f1e238]: Service Lines
+                - generic [ref=f1e239]: "5"
+                - paragraph [ref=f1e240]: Repair pathways
+              - generic [ref=f1e242]:
+                - generic [ref=f1e243]: Active Listings
+                - generic [ref=f1e244]: "5"
+                - paragraph [ref=f1e245]: Live inventory
+              - generic [ref=f1e247]:
+                - generic [ref=f1e248]: Published Pages
+                - generic [ref=f1e249]: "0"
+                - paragraph [ref=f1e250]: Ready for content
+              - generic [ref=f1e252]:
+                - generic [ref=f1e253]: Location
+                - generic [ref=f1e254]: "#25"
+                - paragraph [ref=f1e255]: Tamrakar Complex, Pakosadak, Newroad
+      - generic [ref=f1e258]:
+        - generic [ref=f1e259]:
+          - generic [ref=f1e260]: Diamond Service Desk
+          - generic [ref=f1e262]: MacBook Repair
+          - generic [ref=f1e264]: iPhone Screen Repair
+          - generic [ref=f1e266]: iPad Service
+          - generic [ref=f1e268]: Expert Technicians
+          - generic [ref=f1e270]: Fast Turnaround
+          - generic [ref=f1e272]: Transparent Support
+          - generic [ref=f1e274]: Board-Level Repair
+          - generic [ref=f1e276]: Battery Replacement
+          - generic [ref=f1e278]: Trusted Local Store
+          - generic [ref=f1e280]: Data Safety Check
+          - generic [ref=f1e282]: Precision Workflow
+          - generic [ref=f1e284]: Diamond Service Desk
+          - generic [ref=f1e286]: MacBook Repair
+          - generic [ref=f1e288]: iPhone Screen Repair
+          - generic [ref=f1e290]: iPad Service
+          - generic [ref=f1e292]: Expert Technicians
+          - generic [ref=f1e294]: Fast Turnaround
+          - generic [ref=f1e296]: Transparent Support
+          - generic [ref=f1e298]: Board-Level Repair
+          - generic [ref=f1e300]: Battery Replacement
+          - generic [ref=f1e302]: Trusted Local Store
+          - generic [ref=f1e304]: Data Safety Check
+          - generic [ref=f1e306]: Precision Workflow
+        - generic [aria-hidden] [ref=f1e308]:
+          - generic [ref=f1e309]: Diamond Service Desk
+          - generic [ref=f1e311]: MacBook Repair
+          - generic [ref=f1e313]: iPhone Screen Repair
+          - generic [ref=f1e315]: iPad Service
+          - generic [ref=f1e317]: Expert Technicians
+          - generic [ref=f1e319]: Fast Turnaround
+          - generic [ref=f1e321]: Transparent Support
+          - generic [ref=f1e323]: Board-Level Repair
+          - generic [ref=f1e325]: Battery Replacement
+          - generic [ref=f1e327]: Trusted Local Store
+          - generic [ref=f1e329]: Data Safety Check
+          - generic [ref=f1e331]: Precision Workflow
+          - generic [ref=f1e333]: Diamond Service Desk
+          - generic [ref=f1e335]: MacBook Repair
+          - generic [ref=f1e337]: iPhone Screen Repair
+          - generic [ref=f1e339]: iPad Service
+          - generic [ref=f1e341]: Expert Technicians
+          - generic [ref=f1e343]: Fast Turnaround
+          - generic [ref=f1e345]: Transparent Support
+          - generic [ref=f1e347]: Board-Level Repair
+          - generic [ref=f1e349]: Battery Replacement
+          - generic [ref=f1e351]: Trusted Local Store
+          - generic [ref=f1e353]: Data Safety Check
+          - generic [ref=f1e355]: Precision Workflow
+      - generic [ref=f1e358]:
+        - generic [ref=f1e359]:
+          - generic [ref=f1e360]:
+            - generic [ref=f1e361]: Device Service Lines
+            - heading "i-fix Nepal — Premium Services" [level=2] [ref=f1e362]
+          - generic [ref=f1e363]: 5 service categories
+        - generic [ref=f1e364]:
+          - generic [ref=f1e367]:
+            - generic [ref=f1e368]: "01"
+            - heading "iPhone Repair" [level=3] [ref=f1e373]
+            - paragraph [ref=f1e374]: Apple-focused repair desk at Tamrakar Complex for iPhone, iPad, and Mac diagnostics, service, and parts replacement.
+            - generic [ref=f1e375]:
+              - generic [ref=f1e376]: Diamond Store
+              - generic [ref=f1e377]: Priority Service
+              - generic [ref=f1e378]: Verified Partner
+          - generic [ref=f1e381]:
+            - generic [ref=f1e382]: "02"
+            - heading "Mac Repair" [level=3] [ref=f1e387]
+            - paragraph [ref=f1e388]: Apple-focused repair desk at Tamrakar Complex for iPhone, iPad, and Mac diagnostics, service, and parts replacement.
+          - generic [ref=f1e391]:
+            - generic [ref=f1e392]: "03"
+            - heading "Parts Replacement" [level=3] [ref=f1e398]
+            - paragraph [ref=f1e399]: Apple-focused repair desk at Tamrakar Complex for iPhone, iPad, and Mac diagnostics, service, and parts replacement.
+          - generic [ref=f1e402]:
+            - generic [ref=f1e403]: "04"
+            - heading "Apple Service" [level=3] [ref=f1e408]
+            - paragraph [ref=f1e409]: Apple-focused repair desk at Tamrakar Complex for iPhone, iPad, and Mac diagnostics, service, and parts replacement.
+          - generic [ref=f1e412]:
+            - generic [ref=f1e413]: "05"
+            - heading "Diagnostics" [level=3] [ref=f1e418]
+            - paragraph [ref=f1e419]: Apple-focused repair desk at Tamrakar Complex for iPhone, iPad, and Mac diagnostics, service, and parts replacement.
+      - generic [ref=f1e421]:
+        - generic [ref=f1e422]:
+          - generic [ref=f1e423]: Supported Apple Devices
+          - heading "Every Apple device, expertly serviced" [level=2] [ref=f1e424]
+          - paragraph [ref=f1e425]: i-fix Nepal can highlight MacBook, iPhone, and iPad support in a cleaner, more premium device-service layout.
+        - generic [ref=f1e426]:
+          - generic [ref=f1e427]:
+            - generic [ref=f1e433]: Laptop Repair
+            - heading "MacBook" [level=3] [ref=f1e434]
+            - paragraph [ref=f1e435]: Diagnostics, liquid-damage checks, keyboard issues, charging faults, and board-level problem isolation.
+          - generic [ref=f1e436]:
+            - generic [ref=f1e441]: Phone Repair
+            - heading "iPhone" [level=3] [ref=f1e442]
+            - paragraph [ref=f1e443]: Screen replacement, battery service, camera repair, charging fix, speaker faults, and performance checks.
+          - generic [ref=f1e444]:
+            - generic [ref=f1e449]: Tablet Repair
+            - heading "iPad" [level=3] [ref=f1e450]
+            - paragraph [ref=f1e451]: Display issues, battery concerns, software troubleshooting, connectivity problems, and part replacement.
+      - generic [ref=f1e453]:
+        - generic [ref=f1e454]:
+          - generic [ref=f1e455]: Common Repair Paths
+          - heading "Identify the issue. Fix it fast." [level=2] [ref=f1e456]
+        - generic [ref=f1e457]:
+          - generic [ref=f1e458]:
+            - generic [ref=f1e459]: "01"
+            - heading "Battery & Power" [level=3] [ref=f1e466]
+            - paragraph [ref=f1e467]: Fast-draining batteries, charging failure, overheating, and no-power diagnostics.
+          - generic [ref=f1e468]:
+            - generic [ref=f1e469]: "02"
+            - heading "Screen & Body" [level=3] [ref=f1e474]
+            - paragraph [ref=f1e475]: Broken display, touch issues, glass damage, frame problems, and hardware inspection.
+          - generic [ref=f1e476]:
+            - generic [ref=f1e477]: "03"
+            - heading "Storage & Data" [level=3] [ref=f1e482]
+            - paragraph [ref=f1e483]: Startup problems, data risk checks, software instability, and storage troubleshooting.
+          - generic [ref=f1e484]:
+            - generic [ref=f1e485]: "04"
+            - heading "Turnaround Flow" [level=3] [ref=f1e491]
+            - paragraph [ref=f1e492]: Quote-first intake, issue verification, repair authorization, and post-service testing.
+      - generic [ref=f1e494]:
+        - generic [ref=f1e495]:
+          - generic [ref=f1e496]: Repair Journey
+          - heading "From diagnosis to delivery — a cleaner repair flow" [level=2] [ref=f1e497]
+        - generic [ref=f1e498]:
+          - generic [ref=f1e501]:
+            - generic [ref=f1e502]: "01"
+            - heading "Book an Appointment" [level=3] [ref=f1e507]
+            - paragraph [ref=f1e508]: Describe your issue and get a fast route into the service queue.
+          - generic [ref=f1e511]:
+            - generic [ref=f1e512]: "02"
+            - heading "Get a Clear Quote" [level=3] [ref=f1e518]
+            - paragraph [ref=f1e519]: Transparent pricing before you commit — no hidden fees.
+          - generic [ref=f1e522]:
+            - generic [ref=f1e523]: "03"
+            - heading "Confirm Repair" [level=3] [ref=f1e528]
+            - paragraph [ref=f1e529]: Authorize the work with clear timelines and technician oversight.
+          - generic [ref=f1e532]:
+            - generic [ref=f1e533]: "04"
+            - heading "Collect & Verify" [level=3] [ref=f1e539]
+            - paragraph [ref=f1e540]: Device tested, collected, and followed up directly by the store.
+      - generic [ref=f1e542]:
+        - generic [ref=f1e543]:
+          - generic [ref=f1e544]: Store Services
+          - heading "Repair & Unlock Services" [level=2] [ref=f1e545]
+        - generic [ref=f1e546]:
+          - generic [ref=f1e548]:
+            - generic [ref=f1e550]:
+              - heading "Device diagnostic assessment" [level=3] [ref=f1e551]
+              - generic [ref=f1e552]: Smartphone Repair
+            - paragraph [ref=f1e555]: Professional assessment with a confirmed quote before work begins.
+            - generic [ref=f1e556]:
+              - generic [ref=f1e557]: 30–60 minutes
+              - generic [ref=f1e561]: Rs. 500
+            - link "Book assessment" [ref=f1e562] [cursor=pointer]:
+              - /url: /repair/custom?store=i-fix-nepal-shop-25&service=Device%20diagnostic%20assessment
+          - generic [ref=f1e564]:
+            - generic [ref=f1e566]:
+              - heading "Screen replacement assessment" [level=3] [ref=f1e567]
+              - generic [ref=f1e568]: Smartphone Repair
+            - paragraph [ref=f1e571]: Professional assessment with a confirmed quote before work begins.
+            - generic [ref=f1e572]:
+              - generic [ref=f1e573]: Same day estimate
+              - generic [ref=f1e577]: Contact for Quote
+            - link "Book assessment" [ref=f1e578] [cursor=pointer]:
+              - /url: /repair/custom?store=i-fix-nepal-shop-25&service=Screen%20replacement%20assessment
+          - generic [ref=f1e580]:
+            - generic [ref=f1e582]:
+              - heading "Battery replacement assessment" [level=3] [ref=f1e583]
+              - generic [ref=f1e584]: Smartphone Repair
+            - paragraph [ref=f1e587]: Professional assessment with a confirmed quote before work begins.
+            - generic [ref=f1e588]:
+              - generic [ref=f1e589]: Same day estimate
+              - generic [ref=f1e593]: Contact for Quote
+            - link "Book assessment" [ref=f1e594] [cursor=pointer]:
+              - /url: /repair/custom?store=i-fix-nepal-shop-25&service=Battery%20replacement%20assessment
+          - generic [ref=f1e596]:
+            - generic [ref=f1e598]:
+              - heading "Legal carrier unlock assessment" [level=3] [ref=f1e599]
+              - generic [ref=f1e600]: Network Unlocking
+            - paragraph [ref=f1e603]: Eligibility-based, lawful service only. Ownership and carrier requirements apply.
+            - generic [ref=f1e604]:
+              - generic [ref=f1e605]: 1–3 business days
+              - generic [ref=f1e609]: Contact for Quote
+            - link "Check unlock eligibility" [ref=f1e610] [cursor=pointer]:
+              - /url: /unlocking?store=i-fix-nepal-shop-25
+          - generic [ref=f1e612]:
+            - generic [ref=f1e614]:
+              - heading "Account and activation-lock guidance" [level=3] [ref=f1e615]
+              - generic [ref=f1e616]: Unlocking Guidance
+            - paragraph [ref=f1e619]: Eligibility-based, lawful service only. Ownership and carrier requirements apply.
+            - generic [ref=f1e620]:
+              - generic [ref=f1e621]: By assessment
+              - generic [ref=f1e625]: Contact for Quote
+            - link "Check unlock eligibility" [ref=f1e626] [cursor=pointer]:
+              - /url: /unlocking?store=i-fix-nepal-shop-25
+      - generic [ref=f1e628]:
+        - generic [ref=f1e629]:
+          - generic [ref=f1e630]: Shop Accessories
+          - heading "Premium Add-ons & Gear" [level=2] [ref=f1e631]
+          - paragraph [ref=f1e632]: From protective cases to high-speed chargers, find the perfect companion for your device.
+        - generic [ref=f1e633]:
+          - generic [ref=f1e634]:
+            - button "Inquire" [ref=f1e639] [cursor=pointer]
+            - generic [ref=f1e640]:
+              - paragraph [ref=f1e641]: Chargers
+              - heading "20W USB-C Fast Charger" [level=3] [ref=f1e642]
+              - generic [ref=f1e643]:
+                - generic [ref=f1e644]: Rs. 1,999
+                - generic [ref=f1e645]: In Stock
+          - generic [ref=f1e646]:
+            - button "Inquire" [ref=f1e651] [cursor=pointer]
+            - generic [ref=f1e652]:
+              - paragraph [ref=f1e653]: Cables
+              - heading "USB-C Fast Charging Cable" [level=3] [ref=f1e654]
+              - generic [ref=f1e655]:
+                - generic [ref=f1e656]: Rs. 799
+                - generic [ref=f1e657]: In Stock
+          - generic [ref=f1e658]:
+            - button "Inquire" [ref=f1e663] [cursor=pointer]
+            - generic [ref=f1e664]:
+              - paragraph [ref=f1e665]: Protection
+              - heading "Tempered Glass Installation" [level=3] [ref=f1e666]
+              - generic [ref=f1e667]:
+                - generic [ref=f1e668]: Rs. 499
+                - generic [ref=f1e669]: In Stock
+          - generic [ref=f1e670]:
+            - button "Inquire" [ref=f1e675] [cursor=pointer]
+            - generic [ref=f1e676]:
+              - paragraph [ref=f1e677]: Cases
+              - heading "Protective Phone Case" [level=3] [ref=f1e678]
+              - generic [ref=f1e679]:
+                - generic [ref=f1e680]: Rs. 999
+                - generic [ref=f1e681]: In Stock
+      - generic [ref=f1e683]:
+        - generic [ref=f1e684]:
+          - generic [ref=f1e685]:
+            - generic [ref=f1e686]: Product Floor
+            - heading "Inventory, accessories & active offers" [level=2] [ref=f1e687]
+          - generic [ref=f1e688]: 5 live listings
+        - generic [ref=f1e689]:
+          - generic [ref=f1e690]:
+            - generic [ref=f1e691]:
+              - generic [ref=f1e692]: Listing Preview
+              - generic [ref=f1e701]: new
+              - generic [ref=f1e702]: "#1"
+            - generic [ref=f1e703]:
+              - generic [ref=f1e704]: new_phone
+              - heading "Apple iPhone 15 (128GB)" [level=3] [ref=f1e705]
+              - generic [ref=f1e706]: Rs. 127,499
+              - paragraph [ref=f1e707]: Current Nepal buying-price reference. Confirm final price, color, warranty and stock with the store.
+              - button "Check stock" [ref=f1e708] [cursor=pointer]
+          - generic [ref=f1e709]:
+            - generic [ref=f1e710]:
+              - generic [ref=f1e711]: Listing Preview
+              - generic [ref=f1e720]: new
+              - generic [ref=f1e721]: "#2"
+            - generic [ref=f1e722]:
+              - generic [ref=f1e723]: new_phone
+              - heading "Apple iPhone 16e (128GB)" [level=3] [ref=f1e724]
+              - generic [ref=f1e725]: Rs. 105,999
+              - paragraph [ref=f1e726]: Current Nepal buying-price reference. Confirm final price, color, warranty and stock with the store.
+              - button "Check stock" [ref=f1e727] [cursor=pointer]
+          - generic [ref=f1e728]:
+            - generic [ref=f1e729]:
+              - generic [ref=f1e730]: Listing Preview
+              - generic [ref=f1e739]: new
+              - generic [ref=f1e740]: "#3"
+            - generic [ref=f1e741]:
+              - generic [ref=f1e742]: new_phone
+              - heading "Apple iPhone 16 (128GB)" [level=3] [ref=f1e743]
+              - generic [ref=f1e744]: Rs. 146,599
+              - paragraph [ref=f1e745]: Current Nepal buying-price reference. Confirm final price, color, warranty and stock with the store.
+              - button "Check stock" [ref=f1e746] [cursor=pointer]
+          - generic [ref=f1e747]:
+            - generic [ref=f1e748]:
+              - generic [ref=f1e749]: Listing Preview
+              - generic [ref=f1e758]: new
+              - generic [ref=f1e759]: "#4"
+            - generic [ref=f1e760]:
+              - generic [ref=f1e761]: new_phone
+              - heading "Apple iPhone 17e (256GB)" [level=3] [ref=f1e762]
+              - generic [ref=f1e763]: Rs. 132,499
+              - paragraph [ref=f1e764]: Current Nepal buying-price reference. Confirm final price, color, warranty and stock with the store.
+              - button "Check stock" [ref=f1e765] [cursor=pointer]
+          - generic [ref=f1e766]:
+            - generic [ref=f1e767]:
+              - generic [ref=f1e768]: Listing Preview
+              - generic [ref=f1e777]: new
+              - generic [ref=f1e778]: "#5"
+            - generic [ref=f1e779]:
+              - generic [ref=f1e780]: new_phone
+              - heading "Apple iPhone 17e (512GB)" [level=3] [ref=f1e781]
+              - generic [ref=f1e782]: Rs. 175,099
+              - paragraph [ref=f1e783]: Current Nepal buying-price reference. Confirm final price, color, warranty and stock with the store.
+              - button "Check stock" [ref=f1e784] [cursor=pointer]
+      - generic [ref=f1e787]:
+        - generic [ref=f1e790]:
+          - generic [ref=f1e791]: Brand Story
+          - heading "Diamond-tier store — premium experience" [level=2] [ref=f1e792]
+          - paragraph [ref=f1e793]: Apple-focused repair desk at Tamrakar Complex for iPhone, iPad, and Mac diagnostics, service, and parts replacement.
+          - generic [ref=f1e794]:
+            - generic [ref=f1e795]: Diamond-tier store with premium presentation
+            - generic [ref=f1e800]: Service categories clearly listed with conversion-ready layout
+            - generic [ref=f1e805]: Live inventory, accessories, and repair catalog visible on page
+            - generic [ref=f1e810]: Direct phone, map, and website contact routes available
+        - generic [ref=f1e815]:
+          - generic [ref=f1e817]:
+            - generic [ref=f1e818]: Visit The Store
+            - heading "Tamrakar Complex, Pakosadak, Newroad" [level=3] [ref=f1e819]
+            - paragraph [ref=f1e820]: Contact the store directly for diagnostics, repair quotes, pickup coordination, or directions to the service desk.
+            - generic [ref=f1e821]:
+              - link "Service Desk 9840051802" [ref=f1e822] [cursor=pointer]:
+                - /url: tel:9840051802
+                - generic [ref=f1e825]: Service Desk
+                - generic [ref=f1e826]: "9840051802"
+              - link "Email nirollasantosh@gmail.com" [ref=f1e827] [cursor=pointer]:
+                - /url: mailto:nirollasantosh@gmail.com
+                - generic [ref=f1e831]: Email
+                - generic [ref=f1e832]: nirollasantosh@gmail.com
+          - generic [ref=f1e834]:
+            - generic [ref=f1e835]: Service Policy
+            - heading "Clear expectations before repair" [level=3] [ref=f1e836]
+            - generic [ref=f1e837]:
+              - generic [ref=f1e838]:
+                - generic [ref=f1e839]: Service Assurance
+                - paragraph [ref=f1e840]: Use this section to describe your repair assurance, support coverage, and how customers should contact the store after service.
+              - generic [ref=f1e841]:
+                - generic [ref=f1e842]: Before You Visit
+                - paragraph [ref=f1e843]: Call ahead to describe your issue and get a rough diagnosis. We'll confirm parts availability and repair timeline before you drop off.
+          - generic [ref=f1e845]:
+            - generic [ref=f1e846]: More Contacts
+            - link "phone alt" [ref=f1e848] [cursor=pointer]:
+              - /url: tel:9823225200
+      - generic [ref=f1e850]:
+        - generic [ref=f1e851]:
+          - generic [ref=f1e852]:
+            - generic [ref=f1e853]: Customer Feedback
+            - heading "Store Reviews" [level=2] [ref=f1e854]
+          - button "Write a Review" [ref=f1e855] [cursor=pointer]
+        - generic [ref=f1e857]:
+          - heading "No reviews yet" [level=3] [ref=f1e861]
+          - paragraph [ref=f1e862]: Be the first to share your experience with i-fix Nepal!
+          - button "Post the first review" [ref=f1e863] [cursor=pointer]
+      - generic [ref=f1e867]:
+        - generic [ref=f1e868]: Ready to fix your device?
+        - heading "Premium service, done right" [level=2] [ref=f1e869]
+        - paragraph [ref=f1e870]: Apple-focused repair desk at Tamrakar Complex for iPhone, iPad, and Mac diagnostics, service, and parts replacement.
+        - link "Call Store" [ref=f1e872] [cursor=pointer]:
+          - /url: tel:9840051802
+        - generic [ref=f1e873]:
+          - generic [ref=f1e874]: Diamond Tier Store
+          - generic [ref=f1e878]: Verified Store
+          - generic [ref=f1e882]: Direct Contact
+          - generic [ref=f1e886]: Live Inventory
+    - contentinfo [ref=f1e890]:
+      - generic [ref=f1e893]:
+        - heading "Stay Ahead of the Gadget Market" [level=3] [ref=f1e894]
+        - paragraph [ref=f1e895]: Get product launches, price updates, trade-in opportunities, and repair tips in your inbox.
+        - generic [ref=f1e896]:
+          - textbox "Enter your email" [ref=f1e897]
+          - button "Subscribe" [ref=f1e898] [cursor=pointer]
+      - generic [ref=f1e899]:
+        - generic [ref=f1e900]:
+          - generic [ref=f1e901]:
+            - link "Tamrakar Complex TamrakarComplex" [ref=f1e902] [cursor=pointer]:
+              - /url: /
+              - img "Tamrakar Complex" [ref=f1e904]
+              - generic [ref=f1e905]: TamrakarComplex
+            - paragraph [ref=f1e906]: Tamrakar Complex brings product discovery, price intelligence, instant selling, exchange, repair booking, and trusted store discovery into one Nepal-first gadget platform.
+            - generic [ref=f1e907]:
+              - heading "Contact" [level=4] [ref=f1e908]
+              - list [ref=f1e909]:
+                - listitem [ref=f1e910]:
+                  - generic [ref=f1e914]: New Road, Kathmandu Nepal
+                - listitem [ref=f1e915]:
+                  - link "+977-015351731" [ref=f1e918] [cursor=pointer]:
+                    - /url: tel:+977-015351731
+                  - link "Chat" [ref=f1e919] [cursor=pointer]:
+                    - /url: https://api.whatsapp.com/send?phone=+9779851091542
+                - listitem [ref=f1e923]:
+                  - link "info@tamrakarcomplex.com" [ref=f1e927] [cursor=pointer]:
+                    - /url: mailto:info@tamrakarcomplex.com
+          - generic [ref=f1e928]:
+            - heading "Buy" [level=4] [ref=f1e929]
+            - list [ref=f1e930]:
+              - listitem [ref=f1e931]:
+                - link "Buy Gadgets" [ref=f1e932] [cursor=pointer]:
+                  - /url: /cat/mobiles?tab=buy
+              - listitem [ref=f1e933]:
+                - link "Mobile Price" [ref=f1e934] [cursor=pointer]:
+                  - /url: /cat/mobiles
+              - listitem [ref=f1e935]:
+                - link "Laptop Price" [ref=f1e936] [cursor=pointer]:
+                  - /url: /laptop-price
+              - listitem [ref=f1e937]:
+                - link "Compare" [ref=f1e938] [cursor=pointer]:
+                  - /url: /compare
+              - listitem [ref=f1e939]:
+                - link "Marketplace" [ref=f1e940] [cursor=pointer]:
+                  - /url: /marketplace
+              - listitem [ref=f1e941]:
+                - link "Stores" [ref=f1e942] [cursor=pointer]:
+                  - /url: /stores
+          - generic [ref=f1e943]:
+            - heading "Learn" [level=4] [ref=f1e944]
+            - list [ref=f1e945]:
+              - listitem [ref=f1e946]:
+                - link "News" [ref=f1e947] [cursor=pointer]:
+                  - /url: /stores/article
+              - listitem [ref=f1e948]:
+                - link "Reviews" [ref=f1e949] [cursor=pointer]:
+                  - /url: /reviews
+              - listitem [ref=f1e950]:
+                - link "Mobile Guides" [ref=f1e951] [cursor=pointer]:
+                  - /url: /mobile-guides
+              - listitem [ref=f1e952]:
+                - link "Laptop Guides" [ref=f1e953] [cursor=pointer]:
+                  - /url: /laptop-guides
+          - generic [ref=f1e954]:
+            - heading "Company" [level=4] [ref=f1e955]
+            - list [ref=f1e956]:
+              - listitem [ref=f1e957]:
+                - link "About Us" [ref=f1e958] [cursor=pointer]:
+                  - /url: /about-us
+              - listitem [ref=f1e959]:
+                - link "Contact Us" [ref=f1e960] [cursor=pointer]:
+                  - /url: /contact-us
+              - listitem [ref=f1e961]:
+                - link "Privacy Policy" [ref=f1e962] [cursor=pointer]:
+                  - /url: /privacy-policy
+              - listitem [ref=f1e963]:
+                - link "Terms of Service" [ref=f1e964] [cursor=pointer]:
+                  - /url: /terms-of-service
+              - listitem [ref=f1e965]:
+                - link "Shipping & Delivery" [ref=f1e966] [cursor=pointer]:
+                  - /url: /shipping-delivery
+              - listitem [ref=f1e967]:
+                - link "Returns & Refunds" [ref=f1e968] [cursor=pointer]:
+                  - /url: /returns-refunds
+              - listitem [ref=f1e969]:
+                - link "Marketplace Disclosure" [ref=f1e970] [cursor=pointer]:
+                  - /url: /marketplace-disclosure
+        - generic [ref=f1e971]:
+          - generic [ref=f1e972]: © 2026 Tamrakar Complex. All rights reserved.
+          - generic [ref=f1e973]: "Total Visitors: 50,959"

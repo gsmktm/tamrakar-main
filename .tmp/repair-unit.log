@@ -1,0 +1,184 @@
+
+> vite_react_shadcn_ts@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /Users/sc/Downloads/tamrakar-main
+
+ ❯ src/lib/repairCatalog.test.ts (5 tests | 1 failed) 223ms
+   ✓ repair catalog filters > has no stock or category restriction for the full repair catalog 6ms
+   ✓ repair catalog filters > combines model or brand search with tablet aliases 1ms
+   ✓ repair catalog filters > covers Mac models when their source category is not laptop 1ms
+   ✓ repair catalog filters > prevents query syntax and wildcard injection while preserving Unicode model names 1ms
+   × repair catalog filters > keeps the chosen device and issue in repair navigation 198ms
+     → expected null to be 'model-id' // Object.is equality
+ ❯ src/services/repairService.test.ts (12 tests | 1 failed) 1210ms
+   × repair booking contract > sends normalized device details through the authoritative RPC without client prices or identity 833ms
+     → expected "rpc" to be called with arguments: [ 'submit_repair_request', …(1) ]
+
+Received: 
+
+  1st rpc call:
+
+  [
+    "submit_repair_request",
+-   ObjectContaining {
++   {
++     "p_assigned_store_id": null,
++     "p_description": null,
++     "p_device_brand": "Apple",
++     "p_device_id": null,
+      "p_device_model": "MacBook Air M2",
++     "p_email": null,
++     "p_guide_id": null,
++     "p_images": [],
+      "p_issue_type": "keyboard",
+-     "p_phone": "9800000000",
++     "p_name": "Test Customer",
++     "p_part_quality": null,
++     "p_phone": "+9779800000000",
++     "p_preferred_date": null,
++     "p_repair_pricing_id": null,
+    },
+  ]
+
+
+Number of calls: 1
+
+   ✓ repair booking contract > marks unusable successful receipts as unsafe to retry: null 11ms
+   ✓ repair booking contract > marks unusable successful receipts as unsafe to retry: {} 6ms
+   ✓ repair booking contract > marks unusable successful receipts as unsafe to retry: {"id":"repair-1","status":"new"} 8ms
+   ✓ repair booking contract > marks unusable successful receipts as unsafe to retry: {"id":"repair-1","status":"new","tracking_id":" "}  320ms
+   ✓ repair booking contract > marks transport failures as uncertain and preserves explicit database rejections 5ms
+   ✓ repair booking contract > rejects past and impossible calendar dates before creating a request 13ms
+   ✓ repair status transitions > normalizes legacy states 1ms
+   ✓ repair status transitions > requires quote approval before a quoted repair starts 6ms
+   ✓ repair status transitions > lets the customer decline a pending quote (cancel path) 1ms
+   ✓ repair status transitions > locks the quote once responded 1ms
+   ✓ repair status transitions > makes terminal states immutable 1ms
+ ❯ src/services/storeDirectoryService.test.ts (5 tests | 1 failed) 377ms
+   ✓ public store submissions > submits store exchange through the validated workflow and returns its reference 13ms
+   ✓ public store submissions > does not fall back to table inserts when an exchange is rejected 1ms
+   ✓ public store submissions > uses the canonical repair booking and preserves its secure tracking token 285ms
+   × public store submissions > does not insert a repair when the authoritative booking is rejected 71ms
+     → expected Error: Device brand, model and issue are … to be Error: Booking is unavailable // Object.is equality
+   ✓ public store submissions > confirms an anonymous lead without requiring a forbidden row read 4ms
+ ✓ src/services/publicFallbackData.test.ts (2 tests) 835ms
+   ✓ offline catalog safety > never makes a reference listing purchasable or invents a rating  541ms
+ ✓ src/lib/phoneImages.test.ts (3 tests) 7ms
+ ✓ src/test/core_flows.test.ts (40 tests) 420ms
+ ✓ src/lib/mobilePurchaseFlow.test.ts (2 tests) 155ms
+ ✓ src/services/sellPhoneService.test.ts (14 tests) 243ms
+ ✓ src/test/paymentIntegrity.test.ts (3 tests) 81ms
+ ✓ src/lib/productCatalogNormalization.test.ts (3 tests) 250ms
+ ✓ src/lib/marketplaceContact.test.ts (3 tests) 255ms
+ ✓ src/lib/festivalOffers.test.ts (8 tests) 15ms
+ ✓ src/test/commerce_security.test.ts (14 tests) 213ms
+ ✓ src/lib/catalogFilters.test.ts (4 tests) 35ms
+ ✓ src/lib/emi.test.ts (8 tests) 301ms
+ ✓ src/services/unlockService.test.ts (6 tests) 118ms
+ ✓ src/test/roles.test.ts (25 tests) 439ms
+ ✓ src/lib/storePackageRuntime.test.ts (7 tests) 149ms
+ ✓ src/test/rbac_admin_security.test.ts (18 tests) 70ms
+ ✓ src/test/featuredEntitlement.test.ts (16 tests) 81ms
+ ✓ src/test/example.test.ts (1 test) 11ms
+ ✓ src/lib/chatbot.test.ts (3 tests) 89ms
+ ✓ src/lib/productPresentation.test.ts (5 tests) 71ms
+ ✓ src/lib/cartValidation.test.ts (2 tests) 69ms
+ ✓ src/lib/productSlug.test.ts (3 tests) 54ms
+ ✓ src/data/mobileCatalogImages.test.ts (3 tests) 128ms
+ ✓ src/test/paymentGateways.test.ts (5 tests) 32ms
+ ✓ src/lib/comparison.test.ts (2 tests) 305ms
+ ✓ src/lib/roles.test.ts (2 tests) 178ms
+ ✓ src/lib/productionDateSort.test.ts (2 tests) 183ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/repairCatalog.test.ts > repair catalog filters > keeps the chosen device and issue in repair navigation
+AssertionError: expected null to be 'model-id' // Object.is equality
+
+- Expected: 
+"model-id"
+
++ Received: 
+null
+
+ ❯ src/lib/repairCatalog.test.ts:24:45
+     22|     const url = new URL(repairRequestUrl("model-id", "Battery & chargi…
+     23|     expect(url.pathname).toBe("/repair/custom");
+     24|     expect(url.searchParams.get("product")).toBe("model-id");
+       |                                             ^
+     25|     expect(url.searchParams.get("issue")).toBe("Battery & charging");
+     26|     expect(repairRequestUrl()).toBe("/repair/custom");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/services/repairService.test.ts > repair booking contract > sends normalized device details through the authoritative RPC without client prices or identity
+AssertionError: expected "rpc" to be called with arguments: [ 'submit_repair_request', …(1) ]
+
+Received: 
+
+  1st rpc call:
+
+  [
+    "submit_repair_request",
+-   ObjectContaining {
++   {
++     "p_assigned_store_id": null,
++     "p_description": null,
++     "p_device_brand": "Apple",
++     "p_device_id": null,
+      "p_device_model": "MacBook Air M2",
++     "p_email": null,
++     "p_guide_id": null,
++     "p_images": [],
+      "p_issue_type": "keyboard",
+-     "p_phone": "9800000000",
++     "p_name": "Test Customer",
++     "p_part_quality": null,
++     "p_phone": "+9779800000000",
++     "p_preferred_date": null,
++     "p_repair_pricing_id": null,
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/services/repairService.test.ts:15:17
+     13|     expect(result.public_tracking_token).toBe("private-reference");
+     14|     expect(result.status).toBe("new");
+     15|     expect(rpc).toHaveBeenCalledWith("submit_repair_request", expect.o…
+       |                 ^
+     16|     const payload = rpc.mock.calls[0][1];
+     17|     for (const field of ["p_estimated_cost", "p_final_cost", "p_user_i…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/services/storeDirectoryService.test.ts > public store submissions > does not insert a repair when the authoritative booking is rejected
+AssertionError: expected Error: Device brand, model and issue are … to be Error: Booking is unavailable // Object.is equality
+
+- Expected
++ Received
+
+  Error {
+-   "message": "Booking is unavailable",
++   "message": "Device brand, model and issue are required",
+  }
+
+ ❯ src/services/storeDirectoryService.test.ts:83:5
+     81|     const error = new Error("Booking is unavailable");
+     82|     rpc.mockResolvedValueOnce({ data: null, error });
+     83|     await expect(
+       |     ^
+     84|       storeDirectoryService.createRepairRequest(id, {
+     85|         name: "Public customer",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed | 27 passed (30)
+      Tests  3 failed | 223 passed (226)
+   Start at  15:25:27
+   Duration  90.78s (transform 2.78s, setup 21.18s, collect 18.09s, tests 6.60s, environment 137.86s, prepare 33.59s)
+

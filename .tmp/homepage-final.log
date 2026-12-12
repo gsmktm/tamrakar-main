@@ -1,0 +1,17 @@
+
+> vite_react_shadcn_ts@0.0.0 test:marketplace
+> node scripts/verify-marketplace.mjs
+
+PASS reference sections and authentic catalog cards render
+PASS category filter changes visible devices and selected state
+PASS wishlist and comparison persist across reloads
+PASS cart opens, has an empty state, and closes with Escape
+PASS search navigates with the entered query
+PASS category, brand and cart routes resolve
+PASS newsletter requires consent and handles failure and success
+PASS pre-booking validates Nepal phone numbers and reports backend results
+PASS no horizontal overflow at 320, 375, 414, 768, 1024 and 1440px
+PASS mobile navigation traps focus, navigates, and dismisses
+PASS catalog failure shows browsing collections without invented prices
+
+12 checks passed. Results: .tmp/marketplace-validation/results.json

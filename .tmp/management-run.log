@@ -1,0 +1,18 @@
+PASS subscription verification and rejection invoke distinct audited RPCs
+PASS fulfillment preserves server rejection and updates one store at a time
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.selectOption: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for getByLabel('Store', { exact: true })[22m
+
+    at /Users/sc/Downloads/tamrakar-main/scripts/verify-marketplace-management.mjs:65:178
+    at async check (/Users/sc/Downloads/tamrakar-main/scripts/verify-marketplace-management.mjs:49:32)
+    at async file:///Users/sc/Downloads/tamrakar-main/scripts/verify-marketplace-management.mjs:64:3 {
+  log: [ "  - waiting for getByLabel('Store', { exact: true })" ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.14.1

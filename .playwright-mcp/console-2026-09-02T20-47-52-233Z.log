@@ -1,0 +1,2 @@
+[     863ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:8080/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:21608
+[    1278ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/auth?redirect=%2Fstoreadmin%2Fproducts:0

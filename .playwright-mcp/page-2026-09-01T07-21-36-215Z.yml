@@ -1,0 +1,1098 @@
+- generic [ref=e2]:
+  - region "Notifications (F8)":
+    - list
+  - button "Open Chat" [ref=e3] [cursor=pointer]
+  - generic [ref=e8]:
+    - banner [ref=e9]:
+      - generic [ref=e11]:
+        - generic [ref=e12]:
+          - generic [ref=e13]: Tamrakar Complex, New Road - Verified Mobile Shops
+          - generic [ref=e17]: •
+          - generic [ref=e18]: Verified Stores Only
+        - generic [ref=e22]:
+          - link "Find Stores" [ref=e23] [cursor=pointer]:
+            - /url: /stores
+          - generic [ref=e24]: •
+          - link "Book Repair" [ref=e25] [cursor=pointer]:
+            - /url: /repair
+          - generic [ref=e26]: •
+          - link "Sell Phone" [ref=e27] [cursor=pointer]:
+            - /url: /sell-your-phone
+      - generic [ref=e29]:
+        - link "Tamrakar Complex home" [ref=e30] [cursor=pointer]:
+          - /url: /
+          - img "Tamrakar Complex" [ref=e32]
+          - generic [ref=e33]: Tamrakar.
+        - button "Open search" [ref=e34] [cursor=pointer]:
+          - generic [ref=e38]: Search iPhone, Samsung, MacBook, shop, repair…
+        - generic [ref=e39]:
+          - button "Switch to dark mode" [ref=e40] [cursor=pointer]
+          - button [ref=e42] [cursor=pointer]
+          - link "Wishlist" [ref=e43] [cursor=pointer]:
+            - /url: /wishlist
+          - link "WhatsApp" [ref=e44] [cursor=pointer]:
+            - /url: https://api.whatsapp.com/send?phone=+9779851091542
+          - link [ref=e47] [cursor=pointer]:
+            - /url: /auth
+            - button "Login" [ref=e48]
+      - navigation "Main" [ref=e52]:
+        - list [ref=e54]:
+          - listitem [ref=e55]:
+            - link "Home" [ref=e56] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e57]:
+            - link "Stores" [ref=e58] [cursor=pointer]:
+              - /url: /stores
+          - listitem [ref=e59]:
+            - link "Marketplace" [ref=e60] [cursor=pointer]:
+              - /url: /marketplace
+          - listitem [ref=e61]:
+            - link "Repair" [ref=e62] [cursor=pointer]:
+              - /url: /repair
+          - listitem [ref=e63]:
+            - link "Unlocking" [ref=e64] [cursor=pointer]:
+              - /url: /unlocking
+          - listitem [ref=e65]:
+            - button "Buy" [ref=e66] [cursor=pointer]
+          - listitem [ref=e69]:
+            - button "Sell & Exchange" [ref=e70] [cursor=pointer]
+          - listitem [ref=e73]:
+            - button "Company" [ref=e74] [cursor=pointer]
+          - listitem [ref=e77]:
+            - button "Learn" [ref=e78] [cursor=pointer]
+          - listitem [ref=e81]:
+            - link "Price List" [ref=e82] [cursor=pointer]:
+              - /url: /mobile-price
+    - main [ref=e83]:
+      - generic [ref=e84]:
+        - generic [ref=e88]:
+          - generic [ref=e89]:
+            - generic [ref=e90]:
+              - generic [ref=e91]:
+                - generic [ref=e92]: TC / 01
+                - generic [ref=e93]: New Road · Kathmandu
+              - heading "Nepal's tech market, decoded." [level=1] [ref=e96]:
+                - text: Nepal's tech
+                - generic [ref=e97]: market, decoded.
+              - paragraph [ref=e98]: Compare devices, discover independent stores, repair what you own, and trade into what comes next—all through one connected gadget exchange.
+              - generic [ref=e100]:
+                - textbox "Search products and stores" [ref=e104]:
+                  - /placeholder: Search a device, store, price or repair…
+                - button "Explore" [ref=e105] [cursor=pointer]
+              - generic [ref=e108]:
+                - link "iPhone" [ref=e109] [cursor=pointer]:
+                  - /url: /buy?brand=Apple
+                - link "Samsung" [ref=e113] [cursor=pointer]:
+                  - /url: /buy?brand=Samsung
+                - link "Xiaomi" [ref=e117] [cursor=pointer]:
+                  - /url: /buy?brand=Xiaomi
+                - link "MacBook" [ref=e121] [cursor=pointer]:
+                  - /url: /buy?category=Laptops&brand=Apple
+                - link "Used Phones" [ref=e125] [cursor=pointer]:
+                  - /url: /marketplace
+                - link "Accessories" [ref=e129] [cursor=pointer]:
+                  - /url: /buy?category=Accessories
+              - generic [ref=e133]:
+                - link "Browse Phones" [ref=e134] [cursor=pointer]:
+                  - /url: /buy
+                - link "Find Stores" [ref=e138] [cursor=pointer]:
+                  - /url: /stores
+                - link "Book Repair" [ref=e144] [cursor=pointer]:
+                  - /url: /repair
+            - generic "Connected gadget services" [ref=e147]:
+              - generic [ref=e150]: REPAIR / 24
+              - generic [ref=e153]:
+                - text: LIVE EXCHANGE
+                - strong [ref=e154]: Find yournext device.
+                - generic [ref=e156]: NPR / MARKET
+              - link [ref=e158] [cursor=pointer]:
+                - /url: /buy
+                - generic [ref=e162]:
+                  - strong [ref=e163]: Buy
+                  - text: Live stock
+              - link [ref=e164] [cursor=pointer]:
+                - /url: /sell-your-phone
+                - generic [ref=e168]:
+                  - strong [ref=e169]: Sell
+                  - text: Instant quote
+              - link [ref=e170] [cursor=pointer]:
+                - /url: /repair
+                - generic [ref=e173]:
+                  - strong [ref=e174]: Repair
+                  - text: Book service
+              - link [ref=e175] [cursor=pointer]:
+                - /url: /stores
+                - generic [ref=e181]:
+                  - strong [ref=e182]: Stores
+                  - text: Verified only
+              - generic [aria-hidden] [ref=e183]:
+                - generic [ref=e184]: TAMRAKAR
+                - generic [ref=e185]: COMPLEX
+          - generic "Explore Tamrakar Complex services" [ref=e186]:
+            - link "01 Price radar Compare live catalog prices" [ref=e188] [cursor=pointer]:
+              - /url: /cat/mobiles
+              - generic [ref=e190]: "01"
+              - generic [ref=e191]:
+                - generic [ref=e192]: Price radar
+                - strong [ref=e196]: Compare live catalog prices
+            - link "02 Local network Contact independent stores" [ref=e201] [cursor=pointer]:
+              - /url: /stores
+              - generic [ref=e203]: "02"
+              - generic [ref=e204]:
+                - generic [ref=e205]: Local network
+                - strong [ref=e211]: Contact independent stores
+            - link "03 Device loop Sell, exchange, or repair" [ref=e216] [cursor=pointer]:
+              - /url: /sell-your-phone
+              - generic [ref=e218]: "03"
+              - generic [ref=e219]:
+                - generic [ref=e220]: Device loop
+                - strong [ref=e226]: Sell, exchange, or repair
+            - link "04 Buyer clarity Shop with clearer terms" [ref=e231] [cursor=pointer]:
+              - /url: /marketplace-disclosure
+              - generic [ref=e233]: "04"
+              - generic [ref=e234]:
+                - generic [ref=e235]: Buyer clarity
+                - strong [ref=e239]: Shop with clearer terms
+        - generic [ref=e244]:
+          - region [ref=e245]:
+            - heading "Apple and Samsung flagship collections" [level=2] [ref=e246]
+            - article [ref=e248]:
+              - generic [ref=e249]: TC / CUPERTINO / 01
+              - generic [ref=e250]:
+                - generic [ref=e251]: Apple Ecosystem
+                - paragraph [ref=e254]: Think Different
+                - heading "Apple iPhone 17 Pro Max." [level=3] [ref=e255]:
+                  - text: Apple
+                  - generic [ref=e256]: iPhone 17 Pro Max.
+                - paragraph [ref=e257]: The most personal Pro ever.
+                - generic [ref=e258]:
+                  - generic [ref=e259]: From
+                  - strong [ref=e260]: NPR 1,45,000
+                - link "View iPhone 17 Pro Max" [ref=e261] [cursor=pointer]:
+                  - /url: /mobile/apple-iphone-17-pro-max
+              - generic [ref=e268]: A19PRO
+            - generic [aria-hidden] [ref=e270]:
+              - generic [ref=e271]: VS
+              - generic [ref=e272]: FLAGSHIP
+            - article [ref=e273]:
+              - generic [ref=e274]: TC / SEOUL / 02
+              - generic [ref=e275]:
+                - generic [ref=e276]: Galaxy Flagship
+                - paragraph [ref=e279]: Epic Every Day
+                - heading "Samsung Galaxy S26 Ultra." [level=3] [ref=e280]:
+                  - text: Samsung
+                  - generic [ref=e281]: Galaxy S26 Ultra.
+                - paragraph [ref=e282]: Intelligence. Elevated.
+                - generic [ref=e283]:
+                  - generic [ref=e284]: From
+                  - strong [ref=e285]: NPR 1,45,000
+                - link "View Galaxy S26 Ultra" [ref=e286] [cursor=pointer]:
+                  - /url: /mobile/samsung-galaxy-s26-ultra
+              - generic [ref=e294]: GALAXYAI
+          - generic [ref=e297]:
+            - generic [ref=e298]:
+              - generic [ref=e302]: 100% Authentic
+              - generic [ref=e303]: ·
+            - generic [ref=e304]:
+              - generic [ref=e308]: Fast Delivery
+              - generic [ref=e309]: ·
+            - generic [ref=e310]:
+              - generic [ref=e315]: Certified Repair
+              - generic [ref=e316]: ·
+            - generic [ref=e317]:
+              - generic [ref=e321]: Easy EMI
+              - generic [ref=e322]: ·
+            - generic [ref=e323]: 4.9/5 Rating
+          - generic [ref=e329]:
+            - button "All Devices" [ref=e330] [cursor=pointer]
+            - button "Under 20K" [ref=e331] [cursor=pointer]
+            - button "Apple" [ref=e332] [cursor=pointer]
+            - button "Samsung" [ref=e333] [cursor=pointer]
+            - button "Repair" [ref=e334] [cursor=pointer]
+            - button "Exchange" [ref=e335] [cursor=pointer]
+            - button "Sell" [ref=e336] [cursor=pointer]
+          - generic [ref=e338]:
+            - generic [ref=e339]:
+              - generic [ref=e340]:
+                - paragraph [ref=e341]: Cupertino Originals
+                - heading "Apple Lineup — Nepal Edition" [level=2] [ref=e342]
+              - link "See all" [ref=e343] [cursor=pointer]:
+                - /url: /cat/mobiles/apple
+            - generic [ref=e346]:
+              - link "iPhone 17 Pro thumbnail iPhone 17 Pro NPR 2,20,999 View" [ref=e347] [cursor=pointer]:
+                - /url: /product/iphone-17-pro
+                - img "iPhone 17 Pro thumbnail" [ref=e349]
+                - generic [ref=e350]:
+                  - paragraph [ref=e351]: iPhone 17 Pro
+                  - paragraph
+                - generic [ref=e352]:
+                  - paragraph [ref=e353]: NPR 2,20,999
+                  - generic [ref=e354]: View
+              - link "iPhone 17 thumbnail iPhone 17 NPR 1,61,599 View" [ref=e358] [cursor=pointer]:
+                - /url: /product/iphone-17
+                - img "iPhone 17 thumbnail" [ref=e360]
+                - generic [ref=e361]:
+                  - paragraph [ref=e362]: iPhone 17
+                  - paragraph
+                - generic [ref=e363]:
+                  - paragraph [ref=e364]: NPR 1,61,599
+                  - generic [ref=e365]: View
+              - link "iPhone 16 thumbnail iPhone 16 NPR 1,28,099 View" [ref=e369] [cursor=pointer]:
+                - /url: /product/iphone-16
+                - img "iPhone 16 thumbnail" [ref=e371]
+                - generic [ref=e372]:
+                  - paragraph [ref=e373]: iPhone 16
+                  - paragraph
+                - generic [ref=e374]:
+                  - paragraph [ref=e375]: NPR 1,28,099
+                  - generic [ref=e376]: View
+              - link "iPhone 16e thumbnail iPhone 16e NPR 98,799 View" [ref=e380] [cursor=pointer]:
+                - /url: /product/iphone-16e
+                - img "iPhone 16e thumbnail" [ref=e382]
+                - generic [ref=e383]:
+                  - paragraph [ref=e384]: iPhone 16e
+                  - paragraph
+                - generic [ref=e385]:
+                  - paragraph [ref=e386]: NPR 98,799
+                  - generic [ref=e387]: View
+              - link "MacBook Air M5 13-inch (16/512GB) thumbnail MacBook Air M5 13-inch (16/512GB) NPR 2,48,500 View" [ref=e391] [cursor=pointer]:
+                - /url: /product/macbook-air-m5-13-inch-16-512gb-72cfdc
+                - img "MacBook Air M5 13-inch (16/512GB) thumbnail" [ref=e393]
+                - generic [ref=e394]:
+                  - paragraph [ref=e395]: MacBook Air M5 13-inch (16/512GB)
+                  - paragraph
+                - generic [ref=e396]:
+                  - paragraph [ref=e397]: NPR 2,48,500
+                  - generic [ref=e398]: View
+              - link "MacBook Air M5 13-inch (16/1TB) thumbnail MacBook Air M5 13-inch (16/1TB) NPR 3,05,000 View" [ref=e402] [cursor=pointer]:
+                - /url: /product/macbook-air-m5-13-inch-16-1tb-4fce0d
+                - img "MacBook Air M5 13-inch (16/1TB) thumbnail" [ref=e404]
+                - generic [ref=e405]:
+                  - paragraph [ref=e406]: MacBook Air M5 13-inch (16/1TB)
+                  - paragraph
+                - generic [ref=e407]:
+                  - paragraph [ref=e408]: NPR 3,05,000
+                  - generic [ref=e409]: View
+              - link "View all Apple" [ref=e413] [cursor=pointer]:
+                - /url: /cat/mobiles/apple
+          - generic [ref=e418]:
+            - generic [ref=e419]:
+              - generic [ref=e423]: 100% Authentic
+              - generic [ref=e424]: ·
+            - generic [ref=e425]:
+              - generic [ref=e429]: Fast Delivery
+              - generic [ref=e430]: ·
+            - generic [ref=e431]:
+              - generic [ref=e436]: Certified Repair
+              - generic [ref=e437]: ·
+            - generic [ref=e438]:
+              - generic [ref=e442]: Easy EMI
+              - generic [ref=e443]: ·
+            - generic [ref=e444]: 4.9/5 Rating
+          - generic [ref=e450]:
+            - generic [ref=e451]:
+              - generic [ref=e452]:
+                - paragraph [ref=e453]: Galaxy Series
+                - heading "Galaxy Flagship — Available Now" [level=2] [ref=e454]
+              - link "See all" [ref=e455] [cursor=pointer]:
+                - /url: /cat/mobiles/samsung
+            - generic [ref=e458]:
+              - link "Samsung Galaxy S24 Ultra thumbnail Samsung Galaxy S24 Ultra NPR 1,99,999 View" [ref=e459] [cursor=pointer]:
+                - /url: /product/samsung-galaxy-s24-ultra
+                - img "Samsung Galaxy S24 Ultra thumbnail" [ref=e461]
+                - generic [ref=e462]:
+                  - paragraph [ref=e463]: Samsung Galaxy S24 Ultra
+                  - paragraph
+                - generic [ref=e464]:
+                  - paragraph [ref=e465]: NPR 1,99,999
+                  - generic [ref=e466]: View
+              - link "View all Galaxy" [ref=e470] [cursor=pointer]:
+                - /url: /cat/mobiles/samsung
+          - generic [ref=e475]:
+            - generic [ref=e476]:
+              - generic [ref=e477]: Smart Picks
+              - heading "Picked For You" [level=2] [ref=e480]
+              - paragraph [ref=e481]: Based on what Nepal is browsing right now
+            - generic [ref=e482]:
+              - generic [ref=e483]:
+                - generic [ref=e488]:
+                  - heading "Trending Now" [level=3] [ref=e489]
+                  - paragraph [ref=e490]: Nepal searches this week
+                - paragraph [ref=e491]: Galaxy S25 series & iPhone 16 are dominating Nepal searches this week.
+                - generic [ref=e492]:
+                  - link "1 Samsung Galaxy S26 Ultra NPR 1,89,999" [ref=e493] [cursor=pointer]:
+                    - /url: /product/samsung-galaxy-s26-ultra
+                    - generic [ref=e494]: "1"
+                    - generic [ref=e495]:
+                      - paragraph [ref=e496]: Samsung Galaxy S26 Ultra
+                      - paragraph [ref=e497]: NPR 1,89,999
+                  - link "2 OnePlus 15 Pro NPR 1,29,999" [ref=e501] [cursor=pointer]:
+                    - /url: /product/oneplus-15-pro
+                    - generic [ref=e502]: "2"
+                    - generic [ref=e503]:
+                      - paragraph [ref=e504]: OnePlus 15 Pro
+                      - paragraph [ref=e505]: NPR 1,29,999
+                  - link "3 MacBook Air M3 NPR 1,85,000" [ref=e509] [cursor=pointer]:
+                    - /url: /product/macbook-air-m3
+                    - generic [ref=e510]: "3"
+                    - generic [ref=e511]:
+                      - paragraph [ref=e512]: MacBook Air M3
+                      - paragraph [ref=e513]: NPR 1,85,000
+                  - link "4 Dell XPS 13 NPR 2,10,000" [ref=e517] [cursor=pointer]:
+                    - /url: /product/dell-xps-13
+                    - generic [ref=e518]: "4"
+                    - generic [ref=e519]:
+                      - paragraph [ref=e520]: Dell XPS 13
+                      - paragraph [ref=e521]: NPR 2,10,000
+                  - link "5 Asus ROG Phone 7 Pro NPR 89,995" [ref=e525] [cursor=pointer]:
+                    - /url: /product/asus-rog-phone-7-pro-974-c2oxg
+                    - generic [ref=e526]: "5"
+                    - generic [ref=e527]:
+                      - paragraph [ref=e528]: Asus ROG Phone 7 Pro
+                      - paragraph [ref=e529]: NPR 89,995
+                - link "View all trending" [ref=e533] [cursor=pointer]:
+                  - /url: /cat/mobiles?sort=trending
+              - generic [ref=e536]:
+                - generic [ref=e541]:
+                  - heading "Best Value Right Now" [level=3] [ref=e542]
+                  - paragraph [ref=e543]: Under NPR 30,000
+                - paragraph [ref=e544]: Best phones under NPR 30,000 — more phone for your money.
+                - generic [ref=e545]:
+                  - link "Tecno Camon 20 Premier NPR 29,943" [ref=e546] [cursor=pointer]:
+                    - /url: /product/tecno-camon-20-premier-728
+                    - generic [ref=e548]:
+                      - paragraph [ref=e549]: Tecno Camon 20 Premier
+                      - paragraph [ref=e550]: NPR 29,943
+                  - link "Sony Xperia 5 V Pro NPR 29,906" [ref=e553] [cursor=pointer]:
+                    - /url: /product/sony-xperia-5-v-pro-332-fpqgc
+                    - generic [ref=e555]:
+                      - paragraph [ref=e556]: Sony Xperia 5 V Pro
+                      - paragraph [ref=e557]: NPR 29,906
+                  - link "Huawei Pura 70 Ultra Plus NPR 29,850" [ref=e560] [cursor=pointer]:
+                    - /url: /product/huawei-pura-70-ultra-plus-88
+                    - generic [ref=e562]:
+                      - paragraph [ref=e563]: Huawei Pura 70 Ultra Plus
+                      - paragraph [ref=e564]: NPR 29,850
+                - link "See all under 30K" [ref=e567] [cursor=pointer]:
+                  - /url: /cat/mobiles?maxPrice=30000
+              - generic [ref=e570]:
+                - generic [ref=e576]:
+                  - heading "Just In" [level=3] [ref=e577]
+                  - paragraph [ref=e578]: Freshly added this week
+                - paragraph [ref=e579]: Hot off the shelf — newest arrivals at Tamrakar Complex.
+                - generic [ref=e580]:
+                  - link "MacBook Neo A18 Pro 13-inch (8/256GB) NPR 1,35,000" [ref=e581] [cursor=pointer]:
+                    - /url: /product/macbook-neo-a18-pro-13-inch-8-256gb-a85cf5
+                    - generic [ref=e583]:
+                      - paragraph [ref=e584]: MacBook Neo A18 Pro 13-inch (8/256GB)
+                      - paragraph [ref=e585]: NPR 1,35,000
+                  - link "MacBook Neo A18 Pro 13-inch (8/512GB) NPR 1,54,000" [ref=e588] [cursor=pointer]:
+                    - /url: /product/macbook-neo-a18-pro-13-inch-8-512gb-e01e79
+                    - generic [ref=e590]:
+                      - paragraph [ref=e591]: MacBook Neo A18 Pro 13-inch (8/512GB)
+                      - paragraph [ref=e592]: NPR 1,54,000
+                  - link "MacBook Air M5 13-inch (16/512GB) NPR 2,48,500" [ref=e595] [cursor=pointer]:
+                    - /url: /product/macbook-air-m5-13-inch-16-512gb-72cfdc
+                    - generic [ref=e597]:
+                      - paragraph [ref=e598]: MacBook Air M5 13-inch (16/512GB)
+                      - paragraph [ref=e599]: NPR 2,48,500
+                  - link "MacBook Air M5 13-inch (16/1TB) NPR 3,05,000" [ref=e602] [cursor=pointer]:
+                    - /url: /product/macbook-air-m5-13-inch-16-1tb-4fce0d
+                    - generic [ref=e604]:
+                      - paragraph [ref=e605]: MacBook Air M5 13-inch (16/1TB)
+                      - paragraph [ref=e606]: NPR 3,05,000
+                - link "See all new arrivals" [ref=e609] [cursor=pointer]:
+                  - /url: /cat/mobiles?sort=newest
+        - generic [ref=e613]:
+          - generic [ref=e615]:
+            - generic [ref=e616]:
+              - paragraph [ref=e617]: Everything you need
+              - heading "Our Services" [level=2] [ref=e618]
+            - link [ref=e619] [cursor=pointer]:
+              - /url: /services
+              - button "View all" [ref=e620]
+          - generic [ref=e621]:
+            - link [ref=e623] [cursor=pointer]:
+              - /url: /sell-your-phone
+              - generic [ref=e624]:
+                - generic [ref=e630]:
+                  - paragraph [ref=e631]: Instant Sell
+                  - paragraph [ref=e632]: Get cash today
+                  - paragraph [ref=e633]: Quote-first selling — fast, transparent, and zero haggle.
+                - generic [ref=e634]: Learn more
+            - link [ref=e638] [cursor=pointer]:
+              - /url: /exchange-your-phone
+              - generic [ref=e639]:
+                - generic [ref=e647]:
+                  - paragraph [ref=e648]: Exchange
+                  - paragraph [ref=e649]: Upgrade smarter
+                  - paragraph [ref=e650]: Trade your old device toward your next iPhone or Galaxy.
+                - generic [ref=e651]: Learn more
+            - link [ref=e655] [cursor=pointer]:
+              - /url: /marketplace
+              - generic [ref=e656]:
+                - generic [ref=e662]:
+                  - paragraph [ref=e663]: Marketplace
+                  - paragraph [ref=e664]: Direct deals
+                  - paragraph [ref=e665]: List your device, set your price, sell to real buyers.
+                - generic [ref=e666]: Learn more
+            - link [ref=e670] [cursor=pointer]:
+              - /url: /repair#diagnostics-section
+              - generic [ref=e671]:
+                - generic [ref=e676]:
+                  - paragraph [ref=e677]: Diagnostics Hub
+                  - paragraph [ref=e678]: Identify device faults
+                  - paragraph [ref=e679]: Smart troubleshooting to find hardware issues and get instant repair estimates.
+                - generic [ref=e680]: Learn more
+            - link [ref=e684] [cursor=pointer]:
+              - /url: /repair
+              - generic [ref=e685]:
+                - generic [ref=e690]:
+                  - paragraph [ref=e691]: Repair Desk
+                  - paragraph [ref=e692]: Expert service
+                  - paragraph [ref=e693]: Book screen, battery, and diagnostics from certified techs.
+                - generic [ref=e694]: Learn more
+            - link [ref=e698] [cursor=pointer]:
+              - /url: /stores
+              - generic [ref=e699]:
+                - generic [ref=e707]:
+                  - paragraph [ref=e708]: Find a Store
+                  - paragraph [ref=e709]: Verified sellers
+                  - paragraph [ref=e710]: Discover trusted shops, repair counters, and brand partners.
+                - generic [ref=e711]: Learn more
+        - generic [ref=e715]:
+          - generic [ref=e716]:
+            - generic [ref=e717]:
+              - paragraph [ref=e718]: Discover by brand or budget
+              - heading "Price Discovery" [level=2] [ref=e719]
+            - link [ref=e721] [cursor=pointer]:
+              - /url: /mobile-price
+              - button "View all" [ref=e722]
+          - generic [ref=e723]:
+            - button "Smartphones" [ref=e724] [cursor=pointer]
+            - button "Laptops" [ref=e727] [cursor=pointer]
+            - button "By Budget" [ref=e730] [cursor=pointer]
+          - generic [ref=e734]:
+            - button "SA Samsung" [ref=e735] [cursor=pointer]:
+              - generic [ref=e736]: SA
+              - generic [ref=e737]: Samsung
+            - button "AP Apple" [ref=e738] [cursor=pointer]:
+              - generic [ref=e739]: AP
+              - generic [ref=e740]: Apple
+            - button "XI Xiaomi" [ref=e741] [cursor=pointer]:
+              - generic [ref=e742]: XI
+              - generic [ref=e743]: Xiaomi
+            - button "1+ OnePlus" [ref=e744] [cursor=pointer]:
+              - generic [ref=e745]: 1+
+              - generic [ref=e746]: OnePlus
+            - button "VI Vivo" [ref=e747] [cursor=pointer]:
+              - generic [ref=e748]: VI
+              - generic [ref=e749]: Vivo
+            - button "OP OPPO" [ref=e750] [cursor=pointer]:
+              - generic [ref=e751]: OP
+              - generic [ref=e752]: OPPO
+            - button "RE Realme" [ref=e753] [cursor=pointer]:
+              - generic [ref=e754]: RE
+              - generic [ref=e755]: Realme
+            - button "MO Motorola" [ref=e756] [cursor=pointer]:
+              - generic [ref=e757]: MO
+              - generic [ref=e758]: Motorola
+            - button "NO Nothing" [ref=e759] [cursor=pointer]:
+              - generic [ref=e760]: "NO"
+              - generic [ref=e761]: Nothing
+            - button "HO Honor" [ref=e762] [cursor=pointer]:
+              - generic [ref=e763]: HO
+              - generic [ref=e764]: Honor
+            - button "IN Infinix" [ref=e765] [cursor=pointer]:
+              - generic [ref=e766]: IN
+              - generic [ref=e767]: Infinix
+            - button "TE Tecno" [ref=e768] [cursor=pointer]:
+              - generic [ref=e769]: TE
+              - generic [ref=e770]: Tecno
+            - button "PO POCO" [ref=e771] [cursor=pointer]:
+              - generic [ref=e772]: PO
+              - generic [ref=e773]: POCO
+            - button "AI Ai+" [ref=e774] [cursor=pointer]:
+              - generic [ref=e775]: AI
+              - generic [ref=e776]: Ai+
+            - button "ZT ZTE" [ref=e777] [cursor=pointer]:
+              - generic [ref=e778]: ZT
+              - generic [ref=e779]: ZTE
+          - generic [ref=e781]:
+            - generic [ref=e782]:
+              - heading "Top Samsung picks" [level=3] [ref=e783]
+              - link "View all" [ref=e785] [cursor=pointer]:
+                - /url: /brand/samsung
+            - generic [ref=e788]:
+              - link "Samsung Galaxy A07 (4+64GB)" [ref=e789] [cursor=pointer]:
+                - /url: /product/samsung-galaxy-a07-4-64gb--0
+                - generic [ref=e790]:
+                  - img "Samsung Galaxy A07 (4+64GB)" [ref=e791]
+                  - generic [ref=e792]: New
+                  - generic [ref=e793]:
+                    - generic [ref=e794]:
+                      - button "Add" [ref=e795]
+                      - button "Buy" [ref=e796]
+                    - button "Compare" [ref=e797]
+                - generic [ref=e803]:
+                  - generic [ref=e804]: Samsung
+                  - heading "Samsung Galaxy A07 (4+64GB)" [level=4] [ref=e805]
+                  - generic [ref=e806]: 4+64GB
+                  - paragraph [ref=e811]: Rs. 18,999
+              - link "Samsung Galaxy A07 (4+128GB)" [ref=e812] [cursor=pointer]:
+                - /url: /product/samsung-galaxy-a07-4-128gb--1
+                - generic [ref=e813]:
+                  - img "Samsung Galaxy A07 (4+128GB)" [ref=e814]
+                  - generic [ref=e815]: New
+                  - generic [ref=e816]:
+                    - generic [ref=e817]:
+                      - button "Add" [ref=e818]
+                      - button "Buy" [ref=e819]
+                    - button "Compare" [ref=e820]
+                - generic [ref=e826]:
+                  - generic [ref=e827]: Samsung
+                  - heading "Samsung Galaxy A07 (4+128GB)" [level=4] [ref=e828]
+                  - generic [ref=e829]: 4+128GB
+                  - paragraph [ref=e834]: Rs. 22,499
+              - link "Samsung Galaxy A07 (6+128GB)" [ref=e835] [cursor=pointer]:
+                - /url: /product/samsung-galaxy-a07-6-128gb--2
+                - generic [ref=e836]:
+                  - img "Samsung Galaxy A07 (6+128GB)" [ref=e837]
+                  - generic [ref=e838]: New
+                  - generic [ref=e839]:
+                    - generic [ref=e840]:
+                      - button "Add" [ref=e841]
+                      - button "Buy" [ref=e842]
+                    - button "Compare" [ref=e843]
+                - generic [ref=e849]:
+                  - generic [ref=e850]: Samsung
+                  - heading "Samsung Galaxy A07 (6+128GB)" [level=4] [ref=e851]
+                  - generic [ref=e852]: 6+128GB
+                  - paragraph [ref=e857]: Rs. 26,499
+              - link "Samsung Galaxy M17 (6+128GB)" [ref=e858] [cursor=pointer]:
+                - /url: /product/samsung-galaxy-m17-6-128gb--3
+                - generic [ref=e859]:
+                  - img "Samsung Galaxy M17 (6+128GB)" [ref=e860]
+                  - generic [ref=e861]: New
+                  - generic [ref=e862]:
+                    - generic [ref=e863]:
+                      - button "Add" [ref=e864]
+                      - button "Buy" [ref=e865]
+                    - button "Compare" [ref=e866]
+                - generic [ref=e872]:
+                  - generic [ref=e873]: Samsung
+                  - heading "Samsung Galaxy M17 (6+128GB)" [level=4] [ref=e874]
+                  - generic [ref=e875]: 6+128GB
+                  - paragraph [ref=e880]: Rs. 32,999
+              - link "Samsung Galaxy A17 (6+128GB)" [ref=e881] [cursor=pointer]:
+                - /url: /product/samsung-galaxy-a17-6-128gb--4
+                - generic [ref=e882]:
+                  - img "Samsung Galaxy A17 (6+128GB)" [ref=e883]
+                  - generic [ref=e884]: New
+                  - generic [ref=e885]:
+                    - generic [ref=e886]:
+                      - button "Add" [ref=e887]
+                      - button "Buy" [ref=e888]
+                    - button "Compare" [ref=e889]
+                - generic [ref=e895]:
+                  - generic [ref=e896]: Samsung
+                  - heading "Samsung Galaxy A17 (6+128GB)" [level=4] [ref=e897]
+                  - generic [ref=e898]: 6+128GB
+                  - paragraph [ref=e903]: Rs. 33,999
+              - link "Samsung Galaxy A17 (8+128GB)" [ref=e904] [cursor=pointer]:
+                - /url: /product/samsung-galaxy-a17-8-128gb--5
+                - generic [ref=e905]:
+                  - img "Samsung Galaxy A17 (8+128GB)" [ref=e906]
+                  - generic [ref=e907]: New
+                  - generic [ref=e908]:
+                    - generic [ref=e909]:
+                      - button "Add" [ref=e910]
+                      - button "Buy" [ref=e911]
+                    - button "Compare" [ref=e912]
+                - generic [ref=e918]:
+                  - generic [ref=e919]: Samsung
+                  - heading "Samsung Galaxy A17 (8+128GB)" [level=4] [ref=e920]
+                  - generic [ref=e921]: 8+128GB
+                  - paragraph [ref=e926]: Rs. 36,999
+        - generic [ref=e928]:
+          - generic [ref=e929]:
+            - generic [ref=e930]:
+              - paragraph [ref=e931]: Popular picks
+              - heading "Featured Gadgets" [level=2] [ref=e932]
+            - link [ref=e934] [cursor=pointer]:
+              - /url: /buy
+              - button "View all" [ref=e935]
+          - generic "Top brands" [ref=e936]:
+            - button "All" [ref=e938] [cursor=pointer]
+            - button "Samsung" [ref=e939] [cursor=pointer]
+            - button "Xiaomi" [ref=e940] [cursor=pointer]
+            - button "Apple" [ref=e941] [cursor=pointer]
+            - button "Honor" [ref=e942] [cursor=pointer]
+            - button "Vivo" [ref=e943] [cursor=pointer]
+            - button "POCO" [ref=e944] [cursor=pointer]
+          - generic [ref=e945]:
+            - button "All" [ref=e946] [cursor=pointer]
+            - button "Phones" [ref=e949] [cursor=pointer]
+            - button "Laptops" [ref=e952] [cursor=pointer]
+            - button "Tablets" [ref=e955] [cursor=pointer]
+            - button "Earbuds" [ref=e958] [cursor=pointer]
+            - button "Watches" [ref=e961] [cursor=pointer]
+          - generic [ref=e967]:
+            - link "Xiaomi Redmi Note 15 5G (8+256GB)" [ref=e969] [cursor=pointer]:
+              - /url: /product/xiaomi-redmi-note-15-5g-8-256gb
+              - generic [ref=e970]:
+                - img "Xiaomi Redmi Note 15 5G (8+256GB)" [ref=e971]
+                - generic [ref=e972]: New
+                - generic [ref=e973]: "4.5"
+                - generic [ref=e976]:
+                  - generic [ref=e977]:
+                    - button "Add" [ref=e978]
+                    - button "Buy" [ref=e979]
+                  - button "Compare" [ref=e980]
+              - generic [ref=e986]:
+                - generic [ref=e987]: Xiaomi
+                - heading "Xiaomi Redmi Note 15 5G (8+256GB)" [level=4] [ref=e988]
+                - generic [ref=e989]: 8+256GB
+                - paragraph [ref=e994]: Rs. 43,999
+            - link "POCO POCO X8 Pro Max (12+256GB)" [ref=e996] [cursor=pointer]:
+              - /url: /product/poco-poco-x8-pro-max-12-256gb
+              - generic [ref=e997]:
+                - img "POCO POCO X8 Pro Max (12+256GB)" [ref=e998]
+                - generic [ref=e999]: "4.5"
+                - generic [ref=e1002]:
+                  - generic [ref=e1003]:
+                    - button "Add" [ref=e1004]
+                    - button "Buy" [ref=e1005]
+                  - button "Compare" [ref=e1006]
+              - generic [ref=e1012]:
+                - generic [ref=e1013]: POCO
+                - heading "POCO POCO X8 Pro Max (12+256GB)" [level=4] [ref=e1014]
+                - generic [ref=e1015]: 12+256GB
+                - paragraph [ref=e1020]: Rs. 79,999
+            - link "Samsung Galaxy S26 Ultra (16+1TB)" [ref=e1022] [cursor=pointer]:
+              - /url: /product/samsung-galaxy-s26-ultra-16-1tb
+              - generic [ref=e1023]:
+                - img "Samsung Galaxy S26 Ultra (16+1TB)" [ref=e1024]
+                - generic [ref=e1025]: "4.5"
+                - generic [ref=e1028]:
+                  - generic [ref=e1029]:
+                    - button "Add" [ref=e1030]
+                    - button "Buy" [ref=e1031]
+                  - button "Compare" [ref=e1032]
+              - generic [ref=e1038]:
+                - generic [ref=e1039]: Samsung
+                - heading "Samsung Galaxy S26 Ultra (16+1TB)" [level=4] [ref=e1040]
+                - paragraph [ref=e1044]: Rs. 283,999
+            - link "POCO POCO X8 Pro Max (12+512GB)" [ref=e1046] [cursor=pointer]:
+              - /url: /product/poco-poco-x8-pro-max-12-512gb
+              - generic [ref=e1047]:
+                - img "POCO POCO X8 Pro Max (12+512GB)" [ref=e1048]
+                - generic [ref=e1049]: "4.5"
+                - generic [ref=e1052]:
+                  - generic [ref=e1053]:
+                    - button "Add" [ref=e1054]
+                    - button "Buy" [ref=e1055]
+                  - button "Compare" [ref=e1056]
+              - generic [ref=e1062]:
+                - generic [ref=e1063]: POCO
+                - heading "POCO POCO X8 Pro Max (12+512GB)" [level=4] [ref=e1064]
+                - generic [ref=e1065]: 12+512GB
+                - paragraph [ref=e1070]: Rs. 89,999
+            - link "Xiaomi Redmi Note 15 5G (12+512GB)" [ref=e1072] [cursor=pointer]:
+              - /url: /product/xiaomi-redmi-note-15-5g-12-512gb
+              - generic [ref=e1073]:
+                - img "Xiaomi Redmi Note 15 5G (12+512GB)" [ref=e1074]
+                - generic [ref=e1075]: "4.5"
+                - generic [ref=e1078]:
+                  - generic [ref=e1079]:
+                    - button "Add" [ref=e1080]
+                    - button "Buy" [ref=e1081]
+                  - button "Compare" [ref=e1082]
+              - generic [ref=e1088]:
+                - generic [ref=e1089]: Xiaomi
+                - heading "Xiaomi Redmi Note 15 5G (12+512GB)" [level=4] [ref=e1090]
+                - generic [ref=e1091]: 12+512GB
+                - paragraph [ref=e1096]: Rs. 49,999
+            - link "Samsung Galaxy Z Flip 7 (12+256GB)" [ref=e1098] [cursor=pointer]:
+              - /url: /product/samsung-galaxy-z-flip-7-12-256gb
+              - generic [ref=e1099]:
+                - img "Samsung Galaxy Z Flip 7 (12+256GB)" [ref=e1100]
+                - generic [ref=e1101]: "4.5"
+                - generic [ref=e1104]:
+                  - generic [ref=e1105]:
+                    - button "Add" [ref=e1106]
+                    - button "Buy" [ref=e1107]
+                  - button "Compare" [ref=e1108]
+              - generic [ref=e1114]:
+                - generic [ref=e1115]: Samsung
+                - heading "Samsung Galaxy Z Flip 7 (12+256GB)" [level=4] [ref=e1116]
+                - generic [ref=e1117]: 12+256GB
+                - paragraph [ref=e1122]: Rs. 154,999
+            - link "POCO POCO F8 Pro (12+512GB)" [ref=e1124] [cursor=pointer]:
+              - /url: /product/poco-poco-f8-pro-12-512gb
+              - generic [ref=e1125]:
+                - img "POCO POCO F8 Pro (12+512GB)" [ref=e1126]
+                - generic [ref=e1127]: "4.5"
+                - generic [ref=e1130]:
+                  - generic [ref=e1131]:
+                    - button "Add" [ref=e1132]
+                    - button "Buy" [ref=e1133]
+                  - button "Compare" [ref=e1134]
+              - generic [ref=e1140]:
+                - generic [ref=e1141]: POCO
+                - heading "POCO POCO F8 Pro (12+512GB)" [level=4] [ref=e1142]
+                - generic [ref=e1143]: 12+512GB
+                - paragraph [ref=e1148]: Rs. 99,999
+            - link "Xiaomi Redmi Note 15 Pro 5G (8+256GB)" [ref=e1150] [cursor=pointer]:
+              - /url: /product/xiaomi-redmi-note-15-pro-5g-8-256gb
+              - generic [ref=e1151]:
+                - img "Xiaomi Redmi Note 15 Pro 5G (8+256GB)" [ref=e1152]
+                - generic [ref=e1153]: "4.5"
+                - generic [ref=e1156]:
+                  - generic [ref=e1157]:
+                    - button "Add" [ref=e1158]
+                    - button "Buy" [ref=e1159]
+                  - button "Compare" [ref=e1160]
+              - generic [ref=e1166]:
+                - generic [ref=e1167]: Xiaomi
+                - heading "Xiaomi Redmi Note 15 Pro 5G (8+256GB)" [level=4] [ref=e1168]
+                - generic [ref=e1169]: 8+256GB
+                - paragraph [ref=e1174]: Rs. 53,999
+            - link "Samsung Galaxy Z Fold 7 (12+256GB)" [ref=e1176] [cursor=pointer]:
+              - /url: /product/samsung-galaxy-z-fold-7-12-256gb
+              - generic [ref=e1177]:
+                - img "Samsung Galaxy Z Fold 7 (12+256GB)" [ref=e1178]
+                - generic [ref=e1179]: New
+                - generic [ref=e1180]: "4.5"
+                - generic [ref=e1183]:
+                  - generic [ref=e1184]:
+                    - button "Add" [ref=e1185]
+                    - button "Buy" [ref=e1186]
+                  - button "Compare" [ref=e1187]
+              - generic [ref=e1193]:
+                - generic [ref=e1194]: Samsung
+                - heading "Samsung Galaxy Z Fold 7 (12+256GB)" [level=4] [ref=e1195]
+                - generic [ref=e1196]: 12+256GB
+                - paragraph [ref=e1201]: Rs. 279,999
+            - link "Vivo Vivo Y05 (4+64GB)" [ref=e1203] [cursor=pointer]:
+              - /url: /product/vivo-vivo-y05-4-64gb
+              - generic [ref=e1204]:
+                - img "Vivo Vivo Y05 (4+64GB)" [ref=e1205]
+                - generic [ref=e1206]: "4.5"
+                - generic [ref=e1209]:
+                  - generic [ref=e1210]:
+                    - button "Add" [ref=e1211]
+                    - button "Buy" [ref=e1212]
+                  - button "Compare" [ref=e1213]
+              - generic [ref=e1219]:
+                - generic [ref=e1220]: Vivo
+                - heading "Vivo Vivo Y05 (4+64GB)" [level=4] [ref=e1221]
+                - generic [ref=e1222]: 4+64GB
+                - paragraph [ref=e1227]: Rs. 21,999
+            - link "Xiaomi Redmi Note 15 Pro 5G (12+512GB)" [ref=e1229] [cursor=pointer]:
+              - /url: /product/xiaomi-redmi-note-15-pro-5g-12-512gb
+              - generic [ref=e1230]:
+                - img "Xiaomi Redmi Note 15 Pro 5G (12+512GB)" [ref=e1231]
+                - generic [ref=e1232]: "4.5"
+                - generic [ref=e1235]:
+                  - generic [ref=e1236]:
+                    - button "Add" [ref=e1237]
+                    - button "Buy" [ref=e1238]
+                  - button "Compare" [ref=e1239]
+              - generic [ref=e1245]:
+                - generic [ref=e1246]: Xiaomi
+                - heading "Xiaomi Redmi Note 15 Pro 5G (12+512GB)" [level=4] [ref=e1247]
+                - generic [ref=e1248]: 12+512GB
+                - paragraph [ref=e1253]: Rs. 59,999
+            - link "Apple iPhone 15 (128GB)" [ref=e1255] [cursor=pointer]:
+              - /url: /product/apple-iphone-15-128gb
+              - generic [ref=e1256]:
+                - img "Apple iPhone 15 (128GB)" [ref=e1257]
+                - generic [ref=e1258]: "4.5"
+                - generic [ref=e1261]:
+                  - generic [ref=e1262]:
+                    - button "Add" [ref=e1263]
+                    - button "Buy" [ref=e1264]
+                  - button "Compare" [ref=e1265]
+              - generic [ref=e1271]:
+                - generic [ref=e1272]: Apple
+                - heading "Apple iPhone 15 (128GB)" [level=4] [ref=e1273]
+                - generic [ref=e1274]: 128GB
+                - paragraph [ref=e1279]: Rs. 127,499
+          - button "Show more (88 left)" [ref=e1281] [cursor=pointer]
+        - generic [ref=e1283]:
+          - generic [ref=e1285]:
+            - generic [ref=e1286]: Your next flagship, your way
+            - heading "Reserve now. Pay your way." [level=2] [ref=e1289]
+            - paragraph [ref=e1290]: Secure an upcoming device for free or ask our verified store partners for an easy EMI plan—all from one place.
+          - generic [ref=e1291]:
+            - article [ref=e1292]:
+              - generic [ref=e1293]:
+                - generic [ref=e1295]:
+                  - generic [ref=e1296]: New Model Pre-Booking
+                  - heading "Reserve Your Next iPhone Before It Lands" [level=2] [ref=e1302]:
+                    - text: Reserve Your Next
+                    - generic [ref=e1303]: iPhone Before It Lands
+                  - paragraph [ref=e1304]: Be the first to get the latest iPhones, Samsungs, and flagship devices. Book now — zero advance payment. We'll call you to confirm.
+                  - generic [ref=e1305]:
+                    - generic [ref=e1306]: Zero advance payment required
+                    - generic [ref=e1311]: We call to confirm within 24 hours
+                    - generic [ref=e1315]: Priority delivery when stock arrives
+                    - generic [ref=e1319]: Pickup or home delivery options
+                - generic [ref=e1328]:
+                  - heading "Pre-Book a Device" [level=3] [ref=e1329]
+                  - generic [ref=e1330]:
+                    - generic [ref=e1331]:
+                      - generic [ref=e1332]: Your Name *
+                      - textbox "Full name" [ref=e1333]
+                    - generic [ref=e1334]:
+                      - generic [ref=e1335]: WhatsApp / Phone *
+                      - textbox "+977 98XXXXXXXX" [ref=e1336]
+                  - generic [ref=e1337]:
+                    - generic [ref=e1338]: Device Model *
+                    - textbox "e.g. iPhone 16 Pro Max, Samsung S24" [ref=e1339]
+                  - generic [ref=e1340]:
+                    - generic [ref=e1341]:
+                      - generic [ref=e1342]: Storage
+                      - textbox "e.g. 256GB" [ref=e1343]
+                    - generic [ref=e1344]:
+                      - generic [ref=e1345]: Color
+                      - textbox "e.g. Natural Titanium" [ref=e1346]
+                  - generic [ref=e1347]:
+                    - generic [ref=e1348]: Your City
+                    - textbox "e.g. Kathmandu" [ref=e1349]
+                  - generic [ref=e1350]:
+                    - generic [ref=e1351]: Delivery Option
+                    - combobox [ref=e1352]:
+                      - option "Store Pickup — Tamrakar Complex" [selected]
+                      - option "Home Delivery (Kathmandu Valley)"
+                      - option "Outside Valley — Courier"
+                  - button "Pre-Book Now - Free & Instant" [ref=e1353] [cursor=pointer]
+                  - paragraph [ref=e1354]: No payment now. We confirm by call or WhatsApp.
+            - article [ref=e1355]:
+              - generic [ref=e1356]:
+                - generic [ref=e1358]:
+                  - generic [ref=e1359]: EMI Available
+                  - heading "Buy Now, Pay Easy EMI" [level=2] [ref=e1362]: Buy Now,Pay Easy EMI
+                  - paragraph [ref=e1363]: Get iPhone 15 or Samsung S24 Ultra on easy monthly installments. Submit your inquiry — our store partners will reach out with the best offer.
+                  - generic [ref=e1364]:
+                    - generic [ref=e1365]: 3 Month
+                    - generic [ref=e1369]: 6 Month
+                    - generic [ref=e1373]: 12 Month
+                    - generic [ref=e1377]: 24 Month
+                - generic [ref=e1383]:
+                  - heading "EMI Inquiry" [level=3] [ref=e1384]
+                  - generic [ref=e1385]:
+                    - generic [ref=e1386]: Your Name *
+                    - textbox "Full name" [ref=e1387]
+                  - generic [ref=e1388]:
+                    - generic [ref=e1389]: Phone *
+                    - textbox "+977 98XXXXXXXX" [ref=e1390]
+                  - generic [ref=e1391]:
+                    - generic [ref=e1392]: Product Interested In
+                    - textbox "e.g. iPhone 15 Pro 256GB" [ref=e1393]
+                  - generic [ref=e1394]:
+                    - generic [ref=e1395]: Down Payment Amount
+                    - textbox "e.g. Rs. 20,000" [ref=e1396]
+                  - button "Send EMI Inquiry" [ref=e1397] [cursor=pointer]
+        - generic [ref=e1400]:
+          - generic [ref=e1401]:
+            - generic [ref=e1402]:
+              - generic [ref=e1403]:
+                - paragraph [ref=e1404]: What's Hot
+                - heading "Latest News" [level=2] [ref=e1405]
+              - link [ref=e1407] [cursor=pointer]:
+                - /url: /stores/article
+                - button "View all" [ref=e1408]
+            - generic [ref=e1409]:
+              - 'link "Moto Edge 50 Fusion: Midrange Style Phone Buying Advice for Nepal guide Moto Edge 50 Fusion: Midrange Style Phone Buying Advice for Nepal 2 months ago" [ref=e1410] [cursor=pointer]':
+                - /url: /stores/article/moto-edge-50-fusion-nepal-midrange-guide
+                - generic [ref=e1411]:
+                  - 'img "Moto Edge 50 Fusion: Midrange Style Phone Buying Advice for Nepal" [ref=e1412]'
+                  - generic [ref=e1414]:
+                    - generic [ref=e1415]: guide
+                    - 'heading "Moto Edge 50 Fusion: Midrange Style Phone Buying Advice for Nepal" [level=3] [ref=e1416]'
+                    - paragraph [ref=e1417]: 2 months ago
+              - generic [ref=e1421]:
+                - link [ref=e1422] [cursor=pointer]:
+                  - /url: /stores/article/redmi-realme-samsung-vivo-budget-phone-nepal
+                  - 'img "Redmi, Realme, Samsung or Vivo: Best Budget Phone Choice in Nepal" [ref=e1423]'
+                  - generic [ref=e1424]:
+                    - 'heading "Redmi, Realme, Samsung or Vivo: Best Budget Phone Choice in Nepal" [level=4] [ref=e1425]'
+                    - paragraph [ref=e1426]: 2 months ago
+                - link [ref=e1427] [cursor=pointer]:
+                  - /url: /stores/article/vivo-y500-nepal-budget-buying-guide
+                  - 'img "Vivo Y500 in Nepal: What Budget Buyers Should Check First" [ref=e1428]'
+                  - generic [ref=e1429]:
+                    - 'heading "Vivo Y500 in Nepal: What Budget Buyers Should Check First" [level=4] [ref=e1430]'
+                    - paragraph [ref=e1431]: 2 months ago
+                - link [ref=e1432] [cursor=pointer]:
+                  - /url: /stores/article/cg-ai-plus-5g-phone-nepal-entry-market
+                  - 'img "CG AI Plus 5G Phone: Nepal''s Entry 5G Market Is Getting Serious" [ref=e1433]'
+                  - generic [ref=e1434]:
+                    - 'heading "CG AI Plus 5G Phone: Nepal''s Entry 5G Market Is Getting Serious" [level=4] [ref=e1435]'
+                    - paragraph [ref=e1436]: 2 months ago
+                - link [ref=e1437] [cursor=pointer]:
+                  - /url: /stores/article/oppo-find-n5-nepal-foldable-buying-guide
+                  - 'img "Oppo Find N5 in Nepal: Foldable Phone or Premium Experiment?" [ref=e1438]'
+                  - generic [ref=e1439]:
+                    - 'heading "Oppo Find N5 in Nepal: Foldable Phone or Premium Experiment?" [level=4] [ref=e1440]'
+                    - paragraph [ref=e1441]: 2 months ago
+          - generic [ref=e1442]:
+            - generic [ref=e1443]:
+              - generic [ref=e1444]:
+                - paragraph [ref=e1445]: Buying advice
+                - heading "Guides" [level=2] [ref=e1446]
+              - link [ref=e1448] [cursor=pointer]:
+                - /url: /mobile-guides
+                - button "View all" [ref=e1449]
+            - generic [ref=e1450]:
+              - link [ref=e1451] [cursor=pointer]:
+                - /url: /guide/laptop-specs-explained
+                - generic [ref=e1455]:
+                  - 'heading "Laptop Specs Explained: CPU, GPU, RAM" [level=4] [ref=e1456]'
+                  - paragraph [ref=e1457]: 5 min read
+              - link [ref=e1461] [cursor=pointer]:
+                - /url: /guide/smartphone-buying-guide-2026
+                - generic [ref=e1465]:
+                  - heading "Ultimate Smartphone Buying Guide 2026" [level=4] [ref=e1466]
+                  - paragraph [ref=e1467]: 5 min read
+              - link [ref=e1471] [cursor=pointer]:
+                - /url: /guide/best-laptops-students-nepal
+                - generic [ref=e1475]:
+                  - heading "Best Laptops for Students in Nepal 2026" [level=4] [ref=e1476]
+                  - paragraph [ref=e1477]: 5 min read
+              - link [ref=e1481] [cursor=pointer]:
+                - /url: /guide/best-gaming-laptops-nepal
+                - generic [ref=e1485]:
+                  - heading "Best Gaming Laptops Under Rs. 1,50,000" [level=4] [ref=e1486]
+                  - paragraph [ref=e1487]: 5 min read
+              - link [ref=e1491] [cursor=pointer]:
+                - /url: /mobile-guides
+                - button "All guides" [ref=e1492]
+        - generic [ref=e1495]:
+          - generic [ref=e1496]:
+            - paragraph [ref=e1497]: 250+
+            - paragraph [ref=e1498]: Verified stores
+            - paragraph [ref=e1499]: across Nepal
+          - generic [ref=e1501]:
+            - paragraph [ref=e1502]: 100K+
+            - paragraph [ref=e1503]: Monthly transactions
+            - paragraph [ref=e1504]: buy, sell, repair
+          - generic [ref=e1506]:
+            - paragraph [ref=e1507]: "7"
+            - paragraph [ref=e1508]: Services in one place
+            - paragraph [ref=e1509]: buy · sell · repair · unlock · exchange · diagnose · compare
+          - generic [ref=e1511]:
+            - paragraph [ref=e1512]: NP#1
+            - paragraph [ref=e1513]: Nepal's gadget hub
+            - paragraph [ref=e1514]: Tamrakar Complex, Kathmandu
+        - generic [ref=e1520]:
+          - generic [ref=e1521]:
+            - generic [ref=e1522]: Best Resale Prices in Nepal
+            - heading "Your old phone is worth more than you think." [level=2] [ref=e1527]: Your old phone isworth more than you think.
+            - paragraph [ref=e1528]: Tell us the model and condition — we'll quote a fair resale price in under a minute. Walk into New Road, get paid the same day.
+            - generic [ref=e1529]:
+              - link [ref=e1530] [cursor=pointer]:
+                - /url: /sell-your-phone
+                - button "Sell Now" [ref=e1531]
+              - link [ref=e1535] [cursor=pointer]:
+                - /url: /sell-your-phone?mode=exchange
+                - button "Exchange & Upgrade" [ref=e1536]
+          - generic [ref=e1542]:
+            - generic [ref=e1543]: Instant quote
+            - generic [ref=e1547]: Verified buyers
+            - generic [ref=e1552]: 4.9★ rated service
+            - generic [ref=e1556]: Live support
+        - button "Open Chat" [ref=e1560] [cursor=pointer]
+    - contentinfo [ref=e1565]:
+      - generic [ref=e1568]:
+        - heading "Stay Ahead of the Gadget Market" [level=3] [ref=e1569]
+        - paragraph [ref=e1570]: Get product launches, price updates, trade-in opportunities, and repair tips in your inbox.
+        - generic [ref=e1571]:
+          - textbox "Enter your email" [ref=e1572]
+          - button "Subscribe" [ref=e1573] [cursor=pointer]
+      - generic [ref=e1574]:
+        - generic [ref=e1575]:
+          - generic [ref=e1576]:
+            - link "Tamrakar Complex TamrakarComplex" [ref=e1577] [cursor=pointer]:
+              - /url: /
+              - img "Tamrakar Complex" [ref=e1579]
+              - generic [ref=e1580]: TamrakarComplex
+            - paragraph [ref=e1581]: Tamrakar Complex brings product discovery, price intelligence, instant selling, exchange, repair booking, and trusted store discovery into one Nepal-first gadget platform.
+            - generic [ref=e1582]:
+              - heading "Contact" [level=4] [ref=e1583]
+              - list [ref=e1584]:
+                - listitem [ref=e1585]:
+                  - generic [ref=e1589]: New Road, Kathmandu Nepal
+                - listitem [ref=e1590]:
+                  - link "+977-015351731" [ref=e1593] [cursor=pointer]:
+                    - /url: tel:+977-015351731
+                  - link "Chat" [ref=e1594] [cursor=pointer]:
+                    - /url: https://api.whatsapp.com/send?phone=+9779851091542
+                - listitem [ref=e1598]:
+                  - link "info@tamrakarcomplex.com" [ref=e1602] [cursor=pointer]:
+                    - /url: mailto:info@tamrakarcomplex.com
+          - generic [ref=e1603]:
+            - heading "Buy" [level=4] [ref=e1604]
+            - list [ref=e1605]:
+              - listitem [ref=e1606]:
+                - link "Buy Gadgets" [ref=e1607] [cursor=pointer]:
+                  - /url: /cat/mobiles?tab=buy
+              - listitem [ref=e1608]:
+                - link "Mobile Price" [ref=e1609] [cursor=pointer]:
+                  - /url: /cat/mobiles
+              - listitem [ref=e1610]:
+                - link "Laptop Price" [ref=e1611] [cursor=pointer]:
+                  - /url: /laptop-price
+              - listitem [ref=e1612]:
+                - link "Compare" [ref=e1613] [cursor=pointer]:
+                  - /url: /compare
+              - listitem [ref=e1614]:
+                - link "Marketplace" [ref=e1615] [cursor=pointer]:
+                  - /url: /marketplace
+              - listitem [ref=e1616]:
+                - link "Stores" [ref=e1617] [cursor=pointer]:
+                  - /url: /stores
+          - generic [ref=e1618]:
+            - heading "Learn" [level=4] [ref=e1619]
+            - list [ref=e1620]:
+              - listitem [ref=e1621]:
+                - link "News" [ref=e1622] [cursor=pointer]:
+                  - /url: /stores/article
+              - listitem [ref=e1623]:
+                - link "Reviews" [ref=e1624] [cursor=pointer]:
+                  - /url: /reviews
+              - listitem [ref=e1625]:
+                - link "Mobile Guides" [ref=e1626] [cursor=pointer]:
+                  - /url: /mobile-guides
+              - listitem [ref=e1627]:
+                - link "Laptop Guides" [ref=e1628] [cursor=pointer]:
+                  - /url: /laptop-guides
+          - generic [ref=e1629]:
+            - heading "Company" [level=4] [ref=e1630]
+            - list [ref=e1631]:
+              - listitem [ref=e1632]:
+                - link "About Us" [ref=e1633] [cursor=pointer]:
+                  - /url: /about-us
+              - listitem [ref=e1634]:
+                - link "Contact Us" [ref=e1635] [cursor=pointer]:
+                  - /url: /contact-us
+              - listitem [ref=e1636]:
+                - link "Privacy Policy" [ref=e1637] [cursor=pointer]:
+                  - /url: /privacy-policy
+              - listitem [ref=e1638]:
+                - link "Terms of Service" [ref=e1639] [cursor=pointer]:
+                  - /url: /terms-of-service
+              - listitem [ref=e1640]:
+                - link "Shipping & Delivery" [ref=e1641] [cursor=pointer]:
+                  - /url: /shipping-delivery
+              - listitem [ref=e1642]:
+                - link "Returns & Refunds" [ref=e1643] [cursor=pointer]:
+                  - /url: /returns-refunds
+              - listitem [ref=e1644]:
+                - link "Marketplace Disclosure" [ref=e1645] [cursor=pointer]:
+                  - /url: /marketplace-disclosure
+        - generic [ref=e1646]:
+          - generic [ref=e1647]: © 2026 Tamrakar Complex. All rights reserved.
+          - generic [ref=e1648]: "Total Visitors: 0"

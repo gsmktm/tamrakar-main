@@ -1,0 +1,11 @@
+PASS six collections show real source records
+PASS festival view tracked once and link stays actionable
+PASS homepage fits 375px
+PASS homepage fits 768px
+PASS homepage fits 1440px
+PASS upcoming inquiry keeps selected device
+PASS EMI calculator includes fee and validates minimum deposit
+PASS catalog displays its matching festival placement
+PASS empty collections keep useful routes and no fabricated offers
+PASS catalog failures show retry rather than products
+10 feature checks passed

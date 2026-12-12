@@ -1,0 +1,17 @@
+
+> vite_react_shadcn_ts@0.0.0 test:marketplace-pages
+> node scripts/verify-marketplace-pages.mjs
+
+PASS catalog pagination and atomic sort survive reload and browser history
+PASS brand, price, stock and search filters update results and reset pagination
+PASS comparison displays actual specs and explicitly marks missing data
+PASS wishlist moves purchasable products into the cart and quantities persist
+PASS store filters and floor guide preserve shareable search state
+PASS article categories and search produce a real empty state
+PASS contact form requires consent, preserves rejected details and confirms successful submission
+PASS sign-in guard retains checkout destination and rejected credentials stay on form
+PASS checkout freezes attempted details, retries the same order after network/payment failure and confirms COD only on success
+PASS incomplete payment verification never clears the cart or reports payment success
+PASS customer account pages include navigation and reject administrative routes
+PASS core page families reflow at 320, 375, 768 and 1440 pixels
+12 page journey checks passed.

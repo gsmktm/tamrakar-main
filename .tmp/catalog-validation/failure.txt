@@ -1,0 +1,9 @@
+{
+  "url": "chrome-error://chromewebdata/",
+  "errors": [
+    "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+  ],
+  "reads": [],
+  "writes": [],
+  "body": "This site can’t be reached\n\nlocalhost refused to connect.\n\nTry:\n\nChecking the connection\nChecking the proxy and the firewall\nERR_CONNECTION_REFUSED\nReload\nDetails"
+}

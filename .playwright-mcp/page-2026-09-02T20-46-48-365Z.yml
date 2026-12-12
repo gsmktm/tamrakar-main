@@ -1,0 +1,166 @@
+- generic [ref=f1e2]:
+  - region "Notifications (F8)":
+    - list
+  - generic [ref=f1e54]:
+    - complementary [ref=f1e55]:
+      - generic [ref=f1e56]:
+        - generic [ref=f1e62]:
+          - heading "Super Admin" [level=1] [ref=f1e63]
+          - paragraph [ref=f1e64]: System Control
+        - textbox "Search menu..." [ref=f1e70]
+        - navigation [ref=f1e71]:
+          - link "Command Center" [ref=f1e72] [cursor=pointer]:
+            - /url: /suadmin
+          - link "Team & Access" [ref=f1e79] [cursor=pointer]:
+            - /url: /suadmin/team-access
+          - link "Customers" [ref=f1e86] [cursor=pointer]:
+            - /url: /suadmin/customers
+          - link "Platform Operations" [ref=f1e93] [cursor=pointer]:
+            - /url: /suadmin/operations
+          - link "Store Network" [ref=f1e99] [cursor=pointer]:
+            - /url: /suadmin/store-network
+          - link "Billing" [ref=f1e106] [cursor=pointer]:
+            - /url: /suadmin/billing
+          - link "Publishing" [ref=f1e110] [cursor=pointer]:
+            - /url: /suadmin/publishing
+          - link "Engagement" [ref=f1e115] [cursor=pointer]:
+            - /url: /suadmin/engagement
+          - link "Growth & Insights" [ref=f1e119] [cursor=pointer]:
+            - /url: /suadmin/growth
+          - link "System" [ref=f1e123] [cursor=pointer]:
+            - /url: /suadmin/system
+        - button "Sign Out" [ref=f1e129] [cursor=pointer]
+    - generic [ref=f1e130]:
+      - banner [ref=f1e131]:
+        - generic [ref=f1e132]:
+          - navigation [ref=f1e134]:
+            - generic [ref=f1e135]: Command Center
+          - generic [ref=f1e136]:
+            - button "Super Admin" [ref=f1e137] [cursor=pointer]
+            - link "View Live Site" [ref=f1e138] [cursor=pointer]:
+              - /url: /
+            - button [ref=f1e139] [cursor=pointer]
+            - button "K king" [ref=f1e140] [cursor=pointer]:
+              - generic [ref=f1e141]: K
+              - generic [ref=f1e143]: king
+      - main [ref=f1e144]:
+        - generic [ref=f1e146]:
+          - generic [ref=f1e147]:
+            - heading "Command Center" [level=1] [ref=f1e148]
+            - paragraph [ref=f1e149]: Review platform overview and manage your super admin profile.
+          - generic [ref=f1e150]:
+            - tablist [ref=f1e152]:
+              - tab "Dashboard" [selected] [ref=f1e153] [cursor=pointer]
+              - tab "My Profile" [ref=f1e162] [cursor=pointer]
+            - tabpanel "Dashboard" [ref=f1e169]:
+              - generic [ref=f1e170]:
+                - generic [ref=f1e171]:
+                  - generic [ref=f1e177]:
+                    - heading "Super Admin Control" [level=3] [ref=f1e178]
+                    - paragraph [ref=f1e179]: Full system access granted
+                  - generic [ref=f1e186]:
+                    - heading "System Health" [level=3] [ref=f1e187]
+                    - paragraph [ref=f1e188]: All systems operational
+                  - generic [ref=f1e194]:
+                    - heading "Platform Uptime" [level=3] [ref=f1e195]
+                    - paragraph [ref=f1e196]: 99.9% this month
+                  - generic [ref=f1e202]:
+                    - heading "Active Alerts" [level=3] [ref=f1e203]
+                    - paragraph [ref=f1e204]: All clear!
+                - generic [ref=f1e205]:
+                  - heading "Quick Actions" [level=3] [ref=f1e207]
+                  - generic [ref=f1e209]:
+                    - link "Store Applications" [ref=f1e210] [cursor=pointer]:
+                      - /url: /suadmin/store-network?tab=applications
+                    - link "Catalog Overview" [ref=f1e211] [cursor=pointer]:
+                      - /url: /suadmin/catalog
+                    - link "Team Access" [ref=f1e212] [cursor=pointer]:
+                      - /url: /suadmin/team-access
+                    - link "System Overview" [ref=f1e213] [cursor=pointer]:
+                      - /url: /suadmin/system
+                    - link "Customers" [ref=f1e214] [cursor=pointer]:
+                      - /url: /suadmin/customers
+                    - link "Service Desk" [ref=f1e215] [cursor=pointer]:
+                      - /url: /suadmin/service-desk
+                - generic [ref=f1e216]:
+                  - generic [ref=f1e217]:
+                    - generic [ref=f1e218]:
+                      - generic [ref=f1e219]: Platform Overview
+                      - heading "System Metrics" [level=3] [ref=f1e220]
+                    - generic [ref=f1e221]: Comprehensive view of all platform operations, user activity, and system performance. Monitor key metrics and take action on critical alerts.
+                  - generic [ref=f1e222]:
+                    - heading "Recent Activity (24h)" [level=3] [ref=f1e224]
+                    - generic [ref=f1e225]:
+                      - generic [ref=f1e226]:
+                        - generic [ref=f1e227]: New Orders
+                        - generic [ref=f1e228]: "0"
+                      - generic [ref=f1e229]:
+                        - generic [ref=f1e230]: New Listings
+                        - generic [ref=f1e231]: "0"
+                      - generic [ref=f1e232]:
+                        - generic [ref=f1e233]: Repair Requests
+                        - generic [ref=f1e234]: "0"
+                - generic [ref=f1e235]:
+                  - link "Total Products 4,275" [ref=f1e236] [cursor=pointer]:
+                    - /url: /suadmin/catalog?tab=products
+                    - generic [ref=f1e237]:
+                      - heading "Total Products" [level=3] [ref=f1e239]
+                      - generic [ref=f1e244]: 4,275
+                  - link "Total Orders 0" [ref=f1e246] [cursor=pointer]:
+                    - /url: /suadmin/commerce?tab=orders
+                    - generic [ref=f1e247]:
+                      - heading "Total Orders" [level=3] [ref=f1e249]
+                      - generic [ref=f1e253]: "0"
+                  - link "Active Listings 0" [ref=f1e255] [cursor=pointer]:
+                    - /url: /suadmin/commerce?tab=listings
+                    - generic [ref=f1e256]:
+                      - heading "Active Listings" [level=3] [ref=f1e258]
+                      - generic [ref=f1e262]: "0"
+                  - link "Repair Requests 0" [ref=f1e264] [cursor=pointer]:
+                    - /url: /suadmin/service-desk?tab=repairs
+                    - generic [ref=f1e265]:
+                      - heading "Repair Requests" [level=3] [ref=f1e267]
+                      - generic [ref=f1e270]: "0"
+                  - link "Unlocking Requests 0" [ref=f1e272] [cursor=pointer]:
+                    - /url: /suadmin/service-desk?tab=unlocking
+                    - generic [ref=f1e273]:
+                      - heading "Unlocking Requests" [level=3] [ref=f1e275]
+                      - generic [ref=f1e279]: "0"
+                  - link "Active Stores 1,001" [ref=f1e281] [cursor=pointer]:
+                    - /url: /suadmin/store-network?tab=stores
+                    - generic [ref=f1e282]:
+                      - heading "Active Stores" [level=3] [ref=f1e284]
+                      - generic [ref=f1e290]: 1,001
+                  - link "Registered Users 37" [ref=f1e292] [cursor=pointer]:
+                    - /url: /suadmin/customers?tab=users
+                    - generic [ref=f1e293]:
+                      - heading "Registered Users" [level=3] [ref=f1e295]
+                      - generic [ref=f1e301]: "37"
+                  - link "Pending Stores 0" [ref=f1e303] [cursor=pointer]:
+                    - /url: /suadmin/store-network?tab=applications
+                    - generic [ref=f1e304]:
+                      - heading "Pending Stores" [level=3] [ref=f1e306]
+                      - generic [ref=f1e310]: "0"
+                - generic [ref=f1e312]:
+                  - heading "System Health Monitor" [level=3] [ref=f1e314]
+                  - generic [ref=f1e318]:
+                    - generic [ref=f1e319]:
+                      - generic [ref=f1e320]:
+                        - generic [ref=f1e321]: Database
+                        - generic [ref=f1e322]: healthy
+                      - progressbar [ref=f1e323]
+                    - generic [ref=f1e325]:
+                      - generic [ref=f1e326]:
+                        - generic [ref=f1e327]: API Services
+                        - generic [ref=f1e328]: healthy
+                      - progressbar [ref=f1e329]
+                    - generic [ref=f1e331]:
+                      - generic [ref=f1e332]:
+                        - generic [ref=f1e333]: Storage
+                        - generic [ref=f1e334]: healthy
+                      - progressbar [ref=f1e335]
+                    - generic [ref=f1e337]:
+                      - generic [ref=f1e338]:
+                        - generic [ref=f1e339]: Uptime
+                        - generic [ref=f1e340]: 99.9%
+                      - progressbar [ref=f1e341]

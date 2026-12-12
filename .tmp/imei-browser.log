@@ -1,0 +1,8 @@
+
+> vite_react_shadcn_ts@0.0.0 test:imei-experience
+> node scripts/verify-imei-experience.mjs
+
+PASS local checksum validation, unavailable-provider state and official MDMS link
+PASS provider consent, immutable retries, private results and model transfer
+PASS read-only staff settings and super-admin provider configuration
+3 IMEI browser journeys passed

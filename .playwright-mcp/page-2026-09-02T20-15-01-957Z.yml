@@ -1,0 +1,153 @@
+- generic [ref=f1e2]:
+  - region "Notifications (F8)":
+    - list
+  - generic [ref=f1e11]:
+    - complementary [ref=f1e12]:
+      - generic [ref=f1e13]:
+        - generic [ref=f1e19]:
+          - heading "Super Admin" [level=1] [ref=f1e20]
+          - paragraph [ref=f1e21]: System Control
+        - textbox "Search menu..." [ref=f1e27]
+        - navigation [ref=f1e28]:
+          - link "Command Center" [ref=f1e29] [cursor=pointer]:
+            - /url: /suadmin
+          - link "Team & Access" [ref=f1e36] [cursor=pointer]:
+            - /url: /suadmin/team-access
+          - link "Customers" [ref=f1e43] [cursor=pointer]:
+            - /url: /suadmin/customers
+          - link "Platform Operations" [ref=f1e50] [cursor=pointer]:
+            - /url: /suadmin/operations
+          - link "Store Network" [ref=f1e56] [cursor=pointer]:
+            - /url: /suadmin/store-network
+          - link "Billing" [ref=f1e63] [cursor=pointer]:
+            - /url: /suadmin/billing
+          - link "Publishing" [ref=f1e67] [cursor=pointer]:
+            - /url: /suadmin/publishing
+          - link "Engagement" [ref=f1e72] [cursor=pointer]:
+            - /url: /suadmin/engagement
+          - link "Growth & Insights" [ref=f1e76] [cursor=pointer]:
+            - /url: /suadmin/growth
+          - link "System" [ref=f1e80] [cursor=pointer]:
+            - /url: /suadmin/system
+        - button "Sign Out" [ref=f1e86] [cursor=pointer]
+    - generic [ref=f1e87]:
+      - banner [ref=f1e88]:
+        - generic [ref=f1e89]:
+          - navigation [ref=f1e91]:
+            - generic [ref=f1e92]: Team & Access
+          - generic [ref=f1e93]:
+            - button "Super Admin" [ref=f1e94] [cursor=pointer]
+            - link "View Live Site" [ref=f1e95] [cursor=pointer]:
+              - /url: /
+            - button [ref=f1e96] [cursor=pointer]
+            - button "K king" [ref=f1e97] [cursor=pointer]:
+              - generic [ref=f1e98]: K
+              - generic [ref=f1e100]: king
+      - main [ref=f1e101]:
+        - generic [ref=f1e103]:
+          - generic [ref=f1e104]:
+            - heading "Team & Access" [level=1] [ref=f1e105]
+            - paragraph [ref=f1e106]: Manage staff admins, permissions, tasks, and performance from one control center.
+          - generic [ref=f1e107]:
+            - tablist [ref=f1e109]:
+              - tab "Overview" [selected] [ref=f1e110] [cursor=pointer]
+              - tab "Staff Admins" [ref=f1e113] [cursor=pointer]
+              - tab "Permissions" [ref=f1e119] [cursor=pointer]
+              - tab "Tasks" [ref=f1e122] [cursor=pointer]
+              - tab "Performance" [ref=f1e125] [cursor=pointer]
+            - tabpanel "Overview" [ref=f1e128]:
+              - generic [ref=f1e129]:
+                - generic [ref=f1e130]:
+                  - link [ref=f1e131] [cursor=pointer]:
+                    - /url: /suadmin/team-access?tab=staff
+                    - generic [ref=f1e134]:
+                      - paragraph [ref=f1e135]: Super Admins
+                      - paragraph [ref=f1e136]: "1"
+                      - paragraph [ref=f1e137]: Full platform control
+                  - link [ref=f1e140] [cursor=pointer]:
+                    - /url: /suadmin/team-access?tab=staff
+                    - generic [ref=f1e143]:
+                      - paragraph [ref=f1e144]: Staff Admins
+                      - paragraph [ref=f1e145]: "0"
+                      - paragraph [ref=f1e146]: Permission-scoped team
+                  - link [ref=f1e152] [cursor=pointer]:
+                    - /url: /suadmin/team-access?tab=permissions
+                    - generic [ref=f1e155]:
+                      - paragraph [ref=f1e156]: Permission Rules
+                      - paragraph [ref=f1e157]: "0"
+                      - paragraph [ref=f1e158]: Module/action grants
+                  - link [ref=f1e162] [cursor=pointer]:
+                    - /url: /suadmin/team-access?tab=tasks
+                    - generic [ref=f1e165]:
+                      - paragraph [ref=f1e166]: Open Tasks
+                      - paragraph [ref=f1e167]: "0"
+                      - paragraph [ref=f1e168]: 0 overdue
+                  - link [ref=f1e172] [cursor=pointer]:
+                    - /url: /suadmin/team-access?tab=performance
+                    - generic [ref=f1e175]:
+                      - paragraph [ref=f1e176]: Completed Tasks
+                      - paragraph [ref=f1e177]: "0"
+                      - paragraph [ref=f1e178]: Staff delivery history
+                  - link [ref=f1e182] [cursor=pointer]:
+                    - /url: /suadmin/audit
+                    - generic [ref=f1e185]:
+                      - paragraph [ref=f1e186]: Audit Events
+                      - paragraph [ref=f1e187]: "0"
+                      - paragraph [ref=f1e188]: Tracked platform changes
+                - generic [ref=f1e191]:
+                  - generic [ref=f1e192]:
+                    - generic [ref=f1e193]:
+                      - heading "Team Access Flow" [level=3] [ref=f1e194]
+                      - paragraph [ref=f1e195]: Use this order so role grants, permission scope, tasks, performance, and audits stay connected.
+                    - generic [ref=f1e196]:
+                      - generic [ref=f1e197]:
+                        - generic [ref=f1e198]: "1"
+                        - generic [ref=f1e199]:
+                          - generic [ref=f1e200]:
+                            - heading "Grant staff access" [level=3] [ref=f1e201]
+                            - link "Open" [ref=f1e202] [cursor=pointer]:
+                              - /url: /suadmin/team-access?tab=staff
+                          - paragraph [ref=f1e203]: Add an existing user by email as staffadmin. Keep suadmin accounts limited to trusted owners.
+                      - generic [ref=f1e204]:
+                        - generic [ref=f1e205]: "2"
+                        - generic [ref=f1e206]:
+                          - generic [ref=f1e207]:
+                            - heading "Set module permissions" [level=3] [ref=f1e208]
+                            - link "Open" [ref=f1e209] [cursor=pointer]:
+                              - /url: /suadmin/team-access?tab=permissions
+                          - paragraph [ref=f1e210]: Grant view/create/edit/delete/approve/assign/export only for the modules that staff actually own.
+                      - generic [ref=f1e211]:
+                        - generic [ref=f1e212]: "3"
+                        - generic [ref=f1e213]:
+                          - generic [ref=f1e214]:
+                            - heading "Assign work" [level=3] [ref=f1e215]
+                            - link "Open" [ref=f1e216] [cursor=pointer]:
+                              - /url: /suadmin/team-access?tab=tasks
+                          - paragraph [ref=f1e217]: Create clear tasks with module, priority, due date, and one accountable staff member.
+                      - generic [ref=f1e218]:
+                        - generic [ref=f1e219]: "4"
+                        - generic [ref=f1e220]:
+                          - generic [ref=f1e221]:
+                            - heading "Track performance" [level=3] [ref=f1e222]
+                            - link "Open" [ref=f1e223] [cursor=pointer]:
+                              - /url: /suadmin/team-access?tab=performance
+                          - paragraph [ref=f1e224]: Review completed tasks, open workload, last activity, and audit volume by staff member.
+                      - generic [ref=f1e225]:
+                        - generic [ref=f1e226]: "5"
+                        - generic [ref=f1e227]:
+                          - generic [ref=f1e228]:
+                            - heading "Audit changes" [level=3] [ref=f1e229]
+                            - link "Open" [ref=f1e230] [cursor=pointer]:
+                              - /url: /suadmin/audit
+                          - paragraph [ref=f1e231]: Use audit logs for sensitive changes, role grants, permission changes, pricing, billing, and catalog edits.
+                  - generic [ref=f1e232]:
+                    - generic [ref=f1e233]:
+                      - heading "Access Controls" [level=3] [ref=f1e234]
+                      - paragraph [ref=f1e235]: Checks that keep the admin team safe and understandable.
+                    - generic [ref=f1e236]:
+                      - generic [ref=f1e237]: Never remove the final suadmin
+                      - generic [ref=f1e238]: Staff permissions default to no access
+                      - generic [ref=f1e239]: Any action permission should imply View
+                      - generic [ref=f1e240]: Use tasks for accountability
+                      - generic [ref=f1e241]: Review audit logs after sensitive changes
+                      - generic [ref=f1e242]: Revoke inactive staff promptly

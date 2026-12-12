@@ -1,0 +1,9 @@
+[    1753ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:8080/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:21608
+[    2867ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/auth:0
+[    2981ms] [INFO] Auth: Redirecting user based on role. {email: gsmktm@gmail.com, role: suadmin, from: /} @ http://localhost:8080/src/pages/Auth.tsx:65
+[    2985ms] [INFO] Auth: Target path resolved to: /suadmin @ http://localhost:8080/src/pages/Auth.tsx:71
+[    7988ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/community_listings?select=*:0
+[    8023ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/unlocking_requests?select=*:0
+[    8027ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/unlocking_requests?select=*&status=eq.pending:0
+[   34913ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/device_verifications?select=*&status=in.%28pending%2Creview%29:0
+[   34989ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/device_verifications?select=*:0

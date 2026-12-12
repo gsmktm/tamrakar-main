@@ -1,0 +1,3535 @@
+{
+  "updates": [
+    {
+      "staging": "Galaxy M17 5G (6+128GB)",
+      "matched": "Samsung Galaxy M17 5G (6+128GB)",
+      "how": "core+spec",
+      "price": 32999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Galaxy A07 (4+64GB)",
+      "matched": "Samsung Galaxy A07 (4+64GB)",
+      "how": "core+spec",
+      "price": 16999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Galaxy A07 (4+128GB)",
+      "matched": "Samsung Galaxy A07 (4+128GB)",
+      "how": "core+spec",
+      "price": 18999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Galaxy A07 (6+128GB)",
+      "matched": "Samsung Galaxy A07 (6+128GB)",
+      "how": "core+spec",
+      "price": 21999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Galaxy A36 5G (8+256GB)",
+      "matched": "Samsung Galaxy A36 5G (8+256GB)",
+      "how": "core+spec",
+      "price": 64999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Galaxy A36 5G (12+256GB)",
+      "matched": "Samsung Galaxy A36 5G (12+256GB)",
+      "how": "core+spec",
+      "price": 69999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Galaxy A56 5G (8+256GB)",
+      "matched": "Samsung Galaxy A56 5G (8+256GB)",
+      "how": "core+spec",
+      "price": 69999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Galaxy A56 5G (12+256GB)",
+      "matched": "Samsung Galaxy A56 5G (12+256GB)",
+      "how": "core+spec",
+      "price": 74999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Galaxy S24 (8+256GB)",
+      "matched": "Samsung Galaxy S24",
+      "how": "core",
+      "price": 104999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Galaxy S25 FE (8+256GB)",
+      "matched": "Samsung Galaxy S25 FE (8+256GB)",
+      "how": "core+spec",
+      "price": 112999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Galaxy S25 Ultra (12+256GB)",
+      "matched": "Samsung Galaxy S25 Ultra (12+256GB)",
+      "how": "core+spec",
+      "price": 214999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Galaxy S26 (12+256GB)",
+      "matched": "Samsung Galaxy S26 (12+256GB)",
+      "how": "core+spec",
+      "price": 169999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Galaxy S26 Ultra (12+256GB)",
+      "matched": "Samsung Galaxy S26 Ultra (12+256GB)",
+      "how": "core+spec",
+      "price": 249999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Galaxy S26 Ultra (12+512GB)",
+      "matched": "Samsung Galaxy S26 Ultra (12+512GB)",
+      "how": "core+spec",
+      "price": 269999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Apple iPhone 15 (128GB)",
+      "matched": "Apple iPhone 15 (128GB)",
+      "how": "exact",
+      "price": 127499,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Apple iPhone 16e (128GB/256GB)",
+      "matched": "Apple iPhone 16e",
+      "how": "core",
+      "price": 98999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Apple iPhone 16 (128GB)",
+      "matched": "Apple iPhone 16 (128GB)",
+      "how": "exact",
+      "price": 149999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Apple iPhone 16 (256GB)",
+      "matched": "Apple iPhone 16",
+      "how": "core",
+      "price": 169999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Apple iPhone 16 Plus (128GB)",
+      "matched": "Apple iPhone 16 Plus",
+      "how": "core",
+      "price": 169999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Apple iPhone 17 (256GB/512GB)",
+      "matched": "Apple iPhone 17 (512GB)",
+      "how": "core",
+      "price": 169499,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Apple iPhone Air (256GB/512GB)",
+      "matched": "Apple iPhone Air (512GB)",
+      "how": "core",
+      "price": 189499,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Apple iPhone 17 Pro (256GB/512GB)",
+      "matched": "Apple iPhone 17 Pro (512GB)",
+      "how": "core",
+      "price": 259499,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Apple iPhone 17 Pro Max (256GB/512GB)",
+      "matched": "Apple iPhone 17 Pro Max (512GB)",
+      "how": "core",
+      "price": 215499,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Redmi 15C (4+128GB)",
+      "matched": "Xiaomi Redmi 15C (4+128GB)",
+      "how": "core+spec",
+      "price": 17999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Redmi 15C (6+128GB)",
+      "matched": "Xiaomi Redmi 15C (6+128GB)",
+      "how": "core+spec",
+      "price": 19999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Redmi 15 (6+128GB)",
+      "matched": "Xiaomi Redmi 15 (6+128GB)",
+      "how": "core+spec",
+      "price": 24999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Redmi 15 (8+256GB)",
+      "matched": "Xiaomi Redmi 15 (8+256GB)",
+      "how": "core+spec",
+      "price": 26999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Redmi Note 15 Pro (8+128GB)",
+      "matched": "Redmi Note 15 Pro",
+      "how": "core",
+      "price": 47999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Redmi Note 15 Pro (8+256GB)",
+      "matched": "Xiaomi Redmi Note 15 Pro+ (8+256GB)",
+      "how": "core+spec",
+      "price": 51999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "POCO C71 (6+128GB)",
+      "matched": "Realme C71 (6+128GB)",
+      "how": "core+spec",
+      "price": 14999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "POCO F6 (12+256GB)",
+      "matched": "Poco F6",
+      "how": "core",
+      "price": 64999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Honor X5c (4+64GB)",
+      "matched": "Honor X5c (4+64GB)",
+      "how": "exact",
+      "price": 13999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Honor X5c Plus (4+64/128GB)",
+      "matched": "Honor X5c Plus (4+128GB)",
+      "how": "core",
+      "price": 16999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Honor X6c (6+128GB)",
+      "matched": "Honor X6c (6+128GB)",
+      "how": "exact",
+      "price": 19999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Honor 400 Pro (12+512GB)",
+      "matched": "Honor 400 Pro (12+512GB)",
+      "how": "exact",
+      "price": 89999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Honor Magic V5 (16GB/512GB)",
+      "matched": "Honor Magic V5 (16+512GB)",
+      "how": "core+spec",
+      "price": 249999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Vivo Y04 (4+64GB)",
+      "matched": "Vivo Y04 (4+64GB)",
+      "how": "exact",
+      "price": 14999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Vivo Y29 (8+128GB)",
+      "matched": "Vivo Y29 (8+128GB)",
+      "how": "exact",
+      "price": 33999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Vivo Y29 (8+256GB)",
+      "matched": "Vivo Y29 (8+256GB)",
+      "how": "exact",
+      "price": 37999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Vivo Y400 (8+256GB)",
+      "matched": "Vivo Y400 (8+256GB)",
+      "how": "exact",
+      "price": 43999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Vivo X200 Pro (16+512GB)",
+      "matched": "Vivo X200 Pro (16+512GB)",
+      "how": "exact",
+      "price": 139999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Vivo X300 Pro (16+512GB)",
+      "matched": "Vivo X300 Pro (16+512GB)",
+      "how": "exact",
+      "price": 149999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "iQOO 13 (12+256GB)",
+      "matched": "Xiaomi 13",
+      "how": "core",
+      "price": 104999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "iQOO 13 (16+512GB)",
+      "matched": "OnePlus 13 (16+512GB)",
+      "how": "core+spec",
+      "price": 119999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Nothing CMF Phone 2 Pro (8+128GB)",
+      "matched": "CMF Phone 2 Pro (8+128GB)",
+      "how": "core+spec",
+      "price": 41999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Nothing Phone (3a) (8+128/256GB)",
+      "matched": "Nothing Phone (2a) (8+128GB)",
+      "how": "core+spec",
+      "price": 52999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Nothing Phone (3a) Pro (8+256GB)",
+      "matched": "Nothing Phone (3a) Pro (8+256GB)",
+      "how": "exact",
+      "price": 64999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "OnePlus Nord 5 (8+256GB/12+256GB)",
+      "matched": "OnePlus Nord 5 (8+256GB)",
+      "how": "core",
+      "price": 64999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "OnePlus 13R (12+256GB)",
+      "matched": "OnePlus 13R (12+256GB)",
+      "how": "exact",
+      "price": 94999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "OnePlus 15R (12+256GB)",
+      "matched": "OnePlus 15R (12+256GB)",
+      "how": "exact",
+      "price": 99499,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Infinix Smart 10 (4+64GB)",
+      "matched": "Infinix Smart 10 (4+64GB)",
+      "how": "exact",
+      "price": 13999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Infinix Smart 10 Plus (4+128GB)",
+      "matched": "Infinix Smart 10 Plus (4+128GB)",
+      "how": "exact",
+      "price": 15999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Infinix Hot 60i (4+128GB)",
+      "matched": "Infinix Hot 60i (4+128GB)",
+      "how": "exact",
+      "price": 16999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Infinix Hot 60i (6+128GB)",
+      "matched": "Infinix Hot 60i (6+128GB)",
+      "how": "exact",
+      "price": 18999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Infinix Hot 60 Pro+ (8+128GB)",
+      "matched": "Infinix Hot 60 Pro (8+128GB)",
+      "how": "exact",
+      "price": 21999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Infinix Note 50s (8+256GB)",
+      "matched": "Infinix Note 50s (8+256GB)",
+      "how": "exact",
+      "price": 39999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Infinix Note Edge (8+256GB)",
+      "matched": "Infinix Note Edge (8+256GB)",
+      "how": "exact",
+      "price": 36999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Infinix Note 60 (8+128GB)",
+      "matched": "Infinix Note 60 (8+128GB)",
+      "how": "exact",
+      "price": 41999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Infinix Note 60 (8+256GB)",
+      "matched": "Infinix Note 60 (8+256GB)",
+      "how": "exact",
+      "price": 44999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Infinix Note 60 Pro (8+256GB)",
+      "matched": "Infinix Note 60 Pro (8+256GB)",
+      "how": "exact",
+      "price": 52999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Infinix GT 30 (8+256GB)",
+      "matched": "Infinix GT 30 (8+256GB)",
+      "how": "exact",
+      "price": 38999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Infinix GT 30 Pro (8+256GB)",
+      "matched": "Infinix GT 30 Pro (8+256GB)",
+      "how": "exact",
+      "price": 47999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Realme Note 70 (4+64GB)",
+      "matched": "Realme Note 70 (4+64GB)",
+      "how": "exact",
+      "price": 17999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Realme Note 70 (4+128GB)",
+      "matched": "Realme Note 70 (4+128GB)",
+      "how": "exact",
+      "price": 19999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Realme 15 Pro (8+256GB)",
+      "matched": "OnePlus 15 Pro",
+      "how": "core",
+      "price": 59999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Realme 15 Pro (12+256GB)",
+      "matched": "Realme 15 Pro (12+256GB)",
+      "how": "exact",
+      "price": 64999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Realme GT 7 Pro (12+256GB)",
+      "matched": "Realme GT 7 Pro",
+      "how": "core",
+      "price": 109999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Moto G35 (4+128GB)",
+      "matched": "Motorola Moto G35 (4+128GB)",
+      "how": "core+spec",
+      "price": 22999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Nubia A36 (4+64GB)",
+      "matched": "ZTE Nubia A36 (4+64GB)",
+      "how": "core+spec",
+      "price": 12999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Tecno Spark Go 2 (3+64GB)",
+      "matched": "Tecno Spark Go 2 (3+64GB)",
+      "how": "exact",
+      "price": 12999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Tecno Spark Go 2 (4+128GB)",
+      "matched": "Tecno Spark Go 2 (4+128GB)",
+      "how": "exact",
+      "price": 15999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "Google Pixel 9 Pro (256GB)",
+      "matched": "Google Pixel 9 Pro",
+      "how": "core",
+      "price": 164999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "staging": "iPhone 17 Pro (128GB)",
+      "matched": "Apple iPhone 17 Pro",
+      "how": "core",
+      "price": null,
+      "available": false,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 17 Pro (256GB)",
+      "matched": "Apple iPhone 17 Pro (256GB)",
+      "how": "core+spec",
+      "price": 259499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 17 Pro (512GB)",
+      "matched": "iPhone 17 Pro",
+      "how": "core",
+      "price": 289499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 17 Pro Max (256GB)",
+      "matched": "Apple iPhone 17 Pro Max (256GB)",
+      "how": "core+spec",
+      "price": 199999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 17 Pro Max (512GB)",
+      "matched": "Apple iPhone 17 Pro Max",
+      "how": "core",
+      "price": 241999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 17 Pro Max (1TB)",
+      "matched": "Apple iPhone 17 Pro Max (1TB)",
+      "how": "core+spec",
+      "price": 312999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 17 (512GB)",
+      "matched": "Apple iPhone 17",
+      "how": "core",
+      "price": 199999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone Air (256GB)",
+      "matched": "Apple iPhone Air (256GB)",
+      "how": "core+spec",
+      "price": 169499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone Air (512GB)",
+      "matched": "iPhone Air",
+      "how": "core",
+      "price": 199999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone Air (1TB)",
+      "matched": "Apple iPhone Air (1TB)",
+      "how": "core+spec",
+      "price": 227499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 17e (256GB)",
+      "matched": "Apple iPhone 17e (256GB)",
+      "how": "core+spec",
+      "price": 89999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 17e (512GB)",
+      "matched": "Apple iPhone 17e (512GB)",
+      "how": "core+spec",
+      "price": 104999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 16e (256GB)",
+      "matched": "iPhone 16e",
+      "how": "core",
+      "price": 113999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 16 Pro (128GB)",
+      "matched": "Apple iPhone 16 Pro",
+      "how": "core",
+      "price": 174999,
+      "available": false,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 16 Pro Max (256GB)",
+      "matched": "Apple iPhone 16 Pro Max",
+      "how": "core",
+      "price": 199999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 16 Pro Max (512GB)",
+      "matched": "Apple iPhone 16 Pro Max",
+      "how": "core",
+      "price": 229999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 16 Pro Max (1TB)",
+      "matched": "Apple iPhone 16 Pro Max",
+      "how": "core",
+      "price": 259999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 15 (256GB)",
+      "matched": "Apple iPhone 15",
+      "how": "core",
+      "price": 125999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 15 (512GB)",
+      "matched": "iPhone 15",
+      "how": "core",
+      "price": 155999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 15 Pro (128GB)",
+      "matched": "Apple iPhone 15 Pro",
+      "how": "core",
+      "price": 204999,
+      "available": false,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 15 Pro (256GB)",
+      "matched": "Apple iPhone 15 Pro",
+      "how": "core",
+      "price": 219999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 15 Pro (512GB)",
+      "matched": "Apple iPhone 15 Pro",
+      "how": "core",
+      "price": 234999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 15 Pro (1TB)",
+      "matched": "Apple iPhone 15 Pro",
+      "how": "core",
+      "price": 249999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 15 Pro Max (256GB)",
+      "matched": "iPhone 15 Pro Max",
+      "how": "core",
+      "price": 235000,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 15 Pro Max (512GB)",
+      "matched": "Apple iPhone 15 Pro Max",
+      "how": "core",
+      "price": 264999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 15 Pro Max (1TB)",
+      "matched": "Apple iPhone 15 Pro Max",
+      "how": "core",
+      "price": 279999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 14 (128GB)",
+      "matched": "Apple iPhone 14 (128GB)",
+      "how": "core+spec",
+      "price": 94999,
+      "available": false,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 14 Plus (128GB)",
+      "matched": "Apple iPhone 14 Plus",
+      "how": "core",
+      "price": 109999,
+      "available": false,
+      "source": "listing"
+    },
+    {
+      "staging": "iPhone 13 (128GB)",
+      "matched": "Apple iPhone 13 (128GB)",
+      "how": "core+spec",
+      "price": 79999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "staging": "Apple MacBook Air M3 chip (13-inch, 16GB RAM, 256GB)",
+      "matched": "MacBook Air M3",
+      "how": "core",
+      "price": 142999,
+      "available": true,
+      "source": "listing"
+    }
+  ],
+  "inserts": [
+    {
+      "name": "Galaxy M17 5G (8+128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 35999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy M17 5G (4+128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 29999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy M37 5G (6+128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 27999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy M37 5G (8+128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 30999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy M47 5G (6+128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 32999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy M47 5G (8+128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 35999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy M07 (4+128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 19999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy A06 (4+64GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 14499,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy A06 (4+128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 16499,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy A16 5G (6+128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 37999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy A16 5G (8+128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 41999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy A16 (6+128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 33999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy A16 (8+128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 36999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy A17 (8+128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 33999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy A17 (6+128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 29999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy A17 (4+128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 26999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy A26 5G (8+256GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 52999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy A27 (6+128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 55999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy A27 (8+256GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 62999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy A36 (8+128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 54999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy A55 5G (8+256GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 59999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy F70e (4+128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 17999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy F17 5G (6+128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 27999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy S24 FE (8+256GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 82999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy S25 (8+256GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 119999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy S25 (12+512GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 139999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy S25+ (12+256GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 149999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy Z Flip7 (12+256/512GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 184999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy Z Fold7 (12+256/512GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 299999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy Z TriFold (16GB/512GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 399999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy Tab A11 (6+128GB)",
+      "brand": "Samsung",
+      "category": "Tablets",
+      "price": 39999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Galaxy Tab S11 Ultra (12+256GB)",
+      "brand": "Samsung",
+      "category": "Tablets",
+      "price": 209999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Apple iPhone 18 Pro (256GB)",
+      "brand": "Apple",
+      "category": "Smartphones",
+      "price": 279999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Apple iPhone 18 Pro Max (256GB)",
+      "brand": "Apple",
+      "category": "Smartphones",
+      "price": 289999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Apple iPhone 18 Pro Max (512GB)",
+      "brand": "Apple",
+      "category": "Smartphones",
+      "price": 309999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Redmi A5 (4+64GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 11999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Redmi A5 (6+128GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 15999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Redmi A7 (4+128GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 15999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Redmi A3 (3+64GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 12999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Redmi A3 (4+128GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 14999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Redmi Note 15 (6+128GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 33999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Redmi Note 15 (8+256GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 37999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Redmi Note 15 SE (8+256GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 42999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Redmi Note 14 (6+128GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 29999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Redmi Note 14 (8+256GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 33999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Redmi Note 14 SE (6+128GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 27999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Redmi Note 14 Pro (8+256GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 43999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Redmi Note 14 Pro+ (12+256GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 59999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Redmi Turbo 5 (8+256GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 52999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Redmi Turbo 5 Max (12+256GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 49999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Xiaomi 15 (12+256GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 109999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Xiaomi 15 Ultra (16+512GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 179999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Xiaomi 15T (12+256GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 84999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Xiaomi 17 (12+256GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 124999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Xiaomi 17 Pro (12+256GB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 149999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Xiaomi 17 Ultra (16+512GB/1TB)",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 199999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Redmi Pad 2 (6+128GB)",
+      "brand": "Xiaomi",
+      "category": "Tablets",
+      "price": 29999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Redmi Pad 2 (8+256GB)",
+      "brand": "Xiaomi",
+      "category": "Tablets",
+      "price": 34999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "POCO C71 (4+64GB)",
+      "brand": "POCO",
+      "category": "Smartphones",
+      "price": 12999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "POCO C81 Pro (4+128GB)",
+      "brand": "POCO",
+      "category": "Smartphones",
+      "price": 16999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "POCO C85 (6+128GB)",
+      "brand": "POCO",
+      "category": "Smartphones",
+      "price": 19999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "POCO M7 (6+128GB)",
+      "brand": "POCO",
+      "category": "Smartphones",
+      "price": 23999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "POCO M7 Pro (8+256GB)",
+      "brand": "POCO",
+      "category": "Smartphones",
+      "price": 37999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "POCO X7 (8+256GB)",
+      "brand": "POCO",
+      "category": "Smartphones",
+      "price": 45999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "POCO X7 Pro (8+256GB/12+256GB)",
+      "brand": "POCO",
+      "category": "Smartphones",
+      "price": 55999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "POCO F7 (12+256GB)",
+      "brand": "POCO",
+      "category": "Smartphones",
+      "price": 69999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "POCO F7 Pro (12+256GB)",
+      "brand": "POCO",
+      "category": "Smartphones",
+      "price": 84999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "POCO F7 Ultra (16+512GB)",
+      "brand": "POCO",
+      "category": "Smartphones",
+      "price": 104999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor X7c (6+128GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 21999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor X7c (8+256GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 24999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor X7e (6+128GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 23999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor X8c (8+256GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 33999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor X8e (8+128GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 37999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor X9c (8+256GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 43999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor X9e (8+256GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 49999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor 400 (8+256GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 61999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor 500 (8+256GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 64999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor 500 (12+256GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 74999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor 500 Pro (12+256GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 104999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor 600 (8+256GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 79999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor 600 Pro (12+512GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 119999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor Magic8 Lite (8+256GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 59999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor Magic8 Pro (12+512GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 149999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor Magic7 Pro (12+512GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 129999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor Magic V6 (16GB/512GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 299999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor Play10 (4+64GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 14999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor Play50 (4+128GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 18999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor Play10T (4+128GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 19999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor Play10A (4+64GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 15999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor Play60A (4+128GB)",
+      "brand": "Honor",
+      "category": "Smartphones",
+      "price": 21999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor Pad X7 (4+128GB)",
+      "brand": "Honor",
+      "category": "Tablets",
+      "price": 19999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor Pad X9a (8+256GB)",
+      "brand": "Honor",
+      "category": "Tablets",
+      "price": 34999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Honor Pad X8b (8+256GB)",
+      "brand": "Honor",
+      "category": "Tablets",
+      "price": 29999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OPPO A5x (4+64GB)",
+      "brand": "OPPO",
+      "category": "Smartphones",
+      "price": 17999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OPPO A5 (6+128GB)",
+      "brand": "OPPO",
+      "category": "Smartphones",
+      "price": 23999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OPPO K13x (4+128GB)",
+      "brand": "OPPO",
+      "category": "Smartphones",
+      "price": 24999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OPPO K13x (6+128GB)",
+      "brand": "OPPO",
+      "category": "Smartphones",
+      "price": 27999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OPPO A6 (6+128GB)",
+      "brand": "OPPO",
+      "category": "Smartphones",
+      "price": 29999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OPPO A6 (6+256GB)",
+      "brand": "OPPO",
+      "category": "Smartphones",
+      "price": 33999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OPPO A6 Pro (8+256GB)",
+      "brand": "OPPO",
+      "category": "Smartphones",
+      "price": 43999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OPPO Reno14 (8+256GB)",
+      "brand": "OPPO",
+      "category": "Smartphones",
+      "price": 59999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OPPO Reno14 (12+256GB)",
+      "brand": "OPPO",
+      "category": "Smartphones",
+      "price": 64999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OPPO Reno15 (8+256GB)",
+      "brand": "OPPO",
+      "category": "Smartphones",
+      "price": 64999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OPPO Reno15 (12+256GB)",
+      "brand": "OPPO",
+      "category": "Smartphones",
+      "price": 69999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OPPO Reno15 Pro (12+256GB)",
+      "brand": "OPPO",
+      "category": "Smartphones",
+      "price": 84999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OPPO Find X8 Pro (16+512GB)",
+      "brand": "OPPO",
+      "category": "Smartphones",
+      "price": 149999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OPPO Find X9 (16+512GB)",
+      "brand": "OPPO",
+      "category": "Smartphones",
+      "price": 149999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OPPO Find X9 Pro (16+512GB)",
+      "brand": "OPPO",
+      "category": "Smartphones",
+      "price": 199999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo Y21 (4+64GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 16999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo Y21 (4+128GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 18999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo Y21 (6+128GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 21999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo Y31 (6+128GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 24999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo Y31 (8+128GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 27999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo Y31 (8+256GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 31999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo Y300 (8+128GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 42999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo Y300 (8+256GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 46999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo T4x (6+128GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 33999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo T4x (8+128GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 37999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo T4 (8+128GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 39999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo T4 (8+256GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 43999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo T4 Pro (8+128GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 47999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo T4 Pro (8+256GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 51999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo T4 Pro (12+256GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 55999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo V50 (8+128GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 61999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo V50 (8+256GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 65999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo V50 (12+256GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 71999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo V60 (8+256GB/12+256GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 79999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo V60 Pro (8+256GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 89999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo V60 Pro (16+512GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 104999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo X300 (16+512GB)",
+      "brand": "Vivo",
+      "category": "Smartphones",
+      "price": 124999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Vivo Pad 5e (8+256GB)",
+      "brand": "Vivo",
+      "category": "Tablets",
+      "price": 54999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "iQOO Z10x (6+128GB)",
+      "brand": "iQOO",
+      "category": "Smartphones",
+      "price": 27999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "iQOO Z10x (8+128GB)",
+      "brand": "iQOO",
+      "category": "Smartphones",
+      "price": 30999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "iQOO Z10 Turbo+ (12+256GB)",
+      "brand": "iQOO",
+      "category": "Smartphones",
+      "price": 49999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "iQOO Neo 10R (8+128GB)",
+      "brand": "iQOO",
+      "category": "Smartphones",
+      "price": 52999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "iQOO Neo 10R (8+256GB)",
+      "brand": "iQOO",
+      "category": "Smartphones",
+      "price": 56999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "iQOO Neo 10R (12+256GB)",
+      "brand": "iQOO",
+      "category": "Smartphones",
+      "price": 59999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "iQOO Neo 10 (8+256GB)",
+      "brand": "iQOO",
+      "category": "Smartphones",
+      "price": 64999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OnePlus Nord CE5 (8+256GB)",
+      "brand": "OnePlus",
+      "category": "Smartphones",
+      "price": 55999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OnePlus Nord CE6 (8+256GB)",
+      "brand": "OnePlus",
+      "category": "Smartphones",
+      "price": 55999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OnePlus 13s (12+256GB)",
+      "brand": "OnePlus",
+      "category": "Smartphones",
+      "price": 94999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OnePlus Pad 3 (12+256GB)",
+      "brand": "OnePlus",
+      "category": "Tablets",
+      "price": 89999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "OnePlus Pad Go 2 (8+256GB)",
+      "brand": "OnePlus",
+      "category": "Tablets",
+      "price": 44999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Infinix Hot 60 Pro (8+256GB)",
+      "brand": "Infinix",
+      "category": "Smartphones",
+      "price": 24999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Infinix Note 50 (8+256GB)",
+      "brand": "Infinix",
+      "category": "Smartphones",
+      "price": 32999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Infinix Note 50 Pro (8+256GB)",
+      "brand": "Infinix",
+      "category": "Smartphones",
+      "price": 38999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Infinix Note 50s (8+128GB)",
+      "brand": "Infinix",
+      "category": "Smartphones",
+      "price": 36999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Infinix GT 50 Pro (12+256GB)",
+      "brand": "Infinix",
+      "category": "Smartphones",
+      "price": 79999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Realme 15x (6+128GB)",
+      "brand": "Realme",
+      "category": "Smartphones",
+      "price": 19999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Realme P4x (6+128GB)",
+      "brand": "Realme",
+      "category": "Smartphones",
+      "price": 25999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Realme P4 (8+128GB)",
+      "brand": "Realme",
+      "category": "Smartphones",
+      "price": 34999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Realme P4 (8+256GB)",
+      "brand": "Realme",
+      "category": "Smartphones",
+      "price": 39999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Realme P4 Power (8+256GB)",
+      "brand": "Realme",
+      "category": "Smartphones",
+      "price": 44999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Realme P4 Pro (8+128GB)",
+      "brand": "Realme",
+      "category": "Smartphones",
+      "price": 47999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Realme P4 Pro (8+256GB)",
+      "brand": "Realme",
+      "category": "Smartphones",
+      "price": 52999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Realme 15T (8+128GB)",
+      "brand": "Realme",
+      "category": "Smartphones",
+      "price": 35999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Realme 15 (8+256GB)",
+      "brand": "Realme",
+      "category": "Smartphones",
+      "price": 49999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Realme GT 7 (12+256GB)",
+      "brand": "Realme",
+      "category": "Smartphones",
+      "price": 89999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Realme GT 8 Pro (12+256GB)",
+      "brand": "Realme",
+      "category": "Smartphones",
+      "price": 119999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Moto G57 (8+128GB)",
+      "brand": "Motorola",
+      "category": "Smartphones",
+      "price": 44999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Moto G57 Power (8+256GB)",
+      "brand": "Motorola",
+      "category": "Smartphones",
+      "price": 47999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Motorola Edge 60 Pro (12+256GB)",
+      "brand": "Motorola",
+      "category": "Smartphones",
+      "price": 69999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Motorola Edge 70 (8+256GB)",
+      "brand": "Motorola",
+      "category": "Smartphones",
+      "price": 64999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "ZTE Nubia A57 (4+64GB)",
+      "brand": "ZTE",
+      "category": "Smartphones",
+      "price": 24499,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Nubia N2 (4+64GB)",
+      "brand": "ZTE",
+      "category": "Smartphones",
+      "price": 12999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Nubia Music 2 (4+128GB)",
+      "brand": "ZTE",
+      "category": "Smartphones",
+      "price": 14999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "ZTE Blade A37 (4+64GB)",
+      "brand": "ZTE",
+      "category": "Smartphones",
+      "price": 13999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "ZTE Blade A56 (4+128GB)",
+      "brand": "ZTE",
+      "category": "Smartphones",
+      "price": 15999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "ZTE Blade A76 (4+128GB)",
+      "brand": "ZTE",
+      "category": "Smartphones",
+      "price": 18999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "ZTE Blade A73 (6+128GB)",
+      "brand": "ZTE",
+      "category": "Smartphones",
+      "price": 19999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Nubia V70 (6+128GB)",
+      "brand": "ZTE",
+      "category": "Smartphones",
+      "price": 20999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "ZTE Blade A77 (6+128GB)",
+      "brand": "ZTE",
+      "category": "Smartphones",
+      "price": 22999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "ZTE Blade V60 (6+128GB)",
+      "brand": "ZTE",
+      "category": "Smartphones",
+      "price": 23999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "ZTE Blade V70 (8+256GB)",
+      "brand": "ZTE",
+      "category": "Smartphones",
+      "price": 33999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Nubia Neo 3 (8+256GB)",
+      "brand": "ZTE",
+      "category": "Smartphones",
+      "price": 35999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Nubia Neo 3 GT (8+256GB/1TB)",
+      "brand": "ZTE",
+      "category": "Smartphones",
+      "price": 39999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Nubia RedMagic 10 Pro (12+256GB)",
+      "brand": "ZTE",
+      "category": "Smartphones",
+      "price": 119999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Ai+ Nova 2 (6+128GB)",
+      "brand": "Ai+",
+      "category": "Smartphones",
+      "price": 16999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Ai+ Nova 2+ (8+256GB)",
+      "brand": "Ai+",
+      "category": "Smartphones",
+      "price": 24999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Ai+ Nova 2 Ultra (8+256GB/12+256GB)",
+      "brand": "Ai+",
+      "category": "Smartphones",
+      "price": 24999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Tecno Spark 40 (4+128GB)",
+      "brand": "Tecno",
+      "category": "Smartphones",
+      "price": 17999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Tecno Spark 40 Pro (8+128GB)",
+      "brand": "Tecno",
+      "category": "Smartphones",
+      "price": 19999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Tecno Spark Slim (8+256GB)",
+      "brand": "Tecno",
+      "category": "Smartphones",
+      "price": 24999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Tecno Pova Curve 2 (8+128GB)",
+      "brand": "Tecno",
+      "category": "Smartphones",
+      "price": 28999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Tecno Pova Curve 2 (8+256GB)",
+      "brand": "Tecno",
+      "category": "Smartphones",
+      "price": 32999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Tecno Pova 7 (8+256GB)",
+      "brand": "Tecno",
+      "category": "Smartphones",
+      "price": 33999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Tecno Pova 7 Pro (8+256GB)",
+      "brand": "Tecno",
+      "category": "Smartphones",
+      "price": 38999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Tecno Camon 40 (8+256GB)",
+      "brand": "Tecno",
+      "category": "Smartphones",
+      "price": 37999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Tecno Camon 50 (8+128GB)",
+      "brand": "Tecno",
+      "category": "Smartphones",
+      "price": 35999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Tecno Camon 50 (8+256GB)",
+      "brand": "Tecno",
+      "category": "Smartphones",
+      "price": 39999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Tecno Camon 50 Pro (8+256GB)",
+      "brand": "Tecno",
+      "category": "Smartphones",
+      "price": 44999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Itel A505C (2+32GB)",
+      "brand": "Itel",
+      "category": "Smartphones",
+      "price": 7999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Itel A70 (3+128GB)",
+      "brand": "Itel",
+      "category": "Smartphones",
+      "price": 11999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Itel A60s (4+64GB)",
+      "brand": "Itel",
+      "category": "Smartphones",
+      "price": 12999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Itel A06s (4+64GB)",
+      "brand": "Itel",
+      "category": "Smartphones",
+      "price": 13999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Itel City 200 (4+128GB)",
+      "brand": "Itel",
+      "category": "Smartphones",
+      "price": 17999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Blackview Oscal Flat 2 (4+64GB)",
+      "brand": "Blackview",
+      "category": "Smartphones",
+      "price": 11999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Blackview Oscal Tiger 30 (4+64GB)",
+      "brand": "Blackview",
+      "category": "Smartphones",
+      "price": 12999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Blackview Oscal Tiger 40 (6+128GB)",
+      "brand": "Blackview",
+      "category": "Smartphones",
+      "price": 18999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Blackview Oscal Flat 3 (4+128GB)",
+      "brand": "Blackview",
+      "category": "Smartphones",
+      "price": 17999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Blackview Oscal Marine 2 (4+128GB)",
+      "brand": "Blackview",
+      "category": "Smartphones",
+      "price": 19999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Blackview Oscal Power 3L (6+128GB)",
+      "brand": "Blackview",
+      "category": "Smartphones",
+      "price": 21999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Blackview Oscal Tiger 60 (6+128GB)",
+      "brand": "Blackview",
+      "category": "Smartphones",
+      "price": 23999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Google Pixel 9a (128GB)",
+      "brand": "Google",
+      "category": "Smartphones",
+      "price": 94999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Google Pixel 10 (256GB)",
+      "brand": "Google",
+      "category": "Smartphones",
+      "price": 149999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Google Pixel 10 Pro (256GB)",
+      "brand": "Google",
+      "category": "Smartphones",
+      "price": 179999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Google Pixel 10 Pro XL (256GB)",
+      "brand": "Google",
+      "category": "Smartphones",
+      "price": 199999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Google Pixel 10 Pro Fold (256GB)",
+      "brand": "Google",
+      "category": "Smartphones",
+      "price": 229999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "ASUS ROG Phone 9 (16+512GB)",
+      "brand": "ASUS",
+      "category": "Smartphones",
+      "price": 199999,
+      "available": true,
+      "source": "price-list"
+    },
+    {
+      "name": "Apple MacBook Neo (13-inch, A18 Pro, 8GB RAM, 256GB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 74999,
+      "available": true,
+      "source": "macbook-table"
+    },
+    {
+      "name": "Apple MacBook Neo (13-inch, A18 Pro, 8GB RAM, 512GB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 84999,
+      "available": true,
+      "source": "macbook-table"
+    },
+    {
+      "name": "Apple MacBook Air M4 (13-inch, 16GB/256GB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 154999,
+      "available": true,
+      "source": "macbook-table"
+    },
+    {
+      "name": "Apple MacBook Air M4 (13-inch, 16GB/512GB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 184999,
+      "available": true,
+      "source": "macbook-table"
+    },
+    {
+      "name": "Apple MacBook Air M5 (13-inch, 16GB/256GB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 179999,
+      "available": true,
+      "source": "macbook-table"
+    },
+    {
+      "name": "Apple MacBook Air M5 (13-inch, 16GB/512GB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 209999,
+      "available": true,
+      "source": "macbook-table"
+    },
+    {
+      "name": "Apple MacBook Pro M4 (14-inch, 16GB/512GB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 249999,
+      "available": true,
+      "source": "macbook-table"
+    },
+    {
+      "name": "Apple MacBook Pro M4 (14-inch, 24GB/1TB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 329999,
+      "available": true,
+      "source": "macbook-table"
+    },
+    {
+      "name": "Apple MacBook Pro M5 (14-inch, 16GB/512GB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 279999,
+      "available": true,
+      "source": "macbook-table"
+    },
+    {
+      "name": "Apple MacBook Pro M5 (14-inch, 24GB/1TB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 359999,
+      "available": true,
+      "source": "macbook-table"
+    },
+    {
+      "name": "Apple MacBook Pro M4 Max (14-inch, 36GB/1TB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 449999,
+      "available": true,
+      "source": "macbook-table"
+    },
+    {
+      "name": "Apple MacBook Pro M4 Max (16-inch, 48GB/1TB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 549999,
+      "available": true,
+      "source": "macbook-table"
+    },
+    {
+      "name": "Apple MacBook Pro M5 Pro (14-inch, 24GB/1TB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 479999,
+      "available": true,
+      "source": "macbook-table"
+    },
+    {
+      "name": "Apple MacBook Pro M5 Max (14-inch, 36GB/1TB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 549999,
+      "available": true,
+      "source": "macbook-table"
+    },
+    {
+      "name": "Apple MacBook Pro M5 Max (16-inch, 48GB/1TB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 649999,
+      "available": true,
+      "source": "macbook-table"
+    },
+    {
+      "name": "Apple 40W Dynamic Power Adapter (60W Max)",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 6599,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple 20W USB-C Power Adapter",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 3499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple 70W USB-C Power Adapter",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple 96W USB-C Power Adapter",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple 100W USB-C Power Adapter",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 11799,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Watch SE 3 GPS 40mm Midnight Aluminium Case with Midnight Sport Loop",
+      "brand": "Apple",
+      "category": "Smartwatches",
+      "price": 45999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Watch SE 3 GPS 44mm Starlight Aluminium Case with Starlight Sport Loop",
+      "brand": "Apple",
+      "category": "Smartwatches",
+      "price": 49999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Watch Band – Black Solo Loop",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Watch Band – Starlight Solo Loop",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Watch Band – Fog Purple Solo Loop",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Watch Band – Midnight Solo Loop",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Watch Band – Denim Solo Loop",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Watch Band – Neon Yellow Solo Loop",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Watch Band – Lavender Gray Solo Loop",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Watch Band – Light Blush Solo Loop",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Watch Band – Blue Gray Solo Loop",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Watch Band – Mist Blue Solo Loop",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Watch Band – Ochre Solo Loop",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Watch Band – Gray Solo Loop",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Watch Band – Ocean Blue Solo Loop",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Watch Band – Purple Solo Loop",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Nike Sport Band for Apple Watch – Volt",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Nike Sport Band for Apple Watch – Black",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Nike Sport Band for Apple Watch – Pure Platinum",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "AirPods Pro 3",
+      "brand": "Apple",
+      "category": "Earbuds",
+      "price": 38999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPhone 17 Pro Max Clear Case with MagSafe",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro Clear Case with MagSafe",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro Silicone Case – Cosmic Orange",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro Max Silicone Case – Cosmic Orange",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro Silicone Case – Deep Blue",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro Max Silicone Case – Deep Blue",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro Silicone Case – Black",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro Max Silicone Case – Black",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro TechWoven Case with MagSafe – Black",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 8999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro Max TechWoven Case with MagSafe – Black",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 8999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro TechWoven Case with MagSafe – Purple",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 8999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro Max TechWoven Case with MagSafe – Purple",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 8999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro TechWoven Case with MagSafe – Blue",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 8999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro Max TechWoven Case with MagSafe – Blue",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 8999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro TechWoven Case with MagSafe – Green",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 8999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro Max TechWoven Case with MagSafe – Green",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 8999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro TechWoven Case with MagSafe – Night",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 8999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro Max TechWoven Case with MagSafe – Night",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 8999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro TechWoven Case with MagSafe – Orange",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 8999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro Max TechWoven Case with MagSafe – Orange",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 8999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro TechWoven Case with MagSafe – Gray",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 8999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Pro Max TechWoven Case with MagSafe – Gray",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 8999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Clear Case with MagSafe",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Silicone Case – Black",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone Air Bumper – Black",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone Air Case – Sky Blue",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone Air Bumper – Cloud White",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone Air Bumper – Tahoe Blue",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone Air Bumper – Light Gold",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Silicone Case – Anchor Blue",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Silicone Case – Neon Yellow",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Silicone Case – Lavender",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Silicone Case – Mist Blue",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Silicone Case – Orange",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 17 Silicone Case – Fog Purple",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7499,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Crossbody Strap for iPhone – Sienna",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Crossbody Strap for iPhone – Orange",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Crossbody Strap for iPhone – Blue",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Crossbody Strap for iPhone – Black",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Crossbody Strap for iPhone – Green",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Crossbody Strap for iPhone – Purple",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Crossbody Strap for iPhone – Light Gray",
+      "brand": "Apple",
+      "category": "Accessories",
+      "price": 7999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 13 (256GB)",
+      "brand": "Apple",
+      "category": "Smartphones",
+      "price": 94999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 12 (64GB)",
+      "brand": "Apple",
+      "category": "Smartphones",
+      "price": 54999,
+      "available": false,
+      "source": "listing"
+    },
+    {
+      "name": "iPhone 12 (128GB)",
+      "brand": "Apple",
+      "category": "Smartphones",
+      "price": 64999,
+      "available": false,
+      "source": "listing"
+    },
+    {
+      "name": "Apple MacBook Air M4 chip (13-inch, 24GB RAM, 512GB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 202999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple MacBook Air M2 chip (13-inch, 16GB RAM, 256GB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 127999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple MacBook Air M2 chip (13-inch, 8GB RAM, 256GB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 112999,
+      "available": false,
+      "source": "listing"
+    },
+    {
+      "name": "Apple MacBook Air M1 chip (13-inch, 8GB RAM, 256GB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 112999,
+      "available": false,
+      "source": "listing"
+    },
+    {
+      "name": "Apple MacBook Air M1 chip (13-inch, 8GB RAM, 512GB)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 127999,
+      "available": false,
+      "source": "listing"
+    },
+    {
+      "name": "Apple MacBook Pro 14-inch M4 chip with 10-core CPU and 10-core GPU, 512GB Storage, Space Black",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 232999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple MacBook Pro 14-inch M4 chip with 10-core CPU and 10-core GPU, 1TB Storage, Space Black",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 262999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple MacBook Pro 14-inch M5 chip with 10-core CPU and 10-core GPU, 512GB Storage, Sky Blue",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 277999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple MacBook Pro 14-inch M5 chip with 10-core CPU and 10-core GPU, 1TB Storage, Space Black",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 307999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple MacBook Pro 13-inch M2 chip with 8-core CPU and 10-core GPU, 256GB Storage, Space Gray",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 209999,
+      "available": false,
+      "source": "listing"
+    },
+    {
+      "name": "Apple MacBook Pro 14-inch M3 chip with 8-core CPU and 10-core GPU, 512GB Storage, Space Black",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 249999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple MacBook Pro 14-inch M3 Pro chip with 11-core CPU and 14-core GPU, 512GB Storage, Space Black",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 277999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple MacBook Pro 14-inch M3 Pro chip with 11-core CPU and 14-core GPU, 1TB Storage, Space Black",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 307999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple MacBook Pro 14-inch M3 Max chip with 14-core CPU and 30-core GPU, 1TB Storage, Space Black",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 434999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple MacBook Pro 16-inch M3 Pro chip with 11-core CPU and 14-core GPU, 512GB Storage, Space Black",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 292999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple MacBook Pro 16-inch M4 chip with 16-core CPU and 20-core GPU, 512GB Storage, Space Black",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 322999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple MacBook Pro 16-inch M4 chip with 16-core CPU and 20-core GPU, 1TB Storage, Space Black",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 352999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple MacBook Pro 16-inch M4 Pro chip with 14-core CPU and 20-core GPU, 512GB Storage, Space Black",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 352999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iMac 24-inch desktop with M4 chip with 10-core CPU and 10-core GPU, 256GB Storage, Blue",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 227999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Mac mini with M4 chip with 10-core CPU and 10-core GPU, 256GB Storage",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 84999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Mac mini with M4 chip with 10-core CPU and 10-core GPU, 512GB Storage",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 114999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Mac mini with M4 Pro chip with 12-core CPU and 16-core GPU, 512GB Storage",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 199999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple Studio Display 27-inch 5K Retina display",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 239999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPad Pro 13-inch (M5) with 256GB Storage",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 199999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPad Pro 11-inch (M5) with 256GB Storage",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 169999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPad Pro 13-inch (M5) with 512GB Storage",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 229999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPad Pro 11-inch (M5) with 512GB Storage",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 199999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPad Pro 13-inch (M4) with 1TB Storage",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 269999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPad Pro 11-inch (M4) with 1TB Storage",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 239999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPad Air 13-inch (M3) with 128GB Storage",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 99999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPad Air 11-inch (M3) with 128GB Storage",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 79999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPad Air 13-inch (M3) with 256GB Storage",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 114999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPad Air 11-inch (M3) with 256GB Storage",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 94999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPad (A16) with 128GB Storage",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 49999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPad (A16) with 256GB Storage",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 64999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPad mini (A17 Pro) with 128GB Storage",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 64999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPad mini (A17 Pro) with 256GB Storage",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 79999,
+      "available": true,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPad 10.9-inch (10th generation) with 64GB Storage",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 44999,
+      "available": false,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPad Pro 12.9-inch (6th generation) with 128GB Storage",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 149999,
+      "available": false,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPad mini (6th generation) with 64GB Storage",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 54999,
+      "available": false,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPad Air (5th generation) with 64GB Storage",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 69999,
+      "available": false,
+      "source": "listing"
+    },
+    {
+      "name": "Apple iPad (9th generation) with 64GB Storage",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 34999,
+      "available": false,
+      "source": "listing"
+    }
+  ],
+  "noPriceSkipped": [
+    "Apple Watch Series 11 GPS 42mm Jet Black Aluminium Case with Black Sport Loop",
+    "Apple Watch Series 11 GPS 46mm Silver Aluminium Case with Denim Sport Loop",
+    "Apple Watch Series 11 GPS 42mm Rose Gold Aluminium Case with Light Blush Sport Loop",
+    "Apple Watch Series 11 GPS 42mm Silver Aluminium Case with Fog Sport Loop",
+    "Apple Watch Series 11 GPS 46mm Jet Black Aluminium Case with Black Sport Band",
+    "Apple Watch Series 11 GPS 46mm Jet Black Aluminium Case with Black Sport Loop",
+    "Apple Watch Series 11 GPS 42mm Space Gray Aluminium Case with Gray Sport Loop",
+    "Apple Watch Series 11 GPS 46mm Rose Gold Aluminium Case with Light Blush Sport Loop",
+    "Apple Watch Series 11 GPS 42mm Gold Aluminium Case with Ochre Sport Loop",
+    "Apple Watch Series 11 GPS 42mm Silver Aluminium Case with Denim Sport Band",
+    "Apple Watch Series 11 GPS 46mm Gold Aluminium Case with Ochre Sport Loop",
+    "Apple Watch Series 11 GPS 42mm Jet Black Aluminium Case with Black Sport Band",
+    "Apple Watch Series 11 GPS 42mm Rose Gold Aluminium Case with Light Blush Sport Band",
+    "Apple Watch Series 11 GPS 46mm Silver Aluminium Case with Denim Sport Band",
+    "Apple Watch Series 11 GPS 42mm Gold Aluminium Case with Ochre Sport Band",
+    "Apple Watch Series 11 GPS 46mm Rose Gold Aluminium Case with Light Blush Sport Band",
+    "Apple Watch Series 11 GPS 42mm Silver Aluminium Case with Fog Sport Band",
+    "Apple Watch Series 11 GPS 42mm Space Gray Aluminium Case with Gray Sport Band",
+    "Apple Watch Series 11 GPS 46mm Space Gray Aluminium Case with Gray Sport Loop",
+    "Apple Watch Series 11 GPS 42mm Silver Aluminium Case with Lavender Sport Loop",
+    "Apple Watch Series 11 GPS 46mm Silver Aluminium Case with Lavender Sport Loop",
+    "Apple Watch Series 11 GPS 46mm Gold Aluminium Case with Ochre Sport Band",
+    "Apple 13-inch MacBook Pro with Retina display and Touch Bar (512GB, Intel Core i7)"
+  ]
+}

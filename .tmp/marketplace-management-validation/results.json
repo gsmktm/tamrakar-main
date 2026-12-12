@@ -1,0 +1,296 @@
+{
+  "checks": [
+    {
+      "name": "subscription verification and rejection invoke distinct audited RPCs",
+      "passed": true
+    },
+    {
+      "name": "fulfillment preserves server rejection and updates one store at a time",
+      "passed": true
+    },
+    {
+      "name": "multi-store renewal uses selected store and annual live price",
+      "passed": true
+    },
+    {
+      "name": "owner team flow retains rejected forms, saves exact modules and releases a seat",
+      "passed": true
+    },
+    {
+      "name": "repair approval binds the displayed final price and refreshes a changed quote",
+      "passed": true
+    },
+    {
+      "name": "store settings save one selected store and panel search stays within the sidebar",
+      "passed": true
+    },
+    {
+      "name": "repair catalog edits attached tools and SEO, and preserves rejected diagnosis forms",
+      "passed": true
+    },
+    {
+      "name": "store administrator edits real profile fields without bypassing subscription approval",
+      "passed": true
+    },
+    {
+      "name": "public troubleshooting uses published advice and an empty support catalog stays empty",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "calls": [
+    {
+      "table": "reject_store_subscription_payment",
+      "args": {
+        "p_payment_id": "00000000-0000-4000-8000-000000000301",
+        "p_reason": "No transfer received"
+      }
+    },
+    {
+      "table": "verify_store_subscription_payment",
+      "args": {
+        "p_payment_id": "00000000-0000-4000-8000-000000000302"
+      }
+    },
+    {
+      "table": "transition_store_order_fulfillment",
+      "args": {
+        "p_fulfillment_id": "00000000-0000-4000-8000-000000000601",
+        "p_expected_status": "pending",
+        "p_status": "confirmed",
+        "p_tracking_reference": null
+      }
+    },
+    {
+      "table": "transition_store_order_fulfillment",
+      "args": {
+        "p_fulfillment_id": "00000000-0000-4000-8000-000000000601",
+        "p_expected_status": "pending",
+        "p_status": "confirmed",
+        "p_tracking_reference": null
+      }
+    },
+    {
+      "table": "request_store_subscription_payment",
+      "args": {
+        "p_store_id": "00000000-0000-4000-8000-000000000102",
+        "p_package_slug": "silver",
+        "p_billing_cycle": "yearly",
+        "p_payment_method": "esewa",
+        "p_transaction_reference": "TEST-YEARLY-REF"
+      }
+    },
+    {
+      "table": "get_store_team",
+      "args": {
+        "p_store_id": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "table": "get_store_team",
+      "args": {
+        "p_store_id": "00000000-0000-4000-8000-000000000102"
+      }
+    },
+    {
+      "table": "set_store_team_member",
+      "args": {
+        "p_store_id": "00000000-0000-4000-8000-000000000102",
+        "p_email": "colleague@example.test",
+        "p_permissions": [
+          "orders"
+        ]
+      }
+    },
+    {
+      "table": "set_store_team_member",
+      "args": {
+        "p_store_id": "00000000-0000-4000-8000-000000000102",
+        "p_email": "colleague@example.test",
+        "p_permissions": [
+          "orders"
+        ]
+      }
+    },
+    {
+      "table": "get_store_team",
+      "args": {
+        "p_store_id": "00000000-0000-4000-8000-000000000102"
+      }
+    },
+    {
+      "table": "set_store_team_member",
+      "args": {
+        "p_store_id": "00000000-0000-4000-8000-000000000102",
+        "p_email": "colleague@example.test",
+        "p_permissions": [
+          "orders",
+          "products"
+        ]
+      }
+    },
+    {
+      "table": "get_store_team",
+      "args": {
+        "p_store_id": "00000000-0000-4000-8000-000000000102"
+      }
+    },
+    {
+      "table": "remove_store_team_member",
+      "args": {
+        "p_store_id": "00000000-0000-4000-8000-000000000102",
+        "p_user_id": "00000000-0000-4000-8000-000000000701"
+      }
+    },
+    {
+      "table": "get_store_team",
+      "args": {
+        "p_store_id": "00000000-0000-4000-8000-000000000102"
+      }
+    },
+    {
+      "table": "get_repair_tracking",
+      "args": {
+        "p_tracking_id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    },
+    {
+      "table": "respond_to_repair_quote",
+      "args": {
+        "p_tracking_id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "p_approve": true,
+        "p_expected_amount": 1200
+      }
+    },
+    {
+      "table": "get_repair_tracking",
+      "args": {
+        "p_tracking_id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    },
+    {
+      "table": "respond_to_repair_quote",
+      "args": {
+        "p_tracking_id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "p_approve": true,
+        "p_expected_amount": 1500
+      }
+    },
+    {
+      "table": "get_repair_tracking",
+      "args": {
+        "p_tracking_id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    },
+    {
+      "table": "store_profile_update",
+      "args": {
+        "name": "Updated Fixture Store 102",
+        "phone": null,
+        "email": null,
+        "location": null,
+        "opening_hours_text": "10:00–18:00",
+        "description": null
+      },
+      "filter": "eq.00000000-0000-4000-8000-000000000102"
+    },
+    {
+      "table": "store_profile_update",
+      "args": {
+        "name": "Updated Fixture Store 102",
+        "phone": null,
+        "email": null,
+        "location": null,
+        "opening_hours_text": "10:00–18:00",
+        "description": null
+      },
+      "filter": "eq.00000000-0000-4000-8000-000000000102"
+    },
+    {
+      "table": "get_store_team",
+      "args": {
+        "p_store_id": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "table": "get_eligible_repair_stores",
+      "args": {}
+    },
+    {
+      "table": "repair_guides",
+      "args": {
+        "device_id": "00000000-0000-4000-8000-000000000803",
+        "title": "Battery guide",
+        "slug": "battery-guide",
+        "image": null,
+        "summary": null,
+        "difficulty": "easy",
+        "time_estimate": null,
+        "guide_type": "repair",
+        "author": null,
+        "published": false,
+        "seo_title": "Reviewed battery guide",
+        "seo_description": null,
+        "seo_keywords": null
+      },
+      "filter": "eq.00000000-0000-4000-8000-000000000804"
+    },
+    {
+      "table": "repair_guide_tools",
+      "filter": "eq.00000000-0000-4000-8000-000000000801",
+      "guide": "eq.00000000-0000-4000-8000-000000000804"
+    },
+    {
+      "table": "repair_diagnostic_guides",
+      "args": {
+        "symptom_id": "power",
+        "title": "Phone will not start",
+        "severity": "medium",
+        "symptom_description": "Device does not start after charging.",
+        "solution_description": "Arrange a technician inspection.",
+        "cost_range": null,
+        "is_active": true
+      }
+    },
+    {
+      "table": "repair_diagnostic_guides",
+      "args": {
+        "symptom_id": "power",
+        "title": "Phone will not start",
+        "severity": "medium",
+        "symptom_description": "Device does not start after charging.",
+        "solution_description": "Arrange a technician inspection.",
+        "cost_range": null,
+        "is_active": true
+      }
+    },
+    {
+      "table": "store_profile_update",
+      "args": {
+        "name": "Fixture Store 101",
+        "slug": "fixture-101",
+        "shop_no": "",
+        "location": "New Road, Kathmandu",
+        "description": "",
+        "phone": "9800000044",
+        "email": "",
+        "website": "",
+        "map_url": "",
+        "logo_url": "",
+        "services": [],
+        "is_verified": false,
+        "is_featured": false,
+        "status": "active",
+        "public_status": "published",
+        "theme_slug": "default"
+      },
+      "filter": "eq.00000000-0000-4000-8000-000000000101"
+    },
+    {
+      "table": "imei-check",
+      "args": {
+        "action": "capabilities"
+      }
+    }
+  ]
+}

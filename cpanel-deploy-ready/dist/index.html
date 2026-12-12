@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("theme");
+          const theme = saved === "light" || saved === "dark"
+            ? saved
+            : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.classList.add(theme);
+          document.documentElement.style.colorScheme = theme;
+        } catch {
+          document.documentElement.classList.add("light");
+        }
+      })();
+    </script>
+    <title>Tamrakar Complex - Tech News, Reviews & Gadget Prices in Nepal</title>
+    <meta name="description" content="Your trusted source for the latest tech news, smartphone reviews, laptop prices, and gadget comparisons in Nepal. Stay updated with Tamrakar Complex." />
+    <meta name="author" content="Tamrakar Complex" />
+    <meta name="keywords" content="tech news Nepal, mobile price Nepal, laptop price Nepal, smartphone reviews, gadget news, technology Nepal" />
+    <link rel="canonical" href="https://tamrakarcomplex.com" />
+
+    <meta property="og:title" content="Tamrakar Complex - Tech News & Gadget Prices in Nepal" />
+    <meta property="og:description" content="Your trusted source for tech news, smartphone reviews, and gadget prices in Nepal." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tamrakarcomplex.com" />
+    <meta property="og:site_name" content="Tamrakar Complex" />
+    <meta property="og:image" content="https://tamrakarcomplex.com/og-image.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@TamrakarComplex" />
+    <meta name="twitter:title" content="Tamrakar Complex - Tech News Nepal" />
+    <meta name="twitter:description" content="Latest tech news, reviews & gadget prices in Nepal" />
+    <meta name="twitter:image" content="https://tamrakarcomplex.com/og-image.png" />
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <script type="module" crossorigin src="/assets/index-CJYlAQw_.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-supabase-CIS1ha1V.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-ui-CF6nvsuZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-utils--3rDJAzS.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-query-De9iXRZf.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-9aDNFl4y.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-form-BAAC7j4A.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-C9qV8iyN.css">
+  </head>
+
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

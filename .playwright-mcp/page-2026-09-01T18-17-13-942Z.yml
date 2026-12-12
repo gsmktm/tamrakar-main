@@ -1,0 +1,98 @@
+- generic [ref=e2]:
+  - region "Notifications (F8)":
+    - list
+  - generic [ref=e55]:
+    - complementary [ref=e56]:
+      - generic [ref=e57]:
+        - generic [ref=e63]:
+          - heading "Super Admin" [level=1] [ref=e64]
+          - paragraph [ref=e65]: System Control
+        - textbox "Search menu..." [ref=e71]
+        - navigation [ref=e72]:
+          - link "Command Center" [ref=e73] [cursor=pointer]:
+            - /url: /suadmin
+          - link "Team & Access" [ref=e80] [cursor=pointer]:
+            - /url: /suadmin/team-access
+          - link "Customers" [ref=e87] [cursor=pointer]:
+            - /url: /suadmin/customers
+          - link "Platform Operations" [ref=e94] [cursor=pointer]:
+            - /url: /suadmin/operations
+          - link "Store Network" [ref=e100] [cursor=pointer]:
+            - /url: /suadmin/store-network
+          - link "Billing" [ref=e107] [cursor=pointer]:
+            - /url: /suadmin/billing
+          - link "Publishing" [ref=e111] [cursor=pointer]:
+            - /url: /suadmin/publishing
+          - link "Engagement" [ref=e116] [cursor=pointer]:
+            - /url: /suadmin/engagement
+          - link "Growth & Insights" [ref=e120] [cursor=pointer]:
+            - /url: /suadmin/growth
+          - link "System" [ref=e124] [cursor=pointer]:
+            - /url: /suadmin/system
+        - button "Sign Out" [ref=e130] [cursor=pointer]
+    - generic [ref=e131]:
+      - banner [ref=e132]:
+        - generic [ref=e133]:
+          - navigation [ref=e135]:
+            - generic [ref=e136]: Command Center
+            - generic [ref=e139]: Dashboard
+          - generic [ref=e140]:
+            - button "Super Admin" [ref=e141] [cursor=pointer]
+            - link "View Live Site" [ref=e142] [cursor=pointer]:
+              - /url: /
+            - button [ref=e143] [cursor=pointer]
+            - button "K king" [ref=e144] [cursor=pointer]:
+              - generic [ref=e145]: K
+              - generic [ref=e147]: king
+      - main [ref=e148]:
+        - generic [ref=e150]:
+          - generic [ref=e151]:
+            - heading "Billing" [level=1] [ref=e152]
+            - paragraph [ref=e153]: Manage store package plans, subscription health, commissions, payout approvals, payment methods, and billing controls.
+          - generic [ref=e154]:
+            - tablist [ref=e156]:
+              - tab "Overview" [ref=e157] [cursor=pointer]
+              - tab "Payouts" [ref=e166] [cursor=pointer]
+              - tab "Subscriptions" [ref=e172] [cursor=pointer]
+              - tab "Payment Methods" [selected] [ref=e178] [cursor=pointer]
+            - tabpanel "Payment Methods" [active] [ref=e184]:
+              - generic [ref=e185]:
+                - generic [ref=e186]:
+                  - generic [ref=e187]:
+                    - heading "Payment Methods" [level=1] [ref=e188]
+                    - paragraph [ref=e189]: Configure Nepal's top payment methods and international options. Control which methods customers see at checkout, and switch providers between production, sandbox, and demo modes.
+                  - generic [ref=e190]:
+                    - button "Refresh" [ref=e191] [cursor=pointer]
+                    - button "Add Method" [ref=e192] [cursor=pointer]
+                - generic [ref=e193]:
+                  - generic [ref=e194]:
+                    - heading "Nepal Payment Methods 0/0 enabled" [level=3] [ref=e195]:
+                      - text: Nepal Payment Methods
+                      - generic [ref=e196]: 0/0 enabled
+                    - paragraph [ref=e197]: Top local methods — wallets, bank rails, QR, and cash on delivery.
+                  - generic [ref=e198]:
+                    - paragraph [ref=e199]: No payment methods configured for this region yet.
+                    - paragraph [ref=e200]: "Mode meanings — Production: live gateway · Sandbox: gateway test env · Demo: verification auto-passes for end-to-end order testing."
+                - generic [ref=e201]:
+                  - generic [ref=e202]:
+                    - heading "International Payment Methods 0/0 enabled" [level=3] [ref=e203]:
+                      - text: International Payment Methods
+                      - generic [ref=e204]: 0/0 enabled
+                    - paragraph [ref=e205]: Cards and global gateways for diaspora and cross-border customers.
+                  - generic [ref=e206]:
+                    - paragraph [ref=e207]: No payment methods configured for this region yet.
+                    - paragraph [ref=e208]: "Mode meanings — Production: live gateway · Sandbox: gateway test env · Demo: verification auto-passes for end-to-end order testing."
+                - generic [ref=e209]:
+                  - generic [ref=e210]:
+                    - heading "Mode Reference" [level=3] [ref=e211]
+                    - paragraph [ref=e212]: What each provider mode means at checkout.
+                  - generic [ref=e213]:
+                    - generic [ref=e214]:
+                      - paragraph [ref=e215]: Production
+                      - paragraph [ref=e219]: Real gateway with live credentials. Money moves for real.
+                    - generic [ref=e220]:
+                      - paragraph [ref=e221]: Sandbox
+                      - paragraph [ref=e225]: Gateway test environment with sandbox credentials.
+                    - generic [ref=e226]:
+                      - paragraph [ref=e227]: Demo
+                      - paragraph [ref=e231]: No gateway call at all — verification auto-passes so the full order-to-payout chain can be tested.

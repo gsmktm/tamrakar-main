@@ -1,0 +1,14 @@
+[     715ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:8080/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:21608
+[    1051ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/auth:0
+[    2066ms] [INFO] Auth: Redirecting user based on role. {email: gsmktm@gmail.com, role: suadmin, from: /} @ http://localhost:8080/src/pages/Auth.tsx:65
+[    2066ms] [INFO] Auth: Target path resolved to: /suadmin @ http://localhost:8080/src/pages/Auth.tsx:71
+[    3481ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/community_listings?select=*:0
+[    3483ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/unlocking_requests?select=*&status=eq.pending:0
+[    3485ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/unlocking_requests?select=*:0
+[   50779ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/auth?redirect=%2Fsuadmin:0
+[   81012ms] [INFO] Auth: Redirecting user based on role. {email: dev-storeadmin@tamrakarcomplex.com, role: storeadmin, from: /suadmin} @ http://localhost:8080/src/pages/Auth.tsx:65
+[   81012ms] [INFO] Auth: Target path resolved to: /storeadmin @ http://localhost:8080/src/pages/Auth.tsx:71
+[   81559ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_admins?select=store_id&user_id=eq.dev-storeadmin-id-123&status=eq.active:0
+[   81560ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/stores?select=id&or=%28owner_id.eq.dev-storeadmin-id-123%2Cowner_user_id.eq.dev-storeadmin-id-123%29:0
+[   81561ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_admins?select=permissions&user_id=eq.dev-storeadmin-id-123&status=eq.active&limit=1:0
+[   81570ms] [ERROR] Error fetching store admin permissions: {code: 22P02, details: null, hint: null, message: invalid input syntax for type uuid: "dev-storeadmin-id-123"} @ http://localhost:8080/src/lib/permissions.ts:121

@@ -1,0 +1,233 @@
+- generic [ref=f8e2]:
+  - region "Notifications (F8)":
+    - list
+  - button "Open Chat" [ref=f8e3] [cursor=pointer]
+  - generic [ref=f8e11]:
+    - banner [ref=f8e12]:
+      - generic [ref=f8e14]:
+        - generic [ref=f8e15]:
+          - generic [ref=f8e16]: Tamrakar Complex, New Road - Verified Mobile Shops
+          - generic [ref=f8e20]: •
+          - generic [ref=f8e21]: Verified Stores Only
+        - generic [ref=f8e25]:
+          - link "Find Stores" [ref=f8e26] [cursor=pointer]:
+            - /url: /stores
+          - generic [ref=f8e27]: •
+          - link "Book Repair" [ref=f8e28] [cursor=pointer]:
+            - /url: /repair
+          - generic [ref=f8e29]: •
+          - link "Sell Phone" [ref=f8e30] [cursor=pointer]:
+            - /url: /sell-your-phone
+      - generic [ref=f8e32]:
+        - link "Tamrakar Complex home" [ref=f8e33] [cursor=pointer]:
+          - /url: /
+          - img "Tamrakar Complex" [ref=f8e35]
+          - generic [ref=f8e36]: Tamrakar.
+        - button "Open search" [ref=f8e37] [cursor=pointer]:
+          - generic [ref=f8e41]: Search iPhone, Samsung, MacBook, shop, repair…
+        - generic [ref=f8e42]:
+          - button "Switch to dark mode" [ref=f8e43] [cursor=pointer]
+          - button [ref=f8e45] [cursor=pointer]
+          - link "Wishlist" [ref=f8e46] [cursor=pointer]:
+            - /url: /wishlist
+          - link "WhatsApp" [ref=f8e47] [cursor=pointer]:
+            - /url: https://api.whatsapp.com/send?phone=+9779851091542
+          - link [ref=f8e50] [cursor=pointer]:
+            - /url: /auth
+            - button "Login" [ref=f8e51]
+      - navigation "Main" [ref=f8e55]:
+        - list [ref=f8e57]:
+          - listitem [ref=f8e58]:
+            - link "Home" [ref=f8e59] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f8e60]:
+            - link "Stores" [ref=f8e61] [cursor=pointer]:
+              - /url: /stores
+          - listitem [ref=f8e62]:
+            - link "Marketplace" [ref=f8e63] [cursor=pointer]:
+              - /url: /marketplace
+          - listitem [ref=f8e64]:
+            - link "Repair" [ref=f8e65] [cursor=pointer]:
+              - /url: /repair
+          - listitem [ref=f8e66]:
+            - link "Unlocking" [ref=f8e67] [cursor=pointer]:
+              - /url: /unlocking
+          - listitem [ref=f8e68]:
+            - button "Buy" [ref=f8e69] [cursor=pointer]
+          - listitem [ref=f8e72]:
+            - button "Sell & Exchange" [ref=f8e73] [cursor=pointer]
+          - listitem [ref=f8e76]:
+            - button "Company" [ref=f8e77] [cursor=pointer]
+          - listitem [ref=f8e80]:
+            - button "Learn" [ref=f8e81] [cursor=pointer]
+          - listitem [ref=f8e84]:
+            - link "Price List" [ref=f8e85] [cursor=pointer]:
+              - /url: /mobile-price
+    - main [ref=f8e86]:
+      - generic [ref=f8e89]:
+        - link "Back to Stores" [ref=f8e90] [cursor=pointer]:
+          - /url: /stores
+        - generic [ref=f8e103]:
+          - generic [ref=f8e104]:
+            - heading "Tirupati Mobile Center" [level=1] [ref=f8e105]
+            - generic [ref=f8e106]: Free Listing
+          - generic [ref=f8e107]:
+            - generic [ref=f8e108]: Tamrakar Complex, New Road
+            - generic [ref=f8e112]: Free tier
+          - paragraph [ref=f8e116]: Tamrakar Complex store. Full profile details are pending update.
+      - generic [ref=f8e118]:
+        - generic [ref=f8e119]:
+          - generic [ref=f8e120]: Mobile Sales
+          - generic [ref=f8e121]: Accessories
+          - generic [ref=f8e122]: Repair
+          - generic [ref=f8e123]: Exchange
+        - generic [ref=f8e130]:
+          - generic [ref=f8e131]: Contact details hidden
+          - generic [ref=f8e132]: Phone, email, map, and premium sections require Silver tier or above.
+        - generic [ref=f8e135]:
+          - generic [ref=f8e136]:
+            - generic [ref=f8e137]: Upgrade to unlock your full store profile
+            - generic [ref=f8e138]: Silver — Gold — Diamond plans available. Show contact, inventory, pages, and more.
+          - link "View Plans" [ref=f8e140] [cursor=pointer]:
+            - /url: /stores/pricing
+        - generic [ref=f8e141]:
+          - generic [ref=f8e142]:
+            - paragraph [ref=f8e145]: Repair
+            - paragraph [ref=f8e146]: Diagnostics & parts
+          - generic [ref=f8e147]:
+            - paragraph [ref=f8e151]: Sales
+            - paragraph [ref=f8e152]: Phones & accessories
+          - generic [ref=f8e153]:
+            - paragraph [ref=f8e157]: Exchange
+            - paragraph [ref=f8e158]: Value & upgrade
+          - generic [ref=f8e159]:
+            - paragraph [ref=f8e163]: Unlocking
+            - paragraph [ref=f8e164]: Carrier unlock
+        - generic [ref=f8e166]:
+          - link "Shop products Live phones, prices and verified offers Browse products" [ref=f8e167] [cursor=pointer]:
+            - /url: /marketplace?store=tirupati-mobile-center
+            - generic [ref=f8e172]:
+              - generic [ref=f8e173]: Shop products
+              - generic [ref=f8e174]: Live phones, prices and verified offers
+              - generic [ref=f8e175]: Browse products
+          - link "Check inventory See current stock and buying prices View stock" [ref=f8e179] [cursor=pointer]:
+            - /url: "#inventory"
+            - generic [ref=f8e183]:
+              - generic [ref=f8e184]: Check inventory
+              - generic [ref=f8e185]: See current stock and buying prices
+              - generic [ref=f8e186]: View stock
+          - link "Exchange a phone Value your device and upgrade Start exchange" [ref=f8e190] [cursor=pointer]:
+            - /url: /exchange-your-phone?store=tirupati-mobile-center
+            - generic [ref=f8e195]:
+              - generic [ref=f8e196]: Exchange a phone
+              - generic [ref=f8e197]: Value your device and upgrade
+              - generic [ref=f8e198]: Start exchange
+          - link "Book a repair Diagnostics, parts and repair booking Book repair" [ref=f8e202] [cursor=pointer]:
+            - /url: /repair/custom?store=tirupati-mobile-center
+            - generic [ref=f8e206]:
+              - generic [ref=f8e207]: Book a repair
+              - generic [ref=f8e208]: Diagnostics, parts and repair booking
+              - generic [ref=f8e209]: Book repair
+          - link "Unlock eligibility Lawful carrier-unlock assessment Check eligibility" [ref=f8e213] [cursor=pointer]:
+            - /url: /unlocking?store=tirupati-mobile-center
+            - generic [ref=f8e218]:
+              - generic [ref=f8e219]: Unlock eligibility
+              - generic [ref=f8e220]: Lawful carrier-unlock assessment
+              - generic [ref=f8e221]: Check eligibility
+          - link "Customer reviews Ratings and customer experiences Read reviews" [ref=f8e225] [cursor=pointer]:
+            - /url: "#reviews"
+            - generic [ref=f8e229]:
+              - generic [ref=f8e230]: Customer reviews
+              - generic [ref=f8e231]: Ratings and customer experiences
+              - generic [ref=f8e232]: Read reviews
+    - contentinfo [ref=f8e236]:
+      - generic [ref=f8e239]:
+        - heading "Stay Ahead of the Gadget Market" [level=3] [ref=f8e240]
+        - paragraph [ref=f8e241]: Get product launches, price updates, trade-in opportunities, and repair tips in your inbox.
+        - generic [ref=f8e242]:
+          - textbox "Enter your email" [ref=f8e243]
+          - button "Subscribe" [ref=f8e244] [cursor=pointer]
+      - generic [ref=f8e245]:
+        - generic [ref=f8e246]:
+          - generic [ref=f8e247]:
+            - link "Tamrakar Complex TamrakarComplex" [ref=f8e248] [cursor=pointer]:
+              - /url: /
+              - img "Tamrakar Complex" [ref=f8e250]
+              - generic [ref=f8e251]: TamrakarComplex
+            - paragraph [ref=f8e252]: Tamrakar Complex brings product discovery, price intelligence, instant selling, exchange, repair booking, and trusted store discovery into one Nepal-first gadget platform.
+            - generic [ref=f8e253]:
+              - heading "Contact" [level=4] [ref=f8e254]
+              - list [ref=f8e255]:
+                - listitem [ref=f8e256]:
+                  - generic [ref=f8e260]: New Road, Kathmandu Nepal
+                - listitem [ref=f8e261]:
+                  - link "+977-015351731" [ref=f8e264] [cursor=pointer]:
+                    - /url: tel:+977-015351731
+                  - link "Chat" [ref=f8e265] [cursor=pointer]:
+                    - /url: https://api.whatsapp.com/send?phone=+9779851091542
+                - listitem [ref=f8e269]:
+                  - link "info@tamrakarcomplex.com" [ref=f8e273] [cursor=pointer]:
+                    - /url: mailto:info@tamrakarcomplex.com
+          - generic [ref=f8e274]:
+            - heading "Buy" [level=4] [ref=f8e275]
+            - list [ref=f8e276]:
+              - listitem [ref=f8e277]:
+                - link "Buy Gadgets" [ref=f8e278] [cursor=pointer]:
+                  - /url: /cat/mobiles?tab=buy
+              - listitem [ref=f8e279]:
+                - link "Mobile Price" [ref=f8e280] [cursor=pointer]:
+                  - /url: /cat/mobiles
+              - listitem [ref=f8e281]:
+                - link "Laptop Price" [ref=f8e282] [cursor=pointer]:
+                  - /url: /laptop-price
+              - listitem [ref=f8e283]:
+                - link "Compare" [ref=f8e284] [cursor=pointer]:
+                  - /url: /compare
+              - listitem [ref=f8e285]:
+                - link "Marketplace" [ref=f8e286] [cursor=pointer]:
+                  - /url: /marketplace
+              - listitem [ref=f8e287]:
+                - link "Stores" [ref=f8e288] [cursor=pointer]:
+                  - /url: /stores
+          - generic [ref=f8e289]:
+            - heading "Learn" [level=4] [ref=f8e290]
+            - list [ref=f8e291]:
+              - listitem [ref=f8e292]:
+                - link "News" [ref=f8e293] [cursor=pointer]:
+                  - /url: /stores/article
+              - listitem [ref=f8e294]:
+                - link "Reviews" [ref=f8e295] [cursor=pointer]:
+                  - /url: /reviews
+              - listitem [ref=f8e296]:
+                - link "Mobile Guides" [ref=f8e297] [cursor=pointer]:
+                  - /url: /mobile-guides
+              - listitem [ref=f8e298]:
+                - link "Laptop Guides" [ref=f8e299] [cursor=pointer]:
+                  - /url: /laptop-guides
+          - generic [ref=f8e300]:
+            - heading "Company" [level=4] [ref=f8e301]
+            - list [ref=f8e302]:
+              - listitem [ref=f8e303]:
+                - link "About Us" [ref=f8e304] [cursor=pointer]:
+                  - /url: /about-us
+              - listitem [ref=f8e305]:
+                - link "Contact Us" [ref=f8e306] [cursor=pointer]:
+                  - /url: /contact-us
+              - listitem [ref=f8e307]:
+                - link "Privacy Policy" [ref=f8e308] [cursor=pointer]:
+                  - /url: /privacy-policy
+              - listitem [ref=f8e309]:
+                - link "Terms of Service" [ref=f8e310] [cursor=pointer]:
+                  - /url: /terms-of-service
+              - listitem [ref=f8e311]:
+                - link "Shipping & Delivery" [ref=f8e312] [cursor=pointer]:
+                  - /url: /shipping-delivery
+              - listitem [ref=f8e313]:
+                - link "Returns & Refunds" [ref=f8e314] [cursor=pointer]:
+                  - /url: /returns-refunds
+              - listitem [ref=f8e315]:
+                - link "Marketplace Disclosure" [ref=f8e316] [cursor=pointer]:
+                  - /url: /marketplace-disclosure
+        - generic [ref=f8e317]:
+          - generic [ref=f8e318]: © 2026 Tamrakar Complex. All rights reserved.
+          - generic [ref=f8e319]: "Total Visitors: 0"

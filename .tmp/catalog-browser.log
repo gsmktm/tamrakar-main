@@ -1,0 +1,11 @@
+
+> vite_react_shadcn_ts@0.0.0 test:catalog-admin
+> node scripts/verify-catalog-admin.mjs
+
+PASS platform rows, database search, exact counts and pagination
+PASS primary upload failure/retry, gallery partial failure and save/close protection
+PASS validation, rejected saves, optimistic concurrency, clean create form and persisted row updates
+PASS import rejection, invalid results, partial failure and confirmed success
+PASS legacy/canonical tabs, browser history and responsive catalog
+PASS actionable dashboard with honest unavailable counts
+PASS read-only staff product controls; 7 catalog/admin browser journeys passed

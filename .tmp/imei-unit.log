@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 /Users/sc/Downloads/tamrakar-main
+
+ ✓ src/services/imeiCheckService.test.ts (16 tests) 39ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  22:27:34
+   Duration  4.64s (transform 149ms, setup 221ms, collect 200ms, tests 39ms, environment 1.54s, prepare 315ms)
+

@@ -1,0 +1,39 @@
+[     793ms] [ERROR] ReferenceError: live is not defined
+    at http://localhost:4173/assets/StorePricing-DGbQ7THR.js:1:3604
+    at Array.map (<anonymous>)
+    at F (http://localhost:4173/assets/StorePricing-DGbQ7THR.js:1:3541)
+    at Ys (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:6:17238)
+    at oa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:3158)
+    at Pd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:44930)
+    at xd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:40027)
+    at Zg (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39955)
+    at Wi (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39808)
+    at xa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:36129) @ http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:7
+[     810ms] [ERROR] ErrorBoundary caught: ReferenceError: live is not defined
+    at http://localhost:4173/assets/StorePricing-DGbQ7THR.js:1:3604
+    at Array.map (<anonymous>)
+    at F (http://localhost:4173/assets/StorePricing-DGbQ7THR.js:1:3541)
+    at Ys (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:6:17238)
+    at oa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:3158)
+    at Pd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:44930)
+    at xd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:40027)
+    at Zg (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39955)
+    at Wi (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39808)
+    at xa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:36129) 
+    at F (http://localhost:4173/assets/StorePricing-DGbQ7THR.js:1:497)
+    at Suspense
+    at Ot (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:4237)
+    at Tr (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:8878)
+    at hw (http://localhost:4173/assets/index-CAj_1c9J.js:35:248175)
+    at xw (http://localhost:4173/assets/index-CAj_1c9J.js:35:250093)
+    at zt (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:7996)
+    at Fr (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:18164)
+    at yw (http://localhost:4173/assets/index-CAj_1c9J.js:35:250979)
+    at g (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:59040)
+    at tm (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:109595)
+    at Qf (http://localhost:4173/assets/index-CAj_1c9J.js:5:11846)
+    at vf (http://localhost:4173/assets/index-CAj_1c9J.js:4:1239)
+    at kf (http://localhost:4173/assets/index-CAj_1c9J.js:4:8242)
+    at Ec (http://localhost:4173/assets/index-CAj_1c9J.js:2:36940)
+    at ae (http://localhost:4173/assets/vendor-query-De9iXRZf.js:1:33240)
+    at ww @ http://localhost:4173/assets/index-CAj_1c9J.js:34

@@ -1,0 +1,3 @@
+src/pages/admin/FestivalOfferManager.tsx 1360ms
+src/lib/festivalOffers.ts 94ms
+src/integrations/supabase/schema.ts 96ms (unchanged)

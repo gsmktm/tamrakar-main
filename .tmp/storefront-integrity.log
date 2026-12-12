@@ -1,0 +1,5 @@
+PASS empty catalogs do not invent stock, accessories, service prices or verification
+PASS failed catalogs show retry and recover with published inventory
+PASS store layout fits desktop and mobile
+PASS forty newer reviews cannot hide older comparisons
+4 storefront integrity checks passed

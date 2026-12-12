@@ -1,0 +1,4 @@
+- generic [ref=f1e2]:
+  - region "Notifications (F8)":
+    - list
+  - button "Open Chat" [ref=f1e3] [cursor=pointer]

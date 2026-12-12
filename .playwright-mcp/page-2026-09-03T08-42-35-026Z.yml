@@ -1,0 +1,35 @@
+- generic [ref=e2]:
+  - region "Notifications (F8)":
+    - list
+  - button "Open Chat" [ref=e3] [cursor=pointer]
+  - generic [ref=e13]:
+    - generic [ref=e14]:
+      - link "TC" [ref=e15] [cursor=pointer]:
+        - /url: /
+      - heading "Welcome Back" [level=1] [ref=e18]
+      - paragraph [ref=e19]: Sign in to your account
+      - paragraph [ref=e20]: After sign in, you will return to /stores/tirupati-mobile-center.
+    - generic [ref=e21]:
+      - button "Continue with Google" [ref=e22] [cursor=pointer]
+      - generic [ref=e23]: dev mode quick sign in
+      - generic [ref=e27]:
+        - button "SuAdmin" [ref=e28] [cursor=pointer]
+        - button "StaffAdmin" [ref=e29] [cursor=pointer]
+        - button "StoreAdmin" [ref=e30] [cursor=pointer]
+      - generic [ref=e31]: or
+    - generic [ref=e35]:
+      - generic [ref=e36]:
+        - text: Email
+        - textbox "Email" [ref=e41]:
+          - /placeholder: you@example.com
+      - generic [ref=e42]:
+        - text: Password
+        - generic [ref=e43]:
+          - textbox "Password" [ref=e47]:
+            - /placeholder: ••••••••
+          - button [ref=e48] [cursor=pointer]
+      - button "Sign In" [ref=e52] [cursor=pointer]
+      - button "Forgot password?" [ref=e54] [cursor=pointer]
+    - paragraph [ref=e56]:
+      - text: Don't have an account?
+      - button "Sign Up" [ref=e57] [cursor=pointer]

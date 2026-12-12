@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "name": "catalog pagination and atomic sort survive reload and browser history",
+      "passed": true
+    },
+    {
+      "name": "brand, price, stock and search filters update results and reset pagination",
+      "passed": true
+    },
+    {
+      "name": "comparison displays actual specs and explicitly marks missing data",
+      "passed": true
+    },
+    {
+      "name": "wishlist moves purchasable products into the cart and quantities persist",
+      "passed": true
+    },
+    {
+      "name": "store filters and floor guide preserve shareable search state",
+      "passed": true
+    },
+    {
+      "name": "article categories and search produce a real empty state",
+      "passed": true
+    },
+    {
+      "name": "contact form requires consent, preserves rejected details and confirms successful submission",
+      "passed": true
+    },
+    {
+      "name": "sign-in guard retains checkout destination and rejected credentials stay on form",
+      "passed": true
+    },
+    {
+      "name": "checkout freezes attempted details, retries the same order after network/payment failure and confirms COD only on success",
+      "passed": true
+    },
+    {
+      "name": "incomplete payment verification never clears the cart or reports payment success",
+      "passed": true
+    },
+    {
+      "name": "customer account pages include navigation and reject administrative routes",
+      "passed": true
+    },
+    {
+      "name": "core page families reflow at 320, 375, 768 and 1440 pixels",
+      "passed": true
+    }
+  ],
+  "mockedRequests": 8,
+  "productionWrites": 0
+}

@@ -1,0 +1,1512 @@
+- generic [ref=e2]:
+  - region "Notifications (F8)":
+    - list
+  - button "Open Chat" [ref=e3] [cursor=pointer]
+  - generic [ref=e11]:
+    - banner [ref=e12]:
+      - generic [ref=e14]:
+        - generic [ref=e15]:
+          - generic [ref=e16]: Tamrakar Complex, New Road - Verified Mobile Shops
+          - generic [ref=e20]: •
+          - generic [ref=e21]: Verified Stores Only
+        - generic [ref=e25]:
+          - link "Find Stores" [ref=e26] [cursor=pointer]:
+            - /url: /stores
+          - generic [ref=e27]: •
+          - link "Book Repair" [ref=e28] [cursor=pointer]:
+            - /url: /repair
+          - generic [ref=e29]: •
+          - link "Sell Phone" [ref=e30] [cursor=pointer]:
+            - /url: /sell-your-phone
+      - generic [ref=e32]:
+        - link "Tamrakar Complex home" [ref=e33] [cursor=pointer]:
+          - /url: /
+          - img "Tamrakar Complex" [ref=e35]
+          - generic [ref=e36]: Tamrakar.
+        - button "Open search" [ref=e37] [cursor=pointer]:
+          - generic [ref=e41]: Search iPhone, Samsung, MacBook, shop, repair…
+        - generic [ref=e42]:
+          - button "Switch to dark mode" [ref=e43] [cursor=pointer]
+          - button [ref=e45] [cursor=pointer]
+          - link "Wishlist" [ref=e46] [cursor=pointer]:
+            - /url: /wishlist
+          - link "WhatsApp" [ref=e47] [cursor=pointer]:
+            - /url: https://api.whatsapp.com/send?phone=+9779851091542
+          - link [ref=e50] [cursor=pointer]:
+            - /url: /auth
+            - button "Login" [ref=e51]
+      - navigation "Main" [ref=e55]:
+        - list [ref=e57]:
+          - listitem [ref=e58]:
+            - link "Home" [ref=e59] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e60]:
+            - link "Stores" [ref=e61] [cursor=pointer]:
+              - /url: /stores
+          - listitem [ref=e62]:
+            - link "Marketplace" [ref=e63] [cursor=pointer]:
+              - /url: /marketplace
+          - listitem [ref=e64]:
+            - link "Repair" [ref=e65] [cursor=pointer]:
+              - /url: /repair
+          - listitem [ref=e66]:
+            - link "Unlocking" [ref=e67] [cursor=pointer]:
+              - /url: /unlocking
+          - listitem [ref=e68]:
+            - button "Buy" [ref=e69] [cursor=pointer]
+          - listitem [ref=e72]:
+            - button "Sell & Exchange" [ref=e73] [cursor=pointer]
+          - listitem [ref=e76]:
+            - button "Company" [ref=e77] [cursor=pointer]
+          - listitem [ref=e80]:
+            - button "Learn" [ref=e81] [cursor=pointer]
+          - listitem [ref=e84]:
+            - link "Price List" [ref=e85] [cursor=pointer]:
+              - /url: /mobile-price
+    - main [ref=e86]:
+      - generic [ref=e90]:
+        - navigation [ref=e91]:
+          - link "Home" [ref=e92] [cursor=pointer]:
+            - /url: /
+          - generic [ref=e95]: Store Directory
+        - generic [ref=e96]:
+          - generic [ref=e97]:
+            - generic [ref=e98]: Nepal's gadget district, now online
+            - heading "Find your next trusted gadget store." [level=1] [ref=e102]
+            - paragraph [ref=e103]: Explore Tamrakar Complex floor by floor. Compare verified sellers, specialist repair labs, accessories, and exchange services before you visit.
+            - generic [ref=e104]:
+              - generic [ref=e105]: Verified membership tiers
+              - generic [ref=e109]: Floor and block discovery
+          - generic [ref=e113]:
+            - generic [ref=e115]:
+              - paragraph [ref=e116]: Discovery console
+              - paragraph [ref=e117]: Search the complete store directory
+            - textbox "Store, shop no. or service…" [ref=e125]
+            - generic [ref=e126]:
+              - generic [ref=e127]: Verified
+              - generic [ref=e131]: Fast compare
+              - generic [ref=e134]: Floor guide
+        - generic [ref=e138]:
+          - button "All Stores 152" [ref=e139] [cursor=pointer]:
+            - text: All Stores
+            - generic [ref=e145]: "152"
+          - button "Diamond 7" [ref=e146] [cursor=pointer]:
+            - text: Diamond
+            - generic [ref=e150]: "7"
+          - button "Gold 18" [ref=e151] [cursor=pointer]:
+            - text: Gold
+            - generic [ref=e154]: "18"
+          - button "Silver 9" [ref=e155] [cursor=pointer]:
+            - text: Silver
+            - generic [ref=e159]: "9"
+          - button "Basic 118" [ref=e160] [cursor=pointer]:
+            - text: Basic
+            - generic [ref=e165]: "118"
+        - generic [ref=e166]:
+          - button "All Services" [ref=e167] [cursor=pointer]
+          - button "New Phones" [ref=e168] [cursor=pointer]
+          - button "Accessories" [ref=e169] [cursor=pointer]
+          - button "Repair" [ref=e170] [cursor=pointer]
+          - button "Exchange" [ref=e171] [cursor=pointer]
+      - generic [ref=e172]:
+        - generic [ref=e173]:
+          - generic [ref=e180]:
+            - heading "Diamond Stores (7)" [level=2] [ref=e181]:
+              - text: Diamond Stores
+              - generic [ref=e182]: (7)
+            - paragraph [ref=e183]: Premium flagship stores with full service visibility and priority placement
+          - generic [ref=e184]:
+            - generic [ref=e185]:
+              - generic [ref=e189]:
+                - img "i-fix Nepal" [ref=e191]
+                - generic [ref=e192]:
+                  - generic [ref=e193]:
+                    - generic [ref=e194]: Verified
+                    - generic [ref=e198]: Diamond
+                  - link [ref=e202] [cursor=pointer]:
+                    - /url: /stores/i-fix-nepal-shop-25
+                    - heading "i-fix Nepal" [level=3] [ref=e203]
+                  - generic [ref=e204]: Tamrakar Complex, Pakosadak, Newroad
+              - generic [ref=e208]:
+                - paragraph [ref=e209]: Apple-focused repair desk at Tamrakar Complex for iPhone, iPad, and Mac diagnostics, service, and parts replacement.
+                - generic [ref=e210]:
+                  - generic [ref=e211]: iPhone Repair
+                  - generic [ref=e212]: Mac Repair
+                  - generic [ref=e213]: Parts Replacement
+                  - generic [ref=e214]: Apple Service
+              - generic [ref=e215]:
+                - generic [ref=e216]:
+                  - link [ref=e217] [cursor=pointer]:
+                    - /url: tel:9840051802
+                  - generic [ref=e221]: "Shop #25"
+                - generic [ref=e227]:
+                  - link "Store Profile" [ref=e228] [cursor=pointer]:
+                    - /url: /stores/i-fix-nepal-shop-25
+                  - link "Visit Marketplace" [ref=e229] [cursor=pointer]:
+                    - /url: /marketplace?store=i-fix-nepal-shop-25
+            - generic [ref=e230]:
+              - generic [ref=e234]:
+                - generic [ref=e235]: OT
+                - generic [ref=e237]:
+                  - generic [ref=e238]:
+                    - generic [ref=e239]: Verified
+                    - generic [ref=e243]: Diamond
+                  - link [ref=e247] [cursor=pointer]:
+                    - /url: /stores/ogn-traders
+                    - heading "OGN Traders" [level=3] [ref=e248]
+                  - generic [ref=e249]: Kathmandu
+              - generic [ref=e253]:
+                - paragraph [ref=e254]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e255]:
+                  - generic [ref=e256]: Mobile Sales
+                  - generic [ref=e257]: Accessories
+                  - generic [ref=e258]: Exchange
+                  - generic [ref=e259]: Repair
+              - generic [ref=e261]:
+                - link "Store Profile" [ref=e262] [cursor=pointer]:
+                  - /url: /stores/ogn-traders
+                - link "Visit Marketplace" [ref=e263] [cursor=pointer]:
+                  - /url: /marketplace?store=ogn-traders
+            - generic [ref=e264]:
+              - generic [ref=e268]:
+                - generic [ref=e269]: SM
+                - generic [ref=e271]:
+                  - generic [ref=e272]:
+                    - generic [ref=e273]: Verified
+                    - generic [ref=e277]: Diamond
+                  - link [ref=e281] [cursor=pointer]:
+                    - /url: /stores/suryabinayak-mobile-and-it-solutions
+                    - heading "Suryabinayak Mobile And IT Solutions" [level=3] [ref=e282]
+                  - generic [ref=e283]: Bhaktapur
+              - generic [ref=e287]:
+                - paragraph [ref=e288]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e289]:
+                  - generic [ref=e290]: Mobile Sales
+                  - generic [ref=e291]: Accessories
+                  - generic [ref=e292]: Exchange
+                  - generic [ref=e293]: Repair
+              - generic [ref=e294]:
+                - link [ref=e296] [cursor=pointer]:
+                  - /url: tel:9861909398
+                - generic [ref=e300]:
+                  - link "Store Profile" [ref=e301] [cursor=pointer]:
+                    - /url: /stores/suryabinayak-mobile-and-it-solutions
+                  - link "Visit Marketplace" [ref=e302] [cursor=pointer]:
+                    - /url: /marketplace?store=suryabinayak-mobile-and-it-solutions
+            - generic [ref=e303]:
+              - generic [ref=e307]:
+                - generic [ref=e308]: AS
+                - generic [ref=e310]:
+                  - generic [ref=e311]:
+                    - generic [ref=e312]: Verified
+                    - generic [ref=e316]: Diamond
+                  - link [ref=e320] [cursor=pointer]:
+                    - /url: /stores/ai-store-ktm-display-service
+                    - heading "Ai Store Ktm Display Service" [level=3] [ref=e321]
+                  - generic [ref=e322]: Kathmandu
+              - generic [ref=e326]:
+                - paragraph [ref=e327]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e328]:
+                  - generic [ref=e329]: Mobile Sales
+                  - generic [ref=e330]: Accessories
+                  - generic [ref=e331]: Exchange
+                  - generic [ref=e332]: Repair
+              - generic [ref=e333]:
+                - generic [ref=e334]: "Shop #G6"
+                - generic [ref=e341]:
+                  - link "Store Profile" [ref=e342] [cursor=pointer]:
+                    - /url: /stores/ai-store-ktm-display-service
+                  - link "Visit Marketplace" [ref=e343] [cursor=pointer]:
+                    - /url: /marketplace?store=ai-store-ktm-display-service
+            - generic [ref=e344]:
+              - generic [ref=e348]:
+                - generic [ref=e349]: CM
+                - generic [ref=e351]:
+                  - generic [ref=e352]:
+                    - generic [ref=e353]: Verified
+                    - generic [ref=e357]: Diamond
+                  - link [ref=e361] [cursor=pointer]:
+                    - /url: /stores/chhetrapati-mobile-center
+                    - heading "Chhetrapati Mobile Center" [level=3] [ref=e362]
+                  - generic [ref=e363]: Kathmandu
+              - generic [ref=e367]:
+                - paragraph [ref=e368]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e369]:
+                  - generic [ref=e370]: Mobile Sales
+                  - generic [ref=e371]: Accessories
+                  - generic [ref=e372]: Exchange
+                  - generic [ref=e373]: Repair
+              - generic [ref=e375]:
+                - link "Store Profile" [ref=e376] [cursor=pointer]:
+                  - /url: /stores/chhetrapati-mobile-center
+                - link "Visit Marketplace" [ref=e377] [cursor=pointer]:
+                  - /url: /marketplace?store=chhetrapati-mobile-center
+            - generic [ref=e378]:
+              - generic [ref=e382]:
+                - generic [ref=e383]: FD
+                - generic [ref=e385]:
+                  - generic [ref=e386]:
+                    - generic [ref=e387]: Verified
+                    - generic [ref=e391]: Diamond
+                  - link [ref=e395] [cursor=pointer]:
+                    - /url: /stores/fone-decor
+                    - heading "Fone Decor" [level=3] [ref=e396]
+                  - generic [ref=e397]: Pokhara
+              - generic [ref=e401]:
+                - paragraph [ref=e402]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e403]:
+                  - generic [ref=e404]: Mobile Sales
+                  - generic [ref=e405]: Accessories
+                  - generic [ref=e406]: Exchange
+                  - generic [ref=e407]: Repair
+              - generic [ref=e409]:
+                - link "Store Profile" [ref=e410] [cursor=pointer]:
+                  - /url: /stores/fone-decor
+                - link "Visit Marketplace" [ref=e411] [cursor=pointer]:
+                  - /url: /marketplace?store=fone-decor
+            - generic [ref=e412]:
+              - generic [ref=e416]:
+                - generic [ref=e417]: RC
+                - generic [ref=e419]:
+                  - generic [ref=e420]:
+                    - generic [ref=e421]: Verified
+                    - generic [ref=e425]: Diamond
+                  - link [ref=e429] [cursor=pointer]:
+                    - /url: /stores/rajmarg-chaurah-butwal-mobiles
+                    - heading "Rajmarg Chaurah Butwal Mobiles" [level=3] [ref=e430]
+                  - generic [ref=e431]: Butwal
+              - generic [ref=e435]:
+                - paragraph [ref=e436]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e437]:
+                  - generic [ref=e438]: Mobile Sales
+                  - generic [ref=e439]: Accessories
+                  - generic [ref=e440]: Exchange
+                  - generic [ref=e441]: Repair
+              - generic [ref=e442]:
+                - link [ref=e444] [cursor=pointer]:
+                  - /url: tel:71540842
+                - generic [ref=e448]:
+                  - link "Store Profile" [ref=e449] [cursor=pointer]:
+                    - /url: /stores/rajmarg-chaurah-butwal-mobiles
+                  - link "Visit Marketplace" [ref=e450] [cursor=pointer]:
+                    - /url: /marketplace?store=rajmarg-chaurah-butwal-mobiles
+        - generic [ref=e451]:
+          - generic [ref=e457]:
+            - heading "Gold Stores (18)" [level=2] [ref=e458]:
+              - text: Gold Stores
+              - generic [ref=e459]: (18)
+            - paragraph [ref=e460]: Verified stores with full contact details, services, and dedicated profiles
+          - generic [ref=e461]:
+            - generic [ref=e462]:
+              - generic [ref=e463]:
+                - generic [ref=e464]: AG
+                - generic [ref=e466]:
+                  - generic [ref=e467]:
+                    - generic [ref=e468]: Verified
+                    - generic [ref=e472]: Gold
+                  - link [ref=e475] [cursor=pointer]:
+                    - /url: /stores/anek-gadgets-hub
+                    - heading "ANEK Gadgets HUB" [level=3] [ref=e476]
+                  - generic [ref=e477]: Kathmandu
+              - generic [ref=e481]:
+                - paragraph [ref=e482]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e483]:
+                  - generic [ref=e484]: Mobile Sales
+                  - generic [ref=e485]: Accessories
+                  - generic [ref=e486]: Exchange
+                  - generic [ref=e487]: Repair
+              - generic [ref=e489]:
+                - link "Store Profile" [ref=e490] [cursor=pointer]:
+                  - /url: /stores/anek-gadgets-hub
+                - link "Visit Marketplace" [ref=e491] [cursor=pointer]:
+                  - /url: /marketplace?store=anek-gadgets-hub
+            - generic [ref=e492]:
+              - generic [ref=e493]:
+                - generic [ref=e494]: AI
+                - generic [ref=e496]:
+                  - generic [ref=e497]:
+                    - generic [ref=e498]: Verified
+                    - generic [ref=e502]: Gold
+                  - link [ref=e505] [cursor=pointer]:
+                    - /url: /stores/apple-iphone-repair-newroad-sankata
+                    - heading "Apple iPhone Repair" [level=3] [ref=e506]
+                  - generic [ref=e507]: Newroad, Sankata
+              - generic [ref=e511]:
+                - paragraph [ref=e512]: Specialist iPhone and Mac repair partner for parts replacement, diagnostics, unlock support, and service enquiries.
+                - generic [ref=e513]:
+                  - generic [ref=e514]: iPhone Parts Replacement
+                  - generic [ref=e515]: Mac Parts Replacement
+                  - generic [ref=e516]: Repair
+                  - generic [ref=e517]: Unlock
+              - generic [ref=e518]:
+                - link [ref=e520] [cursor=pointer]:
+                  - /url: tel:9851349522
+                - generic [ref=e524]:
+                  - link "Store Profile" [ref=e525] [cursor=pointer]:
+                    - /url: /stores/apple-iphone-repair-newroad-sankata
+                  - link "Visit Marketplace" [ref=e526] [cursor=pointer]:
+                    - /url: /marketplace?store=apple-iphone-repair-newroad-sankata
+            - generic [ref=e527]:
+              - generic [ref=e528]:
+                - generic [ref=e529]: DA
+                - generic [ref=e531]:
+                  - generic [ref=e532]:
+                    - generic [ref=e533]: Verified
+                    - generic [ref=e537]: Gold
+                  - link [ref=e540] [cursor=pointer]:
+                    - /url: /stores/digital-accessories-nepal-dan
+                    - heading "Digital Accessories Nepal - DAN" [level=3] [ref=e541]
+                  - generic [ref=e542]: Kathmandu
+              - generic [ref=e546]:
+                - paragraph [ref=e547]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e548]:
+                  - generic [ref=e549]: Mobile Sales
+                  - generic [ref=e550]: Accessories
+                  - generic [ref=e551]: Exchange
+                  - generic [ref=e552]: Repair
+              - generic [ref=e554]:
+                - link "Store Profile" [ref=e555] [cursor=pointer]:
+                  - /url: /stores/digital-accessories-nepal-dan
+                - link "Visit Marketplace" [ref=e556] [cursor=pointer]:
+                  - /url: /marketplace?store=digital-accessories-nepal-dan
+            - generic [ref=e557]:
+              - generic [ref=e558]:
+                - generic [ref=e559]: MW
+                - generic [ref=e561]:
+                  - generic [ref=e562]:
+                    - generic [ref=e563]: Verified
+                    - generic [ref=e567]: Gold
+                  - link [ref=e570] [cursor=pointer]:
+                    - /url: /stores/mobile-world-capital-boudha
+                    - heading "Mobile World Capital Boudha" [level=3] [ref=e571]
+                  - generic [ref=e572]: Kathmandu
+              - generic [ref=e576]:
+                - paragraph [ref=e577]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e578]:
+                  - generic [ref=e579]: Mobile Sales
+                  - generic [ref=e580]: Accessories
+                  - generic [ref=e581]: Exchange
+                  - generic [ref=e582]: Repair
+              - generic [ref=e584]:
+                - link "Store Profile" [ref=e585] [cursor=pointer]:
+                  - /url: /stores/mobile-world-capital-boudha
+                - link "Visit Marketplace" [ref=e586] [cursor=pointer]:
+                  - /url: /marketplace?store=mobile-world-capital-boudha
+            - generic [ref=e587]:
+              - generic [ref=e588]:
+                - generic [ref=e589]: MW
+                - generic [ref=e591]:
+                  - generic [ref=e592]:
+                    - generic [ref=e593]: Verified
+                    - generic [ref=e597]: Gold
+                  - link [ref=e600] [cursor=pointer]:
+                    - /url: /stores/mobile-world-capital-dillibazar
+                    - heading "Mobile World Capital Dillibazar" [level=3] [ref=e601]
+                  - generic [ref=e602]: Kathmandu
+              - generic [ref=e606]:
+                - paragraph [ref=e607]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e608]:
+                  - generic [ref=e609]: Mobile Sales
+                  - generic [ref=e610]: Accessories
+                  - generic [ref=e611]: Exchange
+                  - generic [ref=e612]: Repair
+              - generic [ref=e613]:
+                - link [ref=e615] [cursor=pointer]:
+                  - /url: tel:9841219587
+                - generic [ref=e619]:
+                  - link "Store Profile" [ref=e620] [cursor=pointer]:
+                    - /url: /stores/mobile-world-capital-dillibazar
+                  - link "Visit Marketplace" [ref=e621] [cursor=pointer]:
+                    - /url: /marketplace?store=mobile-world-capital-dillibazar
+            - generic [ref=e622]:
+              - generic [ref=e623]:
+                - generic [ref=e624]: MW
+                - generic [ref=e626]:
+                  - generic [ref=e627]:
+                    - generic [ref=e628]: Verified
+                    - generic [ref=e632]: Gold
+                  - link [ref=e635] [cursor=pointer]:
+                    - /url: /stores/mobile-world-capital-naxal
+                    - heading "Mobile World Capital Naxal" [level=3] [ref=e636]
+                  - generic [ref=e637]: Kathmandu
+              - generic [ref=e641]:
+                - paragraph [ref=e642]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e643]:
+                  - generic [ref=e644]: Mobile Sales
+                  - generic [ref=e645]: Accessories
+                  - generic [ref=e646]: Exchange
+                  - generic [ref=e647]: Repair
+              - generic [ref=e648]:
+                - link [ref=e650] [cursor=pointer]:
+                  - /url: tel:9851151198
+                - generic [ref=e654]:
+                  - link "Store Profile" [ref=e655] [cursor=pointer]:
+                    - /url: /stores/mobile-world-capital-naxal
+                  - link "Visit Marketplace" [ref=e656] [cursor=pointer]:
+                    - /url: /marketplace?store=mobile-world-capital-naxal
+            - generic [ref=e657]:
+              - generic [ref=e658]:
+                - generic [ref=e659]: SM
+                - generic [ref=e661]:
+                  - generic [ref=e662]:
+                    - generic [ref=e663]: Verified
+                    - generic [ref=e667]: Gold
+                  - link [ref=e670] [cursor=pointer]:
+                    - /url: /stores/s-k-mobile-hub
+                    - heading "S.K Mobile Hub" [level=3] [ref=e671]
+                  - generic [ref=e672]: Tamrakar Complex
+              - generic [ref=e676]:
+                - paragraph [ref=e677]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e678]:
+                  - generic [ref=e679]: Mobile Sales
+                  - generic [ref=e680]: Accessories
+                  - generic [ref=e681]: Exchange
+                  - generic [ref=e682]: Repair
+              - generic [ref=e683]:
+                - generic [ref=e684]: "Shop #47"
+                - generic [ref=e691]:
+                  - link "Store Profile" [ref=e692] [cursor=pointer]:
+                    - /url: /stores/s-k-mobile-hub
+                  - link "Visit Marketplace" [ref=e693] [cursor=pointer]:
+                    - /url: /marketplace?store=s-k-mobile-hub
+            - generic [ref=e694]:
+              - generic [ref=e695]:
+                - img "Walk & Talk Traders" [ref=e697]
+                - generic [ref=e698]:
+                  - generic [ref=e699]:
+                    - generic [ref=e700]: Verified
+                    - generic [ref=e704]: Gold
+                  - link [ref=e707] [cursor=pointer]:
+                    - /url: /stores/walk-and-talk-traders
+                    - heading "Walk & Talk Traders" [level=3] [ref=e708]
+                  - generic [ref=e709]: Newroad, Kathmandu
+              - generic [ref=e713]:
+                - paragraph [ref=e714]: Repair and unlock specialist for mobile service, device support, and customer repair enquiries.
+                - generic [ref=e715]:
+                  - generic [ref=e716]: Repair
+                  - generic [ref=e717]: Unlock
+                  - generic [ref=e718]: Mobile Service
+                  - generic [ref=e719]: Parts Support
+              - generic [ref=e720]:
+                - link [ref=e722] [cursor=pointer]:
+                  - /url: tel:9845097441
+                - generic [ref=e726]:
+                  - link "Store Profile" [ref=e727] [cursor=pointer]:
+                    - /url: /stores/walk-and-talk-traders
+                  - link "Visit Marketplace" [ref=e728] [cursor=pointer]:
+                    - /url: /marketplace?store=walk-and-talk-traders
+            - generic [ref=e729]:
+              - generic [ref=e730]:
+                - generic [ref=e731]: AW
+                - generic [ref=e733]:
+                  - generic [ref=e734]:
+                    - generic [ref=e735]: Verified
+                    - generic [ref=e739]: Gold
+                  - link [ref=e742] [cursor=pointer]:
+                    - /url: /stores/apple-world-mobile-pvt-ltd
+                    - heading "Apple World Mobile Pvt.Ltd" [level=3] [ref=e743]
+                  - generic [ref=e744]: Kathmandu
+              - generic [ref=e748]:
+                - paragraph [ref=e749]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e750]:
+                  - generic [ref=e751]: Mobile Sales
+                  - generic [ref=e752]: Accessories
+                  - generic [ref=e753]: Exchange
+                  - generic [ref=e754]: Repair
+              - generic [ref=e756]:
+                - link "Store Profile" [ref=e757] [cursor=pointer]:
+                  - /url: /stores/apple-world-mobile-pvt-ltd
+                - link "Visit Marketplace" [ref=e758] [cursor=pointer]:
+                  - /url: /marketplace?store=apple-world-mobile-pvt-ltd
+            - generic [ref=e759]:
+              - generic [ref=e760]:
+                - generic [ref=e761]: BB
+                - generic [ref=e763]:
+                  - generic [ref=e764]:
+                    - generic [ref=e765]: Verified
+                    - generic [ref=e769]: Gold
+                  - link [ref=e772] [cursor=pointer]:
+                    - /url: /stores/best-buy-pokhara
+                    - heading "Best Buy Pokhara" [level=3] [ref=e773]
+                  - generic [ref=e774]: Pokhara
+              - generic [ref=e778]:
+                - paragraph [ref=e779]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e780]:
+                  - generic [ref=e781]: Mobile Sales
+                  - generic [ref=e782]: Accessories
+                  - generic [ref=e783]: Exchange
+                  - generic [ref=e784]: Repair
+              - generic [ref=e785]:
+                - link [ref=e787] [cursor=pointer]:
+                  - /url: tel:9816100465
+                - generic [ref=e791]:
+                  - link "Store Profile" [ref=e792] [cursor=pointer]:
+                    - /url: /stores/best-buy-pokhara
+                  - link "Visit Marketplace" [ref=e793] [cursor=pointer]:
+                    - /url: /marketplace?store=best-buy-pokhara
+            - generic [ref=e794]:
+              - generic [ref=e795]:
+                - generic [ref=e796]: CC
+                - generic [ref=e798]:
+                  - generic [ref=e799]:
+                    - generic [ref=e800]: Verified
+                    - generic [ref=e804]: Gold
+                  - link [ref=e807] [cursor=pointer]:
+                    - /url: /stores/ctv-care-33
+                    - heading "Ctv Care 33" [level=3] [ref=e808]
+                  - generic [ref=e809]: Tamrakar Complex
+              - generic [ref=e813]:
+                - paragraph [ref=e814]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e815]:
+                  - generic [ref=e816]: Mobile Sales
+                  - generic [ref=e817]: Accessories
+                  - generic [ref=e818]: Exchange
+                  - generic [ref=e819]: Repair
+              - generic [ref=e820]:
+                - generic [ref=e821]: "Shop #33"
+                - generic [ref=e828]:
+                  - link "Store Profile" [ref=e829] [cursor=pointer]:
+                    - /url: /stores/ctv-care-33
+                  - link "Visit Marketplace" [ref=e830] [cursor=pointer]:
+                    - /url: /marketplace?store=ctv-care-33
+            - generic [ref=e831]:
+              - generic [ref=e832]:
+                - generic [ref=e833]: DS
+                - generic [ref=e835]:
+                  - generic [ref=e836]:
+                    - generic [ref=e837]: Verified
+                    - generic [ref=e841]: Gold
+                  - link [ref=e844] [cursor=pointer]:
+                    - /url: /stores/d-s-mobile-phone-service
+                    - heading "D. S. Mobile Phone Service" [level=3] [ref=e845]
+                  - generic [ref=e846]: Kathmandu
+              - generic [ref=e850]:
+                - paragraph [ref=e851]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e852]:
+                  - generic [ref=e853]: Mobile Sales
+                  - generic [ref=e854]: Accessories
+                  - generic [ref=e855]: Exchange
+                  - generic [ref=e856]: Repair
+              - generic [ref=e858]:
+                - link "Store Profile" [ref=e859] [cursor=pointer]:
+                  - /url: /stores/d-s-mobile-phone-service
+                - link "Visit Marketplace" [ref=e860] [cursor=pointer]:
+                  - /url: /marketplace?store=d-s-mobile-phone-service
+            - generic [ref=e861]:
+              - generic [ref=e862]:
+                - generic [ref=e863]: GP
+                - generic [ref=e865]:
+                  - generic [ref=e866]:
+                    - generic [ref=e867]: Verified
+                    - generic [ref=e871]: Gold
+                  - link [ref=e874] [cursor=pointer]:
+                    - /url: /stores/gadget-plus-stores-pokhara
+                    - heading "Gadget Plus Stores Pokhara" [level=3] [ref=e875]
+                  - generic [ref=e876]: Pokhara
+              - generic [ref=e880]:
+                - paragraph [ref=e881]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e882]:
+                  - generic [ref=e883]: Mobile Sales
+                  - generic [ref=e884]: Accessories
+                  - generic [ref=e885]: Exchange
+                  - generic [ref=e886]: Repair
+              - generic [ref=e887]:
+                - link [ref=e889] [cursor=pointer]:
+                  - /url: tel:9806770677
+                - generic [ref=e893]:
+                  - link "Store Profile" [ref=e894] [cursor=pointer]:
+                    - /url: /stores/gadget-plus-stores-pokhara
+                  - link "Visit Marketplace" [ref=e895] [cursor=pointer]:
+                    - /url: /marketplace?store=gadget-plus-stores-pokhara
+            - generic [ref=e896]:
+              - generic [ref=e897]:
+                - generic [ref=e898]: NM
+                - generic [ref=e900]:
+                  - generic [ref=e901]:
+                    - generic [ref=e902]: Verified
+                    - generic [ref=e906]: Gold
+                  - link [ref=e909] [cursor=pointer]:
+                    - /url: /stores/nepalgunj-mobile-world
+                    - heading "Nepalgunj Mobile World" [level=3] [ref=e910]
+                  - generic [ref=e911]: Nepalgunj
+              - generic [ref=e915]:
+                - paragraph [ref=e916]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e917]:
+                  - generic [ref=e918]: Mobile Sales
+                  - generic [ref=e919]: Accessories
+                  - generic [ref=e920]: Exchange
+                  - generic [ref=e921]: Repair
+              - generic [ref=e922]:
+                - link [ref=e924] [cursor=pointer]:
+                  - /url: tel:9819532440
+                - generic [ref=e928]:
+                  - link "Store Profile" [ref=e929] [cursor=pointer]:
+                    - /url: /stores/nepalgunj-mobile-world
+                  - link "Visit Marketplace" [ref=e930] [cursor=pointer]:
+                    - /url: /marketplace?store=nepalgunj-mobile-world
+            - generic [ref=e931]:
+              - generic [ref=e932]:
+                - generic [ref=e933]: NM
+                - generic [ref=e935]:
+                  - generic [ref=e936]:
+                    - generic [ref=e937]: Verified
+                    - generic [ref=e941]: Gold
+                  - link [ref=e944] [cursor=pointer]:
+                    - /url: /stores/ngt-mobiles-narayangarh
+                    - heading "NGT Mobiles Narayangarh" [level=3] [ref=e945]
+                  - generic [ref=e946]: Narayangarh
+              - generic [ref=e950]:
+                - paragraph [ref=e951]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e952]:
+                  - generic [ref=e953]: Mobile Sales
+                  - generic [ref=e954]: Accessories
+                  - generic [ref=e955]: Exchange
+                  - generic [ref=e956]: Repair
+              - generic [ref=e957]:
+                - link [ref=e959] [cursor=pointer]:
+                  - /url: tel:9860129290
+                - generic [ref=e963]:
+                  - link "Store Profile" [ref=e964] [cursor=pointer]:
+                    - /url: /stores/ngt-mobiles-narayangarh
+                  - link "Visit Marketplace" [ref=e965] [cursor=pointer]:
+                    - /url: /marketplace?store=ngt-mobiles-narayangarh
+            - generic [ref=e966]:
+              - generic [ref=e967]:
+                - generic [ref=e968]: OS
+                - generic [ref=e970]:
+                  - generic [ref=e971]:
+                    - generic [ref=e972]: Verified
+                    - generic [ref=e976]: Gold
+                  - link [ref=e979] [cursor=pointer]:
+                    - /url: /stores/oliz-store
+                    - heading "Oliz Store" [level=3] [ref=e980]
+                  - generic [ref=e981]: Kathmandu
+              - generic [ref=e985]:
+                - paragraph [ref=e986]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e987]:
+                  - generic [ref=e988]: Mobile Sales
+                  - generic [ref=e989]: Accessories
+                  - generic [ref=e990]: Exchange
+                  - generic [ref=e991]: Repair
+              - generic [ref=e993]:
+                - link "Store Profile" [ref=e994] [cursor=pointer]:
+                  - /url: /stores/oliz-store
+                - link "Visit Marketplace" [ref=e995] [cursor=pointer]:
+                  - /url: /marketplace?store=oliz-store
+            - generic [ref=e996]:
+              - generic [ref=e997]:
+                - generic [ref=e998]: SG
+                - generic [ref=e1000]:
+                  - generic [ref=e1001]:
+                    - generic [ref=e1002]: Verified
+                    - generic [ref=e1006]: Gold
+                  - link [ref=e1009] [cursor=pointer]:
+                    - /url: /stores/safal-gadgets-and-mobile
+                    - heading "Safal Gadgets and Mobile" [level=3] [ref=e1010]
+                  - generic [ref=e1011]: Pokhara
+              - generic [ref=e1015]:
+                - paragraph [ref=e1016]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e1017]:
+                  - generic [ref=e1018]: Mobile Sales
+                  - generic [ref=e1019]: Accessories
+                  - generic [ref=e1020]: Exchange
+                  - generic [ref=e1021]: Repair
+              - generic [ref=e1022]:
+                - link [ref=e1024] [cursor=pointer]:
+                  - /url: tel:9816621340
+                - generic [ref=e1028]:
+                  - link "Store Profile" [ref=e1029] [cursor=pointer]:
+                    - /url: /stores/safal-gadgets-and-mobile
+                  - link "Visit Marketplace" [ref=e1030] [cursor=pointer]:
+                    - /url: /marketplace?store=safal-gadgets-and-mobile
+            - generic [ref=e1031]:
+              - generic [ref=e1032]:
+                - generic [ref=e1033]: WV
+                - generic [ref=e1035]:
+                  - generic [ref=e1036]:
+                    - generic [ref=e1037]: Verified
+                    - generic [ref=e1041]: Gold
+                  - link [ref=e1044] [cursor=pointer]:
+                    - /url: /stores/world-vision-mobile-hub
+                    - heading "World Vision Mobile Hub" [level=3] [ref=e1045]
+                  - generic [ref=e1046]: Pokhara
+              - generic [ref=e1050]:
+                - paragraph [ref=e1051]: Verified Nepal mobile store and gadget service point.
+                - generic [ref=e1052]:
+                  - generic [ref=e1053]: Mobile Sales
+                  - generic [ref=e1054]: Accessories
+                  - generic [ref=e1055]: Exchange
+                  - generic [ref=e1056]: Repair
+              - generic [ref=e1058]:
+                - link "Store Profile" [ref=e1059] [cursor=pointer]:
+                  - /url: /stores/world-vision-mobile-hub
+                - link "Visit Marketplace" [ref=e1060] [cursor=pointer]:
+                  - /url: /marketplace?store=world-vision-mobile-hub
+        - generic [ref=e1061]:
+          - generic [ref=e1068]:
+            - heading "Silver Stores (9)" [level=2] [ref=e1069]:
+              - text: Silver Stores
+              - generic [ref=e1070]: (9)
+            - paragraph [ref=e1071]: Listed stores with basic contact details and service information
+          - generic [ref=e1072]:
+            - generic [ref=e1073]:
+              - generic [ref=e1074]:
+                - generic [ref=e1075]: SP
+                - generic [ref=e1077]:
+                  - generic [ref=e1078]: Silver
+                  - link [ref=e1083] [cursor=pointer]:
+                    - /url: /stores/smart-phone-gallery
+                    - heading "Smart Phone Gallery" [level=3] [ref=e1084]
+                  - generic [ref=e1085]: Tamrakar Complex
+              - generic [ref=e1089]:
+                - paragraph [ref=e1090]: Leading tech provider offering genuine products and certified repair services at Tamrakar Complex.
+                - generic [ref=e1091]: Sales
+              - generic [ref=e1093]:
+                - generic [ref=e1094]: "Shop #25"
+                - generic [ref=e1101]:
+                  - link "Store Profile" [ref=e1102] [cursor=pointer]:
+                    - /url: /stores/smart-phone-gallery
+                  - link "Visit Marketplace" [ref=e1103] [cursor=pointer]:
+                    - /url: /marketplace?store=smart-phone-gallery
+            - generic [ref=e1104]:
+              - generic [ref=e1105]:
+                - generic [ref=e1106]: SZ
+                - generic [ref=e1108]:
+                  - generic [ref=e1109]: Silver
+                  - link [ref=e1114] [cursor=pointer]:
+                    - /url: /stores/smart-zone
+                    - heading "Smart Zone" [level=3] [ref=e1115]
+                  - generic [ref=e1116]: Tamrakar Complex
+              - generic [ref=e1120]:
+                - paragraph [ref=e1121]: Leading tech provider offering genuine products and certified repair services at Tamrakar Complex.
+                - generic [ref=e1122]: Sales
+              - generic [ref=e1124]:
+                - generic [ref=e1125]: "Shop #5A"
+                - generic [ref=e1132]:
+                  - link "Store Profile" [ref=e1133] [cursor=pointer]:
+                    - /url: /stores/smart-zone
+                  - link "Visit Marketplace" [ref=e1134] [cursor=pointer]:
+                    - /url: /marketplace?store=smart-zone
+            - generic [ref=e1135]:
+              - generic [ref=e1136]:
+                - generic [ref=e1137]: SC
+                - generic [ref=e1139]:
+                  - generic [ref=e1140]: Silver
+                  - link [ref=e1145] [cursor=pointer]:
+                    - /url: /stores/subha-central-mobile
+                    - heading "Subha Central Mobile" [level=3] [ref=e1146]
+                  - generic [ref=e1147]: Tamrakar Complex
+              - generic [ref=e1151]:
+                - paragraph [ref=e1152]: Leading tech provider offering genuine products and certified repair services at Tamrakar Complex.
+                - generic [ref=e1153]: Sales
+              - generic [ref=e1155]:
+                - generic [ref=e1156]: "Shop #23"
+                - generic [ref=e1163]:
+                  - link "Store Profile" [ref=e1164] [cursor=pointer]:
+                    - /url: /stores/subha-central-mobile
+                  - link "Visit Marketplace" [ref=e1165] [cursor=pointer]:
+                    - /url: /marketplace?store=subha-central-mobile
+            - generic [ref=e1166]:
+              - generic [ref=e1167]:
+                - generic [ref=e1168]: T&
+                - generic [ref=e1170]:
+                  - generic [ref=e1171]: Silver
+                  - link [ref=e1176] [cursor=pointer]:
+                    - /url: /stores/talk-me
+                    - heading "Talk & Me" [level=3] [ref=e1177]
+                  - generic [ref=e1178]: Tamrakar Complex
+              - generic [ref=e1182]:
+                - paragraph [ref=e1183]: Leading tech provider offering genuine products and certified repair services at Tamrakar Complex.
+                - generic [ref=e1184]: Sales
+              - generic [ref=e1186]:
+                - generic [ref=e1187]: "Shop #7"
+                - generic [ref=e1194]:
+                  - link "Store Profile" [ref=e1195] [cursor=pointer]:
+                    - /url: /stores/talk-me
+                  - link "Visit Marketplace" [ref=e1196] [cursor=pointer]:
+                    - /url: /marketplace?store=talk-me
+            - generic [ref=e1197]:
+              - generic [ref=e1198]:
+                - generic [ref=e1199]: TL
+                - generic [ref=e1201]:
+                  - generic [ref=e1202]: Silver
+                  - link [ref=e1207] [cursor=pointer]:
+                    - /url: /stores/tamrakar-laptop-zone
+                    - heading "Tamrakar Laptop Zone" [level=3] [ref=e1208]
+                  - generic [ref=e1209]: Tamrakar Complex
+              - generic [ref=e1213]:
+                - paragraph [ref=e1214]: Leading tech provider offering genuine products and certified repair services at Tamrakar Complex.
+                - generic [ref=e1215]: Laptop
+              - generic [ref=e1217]:
+                - generic [ref=e1218]: "Shop #5th Floor"
+                - generic [ref=e1225]:
+                  - link "Store Profile" [ref=e1226] [cursor=pointer]:
+                    - /url: /stores/tamrakar-laptop-zone
+                  - link "Visit Marketplace" [ref=e1227] [cursor=pointer]:
+                    - /url: /marketplace?store=tamrakar-laptop-zone
+            - generic [ref=e1228]:
+              - generic [ref=e1229]:
+                - generic [ref=e1230]: TM
+                - generic [ref=e1232]:
+                  - generic [ref=e1233]: Silver
+                  - link [ref=e1238] [cursor=pointer]:
+                    - /url: /stores/tamrakar-mobile
+                    - heading "Tamrakar Mobile" [level=3] [ref=e1239]
+                  - generic [ref=e1240]: Tamrakar Complex
+              - generic [ref=e1244]:
+                - paragraph [ref=e1245]: Leading tech provider offering genuine products and certified repair services at Tamrakar Complex.
+                - generic [ref=e1246]: Sales
+              - generic [ref=e1248]:
+                - generic [ref=e1249]: "Shop #16"
+                - generic [ref=e1256]:
+                  - link "Store Profile" [ref=e1257] [cursor=pointer]:
+                    - /url: /stores/tamrakar-mobile
+                  - link "Visit Marketplace" [ref=e1258] [cursor=pointer]:
+                    - /url: /marketplace?store=tamrakar-mobile
+            - generic [ref=e1259]:
+              - generic [ref=e1260]:
+                - generic [ref=e1261]: TO
+                - generic [ref=e1263]:
+                  - generic [ref=e1264]: Silver
+                  - link [ref=e1269] [cursor=pointer]:
+                    - /url: /stores/tamrakar-official-store
+                    - heading "Tamrakar Official Store" [level=3] [ref=e1270]
+                  - generic [ref=e1271]: New Road, Kathmandu
+              - paragraph [ref=e1276]: The official store for Tamrakar Complex. Find all our latest products and offers here.
+              - generic [ref=e1278]:
+                - link "Store Profile" [ref=e1279] [cursor=pointer]:
+                  - /url: /stores/tamrakar-official-store
+                - link "Visit Marketplace" [ref=e1280] [cursor=pointer]:
+                  - /url: /marketplace?store=tamrakar-official-store
+            - generic [ref=e1281]:
+              - generic [ref=e1282]:
+                - generic [ref=e1283]: T
+                - generic [ref=e1285]:
+                  - generic [ref=e1286]: Silver
+                  - link [ref=e1291] [cursor=pointer]:
+                    - /url: /stores/tathaastu
+                    - heading "TATHAASTU" [level=3] [ref=e1292]
+                  - generic [ref=e1293]: Tamrakar Complex
+              - generic [ref=e1297]:
+                - paragraph [ref=e1298]: Leading tech provider offering genuine products and certified repair services at Tamrakar Complex.
+                - generic [ref=e1299]: Sales
+              - generic [ref=e1301]:
+                - generic [ref=e1302]: "Shop #17"
+                - generic [ref=e1309]:
+                  - link "Store Profile" [ref=e1310] [cursor=pointer]:
+                    - /url: /stores/tathaastu
+                  - link "Visit Marketplace" [ref=e1311] [cursor=pointer]:
+                    - /url: /marketplace?store=tathaastu
+            - generic [ref=e1312]:
+              - generic [ref=e1313]:
+                - generic [ref=e1314]: TC
+                - generic [ref=e1316]:
+                  - generic [ref=e1317]: Silver
+                  - link [ref=e1322] [cursor=pointer]:
+                    - /url: /stores/the-cloud-store
+                    - heading "The Cloud Store" [level=3] [ref=e1323]
+                  - generic [ref=e1324]: Tamrakar Complex
+              - generic [ref=e1328]:
+                - paragraph [ref=e1329]: Leading tech provider offering genuine products and certified repair services at Tamrakar Complex.
+                - generic [ref=e1330]: Sales
+              - generic [ref=e1332]:
+                - generic [ref=e1333]: "Shop #5D"
+                - generic [ref=e1340]:
+                  - link "Store Profile" [ref=e1341] [cursor=pointer]:
+                    - /url: /stores/the-cloud-store
+                  - link "Visit Marketplace" [ref=e1342] [cursor=pointer]:
+                    - /url: /marketplace?store=the-cloud-store
+        - generic [ref=e1343]:
+          - generic [ref=e1351]:
+            - heading "Other Stores (118)" [level=2] [ref=e1352]:
+              - text: Other Stores
+              - generic [ref=e1353]: (118)
+            - paragraph [ref=e1354]: These stores haven't listed their full details yet
+          - generic [ref=e1355]:
+            - generic [ref=e1356]:
+              - link "DS Demo Store 0090 - New Road" [ref=e1357] [cursor=pointer]:
+                - /url: /stores/demo-store-0090
+                - generic [ref=e1358]: DS
+                - generic [ref=e1360]: Demo Store 0090 - New Road
+              - link "DS Demo Store 0120 - New Road" [ref=e1363] [cursor=pointer]:
+                - /url: /stores/demo-store-0120
+                - generic [ref=e1364]: DS
+                - generic [ref=e1366]: Demo Store 0120 - New Road
+              - link "DS Demo Store 0150 - New Road" [ref=e1369] [cursor=pointer]:
+                - /url: /stores/demo-store-0150
+                - generic [ref=e1370]: DS
+                - generic [ref=e1372]: Demo Store 0150 - New Road
+              - link "DS Demo Store 0180 - New Road" [ref=e1375] [cursor=pointer]:
+                - /url: /stores/demo-store-0180
+                - generic [ref=e1376]: DS
+                - generic [ref=e1378]: Demo Store 0180 - New Road
+              - link "DS Demo Store 0210 - New Road" [ref=e1381] [cursor=pointer]:
+                - /url: /stores/demo-store-0210
+                - generic [ref=e1382]: DS
+                - generic [ref=e1384]: Demo Store 0210 - New Road
+              - link "DS Demo Store 0240 - New Road" [ref=e1387] [cursor=pointer]:
+                - /url: /stores/demo-store-0240
+                - generic [ref=e1388]: DS
+                - generic [ref=e1390]: Demo Store 0240 - New Road
+              - link "DS Demo Store 0270 - New Road" [ref=e1393] [cursor=pointer]:
+                - /url: /stores/demo-store-0270
+                - generic [ref=e1394]: DS
+                - generic [ref=e1396]: Demo Store 0270 - New Road
+              - link "DS Demo Store 0300 - New Road" [ref=e1399] [cursor=pointer]:
+                - /url: /stores/demo-store-0300
+                - generic [ref=e1400]: DS
+                - generic [ref=e1402]: Demo Store 0300 - New Road
+              - link "DS Demo Store 0330 - New Road" [ref=e1405] [cursor=pointer]:
+                - /url: /stores/demo-store-0330
+                - generic [ref=e1406]: DS
+                - generic [ref=e1408]: Demo Store 0330 - New Road
+              - link "DS Demo Store 0360 - New Road" [ref=e1411] [cursor=pointer]:
+                - /url: /stores/demo-store-0360
+                - generic [ref=e1412]: DS
+                - generic [ref=e1414]: Demo Store 0360 - New Road
+              - link "DS Demo Store 0390 - New Road" [ref=e1417] [cursor=pointer]:
+                - /url: /stores/demo-store-0390
+                - generic [ref=e1418]: DS
+                - generic [ref=e1420]: Demo Store 0390 - New Road
+              - link "DS Demo Store 0420 - New Road" [ref=e1423] [cursor=pointer]:
+                - /url: /stores/demo-store-0420
+                - generic [ref=e1424]: DS
+                - generic [ref=e1426]: Demo Store 0420 - New Road
+              - link "DS Demo Store 0450 - New Road" [ref=e1429] [cursor=pointer]:
+                - /url: /stores/demo-store-0450
+                - generic [ref=e1430]: DS
+                - generic [ref=e1432]: Demo Store 0450 - New Road
+              - link "DS Demo Store 0480 - New Road" [ref=e1435] [cursor=pointer]:
+                - /url: /stores/demo-store-0480
+                - generic [ref=e1436]: DS
+                - generic [ref=e1438]: Demo Store 0480 - New Road
+              - link "DS Demo Store 0510 - New Road" [ref=e1441] [cursor=pointer]:
+                - /url: /stores/demo-store-0510
+                - generic [ref=e1442]: DS
+                - generic [ref=e1444]: Demo Store 0510 - New Road
+              - link "DS Demo Store 0540 - New Road" [ref=e1447] [cursor=pointer]:
+                - /url: /stores/demo-store-0540
+                - generic [ref=e1448]: DS
+                - generic [ref=e1450]: Demo Store 0540 - New Road
+              - link "DS Demo Store 0570 - New Road" [ref=e1453] [cursor=pointer]:
+                - /url: /stores/demo-store-0570
+                - generic [ref=e1454]: DS
+                - generic [ref=e1456]: Demo Store 0570 - New Road
+              - link "DS Demo Store 0600 - New Road" [ref=e1459] [cursor=pointer]:
+                - /url: /stores/demo-store-0600
+                - generic [ref=e1460]: DS
+                - generic [ref=e1462]: Demo Store 0600 - New Road
+              - link "DS Demo Store 0630 - New Road" [ref=e1465] [cursor=pointer]:
+                - /url: /stores/demo-store-0630
+                - generic [ref=e1466]: DS
+                - generic [ref=e1468]: Demo Store 0630 - New Road
+              - link "DS Demo Store 0660 - New Road" [ref=e1471] [cursor=pointer]:
+                - /url: /stores/demo-store-0660
+                - generic [ref=e1472]: DS
+                - generic [ref=e1474]: Demo Store 0660 - New Road
+              - link "DS Demo Store 0690 - New Road" [ref=e1477] [cursor=pointer]:
+                - /url: /stores/demo-store-0690
+                - generic [ref=e1478]: DS
+                - generic [ref=e1480]: Demo Store 0690 - New Road
+              - link "DS Demo Store 0720 - New Road" [ref=e1483] [cursor=pointer]:
+                - /url: /stores/demo-store-0720
+                - generic [ref=e1484]: DS
+                - generic [ref=e1486]: Demo Store 0720 - New Road
+              - link "DS Demo Store 0750 - New Road" [ref=e1489] [cursor=pointer]:
+                - /url: /stores/demo-store-0750
+                - generic [ref=e1490]: DS
+                - generic [ref=e1492]: Demo Store 0750 - New Road
+              - link "DS Demo Store 0780 - New Road" [ref=e1495] [cursor=pointer]:
+                - /url: /stores/demo-store-0780
+                - generic [ref=e1496]: DS
+                - generic [ref=e1498]: Demo Store 0780 - New Road
+              - link "DS Demo Store 0810 - New Road" [ref=e1501] [cursor=pointer]:
+                - /url: /stores/demo-store-0810
+                - generic [ref=e1502]: DS
+                - generic [ref=e1504]: Demo Store 0810 - New Road
+              - link "DS Demo Store 0840 - New Road" [ref=e1507] [cursor=pointer]:
+                - /url: /stores/demo-store-0840
+                - generic [ref=e1508]: DS
+                - generic [ref=e1510]: Demo Store 0840 - New Road
+              - link "DS Demo Store 0870 - New Road" [ref=e1513] [cursor=pointer]:
+                - /url: /stores/demo-store-0870
+                - generic [ref=e1514]: DS
+                - generic [ref=e1516]: Demo Store 0870 - New Road
+              - link "DS Demo Store 0900 - New Road" [ref=e1519] [cursor=pointer]:
+                - /url: /stores/demo-store-0900
+                - generic [ref=e1520]: DS
+                - generic [ref=e1522]: Demo Store 0900 - New Road
+              - link "DS Demo Store 0930 - New Road" [ref=e1525] [cursor=pointer]:
+                - /url: /stores/demo-store-0930
+                - generic [ref=e1526]: DS
+                - generic [ref=e1528]: Demo Store 0930 - New Road
+              - link "DS Demo Store 0960 - New Road" [ref=e1531] [cursor=pointer]:
+                - /url: /stores/demo-store-0960
+                - generic [ref=e1532]: DS
+                - generic [ref=e1534]: Demo Store 0960 - New Road
+              - link "DS Demo Store 0990 - New Road" [ref=e1537] [cursor=pointer]:
+                - /url: /stores/demo-store-0990
+                - generic [ref=e1538]: DS
+                - generic [ref=e1540]: Demo Store 0990 - New Road
+              - link "AT Apple Trade Hub" [ref=e1543] [cursor=pointer]:
+                - /url: /stores/apple-trade-hub
+                - generic [ref=e1544]: AT
+                - generic [ref=e1546]: Apple Trade Hub
+              - link "BT Best Tech Center" [ref=e1549] [cursor=pointer]:
+                - /url: /stores/best-tech-center
+                - generic [ref=e1550]: BT
+                - generic [ref=e1552]: Best Tech Center
+              - link "BS BIG Smart Phone World" [ref=e1555] [cursor=pointer]:
+                - /url: /stores/big-smart-phone-world
+                - generic [ref=e1556]: BS
+                - generic [ref=e1558]: BIG Smart Phone World
+              - link "CP Cell Phonix (Kalpana)" [ref=e1561] [cursor=pointer]:
+                - /url: /stores/cell-phonix-kalpana
+                - generic [ref=e1562]: CP
+                - generic [ref=e1564]: Cell Phonix (Kalpana)
+              - link "CV Computronics Vision" [ref=e1567] [cursor=pointer]:
+                - /url: /stores/computronics-vision
+                - generic [ref=e1568]: CV
+                - generic [ref=e1570]: Computronics Vision
+              - link "DM DD Mobile Hub" [ref=e1573] [cursor=pointer]:
+                - /url: /stores/dd-mobile-hub
+                - generic [ref=e1574]: DM
+                - generic [ref=e1576]: DD Mobile Hub
+              - link "DM Demand Mobile" [ref=e1579] [cursor=pointer]:
+                - /url: /stores/demand-mobile
+                - generic [ref=e1580]: DM
+                - generic [ref=e1582]: Demand Mobile
+              - link "DS Demo Store 0084 - Butwal" [ref=e1585] [cursor=pointer]:
+                - /url: /stores/demo-store-0084
+                - generic [ref=e1586]: DS
+                - generic [ref=e1588]: Demo Store 0084 - Butwal
+              - link "DS Demo Store 0087 - Itahari" [ref=e1591] [cursor=pointer]:
+                - /url: /stores/demo-store-0087
+                - generic [ref=e1592]: DS
+                - generic [ref=e1594]: Demo Store 0087 - Itahari
+              - link "DS Demo Store 0093 - Pokhara" [ref=e1597] [cursor=pointer]:
+                - /url: /stores/demo-store-0093
+                - generic [ref=e1598]: DS
+                - generic [ref=e1600]: Demo Store 0093 - Pokhara
+              - link "DS Demo Store 0096 - Dharan" [ref=e1603] [cursor=pointer]:
+                - /url: /stores/demo-store-0096
+                - generic [ref=e1604]: DS
+                - generic [ref=e1606]: Demo Store 0096 - Dharan
+              - link "DS Demo Store 0099 - Janakpur" [ref=e1609] [cursor=pointer]:
+                - /url: /stores/demo-store-0099
+                - generic [ref=e1610]: DS
+                - generic [ref=e1612]: Demo Store 0099 - Janakpur
+              - link "DS Demo Store 0105 - Biratnagar" [ref=e1615] [cursor=pointer]:
+                - /url: /stores/demo-store-0105
+                - generic [ref=e1616]: DS
+                - generic [ref=e1618]: Demo Store 0105 - Biratnagar
+              - link "DS Demo Store 0108 - Hetauda" [ref=e1621] [cursor=pointer]:
+                - /url: /stores/demo-store-0108
+                - generic [ref=e1622]: DS
+                - generic [ref=e1624]: Demo Store 0108 - Hetauda
+              - link "DS Demo Store 0111 - Thamel" [ref=e1627] [cursor=pointer]:
+                - /url: /stores/demo-store-0111
+                - generic [ref=e1628]: DS
+                - generic [ref=e1630]: Demo Store 0111 - Thamel
+              - link "DS Demo Store 0114 - Butwal" [ref=e1633] [cursor=pointer]:
+                - /url: /stores/demo-store-0114
+                - generic [ref=e1634]: DS
+                - generic [ref=e1636]: Demo Store 0114 - Butwal
+              - link "DS Demo Store 0117 - Itahari" [ref=e1639] [cursor=pointer]:
+                - /url: /stores/demo-store-0117
+                - generic [ref=e1640]: DS
+                - generic [ref=e1642]: Demo Store 0117 - Itahari
+              - link "DS Demo Store 0123 - Pokhara" [ref=e1645] [cursor=pointer]:
+                - /url: /stores/demo-store-0123
+                - generic [ref=e1646]: DS
+                - generic [ref=e1648]: Demo Store 0123 - Pokhara
+              - link "DS Demo Store 0126 - Dharan" [ref=e1651] [cursor=pointer]:
+                - /url: /stores/demo-store-0126
+                - generic [ref=e1652]: DS
+                - generic [ref=e1654]: Demo Store 0126 - Dharan
+              - link "DS Demo Store 0129 - Janakpur" [ref=e1657] [cursor=pointer]:
+                - /url: /stores/demo-store-0129
+                - generic [ref=e1658]: DS
+                - generic [ref=e1660]: Demo Store 0129 - Janakpur
+              - link "DS Demo Store 0132 - Patan" [ref=e1663] [cursor=pointer]:
+                - /url: /stores/demo-store-0132
+                - generic [ref=e1664]: DS
+                - generic [ref=e1666]: Demo Store 0132 - Patan
+              - link "DS Demo Store 0135 - Biratnagar" [ref=e1669] [cursor=pointer]:
+                - /url: /stores/demo-store-0135
+                - generic [ref=e1670]: DS
+                - generic [ref=e1672]: Demo Store 0135 - Biratnagar
+              - link "DM Digi Mobile" [ref=e1675] [cursor=pointer]:
+                - /url: /stores/digi-mobile
+                - generic [ref=e1676]: DM
+                - generic [ref=e1678]: Digi Mobile
+              - link "DM Doctor Mobile" [ref=e1681] [cursor=pointer]:
+                - /url: /stores/doctor-mobile
+                - generic [ref=e1682]: DM
+                - generic [ref=e1684]: Doctor Mobile
+              - link "EM E-Zone Mobile (Ground Floor)" [ref=e1687] [cursor=pointer]:
+                - /url: /stores/ezone-mobile-ground-floor
+                - generic [ref=e1688]: EM
+                - generic [ref=e1690]: E-Zone Mobile (Ground Floor)
+              - link "EM Easy Mobile Care" [ref=e1693] [cursor=pointer]:
+                - /url: /stores/easy-mobile-care
+                - generic [ref=e1694]: EM
+                - generic [ref=e1696]: Easy Mobile Care
+              - link "EM Emmanuel Mobile Care Pvt. Ltd." [ref=e1699] [cursor=pointer]:
+                - /url: /stores/emmanuel-mobile-care-pvt-ltd
+                - generic [ref=e1700]: EM
+                - generic [ref=e1702]: Emmanuel Mobile Care Pvt. Ltd.
+              - link "EN ETSX Nepal" [ref=e1705] [cursor=pointer]:
+                - /url: /stores/etsx-nepal
+                - generic [ref=e1706]: EN
+                - generic [ref=e1708]: ETSX Nepal
+              - link "EE ExcuseMe Electronics Pvt. Ltd." [ref=e1711] [cursor=pointer]:
+                - /url: /stores/excuseme-electronics-pvt-ltd
+                - generic [ref=e1712]: EE
+                - generic [ref=e1714]: ExcuseMe Electronics Pvt. Ltd.
+              - link "EL ExcuseMe Laptop Zone" [ref=e1717] [cursor=pointer]:
+                - /url: /stores/excuseme-laptop-zone
+                - generic [ref=e1718]: EL
+                - generic [ref=e1720]: ExcuseMe Laptop Zone
+              - link "FG Fourteen G Mobile" [ref=e1723] [cursor=pointer]:
+                - /url: /stores/fourteen-g-mobile
+                - generic [ref=e1724]: FG
+                - generic [ref=e1726]: Fourteen G Mobile
+              - link "GS Gizma Store" [ref=e1729] [cursor=pointer]:
+                - /url: /stores/gizma-store
+                - generic [ref=e1730]: GS
+                - generic [ref=e1732]: Gizma Store
+              - link "IH Icefall Hub (Sagar)" [ref=e1735] [cursor=pointer]:
+                - /url: /stores/icefall-hub-sagar
+                - generic [ref=e1736]: IH
+                - generic [ref=e1738]: Icefall Hub (Sagar)
+              - link "IG Infinity Gadgets & Tech" [ref=e1741] [cursor=pointer]:
+                - /url: /stores/infinity-gadgets-tech
+                - generic [ref=e1742]: IG
+                - generic [ref=e1744]: Infinity Gadgets & Tech
+              - link "I IZONE" [ref=e1747] [cursor=pointer]:
+                - /url: /stores/izone
+                - generic [ref=e1748]: I
+                - generic [ref=e1750]: IZONE
+              - link "JL Jio Laptop Zone" [ref=e1753] [cursor=pointer]:
+                - /url: /stores/jio-laptop-zone
+                - generic [ref=e1754]: JL
+                - generic [ref=e1756]: Jio Laptop Zone
+              - link "JM JU Mobile" [ref=e1759] [cursor=pointer]:
+                - /url: /stores/ju-mobile
+                - generic [ref=e1760]: JM
+                - generic [ref=e1762]: JU Mobile
+              - link "KM Kamal Mobile" [ref=e1765] [cursor=pointer]:
+                - /url: /stores/kamal-mobile
+                - generic [ref=e1766]: KM
+                - generic [ref=e1768]: Kamal Mobile
+              - link "MM MERINA Mobile Center" [ref=e1771] [cursor=pointer]:
+                - /url: /stores/merina-mobile-center
+                - generic [ref=e1772]: MM
+                - generic [ref=e1774]: MERINA Mobile Center
+              - link "MS Mi Service Center" [ref=e1777] [cursor=pointer]:
+                - /url: /stores/mi-service-center
+                - generic [ref=e1778]: MS
+                - generic [ref=e1780]: Mi Service Center
+              - link "MM Micro Mobile House Pvt. Ltd." [ref=e1783] [cursor=pointer]:
+                - /url: /stores/micro-mobile-house-pvt-ltd
+                - generic [ref=e1784]: MM
+                - generic [ref=e1786]: Micro Mobile House Pvt. Ltd.
+              - link "M2 MK 2" [ref=e1789] [cursor=pointer]:
+                - /url: /stores/mk-2
+                - generic [ref=e1790]: M2
+                - generic [ref=e1792]: MK 2
+              - link "MM MLC Mobile Store" [ref=e1795] [cursor=pointer]:
+                - /url: /stores/mlc-mobile-store
+                - generic [ref=e1796]: MM
+                - generic [ref=e1798]: MLC Mobile Store
+              - link "MM MOBITECH Mobile Store" [ref=e1801] [cursor=pointer]:
+                - /url: /stores/mobitech-mobile-store
+                - generic [ref=e1802]: MM
+                - generic [ref=e1804]: MOBITECH Mobile Store
+              - link "NS Newroad Show Nepal" [ref=e1807] [cursor=pointer]:
+                - /url: /stores/newroad-show-nepal
+                - generic [ref=e1808]: NS
+                - generic [ref=e1810]: Newroad Show Nepal
+              - link "OM Ocean Mobile Zone" [ref=e1813] [cursor=pointer]:
+                - /url: /stores/ocean-mobile-zone
+                - generic [ref=e1814]: OM
+                - generic [ref=e1816]: Ocean Mobile Zone
+              - link "OS One Store" [ref=e1819] [cursor=pointer]:
+                - /url: /stores/one-store
+                - generic [ref=e1820]: OS
+                - generic [ref=e1822]: One Store
+              - link "OS OnTech Store Pvt. Ltd." [ref=e1825] [cursor=pointer]:
+                - /url: /stores/ontech-store-pvt-ltd
+                - generic [ref=e1826]: OS
+                - generic [ref=e1828]: OnTech Store Pvt. Ltd.
+              - link "PM PEAK Mobile" [ref=e1831] [cursor=pointer]:
+                - /url: /stores/peak-mobile
+                - generic [ref=e1832]: PM
+                - generic [ref=e1834]: PEAK Mobile
+              - link "PP Pixel Plus LTD" [ref=e1837] [cursor=pointer]:
+                - /url: /stores/pixel-plus-ltd
+                - generic [ref=e1838]: PP
+                - generic [ref=e1840]: Pixel Plus LTD
+              - link "PE Prince Electronics Pvt. Ltd." [ref=e1843] [cursor=pointer]:
+                - /url: /stores/prince-electronics-pvt-ltd
+                - generic [ref=e1844]: PE
+                - generic [ref=e1846]: Prince Electronics Pvt. Ltd.
+              - link "QM Quick Mobile" [ref=e1849] [cursor=pointer]:
+                - /url: /stores/quick-mobile
+                - generic [ref=e1850]: QM
+                - generic [ref=e1852]: Quick Mobile
+              - link "RM Relief Mobile Store Pvt. Ltd." [ref=e1855] [cursor=pointer]:
+                - /url: /stores/relief-mobile-store-pvt-ltd
+                - generic [ref=e1856]: RM
+                - generic [ref=e1858]: Relief Mobile Store Pvt. Ltd.
+              - link "SM Samsung Mobile & Electronics Pvt. Ltd." [ref=e1861] [cursor=pointer]:
+                - /url: /stores/samsung-mobile-electronics-pvt-ltd
+                - generic [ref=e1862]: SM
+                - generic [ref=e1864]: Samsung Mobile & Electronics Pvt. Ltd.
+              - link "TE TMF Enterprises" [ref=e1867] [cursor=pointer]:
+                - /url: /stores/tmf-enterprises
+                - generic [ref=e1868]: TE
+                - generic [ref=e1870]: TMF Enterprises
+              - link "T TRENDZ" [ref=e1873] [cursor=pointer]:
+                - /url: /stores/trendz
+                - generic [ref=e1874]: T
+                - generic [ref=e1876]: TRENDZ
+              - link "TF Two Four Six" [ref=e1879] [cursor=pointer]:
+                - /url: /stores/two-four-six
+                - generic [ref=e1880]: TF
+                - generic [ref=e1882]: Two Four Six
+              - link "YM Yantra Mobile Hub" [ref=e1885] [cursor=pointer]:
+                - /url: /stores/yantra-mobile-hub
+                - generic [ref=e1886]: YM
+                - generic [ref=e1888]: Yantra Mobile Hub
+              - link "ZM Zenith Mobile Hub Pvt. Ltd." [ref=e1891] [cursor=pointer]:
+                - /url: /stores/zenith-mobile-hub-pvt-ltd
+                - generic [ref=e1892]: ZM
+                - generic [ref=e1894]: Zenith Mobile Hub Pvt. Ltd.
+              - link "ZG Zokia G2" [ref=e1897] [cursor=pointer]:
+                - /url: /stores/zokia-g2
+                - generic [ref=e1898]: ZG
+                - generic [ref=e1900]: Zokia G2
+              - link "A A.H." [ref=e1903] [cursor=pointer]:
+                - /url: /stores/a-h
+                - generic [ref=e1904]: A
+                - generic [ref=e1906]: A.H.
+              - link "AA Apple Asia Nepal" [ref=e1909] [cursor=pointer]:
+                - /url: /stores/apple-asia-nepal
+                - generic [ref=e1910]: AA
+                - generic [ref=e1912]: Apple Asia Nepal
+              - link "AS Apple Store ExcuseMe" [ref=e1915] [cursor=pointer]:
+                - /url: /stores/apple-store-excuseme
+                - generic [ref=e1916]: AS
+                - generic [ref=e1918]: Apple Store ExcuseMe
+              - link "AS AT Stores NPL" [ref=e1921] [cursor=pointer]:
+                - /url: /stores/at-stores-npl
+                - generic [ref=e1922]: AS
+                - generic [ref=e1924]: AT Stores NPL
+              - link "CP Cell Phone" [ref=e1927] [cursor=pointer]:
+                - /url: /stores/cell-phone
+                - generic [ref=e1928]: CP
+                - generic [ref=e1930]: Cell Phone
+              - link "EM E-Zone Mobile" [ref=e1933] [cursor=pointer]:
+                - /url: /stores/e-zone-mobile
+                - generic [ref=e1934]: EM
+                - generic [ref=e1936]: E-Zone Mobile
+              - link "EM E-Zone Mobile" [ref=e1939] [cursor=pointer]:
+                - /url: /stores/e-zone-mobile-2
+                - generic [ref=e1940]: EM
+                - generic [ref=e1942]: E-Zone Mobile
+              - link "ET EvoStore Tamrakar" [ref=e1945] [cursor=pointer]:
+                - /url: /stores/evostore-tamrakar
+                - generic [ref=e1946]: ET
+                - generic [ref=e1948]: EvoStore Tamrakar
+              - link "FT Future Tech Trade Pvt. Ltd." [ref=e1951] [cursor=pointer]:
+                - /url: /stores/future-tech-trade-pvt-ltd
+                - generic [ref=e1952]: FT
+                - generic [ref=e1954]: Future Tech Trade Pvt. Ltd.
+              - link "GN Gadget Nepal" [ref=e1957] [cursor=pointer]:
+                - /url: /stores/gadget-nepal
+                - generic [ref=e1958]: GN
+                - generic [ref=e1960]: Gadget Nepal
+              - link "G Gidgets" [ref=e1963] [cursor=pointer]:
+                - /url: /stores/gidgets
+                - generic [ref=e1964]: G
+                - generic [ref=e1966]: Gidgets
+              - link "GP Global Phone Arena" [ref=e1969] [cursor=pointer]:
+                - /url: /stores/global-phone-arena
+                - generic [ref=e1970]: GP
+                - generic [ref=e1972]: Global Phone Arena
+              - link "JM Jio Mobiles World" [ref=e1975] [cursor=pointer]:
+                - /url: /stores/jio-mobiles-world
+                - generic [ref=e1976]: JM
+                - generic [ref=e1978]: Jio Mobiles World
+              - link "JS Joy Store" [ref=e1981] [cursor=pointer]:
+                - /url: /stores/joy-store
+                - generic [ref=e1982]: JS
+                - generic [ref=e1984]: Joy Store
+              - link "JM JS Mobile" [ref=e1987] [cursor=pointer]:
+                - /url: /stores/js-mobile
+                - generic [ref=e1988]: JM
+                - generic [ref=e1990]: JS Mobile
+              - link "K& K & K Mobile Hub" [ref=e1993] [cursor=pointer]:
+                - /url: /stores/k-k-mobile-hub
+                - generic [ref=e1994]: K&
+                - generic [ref=e1996]: K & K Mobile Hub
+              - link "LZ Laptop Zone" [ref=e1999] [cursor=pointer]:
+                - /url: /stores/laptop-zone
+                - generic [ref=e2000]: LZ
+                - generic [ref=e2002]: Laptop Zone
+              - link "MM Mr. Mobi Pvt. Ltd." [ref=e2005] [cursor=pointer]:
+                - /url: /stores/mr-mobi-pvt-ltd
+                - generic [ref=e2006]: MM
+                - generic [ref=e2008]: Mr. Mobi Pvt. Ltd.
+              - link "RM R.K. Mobile Repairing" [ref=e2011] [cursor=pointer]:
+                - /url: /stores/r-k-mobile-repairing
+                - generic [ref=e2012]: RM
+                - generic [ref=e2014]: R.K. Mobile Repairing
+              - link "S( Shop (Raju Ji)" [ref=e2017] [cursor=pointer]:
+                - /url: /stores/shop-raju-ji
+                - generic [ref=e2018]: S(
+                - generic [ref=e2020]: Shop (Raju Ji)
+              - link "SW Smart Watch Gallery" [ref=e2023] [cursor=pointer]:
+                - /url: /stores/smart-watch-gallery
+                - generic [ref=e2024]: SW
+                - generic [ref=e2026]: Smart Watch Gallery
+              - link "TM Tamrakar Mobile Hub" [ref=e2029] [cursor=pointer]:
+                - /url: /stores/tamrakar-mobile-hub
+                - generic [ref=e2030]: TM
+                - generic [ref=e2032]: Tamrakar Mobile Hub
+              - link "TW Tele World" [ref=e2035] [cursor=pointer]:
+                - /url: /stores/tele-world
+                - generic [ref=e2036]: TW
+                - generic [ref=e2038]: Tele World
+              - link "TC The Cellular Point" [ref=e2041] [cursor=pointer]:
+                - /url: /stores/the-cellular-point
+                - generic [ref=e2042]: TC
+                - generic [ref=e2044]: The Cellular Point
+              - link "TM The Mobile Repair" [ref=e2047] [cursor=pointer]:
+                - /url: /stores/the-mobile-repair
+                - generic [ref=e2048]: TM
+                - generic [ref=e2050]: The Mobile Repair
+              - link "TM Tirupati Mobile Center" [ref=e2053] [cursor=pointer]:
+                - /url: /stores/tirupati-mobile-center
+                - generic [ref=e2054]: TM
+                - generic [ref=e2056]: Tirupati Mobile Center
+              - link "WS WAVE Store" [ref=e2059] [cursor=pointer]:
+                - /url: /stores/wave-store
+                - generic [ref=e2060]: WS
+                - generic [ref=e2062]: WAVE Store
+            - generic [ref=e2065]:
+              - generic [ref=e2066]:
+                - paragraph [ref=e2067]: Are you one of these store owners?
+                - paragraph [ref=e2068]: Subscribe to a Silver, Gold, or Diamond plan to unlock your full listing — phone, email, website, services, and a dedicated profile page.
+              - link "Get Listed" [ref=e2069] [cursor=pointer]:
+                - /url: /stores/apply
+        - generic [ref=e2071]:
+          - generic [ref=e2072]:
+            - generic [ref=e2073]:
+              - generic [ref=e2074]: Diamond
+              - generic [ref=e2078]: Gold
+              - generic [ref=e2081]: Silver
+            - heading "List your store at Tamrakar Complex" [level=2] [ref=e2085]
+            - paragraph [ref=e2086]: Get discovered by thousands of buyers. Compare listing limits, contact visibility, analytics, team access, verification, and featured placement before choosing a plan.
+            - generic [ref=e2087]:
+              - generic [ref=e2088]: Silver — Premium profile
+              - generic [ref=e2089]: Gold — Public contact + boost
+              - generic [ref=e2090]: Diamond — Maximum visibility
+          - generic [ref=e2091]:
+            - link "Compare Plans" [ref=e2092] [cursor=pointer]:
+              - /url: /stores/pricing
+            - link "Apply for a store" [ref=e2093] [cursor=pointer]:
+              - /url: /stores/apply
+    - contentinfo [ref=e2094]:
+      - generic [ref=e2097]:
+        - heading "Stay Ahead of the Gadget Market" [level=3] [ref=e2098]
+        - paragraph [ref=e2099]: Get product launches, price updates, trade-in opportunities, and repair tips in your inbox.
+        - generic [ref=e2100]:
+          - textbox "Enter your email" [ref=e2101]
+          - button "Subscribe" [ref=e2102] [cursor=pointer]
+      - generic [ref=e2103]:
+        - generic [ref=e2104]:
+          - generic [ref=e2105]:
+            - link "Tamrakar Complex TamrakarComplex" [ref=e2106] [cursor=pointer]:
+              - /url: /
+              - img "Tamrakar Complex" [ref=e2108]
+              - generic [ref=e2109]: TamrakarComplex
+            - paragraph [ref=e2110]: Tamrakar Complex brings product discovery, price intelligence, instant selling, exchange, repair booking, and trusted store discovery into one Nepal-first gadget platform.
+            - generic [ref=e2111]:
+              - heading "Contact" [level=4] [ref=e2112]
+              - list [ref=e2113]:
+                - listitem [ref=e2114]:
+                  - generic [ref=e2118]: New Road, Kathmandu Nepal
+                - listitem [ref=e2119]:
+                  - link "+977-015351731" [ref=e2122] [cursor=pointer]:
+                    - /url: tel:+977-015351731
+                  - link "Chat" [ref=e2123] [cursor=pointer]:
+                    - /url: https://api.whatsapp.com/send?phone=+9779851091542
+                - listitem [ref=e2127]:
+                  - link "info@tamrakarcomplex.com" [ref=e2131] [cursor=pointer]:
+                    - /url: mailto:info@tamrakarcomplex.com
+          - generic [ref=e2132]:
+            - heading "Buy" [level=4] [ref=e2133]
+            - list [ref=e2134]:
+              - listitem [ref=e2135]:
+                - link "Buy Gadgets" [ref=e2136] [cursor=pointer]:
+                  - /url: /cat/mobiles?tab=buy
+              - listitem [ref=e2137]:
+                - link "Mobile Price" [ref=e2138] [cursor=pointer]:
+                  - /url: /cat/mobiles
+              - listitem [ref=e2139]:
+                - link "Laptop Price" [ref=e2140] [cursor=pointer]:
+                  - /url: /laptop-price
+              - listitem [ref=e2141]:
+                - link "Compare" [ref=e2142] [cursor=pointer]:
+                  - /url: /compare
+              - listitem [ref=e2143]:
+                - link "Marketplace" [ref=e2144] [cursor=pointer]:
+                  - /url: /marketplace
+              - listitem [ref=e2145]:
+                - link "Stores" [ref=e2146] [cursor=pointer]:
+                  - /url: /stores
+          - generic [ref=e2147]:
+            - heading "Learn" [level=4] [ref=e2148]
+            - list [ref=e2149]:
+              - listitem [ref=e2150]:
+                - link "News" [ref=e2151] [cursor=pointer]:
+                  - /url: /stores/article
+              - listitem [ref=e2152]:
+                - link "Reviews" [ref=e2153] [cursor=pointer]:
+                  - /url: /reviews
+              - listitem [ref=e2154]:
+                - link "Mobile Guides" [ref=e2155] [cursor=pointer]:
+                  - /url: /mobile-guides
+              - listitem [ref=e2156]:
+                - link "Laptop Guides" [ref=e2157] [cursor=pointer]:
+                  - /url: /laptop-guides
+          - generic [ref=e2158]:
+            - heading "Company" [level=4] [ref=e2159]
+            - list [ref=e2160]:
+              - listitem [ref=e2161]:
+                - link "About Us" [ref=e2162] [cursor=pointer]:
+                  - /url: /about-us
+              - listitem [ref=e2163]:
+                - link "Contact Us" [ref=e2164] [cursor=pointer]:
+                  - /url: /contact-us
+              - listitem [ref=e2165]:
+                - link "Privacy Policy" [ref=e2166] [cursor=pointer]:
+                  - /url: /privacy-policy
+              - listitem [ref=e2167]:
+                - link "Terms of Service" [ref=e2168] [cursor=pointer]:
+                  - /url: /terms-of-service
+              - listitem [ref=e2169]:
+                - link "Shipping & Delivery" [ref=e2170] [cursor=pointer]:
+                  - /url: /shipping-delivery
+              - listitem [ref=e2171]:
+                - link "Returns & Refunds" [ref=e2172] [cursor=pointer]:
+                  - /url: /returns-refunds
+              - listitem [ref=e2173]:
+                - link "Marketplace Disclosure" [ref=e2174] [cursor=pointer]:
+                  - /url: /marketplace-disclosure
+        - generic [ref=e2175]:
+          - generic [ref=e2176]: © 2026 Tamrakar Complex. All rights reserved.
+          - generic [ref=e2177]: "Total Visitors: 0"

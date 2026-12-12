@@ -1,0 +1,14 @@
+
+ RUN  v3.2.7 /Users/sc/Downloads/tamrakar-main
+
+ ✓ src/lib/imageUpload.test.ts (6 tests) 251ms
+ ✓ src/lib/productCatalogNormalization.test.ts (3 tests) 741ms
+   ✓ product catalog normalization > parses and formats NPR prices consistently  720ms
+ ✓ src/lib/productEditor.test.ts (20 tests) 796ms
+   ✓ product editing contract > normalizes saved data without inventing ratings or stock changes  768ms
+
+ Test Files  3 passed (3)
+      Tests  29 passed (29)
+   Start at  07:56:09
+   Duration  23.34s (transform 1.19s, setup 19.33s, collect 3.71s, tests 1.79s, environment 22.69s, prepare 11.75s)
+

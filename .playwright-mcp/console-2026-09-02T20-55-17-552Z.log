@@ -1,0 +1,75 @@
+[    1122ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:8080/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:21608
+[    1474ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/auth:0
+[   98817ms] [WARNING] User authenticated but NO ROLE FOUND. Attempting auto-bootstrap... @ http://localhost:8080/src/pages/Auth.tsx:76
+[   99571ms] [INFO] Auth: Redirecting user based on role. {email: gsmktm@gmail.com, role: suadmin, from: /} @ http://localhost:8080/src/pages/Auth.tsx:65
+[   99571ms] [INFO] Auth: Target path resolved to: /suadmin @ http://localhost:8080/src/pages/Auth.tsx:71
+[  101909ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/unlocking_requests?select=*&status=eq.pending:0
+[  101910ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/unlocking_requests?select=*:0
+[  101912ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/community_listings?select=*:0
+[ 3664419ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://tvgmnjuexdgtgtqhrjok.supabase.co/auth/v1/token?grant_type=refresh_token:0
+[ 3664420ms] [ERROR] TypeError: Failed to fetch
+    at resilientSupabaseFetch (http://localhost:8080/src/integrations/supabase/client.ts:26:47)
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12737:25
+    at _handleRequest2 (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:13047:20)
+    at _request (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:13037:22)
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:18744:22
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12805:32
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12817:7
+    at new Promise (<anonymous>)
+    at retryable (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12800:19)
+    at SupabaseAuthClient._refreshAccessToken (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:18739:20) @ http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:13048
+[ 3724437ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://tvgmnjuexdgtgtqhrjok.supabase.co/auth/v1/token?grant_type=refresh_token:0
+[ 3724437ms] [ERROR] TypeError: Failed to fetch
+    at resilientSupabaseFetch (http://localhost:8080/src/integrations/supabase/client.ts:26:47)
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12737:25
+    at _handleRequest2 (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:13047:20)
+    at _request (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:13037:22)
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:18744:22
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12805:32
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12817:7
+    at new Promise (<anonymous>)
+    at retryable (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12800:19)
+    at SupabaseAuthClient._refreshAccessToken (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:18739:20) @ http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:13048
+[ 3787490ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://tvgmnjuexdgtgtqhrjok.supabase.co/auth/v1/token?grant_type=refresh_token:0
+[ 4535003ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://tvgmnjuexdgtgtqhrjok.supabase.co/auth/v1/token?grant_type=refresh_token:0
+[ 4535003ms] [ERROR] TypeError: Failed to fetch
+    at resilientSupabaseFetch (http://localhost:8080/src/integrations/supabase/client.ts:26:47)
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12737:25
+    at _handleRequest2 (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:13047:20)
+    at _request (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:13037:22)
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:18744:22
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12805:32
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12817:7
+    at new Promise (<anonymous>)
+    at retryable (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12800:19)
+    at SupabaseAuthClient._refreshAccessToken (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:18739:20) @ http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:13048
+[ 4601087ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://tvgmnjuexdgtgtqhrjok.supabase.co/auth/v1/token?grant_type=refresh_token:0
+[ 4601087ms] [ERROR] TypeError: Failed to fetch
+    at resilientSupabaseFetch (http://localhost:8080/src/integrations/supabase/client.ts:26:47)
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12737:25
+    at _handleRequest2 (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:13047:20)
+    at _request (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:13037:22)
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:18744:22
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12805:32
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12817:7
+    at new Promise (<anonymous>)
+    at retryable (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12800:19)
+    at SupabaseAuthClient._refreshAccessToken (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:18739:20) @ http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:13048
+[ 4664142ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://tvgmnjuexdgtgtqhrjok.supabase.co/auth/v1/token?grant_type=refresh_token:0
+[ 4664142ms] [ERROR] TypeError: Failed to fetch
+    at resilientSupabaseFetch (http://localhost:8080/src/integrations/supabase/client.ts:26:47)
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12737:25
+    at _handleRequest2 (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:13047:20)
+    at _request (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:13037:22)
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:18744:22
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12805:32
+    at http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12817:7
+    at new Promise (<anonymous>)
+    at retryable (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:12800:19)
+    at SupabaseAuthClient._refreshAccessToken (http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:18739:20) @ http://localhost:8080/node_modules/.vite/deps/@supabase_supabase-js.js?v=18e89052:13048
+[ 4727193ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://tvgmnjuexdgtgtqhrjok.supabase.co/auth/v1/token?grant_type=refresh_token:0
+[11912428ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:8080/@vite/client:864
+[11913347ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:8080/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:21608
+[11915712ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/unlocking_requests?select=*&status=eq.pending:0
+[11915719ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/unlocking_requests?select=*:0
+[11915724ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/community_listings?select=*:0

@@ -1,0 +1,232 @@
+2026-10-21 19:05:50.438 +0545 [11811] LOG:  starting PostgreSQL 16.13 (Homebrew) on x86_64-apple-darwin21.6.0, compiled by Apple clang version 14.0.0 (clang-1400.0.29.202), 64-bit
+2026-10-21 19:05:50.440 +0545 [11811] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-10-21 19:05:50.441 +0545 [11811] LOG:  listening on Unix socket "/tmp/.s.PGSQL.55439"
+2026-10-21 19:05:50.447 +0545 [11814] LOG:  database system was shut down at 2026-10-21 12:31:34 +0545
+2026-10-21 19:05:50.455 +0545 [11811] LOG:  database system is ready to accept connections
+2026-10-21 19:10:50.455 +0545 [11812] LOG:  checkpoint starting: time
+2026-10-21 19:10:52.993 +0545 [11812] LOG:  checkpoint complete: wrote 28 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.528 s, sync=0.004 s, total=2.539 s; sync files=10, longest=0.002 s, average=0.001 s; distance=115 kB, estimate=115 kB; lsn=0/15302F8, redo lsn=0/15302C0
+2026-10-22 07:41:30.108 +0545 [11327] LOG:  starting PostgreSQL 16.13 (Homebrew) on x86_64-apple-darwin21.6.0, compiled by Apple clang version 14.0.0 (clang-1400.0.29.202), 64-bit
+2026-10-22 07:41:30.110 +0545 [11327] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-10-22 07:41:30.111 +0545 [11327] LOG:  listening on Unix socket "/tmp/.s.PGSQL.55439"
+2026-10-22 07:41:30.127 +0545 [11330] LOG:  database system was interrupted; last known up at 2026-10-21 19:10:52 +0545
+2026-10-22 07:41:30.316 +0545 [11330] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-10-22 07:41:30.337 +0545 [11330] LOG:  redo starts at 0/15302C0
+2026-10-22 07:41:30.338 +0545 [11330] LOG:  invalid record length at 0/15303A8: expected at least 24, got 0
+2026-10-22 07:41:30.338 +0545 [11330] LOG:  redo done at 0/1530370 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-10-22 07:41:30.341 +0545 [11328] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-10-22 07:41:30.346 +0545 [11328] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.006 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/15303A8, redo lsn=0/15303A8
+2026-10-22 07:41:30.351 +0545 [11327] LOG:  database system is ready to accept connections
+2026-10-22 12:40:43.568 +0545 [15674] ERROR:  repair_not_found
+2026-10-22 12:40:43.568 +0545 [15674] CONTEXT:  PL/pgSQL function respond_to_repair_quote(uuid,text,boolean,text) line 19 at RAISE
+2026-10-22 12:40:43.568 +0545 [15674] STATEMENT:  SELECT public.respond_to_repair_quote(NULL,'22222222222222222222222222222222',true,NULL);
+2026-10-22 12:40:43.625 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-22 12:40:43.634 +0545 [11328] LOG:  checkpoint complete: wrote 14 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.002 s, total=0.009 s; sync files=11, longest=0.001 s, average=0.001 s; distance=5084 kB, estimate=5084 kB; lsn=0/1A27420, redo lsn=0/1A273E8
+2026-10-22 12:42:25.338 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-22 12:42:26.072 +0545 [11328] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 1 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.735 s; sync files=10, longest=0.001 s, average=0.001 s; distance=5146 kB, estimate=5146 kB; lsn=0/1F2DD60, redo lsn=0/1F2DD28
+2026-10-22 12:45:12.360 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-22 12:45:12.374 +0545 [11328] LOG:  checkpoint complete: wrote 11 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.011 s, sync=0.001 s, total=0.015 s; sync files=10, longest=0.001 s, average=0.001 s; distance=5160 kB, estimate=5160 kB; lsn=0/2437D90, redo lsn=0/2437D58
+2026-10-22 12:50:12.388 +0545 [11328] LOG:  checkpoint starting: time
+2026-10-22 12:50:13.736 +0545 [11328] LOG:  checkpoint complete: wrote 14 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.336 s, sync=0.003 s, total=1.349 s; sync files=12, longest=0.001 s, average=0.001 s; distance=58 kB, estimate=4649 kB; lsn=0/24466B0, redo lsn=0/2446678
+2026-10-22 12:51:14.189 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-22 12:51:14.198 +0545 [11328] LOG:  checkpoint complete: wrote 8 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.001 s, total=0.009 s; sync files=7, longest=0.001 s, average=0.001 s; distance=5252 kB, estimate=5252 kB; lsn=0/2967720, redo lsn=0/29676E8
+2026-10-22 12:53:38.295 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-22 12:53:38.312 +0545 [11328] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.003 s, total=0.018 s; sync files=10, longest=0.002 s, average=0.001 s; distance=5272 kB, estimate=5272 kB; lsn=0/2E8D860, redo lsn=0/2E8D828
+2026-10-22 12:58:38.323 +0545 [11328] LOG:  checkpoint starting: time
+2026-10-22 12:58:39.167 +0545 [11328] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.663 s, sync=0.007 s, total=0.845 s; sync files=8, longest=0.005 s, average=0.001 s; distance=17 kB, estimate=4746 kB; lsn=0/2E91D70, redo lsn=0/2E91D38
+2026-10-22 12:59:33.123 +0545 [17097] ERROR:  operator does not exist: text = uuid at character 627
+2026-10-22 12:59:33.123 +0545 [17097] HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+2026-10-22 12:59:33.123 +0545 [17097] QUERY:  (NEW.public_status IS DISTINCT FROM OLD.public_status OR NEW.status IS DISTINCT FROM OLD.status) AND
+	   NOT public.has_platform_permission('stores','approve') AND NOT (
+	     public.has_platform_permission('subscriptions','approve') AND OLD.public_status='draft' AND NEW.public_status='published'
+	     AND NEW.status IS NOT DISTINCT FROM OLD.status AND NEW.subscription_status='active'
+	     AND EXISTS(SELECT 1 FROM public.store_applications a WHERE a.linked_store_id=NEW.id AND a.status='approved')
+	     AND EXISTS(SELECT 1 FROM public.subscription_payments p WHERE p.store_id=NEW.id AND p.status='completed' AND p.verified_by=auth.uid()))
+2026-10-22 12:59:33.123 +0545 [17097] CONTEXT:  PL/pgSQL function guard_store_identity() line 16 at IF
+	SQL statement "UPDATE public.stores SET package_id=v_payment.package_id,package_slug=v_package.slug,subscription_status='active',
+	    subscription_start_date=v_start,subscription_end_date=v_end,updated_at=now() WHERE id=v_payment.store_id"
+	PL/pgSQL function verify_store_subscription_payment(uuid) line 39 at SQL statement
+2026-10-22 12:59:33.123 +0545 [17097] STATEMENT:  SELECT public.verify_store_subscription_payment(id) FROM public.subscription_payments WHERE provider_transaction_id='TEST-RENEWAL';
+2026-10-22 12:59:33.176 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-22 12:59:33.184 +0545 [11328] LOG:  checkpoint complete: wrote 8 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.003 s, sync=0.001 s, total=0.008 s; sync files=7, longest=0.001 s, average=0.001 s; distance=5134 kB, estimate=5134 kB; lsn=0/3395758, redo lsn=0/3395720
+2026-10-22 13:03:24.073 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-22 13:03:24.085 +0545 [11328] LOG:  checkpoint complete: wrote 11 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.002 s, total=0.013 s; sync files=10, longest=0.001 s, average=0.001 s; distance=5275 kB, estimate=5275 kB; lsn=0/38BC6A8, redo lsn=0/38BC670
+2026-10-22 13:08:24.096 +0545 [11328] LOG:  checkpoint starting: time
+2026-10-22 13:08:24.712 +0545 [11328] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.607 s, sync=0.002 s, total=0.617 s; sync files=8, longest=0.001 s, average=0.001 s; distance=17 kB, estimate=4749 kB; lsn=0/38C0BB8, redo lsn=0/38C0B80
+2026-10-22 13:19:08.147 +0545 [18628] ERROR:  duplicate key value violates unique constraint "users_pkey"
+2026-10-22 13:19:08.147 +0545 [18628] DETAIL:  Key (id)=(00000000-0000-0000-0000-000000000006) already exists.
+2026-10-22 13:19:08.147 +0545 [18628] STATEMENT:  INSERT INTO auth.users(id,email,email_confirmed_at) VALUES ('00000000-0000-0000-0000-000000000006','unverified@example.test',NULL);
+2026-10-22 13:19:08.263 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-22 13:19:08.285 +0545 [11328] LOG:  checkpoint complete: wrote 8 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.013 s, sync=0.002 s, total=0.022 s; sync files=7, longest=0.001 s, average=0.001 s; distance=5268 kB, estimate=5268 kB; lsn=0/3DE5E18, redo lsn=0/3DE5DE0
+2026-10-22 13:20:00.159 +0545 [18716] ERROR:  FAIL: editing access does not consume another seat
+2026-10-22 13:20:00.159 +0545 [18716] CONTEXT:  PL/pgSQL function test_assert(text,boolean) line 1 at RAISE
+2026-10-22 13:20:00.159 +0545 [18716] STATEMENT:  SELECT public.test_assert('editing access does not consume another seat', (SELECT count(*)=1 AND bool_and(permissions @> ARRAY['leads','products']) FROM public.store_admins WHERE store_id='00000000-0000-0000-0000-000000000101'));
+2026-10-22 13:20:00.238 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-22 13:20:00.308 +0545 [11328] LOG:  checkpoint complete: wrote 11 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.012 s, sync=0.021 s, total=0.071 s; sync files=10, longest=0.020 s, average=0.003 s; distance=5289 kB, estimate=5289 kB; lsn=0/4310440, redo lsn=0/4310408
+2026-10-22 13:21:07.546 +0545 [18812] ERROR:  invalid input syntax for type uuid: "00000000-0000-0000-000000000101" at character 141
+2026-10-22 13:21:07.546 +0545 [18812] STATEMENT:  SELECT public.test_assert('removed seat can be reused by another verified account', EXISTS(SELECT 1 FROM public.store_admins WHERE store_id='00000000-0000-0000-000000000101' AND user_id='00000000-0000-0000-0000-000000000004'));
+2026-10-22 13:21:07.633 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-22 13:21:07.643 +0545 [11328] LOG:  checkpoint complete: wrote 11 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.002 s, total=0.011 s; sync files=10, longest=0.001 s, average=0.001 s; distance=5293 kB, estimate=5293 kB; lsn=0/483B980, redo lsn=0/483B948
+2026-10-22 13:21:57.151 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-22 13:21:57.160 +0545 [11328] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.003 s, total=0.009 s; sync files=10, longest=0.002 s, average=0.001 s; distance=5294 kB, estimate=5294 kB; lsn=0/4D67420, redo lsn=0/4D673E8
+2026-10-22 13:22:37.299 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-22 13:22:37.341 +0545 [11328] LOG:  checkpoint complete: wrote 11 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.017 s, sync=0.017 s, total=0.042 s; sync files=10, longest=0.005 s, average=0.002 s; distance=5295 kB, estimate=5295 kB; lsn=0/52932D0, redo lsn=0/5293298
+2026-10-22 13:27:37.353 +0545 [11328] LOG:  checkpoint starting: time
+2026-10-22 13:27:38.007 +0545 [11328] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.637 s, sync=0.002 s, total=0.655 s; sync files=8, longest=0.001 s, average=0.001 s; distance=17 kB, estimate=4767 kB; lsn=0/52977F0, redo lsn=0/52977B8
+2026-10-22 13:28:31.076 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-22 13:28:31.084 +0545 [11328] LOG:  checkpoint complete: wrote 8 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.001 s, total=0.008 s; sync files=7, longest=0.001 s, average=0.001 s; distance=5280 kB, estimate=5280 kB; lsn=0/57BF810, redo lsn=0/57BF7D8
+2026-10-22 13:33:31.099 +0545 [11328] LOG:  checkpoint starting: time
+2026-10-22 13:33:31.738 +0545 [11328] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.631 s, sync=0.002 s, total=0.640 s; sync files=8, longest=0.002 s, average=0.001 s; distance=17 kB, estimate=4753 kB; lsn=0/57C3D30, redo lsn=0/57C3CF8
+2026-10-22 18:52:15.574 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-22 18:52:15.589 +0545 [11328] LOG:  checkpoint complete: wrote 8 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.007 s, sync=0.004 s, total=0.016 s; sync files=7, longest=0.002 s, average=0.001 s; distance=5286 kB, estimate=5286 kB; lsn=0/5CED860, redo lsn=0/5CED828
+2026-10-22 18:54:00.131 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-22 18:54:00.165 +0545 [11328] LOG:  checkpoint complete: wrote 11 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.028 s, sync=0.003 s, total=0.034 s; sync files=10, longest=0.001 s, average=0.001 s; distance=5304 kB, estimate=5304 kB; lsn=0/621B888, redo lsn=0/621B850
+2026-10-22 18:59:00.165 +0545 [11328] LOG:  checkpoint starting: time
+2026-10-22 18:59:00.818 +0545 [11328] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.638 s, sync=0.003 s, total=0.653 s; sync files=8, longest=0.002 s, average=0.001 s; distance=17 kB, estimate=4775 kB; lsn=0/621FDA8, redo lsn=0/621FD70
+2026-10-22 19:07:58.629 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-22 19:07:58.638 +0545 [11328] LOG:  checkpoint complete: wrote 9 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.007 s, sync=0.001 s, total=0.010 s; sync files=8, longest=0.001 s, average=0.001 s; distance=5607 kB, estimate=5607 kB; lsn=0/6799D70, redo lsn=0/6799D38
+2026-10-22 19:12:58.652 +0545 [11328] LOG:  checkpoint starting: time
+2026-10-22 19:12:59.264 +0545 [11328] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.606 s, sync=0.004 s, total=0.612 s; sync files=8, longest=0.003 s, average=0.001 s; distance=18 kB, estimate=5048 kB; lsn=0/679E5B8, redo lsn=0/679E580
+2026-10-22 19:14:55.733 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-22 19:14:55.738 +0545 [11328] LOG:  checkpoint complete: wrote 9 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.005 s; sync files=8, longest=0.001 s, average=0.001 s; distance=5707 kB, estimate=5707 kB; lsn=0/6D31388, redo lsn=0/6D31350
+2026-10-22 19:19:55.739 +0545 [11328] LOG:  checkpoint starting: time
+2026-10-22 19:19:56.393 +0545 [11328] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.647 s, sync=0.002 s, total=0.655 s; sync files=8, longest=0.001 s, average=0.001 s; distance=18 kB, estimate=5138 kB; lsn=0/6D35BE8, redo lsn=0/6D35BB0
+2026-10-23 00:02:17.526 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-23 00:02:17.541 +0545 [11328] LOG:  checkpoint complete: wrote 9 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.004 s, sync=0.002 s, total=0.015 s; sync files=8, longest=0.002 s, average=0.001 s; distance=5714 kB, estimate=5714 kB; lsn=0/72CA7E0, redo lsn=0/72CA7A8
+2026-10-23 00:06:15.934 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-23 00:06:15.939 +0545 [11328] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.001 s, total=0.005 s; sync files=10, longest=0.001 s, average=0.001 s; distance=5758 kB, estimate=5758 kB; lsn=0/786A1D0, redo lsn=0/786A198
+2026-10-23 00:11:15.952 +0545 [11328] LOG:  checkpoint starting: time
+2026-10-23 00:11:16.572 +0545 [11328] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.615 s, sync=0.002 s, total=0.620 s; sync files=8, longest=0.001 s, average=0.001 s; distance=18 kB, estimate=5184 kB; lsn=0/786EA58, redo lsn=0/786EA20
+2026-10-23 16:52:30.228 +0545 [21122] FATAL:  database "sc" does not exist
+2026-10-23 16:52:34.812 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-23 16:52:34.817 +0545 [11328] LOG:  checkpoint complete: wrote 9 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.006 s; sync files=8, longest=0.001 s, average=0.001 s; distance=6064 kB, estimate=6064 kB; lsn=0/7E5AA70, redo lsn=0/7E5AA38
+2026-10-23 16:53:13.424 +0545 [21592] ERROR:  permission denied for function has_platform_permission
+2026-10-23 16:53:13.424 +0545 [21592] STATEMENT:  SELECT public.test_assert('unverified bank terms stay private', (SELECT count(*)=1 FROM public.emi_plans));
+2026-10-23 16:53:13.479 +0545 [11328] LOG:  checkpoint starting: immediate force wait
+2026-10-23 16:53:13.484 +0545 [11328] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.002 s, sync=0.001 s, total=0.005 s; sync files=10, longest=0.001 s, average=0.001 s; distance=6088 kB, estimate=6088 kB; lsn=0/844CD30, redo lsn=0/844CCF8
+2026-10-23 16:58:13.489 +0545 [11328] LOG:  checkpoint starting: time
+2026-10-23 16:58:14.101 +0545 [11328] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.607 s, sync=0.002 s, total=0.612 s; sync files=8, longest=0.001 s, average=0.001 s; distance=18 kB, estimate=5481 kB; lsn=0/8451690, redo lsn=0/8451658
+2026-10-23 22:38:56.788 +0545 [1950] LOG:  starting PostgreSQL 16.13 (Homebrew) on x86_64-apple-darwin21.6.0, compiled by Apple clang version 14.0.0 (clang-1400.0.29.202), 64-bit
+2026-10-23 22:38:56.789 +0545 [1950] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-10-23 22:38:56.791 +0545 [1950] LOG:  listening on Unix socket "/tmp/.s.PGSQL.55439"
+2026-10-23 22:38:56.826 +0545 [1953] LOG:  database system was interrupted; last known up at 2026-10-23 16:58:14 +0545
+2026-10-23 22:38:57.044 +0545 [1953] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-10-23 22:38:57.061 +0545 [1953] LOG:  redo starts at 0/8451658
+2026-10-23 22:38:57.061 +0545 [1953] LOG:  invalid record length at 0/8451740: expected at least 24, got 0
+2026-10-23 22:38:57.061 +0545 [1953] LOG:  redo done at 0/8451708 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-10-23 22:38:57.066 +0545 [1951] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-10-23 22:38:57.071 +0545 [1951] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.006 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/8451740, redo lsn=0/8451740
+2026-10-23 22:38:57.087 +0545 [1950] LOG:  database system is ready to accept connections
+2026-10-23 22:39:11.051 +0545 [1951] LOG:  checkpoint starting: immediate force wait
+2026-10-23 22:39:11.059 +0545 [1951] LOG:  checkpoint complete: wrote 9 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.005 s, sync=0.001 s, total=0.008 s; sync files=8, longest=0.001 s, average=0.001 s; distance=6076 kB, estimate=6076 kB; lsn=0/8A40960, redo lsn=0/8A40928
+2026-10-23 22:44:11.061 +0545 [1951] LOG:  checkpoint starting: time
+2026-10-23 22:44:11.703 +0545 [1951] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.634 s, sync=0.001 s, total=0.642 s; sync files=8, longest=0.001 s, average=0.001 s; distance=18 kB, estimate=5470 kB; lsn=0/8A452C0, redo lsn=0/8A45288
+2026-10-24 11:02:24.741 +0545 [1950] LOG:  received smart shutdown request
+2026-10-24 11:02:24.743 +0545 [1950] LOG:  background worker "logical replication launcher" (PID 1956) exited with exit code 1
+2026-10-24 11:02:24.743 +0545 [1951] LOG:  shutting down
+2026-10-24 11:02:24.743 +0545 [1951] LOG:  checkpoint starting: shutdown immediate
+2026-10-24 11:02:24.750 +0545 [1951] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.001 s, total=0.008 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=4923 kB; lsn=0/8A45370, redo lsn=0/8A45370
+2026-10-24 11:02:24.755 +0545 [1950] LOG:  database system is shut down
+2026-10-26 07:48:19.144 +0545 [11660] LOG:  starting PostgreSQL 16.13 (Homebrew) on x86_64-apple-darwin21.6.0, compiled by Apple clang version 14.0.0 (clang-1400.0.29.202), 64-bit
+2026-10-26 07:48:19.149 +0545 [11660] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-10-26 07:48:19.151 +0545 [11660] LOG:  listening on Unix socket "/tmp/.s.PGSQL.55439"
+2026-10-26 07:48:19.175 +0545 [11663] LOG:  database system was shut down at 2026-10-24 11:02:24 +0545
+2026-10-26 07:48:19.292 +0545 [11660] LOG:  database system is ready to accept connections
+2026-10-26 07:48:33.725 +0545 [11661] LOG:  checkpoint starting: immediate force wait
+2026-10-26 07:48:33.733 +0545 [11661] LOG:  checkpoint complete: wrote 10 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.004 s, sync=0.002 s, total=0.009 s; sync files=9, longest=0.001 s, average=0.001 s; distance=6077 kB, estimate=6077 kB; lsn=0/9034848, redo lsn=0/9034810
+2026-10-26 07:49:32.008 +0545 [11661] LOG:  checkpoint starting: immediate force wait
+2026-10-26 07:49:32.014 +0545 [11661] LOG:  checkpoint complete: wrote 13 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.006 s; sync files=10, longest=0.001 s, average=0.001 s; distance=6097 kB, estimate=6097 kB; lsn=0/9628E20, redo lsn=0/9628DE8
+2026-10-26 07:54:32.022 +0545 [11661] LOG:  checkpoint starting: time
+2026-10-26 07:54:32.631 +0545 [11661] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.603 s, sync=0.001 s, total=0.610 s; sync files=8, longest=0.001 s, average=0.001 s; distance=18 kB, estimate=5489 kB; lsn=0/962D798, redo lsn=0/962D760
+2026-10-29 15:25:12.572 +0545 [33744] LOG:  starting PostgreSQL 16.13 (Homebrew) on x86_64-apple-darwin21.6.0, compiled by Apple clang version 14.0.0 (clang-1400.0.29.202), 64-bit
+2026-10-29 15:25:12.579 +0545 [33744] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-10-29 15:25:12.580 +0545 [33744] LOG:  listening on Unix socket "/tmp/.s.PGSQL.55439"
+2026-10-29 15:25:12.609 +0545 [33747] LOG:  database system was interrupted; last known up at 2026-10-26 07:54:32 +0545
+2026-10-29 15:25:12.771 +0545 [33747] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-10-29 15:25:12.778 +0545 [33747] LOG:  redo starts at 0/962D760
+2026-10-29 15:25:12.778 +0545 [33747] LOG:  invalid record length at 0/962D848: expected at least 24, got 0
+2026-10-29 15:25:12.778 +0545 [33747] LOG:  redo done at 0/962D810 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-10-29 15:25:12.782 +0545 [33745] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-10-29 15:25:12.792 +0545 [33745] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.001 s, total=0.011 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/962D848, redo lsn=0/962D848
+2026-10-29 15:25:12.800 +0545 [33744] LOG:  database system is ready to accept connections
+2026-10-29 15:25:36.545 +0545 [33745] LOG:  checkpoint starting: immediate force wait
+2026-10-29 15:25:36.577 +0545 [33745] LOG:  checkpoint complete: wrote 9 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.001 s, total=0.032 s; sync files=8, longest=0.001 s, average=0.001 s; distance=6159 kB, estimate=6159 kB; lsn=0/9C31760, redo lsn=0/9C31728
+2026-10-29 15:30:36.583 +0545 [33745] LOG:  checkpoint starting: time
+2026-10-29 15:30:37.206 +0545 [33745] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.615 s, sync=0.005 s, total=0.624 s; sync files=8, longest=0.003 s, average=0.001 s; distance=18 kB, estimate=5545 kB; lsn=0/9C36130, redo lsn=0/9C360F8
+2026-10-30 07:47:56.478 +0545 [27060] ERROR:  permission denied for table test_results
+2026-10-30 07:47:56.478 +0545 [27060] CONTEXT:  SQL statement "INSERT INTO public.test_results VALUES(name)"
+	PL/pgSQL function test_assert(text,boolean) line 1 at SQL statement
+2026-10-30 07:47:56.478 +0545 [27060] STATEMENT:  SELECT public.test_assert('IMEI first check reserves provider call',(public.reserve_imei_check('00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000991',repeat('a',64),'7518',1)->>'run')::boolean);
+2026-10-30 07:47:56.539 +0545 [33745] LOG:  checkpoint starting: immediate force wait
+2026-10-30 07:47:56.546 +0545 [33745] LOG:  checkpoint complete: wrote 10 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.003 s, sync=0.001 s, total=0.007 s; sync files=8, longest=0.001 s, average=0.001 s; distance=6250 kB, estimate=6250 kB; lsn=0/A250B58, redo lsn=0/A250B20
+2026-10-30 07:48:40.403 +0545 [33745] LOG:  checkpoint starting: immediate force wait
+2026-10-30 07:48:40.409 +0545 [33745] LOG:  checkpoint complete: wrote 13 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.002 s, total=0.006 s; sync files=10, longest=0.001 s, average=0.001 s; distance=6272 kB, estimate=6272 kB; lsn=0/A870E18, redo lsn=0/A870DE0
+2026-10-30 07:53:40.417 +0545 [33745] LOG:  checkpoint starting: time
+2026-10-30 07:53:41.039 +0545 [33745] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.613 s, sync=0.003 s, total=0.622 s; sync files=8, longest=0.002 s, average=0.001 s; distance=18 kB, estimate=5647 kB; lsn=0/A875920, redo lsn=0/A8758E8
+2026-11-13 22:26:25.717 +0545 [4981] LOG:  starting PostgreSQL 16.13 (Homebrew) on x86_64-apple-darwin21.6.0, compiled by Apple clang version 14.0.0 (clang-1400.0.29.202), 64-bit
+2026-11-13 22:26:25.718 +0545 [4981] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-11-13 22:26:25.720 +0545 [4981] LOG:  listening on Unix socket "/tmp/.s.PGSQL.55439"
+2026-11-13 22:26:25.734 +0545 [4986] LOG:  database system was interrupted; last known up at 2026-10-30 07:53:41 +0545
+2026-11-13 22:26:25.833 +0545 [4986] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-11-13 22:26:25.855 +0545 [4986] LOG:  redo starts at 0/A8758E8
+2026-11-13 22:26:25.856 +0545 [4986] LOG:  invalid record length at 0/A8759D0: expected at least 24, got 0
+2026-11-13 22:26:25.856 +0545 [4986] LOG:  redo done at 0/A875998 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-13 22:26:25.863 +0545 [4984] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-11-13 22:26:25.867 +0545 [4984] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.005 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/A8759D0, redo lsn=0/A8759D0
+2026-11-13 22:26:25.883 +0545 [4981] LOG:  database system is ready to accept connections
+2026-11-13 22:26:43.780 +0545 [4984] LOG:  checkpoint starting: immediate force wait
+2026-11-13 22:26:43.784 +0545 [4984] LOG:  checkpoint complete: wrote 10 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.005 s; sync files=8, longest=0.001 s, average=0.001 s; distance=6254 kB, estimate=6254 kB; lsn=0/AE914E0, redo lsn=0/AE914A8
+2026-11-13 22:31:43.788 +0545 [4984] LOG:  checkpoint starting: time
+2026-11-13 22:31:44.450 +0545 [4984] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.635 s, sync=0.017 s, total=0.663 s; sync files=8, longest=0.009 s, average=0.003 s; distance=18 kB, estimate=5631 kB; lsn=0/AE95FE8, redo lsn=0/AE95FB0
+2026-11-15 06:17:37.925 +0545 [4984] LOG:  checkpoint starting: immediate force wait time
+2026-11-15 06:17:37.968 +0545 [4984] LOG:  checkpoint complete: wrote 10 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.008 s, sync=0.005 s, total=0.044 s; sync files=8, longest=0.004 s, average=0.001 s; distance=6294 kB, estimate=6294 kB; lsn=0/B4BB878, redo lsn=0/B4BB840
+2026-11-15 06:20:01.460 +0545 [4984] LOG:  checkpoint starting: immediate force wait
+2026-11-15 06:20:01.467 +0545 [4984] LOG:  checkpoint complete: wrote 13 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.001 s, total=0.008 s; sync files=10, longest=0.001 s, average=0.001 s; distance=6312 kB, estimate=6312 kB; lsn=0/BAE5B70, redo lsn=0/BAE5B38
+2026-11-15 06:25:01.473 +0545 [4984] LOG:  checkpoint starting: time
+2026-11-15 06:25:02.087 +0545 [4984] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.609 s, sync=0.002 s, total=0.614 s; sync files=8, longest=0.001 s, average=0.001 s; distance=18 kB, estimate=5683 kB; lsn=0/BAEA668, redo lsn=0/BAEA630
+2026-11-16 06:36:02.953 +0545 [32243] LOG:  starting PostgreSQL 16.13 (Homebrew) on x86_64-apple-darwin21.6.0, compiled by Apple clang version 14.0.0 (clang-1400.0.29.202), 64-bit
+2026-11-16 06:36:02.965 +0545 [32243] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-11-16 06:36:02.971 +0545 [32243] LOG:  listening on Unix socket "/tmp/.s.PGSQL.55439"
+2026-11-16 06:36:03.055 +0545 [32259] LOG:  database system was interrupted; last known up at 2026-11-15 06:25:02 +0545
+2026-11-16 06:36:03.159 +0545 [32259] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-11-16 06:36:03.344 +0545 [32259] LOG:  redo starts at 0/BAEA630
+2026-11-16 06:36:03.345 +0545 [32259] LOG:  invalid record length at 0/BAEA718: expected at least 24, got 0
+2026-11-16 06:36:03.345 +0545 [32259] LOG:  redo done at 0/BAEA6E0 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-16 06:36:03.360 +0545 [32257] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-11-16 06:36:03.393 +0545 [32257] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.001 s, total=0.035 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/BAEA718, redo lsn=0/BAEA718
+2026-11-16 06:36:03.409 +0545 [32243] LOG:  database system is ready to accept connections
+2026-11-16 06:36:16.416 +0545 [32345] ERROR:  function public.update_product_rating() does not exist
+2026-11-16 06:36:16.416 +0545 [32345] STATEMENT:  CREATE TRIGGER trg_update_product_rating AFTER INSERT OR UPDATE OR DELETE ON public.product_reviews
+	      FOR EACH ROW EXECUTE FUNCTION public.update_product_rating();
+2026-11-16 06:36:16.502 +0545 [32257] LOG:  checkpoint starting: immediate force wait
+2026-11-16 06:36:16.516 +0545 [32257] LOG:  checkpoint complete: wrote 10 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.007 s, sync=0.001 s, total=0.015 s; sync files=8, longest=0.001 s, average=0.001 s; distance=6277 kB, estimate=6277 kB; lsn=0/C10BD98, redo lsn=0/C10BD60
+2026-11-16 06:36:42.520 +0545 [32257] LOG:  checkpoint starting: immediate force wait
+2026-11-16 06:36:42.526 +0545 [32257] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.002 s, total=0.006 s; sync files=7, longest=0.001 s, average=0.001 s; distance=6381 kB, estimate=6381 kB; lsn=0/C747310, redo lsn=0/C7472D8
+2026-11-16 06:37:08.836 +0545 [32257] LOG:  checkpoint starting: immediate force wait
+2026-11-16 06:37:08.839 +0545 [32257] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.004 s; sync files=7, longest=0.001 s, average=0.001 s; distance=6402 kB, estimate=6402 kB; lsn=0/CD87C60, redo lsn=0/CD87C28
+2026-11-16 06:42:08.849 +0545 [32257] LOG:  checkpoint starting: time
+2026-11-16 06:42:09.464 +0545 [32257] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.608 s, sync=0.002 s, total=0.616 s; sync files=8, longest=0.001 s, average=0.001 s; distance=22 kB, estimate=5764 kB; lsn=0/CD8D7D0, redo lsn=0/CD8D798
+2026-11-16 21:18:46.615 +0545 [32257] LOG:  checkpoint starting: immediate force wait
+2026-11-16 21:18:46.623 +0545 [32257] LOG:  checkpoint complete: wrote 10 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.003 s, sync=0.001 s, total=0.008 s; sync files=8, longest=0.001 s, average=0.001 s; distance=6437 kB, estimate=6437 kB; lsn=0/D3D6E18, redo lsn=0/D3D6DE0
+2026-11-16 21:23:46.634 +0545 [32257] LOG:  checkpoint starting: time
+2026-11-16 21:23:47.249 +0545 [32257] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.611 s, sync=0.002 s, total=0.616 s; sync files=8, longest=0.001 s, average=0.001 s; distance=18 kB, estimate=5795 kB; lsn=0/D3DB988, redo lsn=0/D3DB950
+2026-11-17 13:17:17.063 +0545 [2478] LOG:  starting PostgreSQL 16.13 (Homebrew) on x86_64-apple-darwin21.6.0, compiled by Apple clang version 14.0.0 (clang-1400.0.29.202), 64-bit
+2026-11-17 13:17:17.068 +0545 [2478] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-11-17 13:17:17.070 +0545 [2478] LOG:  listening on Unix socket "/tmp/.s.PGSQL.55439"
+2026-11-17 13:17:17.081 +0545 [2481] LOG:  database system was interrupted; last known up at 2026-11-16 21:23:47 +0545
+2026-11-17 13:17:17.158 +0545 [2481] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-11-17 13:17:17.168 +0545 [2481] LOG:  redo starts at 0/D3DB950
+2026-11-17 13:17:17.168 +0545 [2481] LOG:  invalid record length at 0/D3DBA38: expected at least 24, got 0
+2026-11-17 13:17:17.168 +0545 [2481] LOG:  redo done at 0/D3DBA00 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:17:17.172 +0545 [2479] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-11-17 13:17:17.175 +0545 [2479] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.004 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/D3DBA38, redo lsn=0/D3DBA38
+2026-11-17 13:17:17.189 +0545 [2478] LOG:  database system is ready to accept connections
+2026-11-17 13:17:33.920 +0545 [2479] LOG:  checkpoint starting: immediate force wait
+2026-11-17 13:17:33.926 +0545 [2479] LOG:  checkpoint complete: wrote 10 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.001 s, total=0.007 s; sync files=8, longest=0.001 s, average=0.001 s; distance=6438 kB, estimate=6438 kB; lsn=0/DA25490, redo lsn=0/DA25458
+2026-11-17 13:22:33.936 +0545 [2479] LOG:  checkpoint starting: time
+2026-11-17 13:22:34.566 +0545 [2479] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.623 s, sync=0.001 s, total=0.630 s; sync files=8, longest=0.001 s, average=0.001 s; distance=18 kB, estimate=5796 kB; lsn=0/DA29FC8, redo lsn=0/DA29F90
+2026-11-17 20:32:53.332 +0545 [2478] LOG:  received smart shutdown request
+2026-11-17 20:32:53.334 +0545 [2478] LOG:  background worker "logical replication launcher" (PID 2484) exited with exit code 1
+2026-11-17 20:32:53.334 +0545 [2479] LOG:  shutting down
+2026-11-17 20:32:53.335 +0545 [2479] LOG:  checkpoint starting: shutdown immediate
+2026-11-17 20:32:53.339 +0545 [2479] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.005 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=5216 kB; lsn=0/DA2A090, redo lsn=0/DA2A090
+2026-11-17 20:32:53.345 +0545 [2478] LOG:  database system is shut down

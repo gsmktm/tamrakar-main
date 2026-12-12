@@ -1,0 +1,45 @@
+[    6247ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:8080/node_modules/.vite/deps/chunk-MFEZNVIX.js?v=0f81142d:21608
+[    9772ms] [ERROR] Warning: Function components cannot be given refs. Attempts to access this ref will fail. Did you mean to use React.forwardRef()?%s%s 
+
+Check the render method of `Presence`. 
+    at NavigationMenuViewportItem (http://localhost:8080/node_modules/.vite/deps/@radix-ui_react-navigation-menu.js?v=0f81142d:717:3)
+    at Presence (http://localhost:8080/node_modules/.vite/deps/chunk-RNZDO7J4.js?v=0f81142d:24:11)
+    at div
+    at http://localhost:8080/node_modules/.vite/deps/chunk-JYMFSINE.js?v=0f81142d:45:13
+    at NavigationMenuViewportImpl (http://localhost:8080/node_modules/.vite/deps/@radix-ui_react-navigation-menu.js?v=0f81142d:668:11)
+    at Presence (http://localhost:8080/node_modules/.vite/deps/chunk-RNZDO7J4.js?v=0f81142d:24:11)
+    at NavigationMenuViewport (http://localhost:8080/node_modules/.vite/deps/@radix-ui_react-navigation-menu.js?v=0f81142d:662:11)
+    at div
+    at http://localhost:8080/src/components/ui/navigation-menu.tsx:74:66
+    at nav
+    at http://localhost:8080/node_modules/.vite/deps/chunk-JYMFSINE.js?v=0f81142d:45:13
+    at Provider (http://localhost:8080/node_modules/.vite/deps/chunk-UQADZLVF.js?v=0f81142d:45:15)
+    at Provider (http://localhost:8080/node_modules/.vite/deps/chunk-UQADZLVF.js?v=0f81142d:45:15)
+    at CollectionProvider (http://localhost:8080/node_modules/.vite/deps/chunk-ILT6K5FO.js?v=0f81142d:36:13)
+    at Provider (http://localhost:8080/node_modules/.vite/deps/chunk-UQADZLVF.js?v=0f81142d:45:15)
+    at NavigationMenuProvider (http://localhost:8080/node_modules/.vite/deps/@radix-ui_react-navigation-menu.js?v=0f81142d:222:5)
+    at NavigationMenu (http://localhost:8080/node_modules/.vite/deps/@radix-ui_react-navigation-menu.js?v=0f81142d:77:7)
+    at _c (http://localhost:8080/src/components/ui/navigation-menu.tsx:7:63)
+    at div
+    at div
+    at NavigationBar (http://localhost:8080/src/components/layout/NavigationBar.tsx:10:33)
+    at header
+    at Header (http://localhost:8080/src/components/layout/Header.tsx:63:53)
+    at div
+    at RepairTracking (http://localhost:8080/src/pages/repair/RepairTracking.tsx:27:28)
+    at Suspense
+    at RenderedRoute (http://localhost:8080/node_modules/.vite/deps/react-router-dom.js?v=0f81142d:6736:26)
+    at Routes (http://localhost:8080/node_modules/.vite/deps/react-router-dom.js?v=0f81142d:7668:3)
+    at MaintenanceGate (http://localhost:8080/src/components/system/MaintenanceGate.tsx:124:35)
+    at ErrorBoundary (http://localhost:8080/src/components/system/ErrorBoundary.tsx:63:9)
+    at Router (http://localhost:8080/node_modules/.vite/deps/react-router-dom.js?v=0f81142d:7607:13)
+    at BrowserRouter (http://localhost:8080/node_modules/.vite/deps/react-router-dom.js?v=0f81142d:10912:3)
+    at AppContent (http://localhost:8080/src/App.tsx:60:53)
+    at Provider (http://localhost:8080/node_modules/.vite/deps/chunk-UQADZLVF.js?v=0f81142d:45:15)
+    at TooltipProvider (http://localhost:8080/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=0f81142d:72:5)
+    at CartProvider (http://localhost:8080/src/contexts/CartContext.tsx:7:32)
+    at AuthProvider (http://localhost:8080/src/hooks/useAuth.tsx:8:32)
+    at ThemeProvider (http://localhost:8080/src/hooks/useTheme.tsx:13:33)
+    at _HelmetProvider (http://localhost:8080/node_modules/.vite/deps/react-helmet-async.js?v=0f81142d:627:5)
+    at QueryClientProvider (http://localhost:8080/node_modules/.vite/deps/@tanstack_react-query.js?v=0f81142d:21:30)
+    at App @ http://localhost:8080/node_modules/.vite/deps/chunk-MFEZNVIX.js?v=0f81142d:520

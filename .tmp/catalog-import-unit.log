@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 /Users/sc/Downloads/tamrakar-main
+
+ ✓ src/test/gadgetbyteImport.test.ts (19 tests) 94ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  15:20:05
+   Duration  6.02s (transform 304ms, setup 266ms, collect 92ms, tests 94ms, environment 1.83s, prepare 1.81s)
+

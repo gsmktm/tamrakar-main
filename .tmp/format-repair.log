@@ -1,0 +1,7 @@
+src/integrations/supabase/schema.ts 141ms
+src/components/admin/repair/RepairCatalogManager.tsx 1181ms
+src/hooks/useRepair.ts 204ms
+src/hooks/useRepairDiagnostics.ts 8ms
+src/components/repair/DiagnosticsFlow.tsx 30ms
+src/pages/UnlockingHub.tsx 269ms
+scripts/verify-commerce-database.mjs 98ms (unchanged)

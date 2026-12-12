@@ -1,0 +1,931 @@
+{
+  "generatedFromRows": 4615,
+  "duplicateSlugExactGroups": 0,
+  "duplicateSlugExactExtraRows": 0,
+  "duplicateSlugLowerGroups": 0,
+  "duplicateNormalizedNameGroups": 928,
+  "duplicateNormalizedNameExtraRows": 2592,
+  "duplicateNamePriceGroups": 8,
+  "duplicateNameBrandGroups": 928,
+  "missingSlug": 0,
+  "missingName": 0,
+  "missingBrand": 0,
+  "missingCategory": 0,
+  "nullPriceValue": 0,
+  "zeroOrNegativePriceValue": 0,
+  "emptyPriceString": 0,
+  "missingImage": 17,
+  "missingDescription": 4101,
+  "shortDescriptionUnder80": 20,
+  "inStockTrue": 426,
+  "inStockFalse": 4189,
+  "inStockNull": 0,
+  "distinctCategories": 11,
+  "distinctBrands": 41,
+  "topCategories": [
+    [
+      "Smartphones",
+      4456
+    ],
+    [
+      "Laptops",
+      112
+    ],
+    [
+      "Tablets",
+      22
+    ],
+    [
+      "Earbuds",
+      5
+    ],
+    [
+      "Speakers",
+      3
+    ],
+    [
+      "PC Builds",
+      3
+    ],
+    [
+      "Headphones",
+      3
+    ],
+    [
+      "Smartwatches",
+      3
+    ],
+    [
+      "Monitors",
+      3
+    ],
+    [
+      "Gaming",
+      3
+    ],
+    [
+      "Drones",
+      2
+    ]
+  ],
+  "sampleDuplicateSlugGroups": [],
+  "sampleDuplicateNameGroups": [
+    {
+      "normalizedName": "oppo find x6 pro lite",
+      "count": 3,
+      "rows": [
+        {
+          "id": "0005de93-6b2a-4a4f-b096-6341da969623",
+          "name": "Oppo Find X6 Pro Lite",
+          "slug": "oppo-find-x6-pro-lite-337-vcnl1",
+          "brand": "Oppo",
+          "category": "Smartphones",
+          "price_value": 59334,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "207773f3-f836-407d-a449-324382d9a6b9",
+          "name": "Oppo Find X6 Pro Lite",
+          "slug": "oppo-find-x6-pro-lite-906",
+          "brand": "Oppo",
+          "category": "Smartphones",
+          "price_value": 160029,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "f4eecf2d-1f05-4317-b4bc-c6d0e595b78d",
+          "name": "Oppo Find X6 Pro Lite",
+          "slug": "oppo-find-x6-pro-lite-817",
+          "brand": "Oppo",
+          "category": "Smartphones",
+          "price_value": 74430,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        }
+      ]
+    },
+    {
+      "normalizedName": "apple iphone 15 pro ultra",
+      "count": 2,
+      "rows": [
+        {
+          "id": "000d0371-5221-4cfe-bce3-86e42ef111f0",
+          "name": "Apple iPhone 15 Pro Ultra",
+          "slug": "apple-iphone-15-pro-ultra-457",
+          "brand": "Apple",
+          "category": "Smartphones",
+          "price_value": 154473,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "8bbc7291-5035-4842-9056-8e09f2bfa12f",
+          "name": "Apple iPhone 15 Pro Ultra",
+          "slug": "apple-iphone-15-pro-ultra-443",
+          "brand": "Apple",
+          "category": "Smartphones",
+          "price_value": 146044,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        }
+      ]
+    },
+    {
+      "normalizedName": "motorola razr 40 ultra lite",
+      "count": 6,
+      "rows": [
+        {
+          "id": "00110871-5217-45e8-aab9-78a4500cf674",
+          "name": "Motorola Razr 40 Ultra Lite",
+          "slug": "motorola-razr-40-ultra-lite-397-zsgrr",
+          "brand": "Motorola",
+          "category": "Smartphones",
+          "price_value": 67543,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "13c0a3a5-17c2-4b03-96d0-fdd269ef542a",
+          "name": "Motorola Razr 40 Ultra Lite",
+          "slug": "motorola-razr-40-ultra-lite-327",
+          "brand": "Motorola",
+          "category": "Smartphones",
+          "price_value": 101271,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "61af3dba-199d-4447-ae6a-1f2a3f7e20a4",
+          "name": "Motorola Razr 40 Ultra Lite",
+          "slug": "motorola-razr-40-ultra-lite-916-hh6bn",
+          "brand": "Motorola",
+          "category": "Smartphones",
+          "price_value": 46037,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "7b2ce722-110e-4b5d-8c41-02ce9532e9ef",
+          "name": "Motorola Razr 40 Ultra Lite",
+          "slug": "motorola-razr-40-ultra-lite-997",
+          "brand": "Motorola",
+          "category": "Smartphones",
+          "price_value": 195104,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "bc0feed0-ec4f-4621-8382-d531e420cbd7",
+          "name": "Motorola Razr 40 Ultra Lite",
+          "slug": "motorola-razr-40-ultra-lite-141",
+          "brand": "Motorola",
+          "category": "Smartphones",
+          "price_value": 23988,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "fb6e52e7-80c9-45db-9c91-fafa9c4195ee",
+          "name": "Motorola Razr 40 Ultra Lite",
+          "slug": "motorola-razr-40-ultra-lite-126-fnwrr",
+          "brand": "Motorola",
+          "category": "Smartphones",
+          "price_value": 37764,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        }
+      ]
+    },
+    {
+      "normalizedName": "huawei mate x3 plus",
+      "count": 6,
+      "rows": [
+        {
+          "id": "003ea4e6-26bb-4aa0-9ce8-f77edc431886",
+          "name": "Huawei Mate X3 Plus",
+          "slug": "huawei-mate-x3-plus-428-1aoca",
+          "brand": "Huawei",
+          "category": "Smartphones",
+          "price_value": 171601,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "0d8253fb-4e7d-4bfa-9cd4-9d9363509db3",
+          "name": "Huawei Mate X3 Plus",
+          "slug": "huawei-mate-x3-plus-957-zym2s",
+          "brand": "Huawei",
+          "category": "Smartphones",
+          "price_value": 193428,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "2c031347-d3cc-419e-986f-9a9d67d17692",
+          "name": "Huawei Mate X3 Plus",
+          "slug": "huawei-mate-x3-plus-87",
+          "brand": "Huawei",
+          "category": "Smartphones",
+          "price_value": 120954,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "5fbd8a16-c82a-418b-9d70-b108b503cbe8",
+          "name": "Huawei Mate X3 Plus",
+          "slug": "huawei-mate-x3-plus-414",
+          "brand": "Huawei",
+          "category": "Smartphones",
+          "price_value": 149932,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "befa6400-ba4a-4bd7-8bba-7f4b950150f0",
+          "name": "Huawei Mate X3 Plus",
+          "slug": "huawei-mate-x3-plus-661",
+          "brand": "Huawei",
+          "category": "Smartphones",
+          "price_value": 22988,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "e8fac262-267a-4aa3-a2f8-c335924fde88",
+          "name": "Huawei Mate X3 Plus",
+          "slug": "huawei-mate-x3-plus-940-8ub9b",
+          "brand": "Huawei",
+          "category": "Smartphones",
+          "price_value": 99110,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        }
+      ]
+    },
+    {
+      "normalizedName": "samsung galaxy s24 ultra",
+      "count": 7,
+      "rows": [
+        {
+          "id": "004aba54-df87-440f-ac38-762634868fe1",
+          "name": "Samsung Galaxy S24+ Ultra",
+          "slug": "samsung-galaxy-s24-ultra-709",
+          "brand": "Samsung",
+          "category": "Smartphones",
+          "price_value": 138096,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "21ade642-7b65-4044-ba13-36f39b662f06",
+          "name": "Samsung Galaxy S24 Ultra",
+          "slug": "samsung-galaxy-s24-ultra-872",
+          "brand": "Samsung",
+          "category": "Smartphones",
+          "price_value": 106123,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "4ab842c4-c6fd-4c64-b276-2144b145863a",
+          "name": "Samsung Galaxy S24+ Ultra",
+          "slug": "samsung-galaxy-s24-ultra-513",
+          "brand": "Samsung",
+          "category": "Smartphones",
+          "price_value": 92506,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "9f951b80-dbb1-4d67-b9bd-f9adaf55d743",
+          "name": "Samsung Galaxy S24 Ultra",
+          "slug": "samsung-galaxy-s24-ultra-668-5kfg3",
+          "brand": "Samsung",
+          "category": "Smartphones",
+          "price_value": 34096,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "ae6843f8-2b26-421d-ab16-1bf3f8b05192",
+          "name": "Samsung Galaxy S24+ Ultra",
+          "slug": "samsung-galaxy-s24-ultra-715",
+          "brand": "Samsung",
+          "category": "Smartphones",
+          "price_value": 169726,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "b74e4f73-0cda-4336-868d-29a477d9fd68",
+          "name": "Samsung Galaxy S24 Ultra",
+          "slug": "samsung-galaxy-s24-ultra",
+          "brand": "Samsung",
+          "category": "Smartphones",
+          "price_value": 199999,
+          "in_stock": true,
+          "image": true,
+          "store_id": null,
+          "source_site": "evostore.com.np"
+        }
+      ]
+    },
+    {
+      "normalizedName": "honor magic6 pro se",
+      "count": 9,
+      "rows": [
+        {
+          "id": "004b54e1-34cc-4ecd-bd81-ffd7ef539356",
+          "name": "Honor Magic6 Pro SE",
+          "slug": "honor-magic6-pro-se-842",
+          "brand": "Honor",
+          "category": "Smartphones",
+          "price_value": 168233,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "50c64797-2d6b-4b88-bcbc-5c2cf45b435e",
+          "name": "Honor Magic6 Pro SE",
+          "slug": "honor-magic6-pro-se-428",
+          "brand": "Honor",
+          "category": "Smartphones",
+          "price_value": 204364,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "52f43169-e638-43a7-81ee-fff41ed08616",
+          "name": "Honor Magic6 Pro SE",
+          "slug": "honor-magic6-pro-se-937",
+          "brand": "Honor",
+          "category": "Smartphones",
+          "price_value": 64877,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "a4917ad0-e55c-47a5-ac58-0dc15daa35a7",
+          "name": "Honor Magic6 Pro SE",
+          "slug": "honor-magic6-pro-se-203-zojey",
+          "brand": "Honor",
+          "category": "Smartphones",
+          "price_value": 195588,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "bd68a60c-555b-48f6-8f5a-fb3f33e371d0",
+          "name": "Honor Magic6 Pro SE",
+          "slug": "honor-magic6-pro-se-317-q02gu",
+          "brand": "Honor",
+          "category": "Smartphones",
+          "price_value": 83291,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "c48d01e5-f1e1-4f5a-8c09-9491f11c8ced",
+          "name": "Honor Magic6 Pro SE",
+          "slug": "honor-magic6-pro-se-419-qqhnc",
+          "brand": "Honor",
+          "category": "Smartphones",
+          "price_value": 182420,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        }
+      ]
+    },
+    {
+      "normalizedName": "apple iphone se 2022 plus",
+      "count": 2,
+      "rows": [
+        {
+          "id": "00518136-6073-4328-9e2d-a91abf29060e",
+          "name": "Apple iPhone SE (2022) Plus",
+          "slug": "apple-iphone-se-2022-plus-781",
+          "brand": "Apple",
+          "category": "Smartphones",
+          "price_value": 55132,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "9745150f-0ec1-4829-acc3-2015ac80a226",
+          "name": "Apple iPhone SE (2022) Plus",
+          "slug": "apple-iphone-se-2022-plus-543-mf5bn",
+          "brand": "Apple",
+          "category": "Smartphones",
+          "price_value": 199212,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        }
+      ]
+    },
+    {
+      "normalizedName": "xiaomi 13 pro lite",
+      "count": 2,
+      "rows": [
+        {
+          "id": "0067a917-1683-4d38-812f-0f68e1cab803",
+          "name": "Xiaomi 13 Pro Lite",
+          "slug": "xiaomi-13-pro-lite-921-1v79b",
+          "brand": "Xiaomi",
+          "category": "Smartphones",
+          "price_value": 128866,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "9cd51308-d505-46c5-94cb-88226b396bd4",
+          "name": "Xiaomi 13 Pro Lite",
+          "slug": "xiaomi-13-pro-lite-300",
+          "brand": "Xiaomi",
+          "category": "Smartphones",
+          "price_value": 54839,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        }
+      ]
+    },
+    {
+      "normalizedName": "oppo reno 10 pro ultra",
+      "count": 3,
+      "rows": [
+        {
+          "id": "0068ac7d-bf28-4854-aef9-c83c873833c0",
+          "name": "Oppo Reno 10 Pro+ Ultra",
+          "slug": "oppo-reno-10-pro-ultra-560",
+          "brand": "Oppo",
+          "category": "Smartphones",
+          "price_value": 194727,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "53cdd727-bc25-45a1-ad26-38392e7e36d8",
+          "name": "Oppo Reno 10 Pro+ Ultra",
+          "slug": "oppo-reno-10-pro-ultra-517",
+          "brand": "Oppo",
+          "category": "Smartphones",
+          "price_value": 61401,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "e34d478d-cb61-45c0-9cb0-76bf70620cac",
+          "name": "Oppo Reno 10 Pro+ Ultra",
+          "slug": "oppo-reno-10-pro-ultra-119-vol17",
+          "brand": "Oppo",
+          "category": "Smartphones",
+          "price_value": 28815,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        }
+      ]
+    },
+    {
+      "normalizedName": "dell xps 13 9350 2024 intel core ultra 7 258v 32gb 1tb 13 4 3k",
+      "count": 2,
+      "rows": [
+        {
+          "id": "0072d876-b029-41f7-bba6-4b281d858cd5",
+          "name": "Dell XPS 13 9350 2024 (Intel Core Ultra 7 258V, 32GB, 1TB, 13.4\" 3K)",
+          "slug": "dell-xps-13-9350-2024-intel-core-ultra-7-258v-32gb-1tb-13-4--3110d7",
+          "brand": "Dell",
+          "category": "Laptops",
+          "price_value": 398999,
+          "in_stock": true,
+          "image": true,
+          "store_id": null,
+          "source_site": null
+        },
+        {
+          "id": "851e7eec-ee7c-44c8-840e-f3eca0d615cc",
+          "name": "Dell XPS 13 9350 2024 (Intel Core Ultra 7 258V, 32GB, 1TB, 13.4\" 3K)",
+          "slug": "dell-xps-13-9350-2024-intel-core-ultra-7-258v-32gb-1tb-13-4--b0c556",
+          "brand": "Dell",
+          "category": "Laptops",
+          "price_value": 398999,
+          "in_stock": true,
+          "image": true,
+          "store_id": null,
+          "source_site": null
+        }
+      ]
+    },
+    {
+      "normalizedName": "tecno phantom x2 pro ultra",
+      "count": 3,
+      "rows": [
+        {
+          "id": "009a7036-32a0-441d-a617-f92c975e346e",
+          "name": "Tecno Phantom X2 Pro Ultra",
+          "slug": "tecno-phantom-x2-pro-ultra-154-9d27b",
+          "brand": "Tecno",
+          "category": "Smartphones",
+          "price_value": 151773,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "48376599-32a9-4caf-999c-a9b13974b890",
+          "name": "Tecno Phantom X2 Pro Ultra",
+          "slug": "tecno-phantom-x2-pro-ultra-910",
+          "brand": "Tecno",
+          "category": "Smartphones",
+          "price_value": 158408,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "ba4186ac-b3bb-443c-88cc-718af9c8f70a",
+          "name": "Tecno Phantom X2 Pro Ultra",
+          "slug": "tecno-phantom-x2-pro-ultra-994",
+          "brand": "Tecno",
+          "category": "Smartphones",
+          "price_value": 46316,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        }
+      ]
+    },
+    {
+      "normalizedName": "oneplus 10t",
+      "count": 2,
+      "rows": [
+        {
+          "id": "00b3fad5-e08f-4a7a-8584-949f7da480a9",
+          "name": "OnePlus 10T",
+          "slug": "oneplus-10t-579-dldku",
+          "brand": "OnePlus",
+          "category": "Smartphones",
+          "price_value": 127053,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "0e9fa766-3dc4-49cc-b721-1b1f6f04fca7",
+          "name": "OnePlus 10T",
+          "slug": "oneplus-10t-956",
+          "brand": "OnePlus",
+          "category": "Smartphones",
+          "price_value": 67599,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        }
+      ]
+    },
+    {
+      "normalizedName": "oppo find x7 ultra lite",
+      "count": 4,
+      "rows": [
+        {
+          "id": "00b57978-0aa8-4911-a423-ad09295c163d",
+          "name": "Oppo Find X7 Ultra Lite",
+          "slug": "oppo-find-x7-ultra-lite-552",
+          "brand": "Oppo",
+          "category": "Smartphones",
+          "price_value": 127910,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "9c3caa57-4d49-436a-ba56-2904bf80fe9f",
+          "name": "Oppo Find X7 Ultra Lite",
+          "slug": "oppo-find-x7-ultra-lite-759",
+          "brand": "Oppo",
+          "category": "Smartphones",
+          "price_value": 171751,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "c05e2195-98b2-40ea-8324-7f0e4c68f3de",
+          "name": "Oppo Find X7 Ultra Lite",
+          "slug": "oppo-find-x7-ultra-lite-737-zxih2",
+          "brand": "Oppo",
+          "category": "Smartphones",
+          "price_value": 137281,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "c5ac71d2-f09c-490f-b2ff-58c292991000",
+          "name": "Oppo Find X7 Ultra Lite",
+          "slug": "oppo-find-x7-ultra-lite-597",
+          "brand": "Oppo",
+          "category": "Smartphones",
+          "price_value": 109067,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        }
+      ]
+    },
+    {
+      "normalizedName": "nothing phone 2 pro",
+      "count": 8,
+      "rows": [
+        {
+          "id": "00bfa589-0d0d-4008-bd74-83c606e25a07",
+          "name": "Nothing Phone (2) Pro",
+          "slug": "nothing-phone-2-pro-636-cbv43",
+          "brand": "Nothing",
+          "category": "Smartphones",
+          "price_value": 38544,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "17f44e1a-771f-4e8a-ad86-133f060bb156",
+          "name": "Nothing Phone (2) Pro",
+          "slug": "nothing-phone-2-pro-199",
+          "brand": "Nothing",
+          "category": "Smartphones",
+          "price_value": 24167,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "24213ef4-a6e9-4649-bb2d-305245d080b3",
+          "name": "Nothing Phone (2) Pro",
+          "slug": "nothing-phone-2-pro-950",
+          "brand": "Nothing",
+          "category": "Smartphones",
+          "price_value": 166513,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "5533985b-8a43-44e2-91e3-649100b9081d",
+          "name": "Nothing Phone (2) Pro",
+          "slug": "nothing-phone-2-pro-965",
+          "brand": "Nothing",
+          "category": "Smartphones",
+          "price_value": 93250,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "5df9c1d0-5936-45ea-b716-61959343c546",
+          "name": "Nothing Phone (2) Pro",
+          "slug": "nothing-phone-2-pro-512-cq2m9",
+          "brand": "Nothing",
+          "category": "Smartphones",
+          "price_value": 91324,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "96e13e17-0274-4828-87aa-cb1a852ca312",
+          "name": "Nothing Phone (2) Pro",
+          "slug": "nothing-phone-2-pro-349-90fn2",
+          "brand": "Nothing",
+          "category": "Smartphones",
+          "price_value": 133549,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        }
+      ]
+    },
+    {
+      "normalizedName": "realme gt 5 pro",
+      "count": 7,
+      "rows": [
+        {
+          "id": "00c97ebc-5a17-4cf2-890b-614f7c1c8812",
+          "name": "Realme GT 5 Pro",
+          "slug": "realme-gt-5-pro-364",
+          "brand": "Realme",
+          "category": "Smartphones",
+          "price_value": 89195,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "03f09b2a-72da-41a6-ac89-32d56d8b7638",
+          "name": "Realme GT 5 Pro",
+          "slug": "realme-gt-5-pro-394",
+          "brand": "Realme",
+          "category": "Smartphones",
+          "price_value": 37590,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "1ac5022c-a799-4857-a6fe-fb88122c8be1",
+          "name": "Realme GT 5 Pro",
+          "slug": "realme-gt-5-pro-654-8sl0a",
+          "brand": "Realme",
+          "category": "Smartphones",
+          "price_value": 213928,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "5d759f00-18d6-4790-8751-e53ea7da4f9a",
+          "name": "Realme GT 5 Pro",
+          "slug": "realme-gt-5-pro-479",
+          "brand": "Realme",
+          "category": "Smartphones",
+          "price_value": 128644,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "7322045d-cdd3-4172-bca7-fdaadd8261da",
+          "name": "Realme GT 5 Pro",
+          "slug": "realme-gt-5-pro-271",
+          "brand": "Realme",
+          "category": "Smartphones",
+          "price_value": 121537,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        },
+        {
+          "id": "b2b2f31a-43c1-4d82-8d54-81ae37b51286",
+          "name": "Realme GT 5 Pro",
+          "slug": "realme-gt-5-pro-78",
+          "brand": "Realme",
+          "category": "Smartphones",
+          "price_value": 81488,
+          "in_stock": false,
+          "image": true,
+          "store_id": null,
+          "source_site": "gsmarena-mock"
+        }
+      ]
+    }
+  ],
+  "duplicateSlugLowerAll": [],
+  "duplicateNamePriceAll": [
+    {
+      "key": "dell xps 13 9350 2024 intel core ultra 7 258v 32gb 1tb 13 4 3k|398999",
+      "ids": [
+        "0072d876-b029-41f7-bba6-4b281d858cd5",
+        "851e7eec-ee7c-44c8-840e-f3eca0d615cc"
+      ]
+    },
+    {
+      "key": "razer blade 14 rz09 05306es3 r3u1 2025 ryzen ai 9 365 rtx 5070 32gb 1tb 14 qhd 120hz|369999",
+      "ids": [
+        "0a30ee45-f6ff-4d99-b5f5-adec38fb7157",
+        "2ce1532b-b728-4ed8-9990-3778f5dda264"
+      ]
+    },
+    {
+      "key": "acer aspire go 15 ag15 32p 39r2 2025 intel core 3 n355 8gb 256gb 15 6 fhd|68990",
+      "ids": [
+        "0d23156f-5fcb-4f5d-b791-cb203718b20f",
+        "9c3e91b2-b4f9-4c4e-8b3c-f1c35cbc2b3c"
+      ]
+    },
+    {
+      "key": "msi modern 14 h d2rmg 2025 intel core 9 270h 16gb 512gb 14 fhd|160000",
+      "ids": [
+        "0eb5f9bd-bd39-40d8-80d1-98ebf2a28a5f",
+        "ee7e2fbd-4296-4068-8a37-473acd8d3cae"
+      ]
+    },
+    {
+      "key": "asus vivobook 14 x1404va 2023 intel core i3 1315u 8gb 256gb 14 fhd|69999",
+      "ids": [
+        "1e4ab835-dd26-4bf6-b897-851609d8d01e",
+        "9078fe01-fa00-47df-ac91-d28b604120ba"
+      ]
+    },
+    {
+      "key": "asus rog zephyrus g16 gu605cm 2025 intel core ultra 7 255h rtx 5060 16gb 1tb 16 oled 240hz|505900",
+      "ids": [
+        "2f41eaf9-c9a2-4859-bd24-01c781102995",
+        "89417237-0610-4181-bdc8-1f41c7dcc7d2"
+      ]
+    },
+    {
+      "key": "acer aspire lite 16 al16 52p 2024 intel core i5 1334u 16gb 512gb 16 wuxga|130000",
+      "ids": [
+        "7fbe8aac-5dcb-4cdb-97c2-de160a0202e8",
+        "88d89ed5-32fd-4720-8902-16593ae9f153"
+      ]
+    },
+    {
+      "key": "acer predator helios neo 16s ai phn16s 71 91hr 2025 ultra 9 275hx rtx 5070 ti 32gb 1tb 16 240hz oled|370000",
+      "ids": [
+        "bcf6bfe8-65ba-4b87-8492-278e0fb33418",
+        "c4c80c7b-5ddf-43ab-85bb-f0ec705fc696"
+      ]
+    }
+  ]
+}

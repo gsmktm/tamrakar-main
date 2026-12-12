@@ -1,0 +1,56 @@
+[    2105ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-MFEZNVIX.js?v=0f81142d:21608
+[    5676ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/repair_diagnostics?select=*&is_active=eq.true:0
+[    7952ms] [ERROR] Warning: Function components cannot be given refs. Attempts to access this ref will fail. Did you mean to use React.forwardRef()?%s%s 
+
+Check the render method of `Presence`. 
+    at NavigationMenuViewportItem (http://localhost:5173/node_modules/.vite/deps/@radix-ui_react-navigation-menu.js?v=0f81142d:717:3)
+    at Presence (http://localhost:5173/node_modules/.vite/deps/chunk-RNZDO7J4.js?v=0f81142d:24:11)
+    at div
+    at http://localhost:5173/node_modules/.vite/deps/chunk-JYMFSINE.js?v=0f81142d:45:13
+    at NavigationMenuViewportImpl (http://localhost:5173/node_modules/.vite/deps/@radix-ui_react-navigation-menu.js?v=0f81142d:668:11)
+    at Presence (http://localhost:5173/node_modules/.vite/deps/chunk-RNZDO7J4.js?v=0f81142d:24:11)
+    at NavigationMenuViewport (http://localhost:5173/node_modules/.vite/deps/@radix-ui_react-navigation-menu.js?v=0f81142d:662:11)
+    at div
+    at http://localhost:5173/src/components/ui/navigation-menu.tsx:74:66
+    at nav
+    at http://localhost:5173/node_modules/.vite/deps/chunk-JYMFSINE.js?v=0f81142d:45:13
+    at Provider (http://localhost:5173/node_modules/.vite/deps/chunk-UQADZLVF.js?v=0f81142d:45:15)
+    at Provider (http://localhost:5173/node_modules/.vite/deps/chunk-UQADZLVF.js?v=0f81142d:45:15)
+    at CollectionProvider (http://localhost:5173/node_modules/.vite/deps/chunk-ILT6K5FO.js?v=0f81142d:36:13)
+    at Provider (http://localhost:5173/node_modules/.vite/deps/chunk-UQADZLVF.js?v=0f81142d:45:15)
+    at NavigationMenuProvider (http://localhost:5173/node_modules/.vite/deps/@radix-ui_react-navigation-menu.js?v=0f81142d:222:5)
+    at NavigationMenu (http://localhost:5173/node_modules/.vite/deps/@radix-ui_react-navigation-menu.js?v=0f81142d:77:7)
+    at _c (http://localhost:5173/src/components/ui/navigation-menu.tsx:7:63)
+    at div
+    at div
+    at NavigationBar (http://localhost:5173/src/components/layout/NavigationBar.tsx:10:33)
+    at header
+    at Header (http://localhost:5173/src/components/layout/Header.tsx:63:53)
+    at div
+    at RepairHub (http://localhost:5173/src/pages/RepairHub.tsx:60:22)
+    at Suspense
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=0f81142d:6736:26)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=0f81142d:7668:3)
+    at MaintenanceGate (http://localhost:5173/src/components/system/MaintenanceGate.tsx:124:35)
+    at ErrorBoundary (http://localhost:5173/src/components/system/ErrorBoundary.tsx:63:9)
+    at Router (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=0f81142d:7607:13)
+    at BrowserRouter (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=0f81142d:10912:3)
+    at AppContent (http://localhost:5173/src/App.tsx:60:53)
+    at Provider (http://localhost:5173/node_modules/.vite/deps/chunk-UQADZLVF.js?v=0f81142d:45:15)
+    at TooltipProvider (http://localhost:5173/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=0f81142d:72:5)
+    at CartProvider (http://localhost:5173/src/contexts/CartContext.tsx:7:32)
+    at AuthProvider (http://localhost:5173/src/hooks/useAuth.tsx:8:32)
+    at ThemeProvider (http://localhost:5173/src/hooks/useTheme.tsx:13:33)
+    at _HelmetProvider (http://localhost:5173/node_modules/.vite/deps/react-helmet-async.js?v=0f81142d:627:5)
+    at QueryClientProvider (http://localhost:5173/node_modules/.vite/deps/@tanstack_react-query.js?v=0f81142d:21:30)
+    at App @ http://localhost:5173/node_modules/.vite/deps/chunk-MFEZNVIX.js?v=0f81142d:520
+[   49043ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:5173/auth:0
+[   68461ms] [WARNING] User authenticated but NO ROLE FOUND. Attempting auto-bootstrap... @ http://localhost:5173/src/pages/Auth.tsx:76
+[   68922ms] [INFO] Auth: Redirecting user based on role. {email: gsmktm@gmail.com, role: suadmin, from: /repair/book} @ http://localhost:5173/src/pages/Auth.tsx:65
+[   68928ms] [INFO] Auth: Target path resolved to: /repair/book @ http://localhost:5173/src/pages/Auth.tsx:71
+[   88726ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/unlocking_requests?select=*&status=eq.pending:0
+[   88732ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/unlocking_requests?select=*:0
+[   88735ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/community_listings?select=*:0
+[  104384ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/admin_tasks?select=*&assigned_role_type=eq.staffadmin&status=eq.overdue:0
+[  104386ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/admin_tasks?select=*&assigned_role_type=eq.staffadmin&status=in.%28pending%2Cin_progress%29:0
+[  104389ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/admin_tasks?select=*&assigned_role_type=eq.staffadmin&status=eq.completed:0

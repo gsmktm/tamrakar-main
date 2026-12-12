@@ -1,0 +1,153 @@
+- generic [ref=e2]:
+  - region "Notifications (F8)":
+    - list
+  - button "Open Chat" [ref=e3] [cursor=pointer]
+  - generic [ref=e8]:
+    - banner [ref=e9]:
+      - generic [ref=e11]:
+        - generic [ref=e12]:
+          - generic [ref=e13]: Tamrakar Complex, New Road - Verified Mobile Shops
+          - generic [ref=e17]: •
+          - generic [ref=e18]: Verified Stores Only
+        - generic [ref=e22]:
+          - link "Find Stores" [ref=e23] [cursor=pointer]:
+            - /url: /stores
+          - generic [ref=e24]: •
+          - link "Book Repair" [ref=e25] [cursor=pointer]:
+            - /url: /repair
+          - generic [ref=e26]: •
+          - link "Sell Phone" [ref=e27] [cursor=pointer]:
+            - /url: /sell-your-phone
+      - generic [ref=e29]:
+        - link "Tamrakar Complex home" [ref=e30] [cursor=pointer]:
+          - /url: /
+          - img "Tamrakar Complex" [ref=e32]
+          - generic [ref=e33]: Tamrakar.
+        - button "Open search" [ref=e34] [cursor=pointer]:
+          - generic [ref=e38]: Search iPhone, Samsung, MacBook, shop, repair…
+        - generic [ref=e39]:
+          - button "Switch to dark mode" [ref=e40] [cursor=pointer]
+          - button [ref=e42] [cursor=pointer]
+          - button [ref=e43] [cursor=pointer]
+          - link "Wishlist" [ref=e44] [cursor=pointer]:
+            - /url: /wishlist
+          - link "WhatsApp" [ref=e45] [cursor=pointer]:
+            - /url: https://api.whatsapp.com/send?phone=+9779851091542
+          - button "Account" [ref=e48] [cursor=pointer]
+      - navigation "Main" [ref=e52]:
+        - list [ref=e54]:
+          - listitem [ref=e55]:
+            - link "Home" [ref=e56] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e57]:
+            - link "Stores" [ref=e58] [cursor=pointer]:
+              - /url: /stores
+          - listitem [ref=e59]:
+            - link "Marketplace" [ref=e60] [cursor=pointer]:
+              - /url: /marketplace
+          - listitem [ref=e61]:
+            - link "Repair" [ref=e62] [cursor=pointer]:
+              - /url: /repair
+          - listitem [ref=e63]:
+            - link "Unlocking" [ref=e64] [cursor=pointer]:
+              - /url: /unlocking
+          - listitem [ref=e65]:
+            - button "Buy" [ref=e66] [cursor=pointer]
+          - listitem [ref=e69]:
+            - button "Sell & Exchange" [ref=e70] [cursor=pointer]
+          - listitem [ref=e73]:
+            - button "Company" [ref=e74] [cursor=pointer]
+          - listitem [ref=e77]:
+            - button "Learn" [ref=e78] [cursor=pointer]
+          - listitem [ref=e81]:
+            - link "Price List" [ref=e82] [cursor=pointer]:
+              - /url: /mobile-price
+    - contentinfo [ref=e86]:
+      - generic [ref=e89]:
+        - heading "Stay Ahead of the Gadget Market" [level=3] [ref=e90]
+        - paragraph [ref=e91]: Get product launches, price updates, trade-in opportunities, and repair tips in your inbox.
+        - generic [ref=e92]:
+          - textbox "Enter your email" [ref=e93]
+          - button "Subscribe" [ref=e94] [cursor=pointer]
+      - generic [ref=e95]:
+        - generic [ref=e96]:
+          - generic [ref=e97]:
+            - link "Tamrakar Complex TamrakarComplex" [ref=e98] [cursor=pointer]:
+              - /url: /
+              - img "Tamrakar Complex" [ref=e100]
+              - generic [ref=e101]: TamrakarComplex
+            - paragraph [ref=e102]: Tamrakar Complex brings product discovery, price intelligence, instant selling, exchange, repair booking, and trusted store discovery into one Nepal-first gadget platform.
+            - generic [ref=e103]:
+              - heading "Contact" [level=4] [ref=e104]
+              - list [ref=e105]:
+                - listitem [ref=e106]:
+                  - generic [ref=e110]: New Road, Kathmandu Nepal
+                - listitem [ref=e111]:
+                  - link "+977-015351731" [ref=e114] [cursor=pointer]:
+                    - /url: tel:+977-015351731
+                  - link "Chat" [ref=e115] [cursor=pointer]:
+                    - /url: https://api.whatsapp.com/send?phone=+9779851091542
+                - listitem [ref=e119]:
+                  - link "info@tamrakarcomplex.com" [ref=e123] [cursor=pointer]:
+                    - /url: mailto:info@tamrakarcomplex.com
+          - generic [ref=e124]:
+            - heading "Buy" [level=4] [ref=e125]
+            - list [ref=e126]:
+              - listitem [ref=e127]:
+                - link "Buy Gadgets" [ref=e128] [cursor=pointer]:
+                  - /url: /cat/mobiles?tab=buy
+              - listitem [ref=e129]:
+                - link "Mobile Price" [ref=e130] [cursor=pointer]:
+                  - /url: /cat/mobiles
+              - listitem [ref=e131]:
+                - link "Laptop Price" [ref=e132] [cursor=pointer]:
+                  - /url: /laptop-price
+              - listitem [ref=e133]:
+                - link "Compare" [ref=e134] [cursor=pointer]:
+                  - /url: /compare
+              - listitem [ref=e135]:
+                - link "Marketplace" [ref=e136] [cursor=pointer]:
+                  - /url: /marketplace
+              - listitem [ref=e137]:
+                - link "Stores" [ref=e138] [cursor=pointer]:
+                  - /url: /stores
+          - generic [ref=e139]:
+            - heading "Learn" [level=4] [ref=e140]
+            - list [ref=e141]:
+              - listitem [ref=e142]:
+                - link "News" [ref=e143] [cursor=pointer]:
+                  - /url: /stores/article
+              - listitem [ref=e144]:
+                - link "Reviews" [ref=e145] [cursor=pointer]:
+                  - /url: /reviews
+              - listitem [ref=e146]:
+                - link "Mobile Guides" [ref=e147] [cursor=pointer]:
+                  - /url: /mobile-guides
+              - listitem [ref=e148]:
+                - link "Laptop Guides" [ref=e149] [cursor=pointer]:
+                  - /url: /laptop-guides
+          - generic [ref=e150]:
+            - heading "Company" [level=4] [ref=e151]
+            - list [ref=e152]:
+              - listitem [ref=e153]:
+                - link "About Us" [ref=e154] [cursor=pointer]:
+                  - /url: /about-us
+              - listitem [ref=e155]:
+                - link "Contact Us" [ref=e156] [cursor=pointer]:
+                  - /url: /contact-us
+              - listitem [ref=e157]:
+                - link "Privacy Policy" [ref=e158] [cursor=pointer]:
+                  - /url: /privacy-policy
+              - listitem [ref=e159]:
+                - link "Terms of Service" [ref=e160] [cursor=pointer]:
+                  - /url: /terms-of-service
+              - listitem [ref=e161]:
+                - link "Shipping & Delivery" [ref=e162] [cursor=pointer]:
+                  - /url: /shipping-delivery
+              - listitem [ref=e163]:
+                - link "Returns & Refunds" [ref=e164] [cursor=pointer]:
+                  - /url: /returns-refunds
+              - listitem [ref=e165]:
+                - link "Marketplace Disclosure" [ref=e166] [cursor=pointer]:
+                  - /url: /marketplace-disclosure
+        - generic [ref=e167]: © 2026 Tamrakar Complex. All rights reserved.

@@ -1,0 +1,51 @@
+[     781ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:8080/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:21608
+[    2582ms] [ERROR] Warning: validateDOMNesting(...): %s cannot appear as a descendant of <%s>.%s <div> p 
+    at div
+    at Badge (http://localhost:8080/src/components/ui/badge.tsx:18:18)
+    at p
+    at div
+    at div
+    at div
+    at div
+    at _c8 (http://localhost:8080/src/components/ui/card.tsx:48:61)
+    at div
+    at _c (http://localhost:8080/src/components/ui/card.tsx:4:53)
+    at ProviderSection (http://localhost:8080/src/pages/suadmin/PaymentProviderManager.tsx:1212:28)
+    at div
+    at PaymentProviderManager (http://localhost:8080/src/pages/suadmin/PaymentProviderManager.tsx:64:25)
+    at div
+    at http://localhost:8080/node_modules/.vite/deps/chunk-WI6I3TKT.js?v=18e89052:227:13
+    at Presence (http://localhost:8080/node_modules/.vite/deps/chunk-WU6YGFWF.js?v=18e89052:24:11)
+    at http://localhost:8080/node_modules/.vite/deps/@radix-ui_react-tabs.js?v=18e89052:174:13
+    at _c4 (http://localhost:8080/src/components/ui/tabs.tsx:28:61)
+    at div
+    at http://localhost:8080/node_modules/.vite/deps/chunk-WI6I3TKT.js?v=18e89052:227:13
+    at Provider (http://localhost:8080/node_modules/.vite/deps/chunk-WI6I3TKT.js?v=18e89052:43:15)
+    at http://localhost:8080/node_modules/.vite/deps/@radix-ui_react-tabs.js?v=18e89052:51:7
+    at div
+    at SectionHub (http://localhost:8080/src/pages/suadmin/SuperAdminSectionHubs.tsx:3036:23)
+    at BillingHub
+    at Suspense
+    at RenderedRoute (http://localhost:8080/node_modules/.vite/deps/react-router-dom.js?v=18e89052:6647:26)
+    at Outlet (http://localhost:8080/node_modules/.vite/deps/react-router-dom.js?v=18e89052:7502:26)
+    at div
+    at main
+    at div
+    at div
+    at SuperAdminLayout (http://localhost:8080/src/layouts/SuperAdminLayout.tsx:19:22)
+    at RequireSuperAdmin (http://localhost:8080/src/routes/RequireSuperAdmin.tsx:9:37)
+    at RenderedRoute (http://localhost:8080/node_modules/.vite/deps/react-router-dom.js?v=18e89052:6647:26)
+    at Routes (http://localhost:8080/node_modules/.vite/deps/react-router-dom.js?v=18e89052:7572:3)
+    at MaintenanceGate (http://localhost:8080/src/components/system/MaintenanceGate.tsx:124:35)
+    at ErrorBoundary (http://localhost:8080/src/components/system/ErrorBoundary.tsx:63:9)
+    at Router (http://localhost:8080/node_modules/.vite/deps/react-router-dom.js?v=18e89052:7511:13)
+    at BrowserRouter (http://localhost:8080/node_modules/.vite/deps/react-router-dom.js?v=18e89052:10816:3)
+    at AppContent (http://localhost:8080/src/App.tsx:60:53)
+    at Provider (http://localhost:8080/node_modules/.vite/deps/chunk-WI6I3TKT.js?v=18e89052:43:15)
+    at TooltipProvider (http://localhost:8080/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=18e89052:159:5)
+    at CartProvider (http://localhost:8080/src/contexts/CartContext.tsx:7:32)
+    at AuthProvider (http://localhost:8080/src/hooks/useAuth.tsx:8:32)
+    at ThemeProvider (http://localhost:8080/src/hooks/useTheme.tsx:13:33)
+    at _HelmetProvider (http://localhost:8080/node_modules/.vite/deps/react-helmet-async.js?v=18e89052:627:5)
+    at QueryClientProvider (http://localhost:8080/node_modules/.vite/deps/@tanstack_react-query.js?v=18e89052:3170:3)
+    at App @ http://localhost:8080/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:520

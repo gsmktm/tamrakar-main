@@ -1,0 +1,13 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tamrakar-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "/Users/sc/Downloads/tamrakar-main",
+      "port": 5173,
+      "autoPort": false
+    }
+  ]
+}

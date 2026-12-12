@@ -1,0 +1,241 @@
+[
+  {
+    "path": "/products",
+    "url": "/products",
+    "title": "Your next upgrade starts here.",
+    "width": 375,
+    "overflow": [
+      "BUTTON.",
+      "BUTTON.",
+      "BUTTON.",
+      "BUTTON.",
+      "BUTTON."
+    ],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/stores",
+    "url": "/stores",
+    "title": "Find your tech. Meet your store.",
+    "width": 375,
+    "overflow": [],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/repair",
+    "url": "/repair",
+    "title": "Repair with confidence.",
+    "width": 375,
+    "overflow": [
+      "DIV.animate-pulse bg-muted h-12 w-32 shrink-0 rounded-xl",
+      "DIV.animate-pulse bg-muted h-12 w-32 shrink-0 rounded-xl"
+    ],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/sell-your-phone",
+    "url": "/sell-your-phone",
+    "title": "Something went wrong",
+    "width": 375,
+    "overflow": [],
+    "unlabeled": [],
+    "errors": [
+      "Link is not defined",
+      "Link is not defined"
+    ]
+  },
+  {
+    "path": "/services",
+    "url": "/services",
+    "title": "More possibilities for your tech.",
+    "width": 375,
+    "overflow": [],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/brands",
+    "url": "/brands",
+    "title": "The brands you love. All in one place.",
+    "width": 375,
+    "overflow": [],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/compare",
+    "url": "/compare",
+    "title": "Find the one that fits.",
+    "width": 375,
+    "overflow": [],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/wishlist",
+    "url": "/wishlist",
+    "title": "Your shortlist. Ready when you are.",
+    "width": 375,
+    "overflow": [],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/contact-us",
+    "url": "/contact-us",
+    "title": "Let’s get you to the right place.",
+    "width": 375,
+    "overflow": [],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/about-us",
+    "url": "/about-us",
+    "title": "Your Tech. Your Marketplace.",
+    "width": 375,
+    "overflow": [],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/auth",
+    "url": "/auth",
+    "title": "Welcome Back",
+    "width": 375,
+    "overflow": [],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/stores/article",
+    "url": "/stores/article",
+    "title": "Stay curious. Stay up to date.",
+    "width": 375,
+    "overflow": [
+      "BUTTON.capitalize",
+      "BUTTON.capitalize",
+      "BUTTON.capitalize",
+      "BUTTON.capitalize"
+    ],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/mobile-guides",
+    "url": "/mobile-guides",
+    "title": "Choose your next phone with confidence.",
+    "width": 375,
+    "overflow": [],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/laptop-guides",
+    "url": "/laptop-guides",
+    "title": "A better laptop starts with better advice.",
+    "width": 375,
+    "overflow": [],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/laptop-price",
+    "url": "/laptop-price",
+    "title": "Explore laptops.",
+    "width": 375,
+    "overflow": [
+      "BUTTON.",
+      "BUTTON.",
+      "BUTTON.",
+      "BUTTON.",
+      "BUTTON."
+    ],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/cat/mobiles",
+    "url": "/cat/mobiles",
+    "width": 375,
+    "overflow": [],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/marketplace",
+    "url": "/marketplace",
+    "title": "Find it here. Make it yours.",
+    "width": 377,
+    "overflow": [],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/map",
+    "url": "/map",
+    "title": "A little closer to the right store.",
+    "width": 375,
+    "overflow": [],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/store/pricing",
+    "url": "/stores/pricing",
+    "title": "Bring your store to more customers.",
+    "width": 375,
+    "overflow": [],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/repair/book",
+    "url": "/repair/book",
+    "title": "Book your repair",
+    "width": 375,
+    "overflow": [
+      "BUTTON.min-h-11 shrink-0 rounded-full border px-4 text-sm font-bold bg-card",
+      "BUTTON.min-h-11 shrink-0 rounded-full border px-4 text-sm font-bold bg-card",
+      "BUTTON.min-h-11 shrink-0 rounded-full border px-4 text-sm font-bold bg-card",
+      "BUTTON.min-h-11 shrink-0 rounded-full border px-4 text-sm font-bold bg-card",
+      "BUTTON.min-h-11 shrink-0 rounded-full border px-4 text-sm font-bold bg-card"
+    ],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/repair/track",
+    "url": "/repair/track",
+    "title": "Track Your Repair",
+    "width": 375,
+    "overflow": [],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/unlocking",
+    "error": "Error: page.goto: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8080/unlocking\", waiting until \"domcontentloaded\"\u001b[22m\n"
+  },
+  {
+    "path": "/privacy-policy",
+    "url": "/privacy-policy",
+    "title": "Privacy Policy",
+    "width": 375,
+    "overflow": [],
+    "unlabeled": [],
+    "errors": []
+  },
+  {
+    "path": "/pre-book",
+    "url": "/pre-book",
+    "title": "Your next device starts here.",
+    "width": 375,
+    "overflow": [],
+    "unlabeled": [],
+    "errors": []
+  }
+]

@@ -1,0 +1,44 @@
+
+> vite_react_shadcn_ts@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /Users/sc/Downloads/tamrakar-main
+
+ ✓ src/test/roles.test.ts (25 tests) 25ms
+ ✓ src/services/sellPhoneService.test.ts (14 tests) 58ms
+ ✓ src/test/core_flows.test.ts (40 tests) 213ms
+ ✓ src/test/featuredEntitlement.test.ts (16 tests) 11ms
+ ✓ src/test/rbac_admin_security.test.ts (18 tests) 15ms
+ ✓ src/services/repairService.test.ts (12 tests) 131ms
+ ✓ src/test/commerce_security.test.ts (14 tests) 12ms
+ ✓ src/services/storeDirectoryService.test.ts (5 tests) 73ms
+ ✓ src/services/unlockService.test.ts (6 tests) 54ms
+ ✓ src/lib/storePackageRuntime.test.ts (7 tests) 12ms
+ ✓ src/test/paymentGateways.test.ts (5 tests) 6ms
+ ✓ src/lib/productPresentation.test.ts (5 tests) 15ms
+ ✓ src/test/paymentIntegrity.test.ts (3 tests) 25ms
+ ✓ src/lib/chatbot.test.ts (3 tests) 6ms
+ ✓ src/lib/catalogFilters.test.ts (4 tests) 17ms
+ ✓ src/lib/repairCatalog.test.ts (5 tests) 22ms
+ ✓ src/components/home/Reveal.test.tsx (2 tests) 94ms
+ ✓ src/lib/productCatalogNormalization.test.ts (3 tests) 101ms
+ ✓ src/lib/cartValidation.test.ts (2 tests) 5ms
+ ✓ src/lib/marketplaceContact.test.ts (3 tests) 67ms
+ ✓ src/lib/mobilePurchaseFlow.test.ts (2 tests) 92ms
+ ✓ src/lib/phoneImages.test.ts (3 tests) 8ms
+ ✓ src/data/mobileCatalogImages.test.ts (3 tests) 4ms
+ ✓ src/lib/festivalOffers.test.ts (8 tests) 9ms
+ ✓ src/lib/productionDateSort.test.ts (2 tests) 6ms
+ ✓ src/services/publicFallbackData.test.ts (2 tests) 209ms
+ ✓ src/lib/emi.test.ts (8 tests) 7ms
+ ✓ src/lib/roles.test.ts (2 tests) 27ms
+ ✓ src/lib/comparison.test.ts (2 tests) 11ms
+ ✓ src/lib/productSlug.test.ts (3 tests) 5ms
+ ✓ src/test/example.test.ts (1 test) 5ms
+
+ Test Files  31 passed (31)
+      Tests  228 passed (228)
+   Start at  21:28:29
+   Duration  29.17s (transform 1.48s, setup 7.19s, collect 7.89s, tests 1.34s, environment 44.25s, prepare 8.89s)
+

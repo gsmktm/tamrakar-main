@@ -1,0 +1,8 @@
+- generic [ref=e2]:
+  - region "Notifications (F8)":
+    - list
+  - button "Open Chat" [ref=e3] [cursor=pointer]
+  - generic [ref=e9]:
+    - heading "Something went wrong" [level=1] [ref=e10]
+    - paragraph [ref=e11]: live is not defined
+    - button "Reload page" [ref=e12] [cursor=pointer]

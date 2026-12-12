@@ -1,0 +1,119 @@
+
+> vite_react_shadcn_ts@0.0.0 test:commerce-db
+> node scripts/verify-commerce-database.mjs
+
+NOTICE:  column "permissions" of relation "store_admins" already exists, skipping
+NOTICE:  policy "user_roles_insert_authorization" for relation "public.user_roles" does not exist, skipping
+NOTICE:  policy "user_roles_update_authorization" for relation "public.user_roles" does not exist, skipping
+NOTICE:  policy "user_roles_delete_authorization" for relation "public.user_roles" does not exist, skipping
+NOTICE:  trigger "guard_store_membership_admin" for relation "public.store_admins" does not exist, skipping
+NOTICE:  trigger "guard_store_identity" for relation "public.stores" does not exist, skipping
+NOTICE:  constraint "store_subscriptions_package_id_fkey" of relation "store_subscriptions" does not exist, skipping
+NOTICE:  trigger "authorize_store_package_transition" for relation "public.stores" does not exist, skipping
+NOTICE:  column "internal_notes" of relation "repair_requests" already exists, skipping
+NOTICE:  column "urgency" of relation "repair_requests" already exists, skipping
+NOTICE:  trigger "guard_repair_quote_consent" for relation "public.repair_requests" does not exist, skipping
+NOTICE:  policy "customer_read_exchange" for relation "public.exchange_requests" does not exist, skipping
+NOTICE:  policy "exchange_read_boundary" for relation "public.exchange_requests" does not exist, skipping
+NOTICE:  policy "operator_read_exchange" for relation "public.exchange_requests" does not exist, skipping
+NOTICE:  relation "payments" already exists, skipping
+NOTICE:  column "notes" of relation "orders" already exists, skipping
+NOTICE:  relation "store_commissions" already exists, skipping
+NOTICE:  policy "customer_payment_history" for relation "public.payments" does not exist, skipping
+NOTICE:  trigger "guard_store_fulfillment_transition" for relation "public.store_order_fulfillments" does not exist, skipping
+NOTICE:  trigger "enforce_store_team_capacity" for relation "public.store_admins" does not exist, skipping
+passed 
+--------
+     87
+(1 row)
+
+                                name                                
+--------------------------------------------------------------------
+ accepted exchange completes with audit
+ adding above plan capacity fails
+ anonymous visitor cannot read team roster
+ another store subscription cannot be requested
+ approved price cannot silently increase
+ approved repair can proceed
+ browser cannot create sessions directly
+ browser cannot forge invoices
+ browser cannot overwrite subscription periods
+ browser cannot settle orders
+ cancellation replay cannot restock twice
+ cancelling unshipped cash order returns reserved stock
+ checkout reserves exact quantity and creates fulfillment
+ checkout retry does not reserve inventory twice
+ claiming guest exchange is idempotent
+ concurrent session initialization does not create a second attempt
+ customer cannot forge paid order using table update
+ customer cannot grant themself administrator
+ customer consent records quoted amount
+ different customer cannot start payment session
+ duplicate payment reference reuses invoice
+ editing access does not consume another seat
+ expired store receives free entitlements
+ failed accounting rolls back payment and order
+ failed cancellation replay leaves stock unchanged
+ fractional checkout quantity is rejected
+ free plan cannot add paid team access
+ fulfillment cannot move to another store
+ fulfillment cannot skip packing and shipping
+ guest approves with their exact secure token
+ invalid repair transition rolls back quote
+ latest offer accepted by customer
+ multiple items create one complete store commission
+ onboarding replay preserves current paid plan
+ operator cannot approve customer quote
+ other store cannot dispatch fulfillment
+ overselling does not reserve inventory
+ owner can read effective team plan
+ owner cannot change store publication
+ owner cannot transfer store ownership
+ owner cannot verify payment
+ owner membership cannot be changed in team flow
+ owner membership has explicit management grants
+ payment retry reuses saved session
+ pending renewal preserves paid period
+ reactivation cannot bypass plan capacity
+ receipt amount cannot be reduced
+ receipt provider cannot be substituted
+ receipt reference must belong to order
+ receipt replay does not duplicate payout
+ reference cannot purchase a different tier
+ rejected checkout preserves stock
+ rejected invoice cannot activate a package
+ rejected team add creates no membership or role
+ rejection leaves effective plan intact
+ removal revokes membership and is audited
+ removed seat can be reused by another verified account
+ renewal extends remaining time once
+ renewal invoice uses annual catalog price
+ repair UUID plus wrong token grants no consent
+ repair cannot skip quote approval
+ repeated approval does not extend twice
+ retry preserves one pending payment attempt
+ server prices replace tampered client price
+ settlement fails if accounting cannot complete
+ staff without approval cannot verify payment
+ stale exchange offer cannot be accepted
+ store cannot accept their own offer for customer
+ store owner cannot extend expiry
+ store owner cannot self-upgrade
+ store owner cannot verify their own store
+ team account must have a verified email
+ team member cannot increase their own permissions
+ team member cannot read private owner roster
+ team member cannot remove another membership
+ team member receives exact store permission
+ team onboarding grants store panel role only
+ unknown permission cannot grant platform access
+ unpaid online order cannot ship
+ unrelated customer cannot approve repair
+ unrelated store cannot inspect exchange
+ unrelated store cannot read exchange
+ unverified email cannot acquire store ownership
+ unverified email cannot claim guest exchange
+ valid fulfillment records each milestone
+ valid receipt atomically settles order and payment
+ verified customer claims their guest exchange
+(87 rows)

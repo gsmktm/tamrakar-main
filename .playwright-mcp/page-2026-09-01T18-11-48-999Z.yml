@@ -1,0 +1,12 @@
+- generic [ref=f1e2]:
+  - region "Notifications (F8)":
+    - list
+  - button "Open Chat" [ref=f1e3] [cursor=pointer]
+  - generic [ref=f1e9]:
+    - generic [ref=f1e13]:
+      - heading "Access Restricted" [level=2] [ref=f1e14]
+      - paragraph [ref=f1e15]: Please sign in to access this area of the Tamrakar Complex platform.
+    - link "Sign In to Continue" [ref=f1e16] [cursor=pointer]:
+      - /url: /auth
+    - link "Back to Home" [ref=f1e17] [cursor=pointer]:
+      - /url: /

@@ -1,0 +1,15 @@
+
+> vite_react_shadcn_ts@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+
+src/components/home/Reveal.tsx(63,7): error TS2590: Expression produces a union type that is too complex to represent.
+src/pages/admin/UnlockingManager.tsx(84,50): error TS2345: Argument of type '"get_eligible_repair_stores"' is not assignable to parameter of type '"approve_store_application" | "assign_store_admin_by_email" | "bootstrap_admin" | "bootstrap_suadmin_by_email" | "calculate_device_valuation" | "can_manage_seo" | "chatbot_answer" | ... 64 more ... | "submit_sell_phone_lead"'.
+src/pages/admin/UnlockingManager.tsx(247,48): error TS2550: Property 'replaceAll' does not exist on type 'string'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2021' or later.
+src/pages/admin/UnlockingManager.tsx(323,35): error TS2339: Property 'map' does not exist on type 'Json | { changefreq: string; lastmod: string; loc: string; priority: number; source_type: string; }[] | { avatar_url: string; email: string; full_name: string; id: string; role: "admin" | "moderator" | ... 5 more ... | "storeadmin"; }[] | ... 4 more ... | { ...; }[]'.
+  Property 'map' does not exist on type 'string'.
+src/pages/RepairHub.tsx(89,55): error TS2322: Type 'string' is not assignable to type '"audio" | "all" | "phones" | "tablets" | "wearables" | "computers"'.
+src/pages/staffadmin/StaffAdminDashboard.tsx(58,9): error TS2589: Type instantiation is excessively deep and possibly infinite.
+src/pages/storeadmin/StoreAdminDashboard.tsx(356,31): error TS2339: Property 'shop_number' does not exist on type '{ store_subscriptions: any; banner_json: Json; banner_url: string; block: string; complex_zone: string; cover_image_url: string; created_at: string; custom_design_json: Json; ... 41 more ...; package: { ...; }; }'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(360,31): error TS2339: Property 'shop_number' does not exist on type '{ store_subscriptions: any; banner_json: Json; banner_url: string; block: string; complex_zone: string; cover_image_url: string; created_at: string; custom_design_json: Json; ... 41 more ...; package: { ...; }; }'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(404,26): error TS2339: Property 'store_name' does not exist on type '{ store_subscriptions: any; banner_json: Json; banner_url: string; block: string; complex_zone: string; cover_image_url: string; created_at: string; custom_design_json: Json; ... 41 more ...; package: { ...; }; }'.
+src/pages/StoreManage.tsx(315,7): error TS2353: Object literal may only specify known properties, and 'shop_number' does not exist in type '{ banner_json?: Json; banner_url?: string; block?: string; complex_zone?: string; cover_image_url?: string; created_at?: string; custom_design_json?: Json; description?: string; email?: string; ... 38 more ...; whatsapp?: string; }'.

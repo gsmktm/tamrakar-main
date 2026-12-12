@@ -1,0 +1,11 @@
+
+ RUN  v3.2.7 /Users/sc/Downloads/tamrakar-main
+
+ ✓ src/services/sellPhoneService.test.ts (14 tests) 79ms
+ ✓ src/test/core_flows.test.ts (40 tests) 185ms
+
+ Test Files  2 passed (2)
+      Tests  54 passed (54)
+   Start at  19:15:37
+   Duration  4.68s (transform 853ms, setup 589ms, collect 1.61s, tests 265ms, environment 3.33s, prepare 1.70s)
+

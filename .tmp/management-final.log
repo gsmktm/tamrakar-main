@@ -1,0 +1,14 @@
+
+> vite_react_shadcn_ts@0.0.0 test:marketplace-management
+> node scripts/verify-marketplace-management.mjs
+
+PASS subscription verification and rejection invoke distinct audited RPCs
+PASS fulfillment preserves server rejection and updates one store at a time
+PASS multi-store renewal uses selected store and annual live price
+PASS owner team flow retains rejected forms, saves exact modules and releases a seat
+PASS repair approval binds the displayed final price and refreshes a changed quote
+PASS store settings save one selected store and panel search stays within the sidebar
+PASS repair catalog edits attached tools and SEO, and preserves rejected diagnosis forms
+PASS store administrator edits real profile fields without bypassing subscription approval
+PASS public troubleshooting uses published advice and an empty support catalog stays empty
+9 management checks passed.

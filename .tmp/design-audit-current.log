@@ -1,0 +1,15 @@
+{"path":"/","width":320,"overflow":false,"errors":[],"violations":[]}
+{"path":"/auth","width":320,"overflow":false,"errors":[],"violations":[]}
+{"path":"/contact-us","width":320,"overflow":false,"errors":[],"violations":[]}
+{"path":"/stores/pricing","width":320,"overflow":false,"errors":[],"violations":[]}
+{"path":"/marketplace","width":320,"overflow":false,"errors":[],"violations":[]}
+{"path":"/","width":375,"overflow":false,"errors":[],"violations":[]}
+{"path":"/auth","width":375,"overflow":false,"errors":[],"violations":[{"id":"color-contrast","count":1}]}
+{"path":"/contact-us","width":375,"overflow":false,"errors":[],"violations":[{"id":"color-contrast","count":1}]}
+{"path":"/stores/pricing","width":375,"overflow":false,"errors":[],"violations":[]}
+{"path":"/marketplace","width":375,"overflow":false,"errors":["useAuth must be used within an AuthProvider","useAuth must be used within an AuthProvider"],"violations":[]}
+{"path":"/","width":1440,"overflow":false,"errors":[],"violations":[]}
+{"path":"/auth","width":1440,"overflow":false,"errors":[],"violations":[{"id":"color-contrast","count":1}]}
+{"path":"/contact-us","width":1440,"overflow":false,"errors":[],"violations":[{"id":"color-contrast","count":1}]}
+{"path":"/stores/pricing","width":1440,"overflow":false,"errors":[],"violations":[]}
+{"path":"/marketplace","width":1440,"overflow":false,"errors":[],"violations":[]}

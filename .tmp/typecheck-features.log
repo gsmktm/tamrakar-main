@@ -1,0 +1,1428 @@
+src/components/admin/console/ConsoleSettingsEditor.tsx(94,66): error TS2345: Argument of type 'Record<string, unknown>' is not assignable to parameter of type 'never[]'.
+  Type 'Record<string, unknown>' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/components/admin/console/StoreCreditsModule.tsx(85,5): error TS2769: No overload matches this call.
+  Overload 1 of 3, '(options: DefinedInitialDataOptions<AdminUserRecord[], Error, AdminUserRecord[], readonly unknown[]>, queryClient?: QueryClient): DefinedUseQueryResult<...>', gave the following error.
+    Type '() => Promise<{ id: string; full_name: string; email: string; role: AppRole; }[] | { id: string; full_name: string; email: any; role: "public_user"; }[]>' is not assignable to type 'QueryFunction<AdminUserRecord[], readonly unknown[]>'.
+      Type 'Promise<{ id: string; full_name: string; email: string; role: AppRole; }[] | { id: string; full_name: string; email: any; role: "public_user"; }[]>' is not assignable to type 'AdminUserRecord[] | Promise<AdminUserRecord[]>'.
+        Type 'Promise<{ id: string; full_name: string; email: string; role: AppRole; }[] | { id: string; full_name: string; email: any; role: "public_user"; }[]>' is not assignable to type 'Promise<AdminUserRecord[]>'.
+          Type '{ id: string; full_name: string; email: string; role: AppRole; }[] | { id: string; full_name: string; email: any; role: "public_user"; }[]' is not assignable to type 'AdminUserRecord[]'.
+            Type '{ id: string; full_name: string; email: any; role: "public_user"; }[]' is not assignable to type 'AdminUserRecord[]'.
+              Type '{ id: string; full_name: string; email: any; role: "public_user"; }' is not assignable to type 'AdminUserRecord'.
+                Types of property 'role' are incompatible.
+                  Type '"public_user"' is not assignable to type 'AppRole'.
+  Overload 2 of 3, '(options: UndefinedInitialDataOptions<AdminUserRecord[], Error, AdminUserRecord[], readonly unknown[]>, queryClient?: QueryClient): UseQueryResult<...>', gave the following error.
+    Type '() => Promise<{ id: string; full_name: string; email: string; role: AppRole; }[] | { id: string; full_name: string; email: any; role: "public_user"; }[]>' is not assignable to type 'unique symbol | QueryFunction<AdminUserRecord[], readonly unknown[], never>'.
+      Type '() => Promise<{ id: string; full_name: string; email: string; role: AppRole; }[] | { id: string; full_name: string; email: any; role: "public_user"; }[]>' is not assignable to type 'QueryFunction<AdminUserRecord[], readonly unknown[], never>'.
+        Type 'Promise<{ id: string; full_name: string; email: string; role: AppRole; }[] | { id: string; full_name: string; email: any; role: "public_user"; }[]>' is not assignable to type 'AdminUserRecord[] | Promise<AdminUserRecord[]>'.
+          Type 'Promise<{ id: string; full_name: string; email: string; role: AppRole; }[] | { id: string; full_name: string; email: any; role: "public_user"; }[]>' is not assignable to type 'Promise<AdminUserRecord[]>'.
+            Type '{ id: string; full_name: string; email: string; role: AppRole; }[] | { id: string; full_name: string; email: any; role: "public_user"; }[]' is not assignable to type 'AdminUserRecord[]'.
+              Type '{ id: string; full_name: string; email: any; role: "public_user"; }[]' is not assignable to type 'AdminUserRecord[]'.
+                Type '{ id: string; full_name: string; email: any; role: "public_user"; }' is not assignable to type 'AdminUserRecord'.
+                  Types of property 'role' are incompatible.
+                    Type '"public_user"' is not assignable to type 'AppRole'.
+  Overload 3 of 3, '(options: UseQueryOptions<AdminUserRecord[], Error, AdminUserRecord[], readonly unknown[]>, queryClient?: QueryClient): UseQueryResult<...>', gave the following error.
+    Type '() => Promise<{ id: string; full_name: string; email: string; role: AppRole; }[] | { id: string; full_name: string; email: any; role: "public_user"; }[]>' is not assignable to type 'unique symbol | QueryFunction<AdminUserRecord[], readonly unknown[], never>'.
+      Type '() => Promise<{ id: string; full_name: string; email: string; role: AppRole; }[] | { id: string; full_name: string; email: any; role: "public_user"; }[]>' is not assignable to type 'QueryFunction<AdminUserRecord[], readonly unknown[], never>'.
+        Type 'Promise<{ id: string; full_name: string; email: string; role: AppRole; }[] | { id: string; full_name: string; email: any; role: "public_user"; }[]>' is not assignable to type 'AdminUserRecord[] | Promise<AdminUserRecord[]>'.
+          Type 'Promise<{ id: string; full_name: string; email: string; role: AppRole; }[] | { id: string; full_name: string; email: any; role: "public_user"; }[]>' is not assignable to type 'Promise<AdminUserRecord[]>'.
+            Type '{ id: string; full_name: string; email: string; role: AppRole; }[] | { id: string; full_name: string; email: any; role: "public_user"; }[]' is not assignable to type 'AdminUserRecord[]'.
+              Type '{ id: string; full_name: string; email: any; role: "public_user"; }[]' is not assignable to type 'AdminUserRecord[]'.
+                Type '{ id: string; full_name: string; email: any; role: "public_user"; }' is not assignable to type 'AdminUserRecord'.
+                  Types of property 'role' are incompatible.
+                    Type '"public_user"' is not assignable to type 'AppRole'.
+src/components/admin/console/StoreCreditsModule.tsx(180,19): error TS2339: Property 'forEach' does not exist on type 'undefined[] | TQueryFnData'.
+  Property 'forEach' does not exist on type 'TQueryFnData'.
+src/components/admin/console/StoreCreditsModule.tsx(202,26): error TS2339: Property 'filter' does not exist on type 'undefined[] | TQueryFnData'.
+  Property 'filter' does not exist on type 'TQueryFnData'.
+src/components/admin/console/StoreCreditsModule.tsx(230,17): error TS2345: Argument of type '{ user_id: string; store_id: string; amount: number; reason: string; created_by: string; }' is not assignable to parameter of type 'never[]'.
+  Type '{ user_id: string; store_id: string; amount: number; reason: string; created_by: string; }' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/components/admin/console/StoreCreditsModule.tsx(299,42): error TS2339: Property 'map' does not exist on type 'undefined[] | TQueryFnData'.
+  Property 'map' does not exist on type 'TQueryFnData'.
+src/components/admin/EmiApplications.tsx(26,17): error TS2345: Argument of type '{ status: string; }' is not assignable to parameter of type 'never'.
+src/components/admin/EmiApplications.tsx(58,29): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/admin/EmiApplications.tsx(60,20): error TS2339: Property 'customer_name' does not exist on type 'never'.
+src/components/admin/EmiApplications.tsx(60,40): error TS2339: Property 'device_name' does not exist on type 'never'.
+src/components/admin/EmiApplications.tsx(62,33): error TS2339: Property 'phone' does not exist on type 'never'.
+src/components/admin/EmiApplications.tsx(63,20): error TS2339: Property 'phone' does not exist on type 'never'.
+src/components/admin/EmiApplications.tsx(66,24): error TS2339: Property 'price' does not exist on type 'never'.
+src/components/admin/EmiApplications.tsx(67,20): error TS2339: Property 'monthly_estimate' does not exist on type 'never'.
+src/components/admin/EmiApplications.tsx(72,57): error TS2339: Property 'customer_name' does not exist on type 'never'.
+src/components/admin/EmiApplications.tsx(75,28): error TS2339: Property 'status' does not exist on type 'never'.
+src/components/admin/EmiApplications.tsx(77,43): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/admin/ModelPicker.tsx(83,30): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/admin/ModelPicker.tsx(84,32): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/admin/ModelPicker.tsx(94,39): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/admin/ModelPicker.tsx(98,34): error TS2339: Property 'name' does not exist on type 'never'.
+src/components/admin/ModelPicker.tsx(99,108): error TS2339: Property 'model_number' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(253,19): error TS2345: Argument of type '{ guide_id: string; step_number: number; title: string; content: string; images: string[]; video_url: string; }' is not assignable to parameter of type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(259,68): error TS2345: Argument of type '{ guide_id: string; step_number: number; title: string; content: string; images: string[]; video_url: string; }' is not assignable to parameter of type 'never[]'.
+  Type '{ guide_id: string; step_number: number; title: string; content: string; images: string[]; video_url: string; }' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/components/admin/repair/RepairCatalogManager.tsx(457,23): error TS2339: Property 'device_id' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(458,19): error TS2339: Property 'title' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(459,18): error TS2339: Property 'slug' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(460,19): error TS2339: Property 'image' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(461,21): error TS2339: Property 'summary' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(464,21): error TS2339: Property 'difficulty' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(465,27): error TS2339: Property 'time_estimate' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(466,24): error TS2339: Property 'guide_type' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(467,20): error TS2339: Property 'author' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(468,23): error TS2339: Property 'published' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(469,23): error TS2339: Property 'seo_title' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(470,29): error TS2339: Property 'seo_description' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(471,26): error TS2339: Property 'seo_keywords' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(495,17): error TS2345: Argument of type '{ device_id: string; title: string; slug: string; image: string; summary: string; difficulty: "easy" | "moderate" | "difficult" | "very_difficult"; time_estimate: string; guide_type: string; ... 4 more ...; seo_keywords: string; }' is not assignable to parameter of type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(531,19): error TS2353: Object literal may only specify known properties, and 'guide_id' does not exist in type 'never[]'.
+src/components/admin/repair/RepairCatalogManager.tsx(568,19): error TS2353: Object literal may only specify known properties, and 'guide_id' does not exist in type 'never[]'.
+src/components/admin/repair/RepairCatalogManager.tsx(601,18): error TS18047: 'full' is possibly 'null'.
+src/components/admin/repair/RepairCatalogManager.tsx(608,18): error TS18047: 'full' is possibly 'null'.
+src/components/admin/repair/RepairCatalogManager.tsx(615,18): error TS18047: 'full' is possibly 'null'.
+src/components/admin/repair/RepairCatalogManager.tsx(998,31): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(1351,19): error TS2345: Argument of type '{ name: string; slug: string; parent_id: string; image: string; description: string; seo_title: string; seo_description: string; seo_keywords: string; }' is not assignable to parameter of type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(1358,17): error TS2345: Argument of type '{ name: string; slug: string; parent_id: string; image: string; description: string; seo_title: string; seo_description: string; seo_keywords: string; }' is not assignable to parameter of type 'never[]'.
+  Type '{ name: string; slug: string; parent_id: string; image: string; description: string; seo_title: string; seo_description: string; seo_keywords: string; }' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/components/admin/repair/RepairCatalogManager.tsx(1422,19): error TS2345: Argument of type '{ name: string; slug: string; brand: string; model_number: string; category_id: string; image: string; summary: string; specifications: any; seo_title: string; seo_description: string; seo_keywords: string; }' is not assignable to parameter of type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(1427,70): error TS2345: Argument of type '{ name: string; slug: string; brand: string; model_number: string; category_id: string; image: string; summary: string; specifications: any; seo_title: string; seo_description: string; seo_keywords: string; }' is not assignable to parameter of type 'never[]'.
+  Type '{ name: string; slug: string; brand: string; model_number: string; category_id: string; image: string; summary: string; specifications: any; seo_title: string; seo_description: string; seo_keywords: string; }' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/components/admin/repair/RepairCatalogManager.tsx(1481,19): error TS2345: Argument of type '{ name: string; url: string; image: string; seo_title: string; seo_description: string; seo_keywords: string; }' is not assignable to parameter of type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(1486,68): error TS2345: Argument of type '{ name: string; url: string; image: string; seo_title: string; seo_description: string; seo_keywords: string; }' is not assignable to parameter of type 'never[]'.
+  Type '{ name: string; url: string; image: string; seo_title: string; seo_description: string; seo_keywords: string; }' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/components/admin/repair/RepairCatalogManager.tsx(1542,19): error TS2345: Argument of type '{ name: string; url: string; image: string; estimated_price: number; seo_title: string; seo_description: string; seo_keywords: string; }' is not assignable to parameter of type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(1547,68): error TS2345: Argument of type '{ name: string; url: string; image: string; estimated_price: number; seo_title: string; seo_description: string; seo_keywords: string; }' is not assignable to parameter of type 'never[]'.
+  Type '{ name: string; url: string; image: string; estimated_price: number; seo_title: string; seo_description: string; seo_keywords: string; }' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/components/admin/repair/RepairCatalogManager.tsx(1615,19): error TS2345: Argument of type '{ device_id: string; title: string; slug: string; image: string; summary: string; difficulty: "easy" | "moderate" | "difficult" | "very_difficult"; time_estimate: string; guide_type: string; ... 4 more ...; seo_keywords: string; }' is not assignable to parameter of type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(1622,17): error TS2345: Argument of type '{ device_id: string; title: string; slug: string; image: string; summary: string; difficulty: "easy" | "moderate" | "difficult" | "very_difficult"; time_estimate: string; guide_type: string; ... 4 more ...; seo_keywords: string; }' is not assignable to parameter of type 'never[]'.
+  Type '{ device_id: string; title: string; slug: string; image: string; summary: string; difficulty: "easy" | "moderate" | "difficult" | "very_difficult"; time_estimate: string; guide_type: string; ... 4 more ...; seo_keywords: string; }' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/components/admin/repair/RepairCatalogManager.tsx(1626,14): error TS18047: 'data' is possibly 'null'.
+src/components/admin/repair/RepairCatalogManager.tsx(1686,19): error TS2345: Argument of type '{ symptom_id: string; title: string; severity: "low" | "medium" | "high"; symptom_description: string; solution_description: string; cost_range: string; is_active: boolean; }' is not assignable to parameter of type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(1693,17): error TS2345: Argument of type '{ symptom_id: string; title: string; severity: "low" | "medium" | "high"; symptom_description: string; solution_description: string; cost_range: string; is_active: boolean; }' is not assignable to parameter of type 'never[]'.
+  Type '{ symptom_id: string; title: string; severity: "low" | "medium" | "high"; symptom_description: string; solution_description: string; cost_range: string; is_active: boolean; }' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/components/admin/repair/RepairCatalogManager.tsx(2059,30): error TS2339: Property 'name' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2396,36): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2398,26): error TS2339: Property 'name' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2399,26): error TS2339: Property 'model_number' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2401,30): error TS2339: Property 'model_number' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2405,35): error TS2339: Property 'brand' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2407,26): error TS2339: Property 'repair_categories' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2410,26): error TS2339: Property 'slug' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2419,37): error TS2339: Property 'name' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2420,37): error TS2339: Property 'slug' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2421,38): error TS2339: Property 'brand' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2422,45): error TS2339: Property 'model_number' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2423,44): error TS2339: Property 'category_id' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2424,38): error TS2339: Property 'image' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2425,40): error TS2339: Property 'summary' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2426,52): error TS2339: Property 'specifications' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2427,50): error TS2339: Property 'specifications' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2429,42): error TS2339: Property 'seo_title' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2430,48): error TS2339: Property 'seo_description' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2431,45): error TS2339: Property 'seo_keywords' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2448,59): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2488,40): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2488,53): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2489,26): error TS2339: Property 'brand' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2489,38): error TS2339: Property 'name' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2551,54): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2551,67): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2552,40): error TS2339: Property 'brand' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(2552,52): error TS2339: Property 'name' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(3545,39): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(3547,29): error TS2339: Property 'symptom_id' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(3550,56): error TS2339: Property 'title' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(3552,31): error TS2339: Property 'symptom_description' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(3558,32): error TS2339: Property 'severity' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(3560,36): error TS2339: Property 'severity' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(3565,31): error TS2339: Property 'severity' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(3569,29): error TS2339: Property 'cost_range' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(3578,46): error TS2339: Property 'symptom_id' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(3579,41): error TS2339: Property 'title' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(3580,55): error TS2339: Property 'symptom_description' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(3581,56): error TS2339: Property 'solution_description' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(3582,44): error TS2339: Property 'severity' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(3583,46): error TS2339: Property 'cost_range' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(3584,45): error TS2339: Property 'is_active' does not exist on type 'never'.
+src/components/admin/repair/RepairCatalogManager.tsx(3597,66): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/admin/storeadmin/MobileInventoryManager.tsx(77,5): error TS2322: Type '(id: string) => PostgrestFilterBuilder<{ PostgrestVersion: "14.15"; }, never, never, null, "store_products", never, "DELETE", false>' is not assignable to type 'MutationFunction<unknown, string>'.
+  Type 'PostgrestFilterBuilder<{ PostgrestVersion: "14.15"; }, never, never, null, "store_products", never, "DELETE", false>' is missing the following properties from type 'Promise<unknown>': catch, finally, [Symbol.toStringTag]
+src/components/admin/valuation/CatalogValuationPricing.tsx(43,40): error TS2339: Property 'id' does not exist on type 'unknown'.
+src/components/admin/valuation/CatalogValuationPricing.tsx(44,43): error TS2339: Property 'base_price' does not exist on type 'unknown'.
+src/components/admin/valuation/CatalogValuationPricing.tsx(45,40): error TS2339: Property 'active' does not exist on type 'unknown'.
+src/components/admin/valuation/DeviceCatalogTable.tsx(125,19): error TS2345: Argument of type '{ base_price: number; }' is not assignable to parameter of type 'never'.
+src/components/admin/valuation/DeviceCatalogTable.tsx(132,19): error TS2345: Argument of type '{ device_id: string; base_price: number; demand_factor: number; age_depreciation: { perMonth: number; capMonths: number; }; condition_factors: { new: number; like_new: number; used: number; fair: number; }; defect_adjustments: { ...; }; }' is not assignable to parameter of type 'never[]'.
+  Type '{ device_id: string; base_price: number; demand_factor: number; age_depreciation: { perMonth: number; capMonths: number; }; condition_factors: { new: number; like_new: number; used: number; fair: number; }; defect_adjustments: { ...; }; }' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/components/admin/valuation/ModelImportPanel.tsx(50,25): error TS2339: Property 'brands' does not exist on type 'never'.
+src/components/admin/valuation/ModelImportPanel.tsx(51,60): error TS2339: Property 'slug' does not exist on type 'never'.
+src/components/admin/valuation/ModelImportPanel.tsx(53,17): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/admin/valuation/ModelImportPanel.tsx(54,19): error TS2339: Property 'name' does not exist on type 'never'.
+src/components/admin/valuation/ModelImportPanel.tsx(55,19): error TS2339: Property 'slug' does not exist on type 'never'.
+src/components/admin/valuation/ModelImportPanel.tsx(56,27): error TS2339: Property 'release_year' does not exist on type 'never'.
+src/components/admin/valuation/SellPageEditor.tsx(41,48): error TS2339: Property 'key' does not exist on type 'never'.
+src/components/admin/valuation/SellPageEditor.tsx(42,51): error TS2339: Property 'key' does not exist on type 'never'.
+src/components/admin/valuation/SellPageEditor.tsx(43,45): error TS2339: Property 'value' does not exist on type 'never'.
+src/components/admin/valuation/SellPageEditor.tsx(44,53): error TS2339: Property 'value' does not exist on type 'never'.
+src/components/admin/valuation/SellPageEditor.tsx(52,19): error TS2561: Object literal may only specify known properties, but 'key' does not exist in type 'never[]'. Did you mean to write 'keys'?
+src/components/admin/valuation/SellPageEditor.tsx(57,19): error TS2561: Object literal may only specify known properties, but 'key' does not exist in type 'never[]'. Did you mean to write 'keys'?
+src/components/festival/FestivalBanner.tsx(33,15): error TS2339: Property 'ends_at' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(33,39): error TS2339: Property 'ends_at' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(42,15): error TS2339: Property 'track_impressions' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(43,30): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(51,34): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(54,32): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(56,26): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(69,49): error TS2339: Property 'link_url' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(70,25): error TS2339: Property 'ends_at' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(71,47): error TS2339: Property 'ends_at' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(81,44): error TS2339: Property 'title' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(85,18): error TS2339: Property 'badge_text' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(87,20): error TS2339: Property 'title' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(88,16): error TS2339: Property 'subtitle' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(88,38): error TS2339: Property 'subtitle' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(89,16): error TS2339: Property 'show_countdown' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(89,40): error TS2339: Property 'ends_at' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(100,25): error TS2339: Property 'track_clicks' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(102,34): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(110,20): error TS2339: Property 'button_text' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(115,14): error TS2339: Property 'image_url' does not exist on type 'never'.
+src/components/festival/FestivalBanner.tsx(118,22): error TS2339: Property 'image_url' does not exist on type 'never'.
+src/components/festival/MobileFestivalSticky.tsx(21,58): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/festival/MobileFestivalSticky.tsx(27,25): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/festival/MobileFestivalSticky.tsx(29,12): error TS2339: Property 'ends_at' does not exist on type 'never'.
+src/components/festival/MobileFestivalSticky.tsx(29,40): error TS2339: Property 'ends_at' does not exist on type 'never'.
+src/components/festival/MobileFestivalSticky.tsx(32,49): error TS2339: Property 'link_url' does not exist on type 'never'.
+src/components/festival/MobileFestivalSticky.tsx(39,21): error TS2339: Property 'track_clicks' does not exist on type 'never'.
+src/components/festival/MobileFestivalSticky.tsx(41,30): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/festival/MobileFestivalSticky.tsx(49,24): error TS2339: Property 'title' does not exist on type 'never'.
+src/components/festival/MobileFestivalSticky.tsx(50,22): error TS2339: Property 'button_text' does not exist on type 'never'.
+src/components/festival/MobileFestivalSticky.tsx(56,30): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/festival/MobileFestivalSticky.tsx(58,64): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/home/HomeCompareMini.tsx(77,30): error TS2345: Argument of type 'import("/Users/sc/Downloads/tamrakar-main/src/hooks/useProducts").Product' is not assignable to parameter of type 'import("/Users/sc/Downloads/tamrakar-main/src/types/product").Product'.
+  Property 'price_value' is optional in type 'Product' but required in type 'Product'.
+src/components/home/HomeMarketplaceFeed.tsx(63,31): error TS2339: Property 'image_url' does not exist on type 'MarketplaceListing'.
+src/components/home/HomeMarketplaceFeed.tsx(69,25): error TS2339: Property 'is_verified' does not exist on type 'MarketplaceListing'.
+src/components/home/HomeOffers.tsx(43,26): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/home/HomeOffers.tsx(47,28): error TS2339: Property 'image_url' does not exist on type 'never'.
+src/components/home/HomeOffers.tsx(48,28): error TS2339: Property 'title' does not exist on type 'never'.
+src/components/home/HomeOffers.tsx(55,26): error TS2339: Property 'badge' does not exist on type 'never'.
+src/components/home/HomeOffers.tsx(66,28): error TS2339: Property 'title' does not exist on type 'never'.
+src/components/home/HomeOffers.tsx(69,28): error TS2339: Property 'subtitle' does not exist on type 'never'.
+src/components/home/HomeOffers.tsx(75,29): error TS2339: Property 'link_url' does not exist on type 'never'.
+src/components/home/HomeOffers.tsx(76,32): error TS2339: Property 'link_url' does not exist on type 'never'.
+src/components/home/HomeOffers.tsx(77,33): error TS2339: Property 'link_url' does not exist on type 'never'.
+src/components/home/HomeTrustStats.tsx(12,19): error TS2339: Property 'stores' does not exist on type 'JsonValue'.
+  Property 'stores' does not exist on type 'string'.
+src/components/home/HomeTrustStats.tsx(13,19): error TS2339: Property 'monthly_flow' does not exist on type 'JsonValue'.
+  Property 'monthly_flow' does not exist on type 'string'.
+src/components/home/Reveal.tsx(64,7): error TS2590: Expression produces a union type that is too complex to represent.
+src/components/marketplace/HomeCollections.tsx(129,17): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(130,20): error TS2339: Property 'name' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(131,20): error TS2339: Property 'image' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(132,32): error TS2339: Property 'slug' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(134,15): error TS2339: Property 'price_value' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(134,32): error TS2339: Property 'price_value' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(135,26): error TS2339: Property 'price_value' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(205,17): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(206,20): error TS2339: Property 'title' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(207,20): error TS2339: Property 'image_url' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(208,39): error TS2339: Property 'link_url' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(209,19): error TS2339: Property 'subtitle' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(210,20): error TS2339: Property 'badge' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(221,17): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(222,20): error TS2339: Property 'name' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(223,20): error TS2339: Property 'image' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(224,57): error TS2339: Property 'name' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(225,19): error TS2339: Property 'launch_date_nepal' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(226,139): error TS2339: Property 'launch_date_nepal' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(270,30): error TS2339: Property 'category' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(273,21): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(274,24): error TS2339: Property 'title' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(275,24): error TS2339: Property 'image' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(276,32): error TS2339: Property 'slug' does not exist on type 'never'.
+src/components/marketplace/HomeCollections.tsx(277,23): error TS2339: Property 'excerpt' does not exist on type 'never'.
+src/components/marketplace/MarketplaceFooter.tsx(78,19): error TS2353: Object literal may only specify known properties, and 'email' does not exist in type 'never[]'.
+src/components/products/ProductReviews.tsx(49,9): error TS2353: Object literal may only specify known properties, and 'product_id' does not exist in type 'never[]'.
+src/components/profile/ActivityTimelinePanel.tsx(37,32): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/profile/ActivityTimelinePanel.tsx(40,42): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/profile/ActivityTimelinePanel.tsx(41,30): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/components/profile/ActivityTimelinePanel.tsx(51,34): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/profile/ActivityTimelinePanel.tsx(54,44): error TS2339: Property 'status' does not exist on type 'never'.
+src/components/profile/ActivityTimelinePanel.tsx(55,31): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/components/profile/ActivityTimelinePanel.tsx(65,36): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/profile/ActivityTimelinePanel.tsx(68,34): error TS2339: Property 'title' does not exist on type 'never'.
+src/components/profile/ActivityTimelinePanel.tsx(69,32): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/components/profile/ActivityTimelinePanel.tsx(79,38): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/profile/ActivityTimelinePanel.tsx(82,46): error TS2339: Property 'status' does not exist on type 'never'.
+src/components/profile/ActivityTimelinePanel.tsx(83,33): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/components/profile/AddressBookPanel.tsx(74,19): error TS2345: Argument of type 'Omit<Address, "id">' is not assignable to parameter of type 'never'.
+src/components/profile/AddressBookPanel.tsx(80,37): error TS2353: Object literal may only specify known properties, and 'user_id' does not exist in type 'never[]'.
+src/components/profile/ListingsHistoryPanel.tsx(55,39): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/profile/ListingsHistoryPanel.tsx(58,59): error TS2339: Property 'title' does not exist on type 'never'.
+src/components/profile/ListingsHistoryPanel.tsx(61,31): error TS2339: Property 'status' does not exist on type 'never'.
+src/components/profile/ListingsHistoryPanel.tsx(64,30): error TS2339: Property 'status' does not exist on type 'never'.
+src/components/profile/ListingsHistoryPanel.tsx(68,28): error TS2339: Property 'brand' does not exist on type 'never'.
+src/components/profile/ListingsHistoryPanel.tsx(68,44): error TS2339: Property 'model' does not exist on type 'never'.
+src/components/profile/ListingsHistoryPanel.tsx(69,44): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/components/profile/ListingsHistoryPanel.tsx(75,43): error TS2339: Property 'price' does not exist on type 'never'.
+src/components/profile/ListingsHistoryPanel.tsx(79,65): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/profile/ListingsHistoryPanel.tsx(85,62): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/profile/PointsWalletPanel.tsx(49,17): error TS18047: 'pointsRes.data' is possibly 'null'.
+src/components/profile/PointsWalletPanel.tsx(63,78): error TS2345: Argument of type '{ user_id: string; points_amount: number; }' is not assignable to parameter of type 'never'.
+src/components/profile/PointsWalletPanel.tsx(170,36): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/profile/PointsWalletPanel.tsx(174,34): error TS2339: Property 'type' does not exist on type 'never'.
+src/components/profile/PointsWalletPanel.tsx(181,47): error TS2339: Property 'description' does not exist on type 'never'.
+src/components/profile/PointsWalletPanel.tsx(185,48): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/components/profile/PointsWalletPanel.tsx(194,37): error TS2339: Property 'type' does not exist on type 'never'.
+src/components/profile/PointsWalletPanel.tsx(199,36): error TS2339: Property 'type' does not exist on type 'never'.
+src/components/profile/PointsWalletPanel.tsx(200,36): error TS2339: Property 'amount' does not exist on type 'never'.
+src/components/profile/PointsWalletPanel.tsx(203,36): error TS2339: Property 'status' does not exist on type 'never'.
+src/components/profile/ProfileOverview.tsx(24,10): error TS2440: Import declaration conflicts with local declaration of 'safeText'.
+src/components/profile/ProfileOverview.tsx(61,25): error TS18047: 'profileRes.data' is possibly 'null'.
+src/components/profile/ProfileOverview.tsx(87,31): error TS18047: 'profileData' is possibly 'null'.
+src/components/profile/ProfileOverview.tsx(100,29): error TS18047: 'profileData' is possibly 'null'.
+src/components/profile/ProfileOverview.tsx(103,33): error TS18047: 'profileData' is possibly 'null'.
+src/components/profile/ProfileOverview.tsx(205,27): error TS18047: 'profileData' is possibly 'null'.
+src/components/profile/PurchaseHistoryPanel.tsx(54,37): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/profile/PurchaseHistoryPanel.tsx(58,35): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/profile/PurchaseHistoryPanel.tsx(62,29): error TS2339: Property 'payment_status' does not exist on type 'never'.
+src/components/profile/PurchaseHistoryPanel.tsx(65,28): error TS2339: Property 'payment_status' does not exist on type 'never'.
+src/components/profile/PurchaseHistoryPanel.tsx(69,42): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/components/profile/PurchaseHistoryPanel.tsx(74,26): error TS2339: Property 'order_items' does not exist on type 'never'.
+src/components/profile/PurchaseHistoryPanel.tsx(79,44): error TS2339: Property 'title' does not exist on type '{ catalog_product_id: string; created_at: string; id: string; inventory_released_at: string; order_id: string; price: number; product_id: string; product_name: string; product_sku: string; quantity: number; ... 5 more ...; unit_price: number; }'.
+src/components/profile/PurchaseHistoryPanel.tsx(85,47): error TS2339: Property 'total_amount' does not exist on type 'never'.
+src/components/profile/PurchaseHistoryPanel.tsx(89,49): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/profile/ReferralRewardsPanel.tsx(22,10): error TS2440: Import declaration conflicts with local declaration of 'safeText'.
+src/components/profile/ReferralRewardsPanel.tsx(50,17): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/profile/ReferralRewardsPanel.tsx(51,29): error TS2339: Property 'referred_user' does not exist on type 'never'.
+src/components/profile/ReferralRewardsPanel.tsx(52,28): error TS2339: Property 'referred_user' does not exist on type 'never'.
+src/components/profile/ReferralRewardsPanel.tsx(53,25): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/components/profile/ReferralRewardsPanel.tsx(55,28): error TS2339: Property 'points_earned' does not exist on type 'never'.
+src/components/profile/ReferralRewardsPanel.tsx(63,27): error TS18047: 'referralData.profile' is possibly 'null'.
+src/components/profile/ReferralRewardsPanel.tsx(72,27): error TS18047: 'referralData.profile' is possibly 'null'.
+src/components/profile/ReferralRewardsPanel.tsx(113,31): error TS18047: 'profile' is possibly 'null'.
+src/components/profile/ReferralRewardsPanel.tsx(128,29): error TS18047: 'profile' is possibly 'null'.
+src/components/profile/ReferralRewardsPanel.tsx(129,70): error TS18047: 'profile' is possibly 'null'.
+src/components/profile/ReferralRewardsPanel.tsx(142,20): error TS18047: 'profile' is possibly 'null'.
+src/components/profile/RepairHistoryPanel.tsx(68,38): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/profile/RepairHistoryPanel.tsx(72,29): error TS2339: Property 'device_brand' does not exist on type 'never'.
+src/components/profile/RepairHistoryPanel.tsx(72,51): error TS2339: Property 'device_model' does not exist on type 'never'.
+src/components/profile/RepairHistoryPanel.tsx(76,30): error TS2339: Property 'status' does not exist on type 'never'.
+src/components/profile/RepairHistoryPanel.tsx(79,29): error TS2339: Property 'status' does not exist on type 'never'.
+src/components/profile/RepairHistoryPanel.tsx(83,34): error TS2339: Property 'issue_type' does not exist on type 'never'.
+src/components/profile/RepairHistoryPanel.tsx(84,43): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/components/profile/RepairHistoryPanel.tsx(89,59): error TS2339: Property 'description' does not exist on type 'never'.
+src/components/profile/RepairHistoryPanel.tsx(90,36): error TS2339: Property 'estimated_cost' does not exist on type 'never'.
+src/components/profile/RepairHistoryPanel.tsx(92,60): error TS2339: Property 'estimated_cost' does not exist on type 'never'.
+src/components/profile/RepairHistoryPanel.tsx(97,73): error TS2339: Property 'public_tracking_token' does not exist on type 'never'.
+src/components/profile/RepairHistoryPanel.tsx(97,105): error TS2339: Property 'tracking_id' does not exist on type 'never'.
+src/components/profile/SharedProfileSettings.tsx(19,24): error TS2339: Property 'location' does not exist on type 'Profile'.
+src/components/profile/SharedProfileSettings.tsx(27,17): error TS2345: Argument of type '{ display_name: string; bio: string; phone: string; location: any; updated_at: string; }' is not assignable to parameter of type 'never'.
+src/components/profile/SharedProfileSettings.tsx(34,32): error TS2339: Property 'user_id' does not exist on type 'Profile'.
+src/components/profile/UserDevicesPanel.tsx(8,10): error TS2440: Import declaration conflicts with local declaration of 'safeText'.
+src/components/profile/UserDevicesPanel.tsx(27,19): error TS2339: Property 'order_items' does not exist on type 'never'.
+src/components/profile/UserDevicesPanel.tsx(28,34): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/profile/UserDevicesPanel.tsx(32,36): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/components/profile/UserDevicesPanel.tsx(39,32): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/profile/UserDevicesPanel.tsx(41,25): error TS2339: Property 'device_brand' does not exist on type 'never'.
+src/components/profile/UserDevicesPanel.tsx(42,25): error TS2339: Property 'device_model' does not exist on type 'never'.
+src/components/profile/UserDevicesPanel.tsx(43,32): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/components/repair/DiagnosticsFlow.tsx(189,26): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/repair/DiagnosticsFlow.tsx(199,33): error TS2339: Property 'severity' does not exist on type 'never'.
+src/components/repair/DiagnosticsFlow.tsx(204,32): error TS2339: Property 'severity' does not exist on type 'never'.
+src/components/repair/DiagnosticsFlow.tsx(211,32): error TS2339: Property 'title' does not exist on type 'never'.
+src/components/repair/DiagnosticsFlow.tsx(219,32): error TS2339: Property 'symptom_description' does not exist on type 'never'.
+src/components/repair/DiagnosticsFlow.tsx(227,32): error TS2339: Property 'solution_description' does not exist on type 'never'.
+src/components/repair/DiagnosticsFlow.tsx(237,32): error TS2339: Property 'cost_range' does not exist on type 'never'.
+src/components/repair/DiagnosticsFlow.tsx(245,78): error TS2339: Property 'title' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(85,15): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(86,18): error TS2339: Property 'title' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(87,17): error TS2339: Property 'slug' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(89,18): error TS2339: Property 'image' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(90,21): error TS2339: Property 'category' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(94,15): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(95,18): error TS2339: Property 'name' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(96,17): error TS2339: Property 'slug' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(98,18): error TS2339: Property 'image' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(99,21): error TS2339: Property 'category' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(100,18): error TS2339: Property 'price' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(104,15): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(105,18): error TS2339: Property 'name' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(106,17): error TS2339: Property 'slug' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(108,18): error TS2339: Property 'image' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(110,28): error TS2339: Property 'slug' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(114,19): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(115,22): error TS2339: Property 'title' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(116,21): error TS2339: Property 'slug' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(118,22): error TS2339: Property 'image' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(119,25): error TS2339: Property 'category' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(123,19): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(124,22): error TS2339: Property 'name' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(127,25): error TS2339: Property 'location' does not exist on type 'never'.
+src/components/search/SearchDialog.tsx(180,11): error TS2353: Object literal may only specify known properties, and 'user_id' does not exist in type 'never[]'.
+src/components/sections/EcommerceHomeSection.tsx(407,25): error TS2339: Property 'hero' does not exist on type 'string | number | true | JsonValue[] | { [key: string]: JsonValue; }'.
+  Property 'hero' does not exist on type 'string'.
+src/components/sections/EcommerceHomeSection.tsx(407,49): error TS2339: Property 'search_box' does not exist on type 'string | number | true | JsonValue[] | { [key: string]: JsonValue; }'.
+  Property 'search_box' does not exist on type 'string'.
+src/components/sections/EcommerceHomeSection.tsx(415,24): error TS2339: Property 'offers' does not exist on type 'string | number | true | JsonValue[] | { [key: string]: JsonValue; }'.
+  Property 'offers' does not exist on type 'string'.
+src/components/sections/EcommerceHomeSection.tsx(418,24): error TS2339: Property 'price_finder' does not exist on type 'string | number | true | JsonValue[] | { [key: string]: JsonValue; }'.
+  Property 'price_finder' does not exist on type 'string'.
+src/components/sections/EcommerceHomeSection.tsx(421,24): error TS2339: Property 'serviceMatrix' does not exist on type 'string | number | true | JsonValue[] | { [key: string]: JsonValue; }'.
+  Property 'serviceMatrix' does not exist on type 'string'.
+src/components/sections/EcommerceHomeSection.tsx(424,24): error TS2339: Property 'marketplace_feed' does not exist on type 'string | number | true | JsonValue[] | { [key: string]: JsonValue; }'.
+  Property 'marketplace_feed' does not exist on type 'string'.
+src/components/sections/EcommerceHomeSection.tsx(427,24): error TS2339: Property 'phone_finder' does not exist on type 'string | number | true | JsonValue[] | { [key: string]: JsonValue; }'.
+  Property 'phone_finder' does not exist on type 'string'.
+src/components/sections/EcommerceHomeSection.tsx(430,24): error TS2339: Property 'priceDesk' does not exist on type 'string | number | true | JsonValue[] | { [key: string]: JsonValue; }'.
+  Property 'priceDesk' does not exist on type 'string'.
+src/components/sections/EcommerceHomeSection.tsx(433,24): error TS2339: Property 'featured' does not exist on type 'string | number | true | JsonValue[] | { [key: string]: JsonValue; }'.
+  Property 'featured' does not exist on type 'string'.
+src/components/sections/EcommerceHomeSection.tsx(438,24): error TS2339: Property 'compare_mini' does not exist on type 'string | number | true | JsonValue[] | { [key: string]: JsonValue; }'.
+  Property 'compare_mini' does not exist on type 'string'.
+src/components/sections/EcommerceHomeSection.tsx(441,24): error TS2339: Property 'repair_form' does not exist on type 'string | number | true | JsonValue[] | { [key: string]: JsonValue; }'.
+  Property 'repair_form' does not exist on type 'string'.
+src/components/sections/EcommerceHomeSection.tsx(452,24): error TS2339: Property 'trust_stats' does not exist on type 'string | number | true | JsonValue[] | { [key: string]: JsonValue; }'.
+  Property 'trust_stats' does not exist on type 'string'.
+src/components/sections/EcommerceHomeSection.tsx(460,24): error TS2339: Property 'chat' does not exist on type 'string | number | true | JsonValue[] | { [key: string]: JsonValue; }'.
+  Property 'chat' does not exist on type 'string'.
+src/components/sections/EcommerceHomeSection.tsx(1385,9): error TS2353: Object literal may only specify known properties, and 'customer_name' does not exist in type 'never[]'.
+src/components/sections/EcommerceHomeSection.tsx(1518,9): error TS2353: Object literal may only specify known properties, and 'customer_name' does not exist in type 'never[]'.
+src/components/sections/HeroSection.tsx(83,38): error TS2339: Property 'image_url' does not exist on type 'Article'.
+src/components/sections/HeroSection.tsx(83,59): error TS2339: Property 'thumbnail' does not exist on type 'Article'.
+src/components/sections/PollSection.tsx(50,34): error TS2345: Argument of type '{ p_poll_id: any; }' is not assignable to parameter of type 'never'.
+src/components/sections/PollSection.tsx(50,47): error TS18047: 'pollData' is possibly 'null'.
+src/components/sections/PollSection.tsx(53,24): error TS18047: 'pollData' is possibly 'null'.
+src/components/sections/PollSection.tsx(66,9): error TS2698: Spread types may only be created from object types.
+src/components/sections/PollSection.tsx(90,11): error TS2353: Object literal may only specify known properties, and 'poll_id' does not exist in type 'never[]'.
+src/components/system/FrontendLiveEditor.tsx(43,40): error TS2339: Property 'role' does not exist on type 'never'.
+src/components/system/SiteSettingsHydrator.tsx(23,17): error TS2339: Property 'key' does not exist on type 'never'.
+src/components/system/SiteSettingsHydrator.tsx(24,35): error TS2339: Property 'value' does not exist on type 'never'.
+src/components/system/SiteSettingsHydrator.tsx(28,29): error TS2339: Property 'key' does not exist on type 'never'.
+src/components/system/SiteSettingsHydrator.tsx(28,40): error TS2339: Property 'value' does not exist on type 'never'.
+src/hooks/useArticles.ts(156,37): error TS2339: Property 'products' does not exist on type 'never'.
+src/hooks/useCrudResource.ts(38,73): error TS2345: Argument of type 'Partial<T>' is not assignable to parameter of type 'never[]'.
+  Type 'Partial<T>' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/hooks/useCrudResource.ts(49,73): error TS2345: Argument of type 'Partial<T>' is not assignable to parameter of type 'never'.
+src/hooks/useCurrentUserRole.ts(22,28): error TS18047: 'data' is possibly 'null'.
+src/hooks/useFestivalOffers.ts(45,18): error TS2339: Property 'max_impressions' does not exist on type 'never'.
+src/hooks/useFestivalOffers.ts(46,20): error TS2339: Property 'current_impressions' does not exist on type 'never'.
+src/hooks/useFestivalOffers.ts(46,54): error TS2339: Property 'max_impressions' does not exist on type 'never'.
+src/hooks/useFestivalOffers.ts(47,18): error TS2339: Property 'max_clicks' does not exist on type 'never'.
+src/hooks/useFestivalOffers.ts(48,20): error TS2339: Property 'current_clicks' does not exist on type 'never'.
+src/hooks/useFestivalOffers.ts(48,49): error TS2339: Property 'max_clicks' does not exist on type 'never'.
+src/hooks/useGuides.ts(77,27): error TS2339: Property 'category' does not exist on type 'never'.
+src/hooks/useHomepageSettings.ts(56,13): error TS18047: 'appData' is possibly 'null'.
+src/hooks/useHomepageSettings.ts(56,46): error TS2339: Property 'value' does not exist on type 'never'.
+src/hooks/useHomepageSettings.ts(57,26): error TS2339: Property 'value' does not exist on type 'never'.
+src/hooks/useMarketplace.ts(193,9): error TS2698: Spread types may only be created from object types.
+src/hooks/useMarketplace.ts(194,25): error TS2339: Property 'stores' does not exist on type 'never'.
+src/hooks/useMarketplace.ts(195,28): error TS2339: Property 'stores' does not exist on type 'never'.
+src/hooks/useMarketplace.ts(196,29): error TS2339: Property 'stores' does not exist on type 'never'.
+src/hooks/useMarketplace.ts(197,28): error TS2339: Property 'stores' does not exist on type 'never'.
+src/hooks/useMarketplace.ts(198,29): error TS2339: Property 'stores' does not exist on type 'never'.
+src/hooks/useMarketplace.ts(254,39): error TS2339: Property 'owner_id' does not exist on type 'never'.
+src/hooks/useMarketplace.ts(254,69): error TS2339: Property 'owner_user_id' does not exist on type 'never'.
+src/hooks/useMarketplace.ts(301,11): error TS2698: Spread types may only be created from object types.
+src/hooks/useMarketplace.ts(304,21): error TS18047: 'data' is possibly 'null'.
+src/hooks/useMarketplace.ts(314,11): error TS2353: Object literal may only specify known properties, and 'title' does not exist in type 'never[]'.
+src/hooks/useMarketplace.ts(384,17): error TS2345: Argument of type 'Record<string, unknown>' is not assignable to parameter of type 'never'.
+src/hooks/useMarketplace.ts(486,11): error TS2353: Object literal may only specify known properties, and 'listing_id' does not exist in type 'never[]'.
+src/hooks/useMarketplace.ts(511,17): error TS2345: Argument of type 'UpdateInquiryInput' is not assignable to parameter of type 'never'.
+src/hooks/useMarketplace.ts(549,48): error TS2339: Property 'status' does not exist on type 'never'.
+src/hooks/useMarketplace.ts(550,46): error TS2339: Property 'status' does not exist on type 'never'.
+src/hooks/useMarketplace.ts(559,34): error TS2339: Property 'id' does not exist on type 'never'.
+src/hooks/useMarketplace.ts(562,56): error TS2339: Property 'status' does not exist on type 'never'.
+src/hooks/useModelHub.ts(21,23): error TS18047: 'model' is possibly 'null'.
+src/hooks/useModelHub.ts(53,58): error TS2339: Property 'accessories' does not exist on type 'never'.
+src/hooks/useMyStores.ts(72,24): error TS2339: Property 'id' does not exist on type 'never'.
+src/hooks/useMyStores.ts(73,20): error TS2339: Property 'id' does not exist on type 'never'.
+src/hooks/useMyStores.ts(78,15): error TS2339: Property 'id' does not exist on type 'never'.
+src/hooks/useMyStores.ts(79,17): error TS2339: Property 'name' does not exist on type 'never'.
+src/hooks/useMyStores.ts(81,32): error TS2339: Property 'subscription_status' does not exist on type 'never'.
+src/hooks/useNotifications.ts(96,17): error TS2345: Argument of type '{ read_at: string; }' is not assignable to parameter of type 'never'.
+src/hooks/useNotifications.ts(110,17): error TS2345: Argument of type '{ read_at: string; }' is not assignable to parameter of type 'never'.
+src/hooks/useProfile.ts(81,13): error TS2345: Argument of type '{ id: undefined; updated_at: string; full_name?: string | null; display_name?: string | null; email?: string | null; phone?: string | null; avatar_url?: string | null; role?: string | null; ... 5 more ...; created_at?: string | null; }' is not assignable to parameter of type 'never'.
+src/hooks/useRepair.ts(190,9): error TS2698: Spread types may only be created from object types.
+src/hooks/useRepair.ts(191,36): error TS2339: Property 'supported_features' does not exist on type 'never'.
+src/hooks/useRepair.ts(248,13): error TS2345: Argument of type '{ assigned_store_id?: string; brand?: string; created_at?: string; customer_email?: string; customer_name?: string; customer_phone?: string; id?: string; imei?: string; model?: string; network?: string; ... 9 more ...; user_id?: string; }' is not assignable to parameter of type 'never[]'.
+  Type '{ assigned_store_id?: string; brand?: string; created_at?: string; customer_email?: string; customer_name?: string; customer_phone?: string; id?: string; imei?: string; model?: string; network?: string; ... 9 more ...; user_id?: string; }' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/hooks/useRepair.ts(261,13): error TS2345: Argument of type '{ status: "completed" | "cancelled" | "pending" | "processing"; updated_at: string; }' is not assignable to parameter of type 'never'.
+src/hooks/useRepairDiagnostics.ts(27,38): error TS2339: Property 'symptom_id' does not exist on type 'never'.
+src/hooks/useRepairPricing.ts(60,17): error TS2345: Argument of type 'Omit<RepairPricingRow, "id" | "created_at" | "updated_at" | "total_cache">' is not assignable to parameter of type 'never[]'.
+  Type 'Omit<RepairPricingRow, "id" | "created_at" | "updated_at" | "total_cache">' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/hooks/useRepairPricing.ts(79,17): error TS2345: Argument of type '{ device_id?: string; service_key?: string; quality?: string; base_price?: number; total_cache?: number; is_active?: boolean; created_at?: string; updated_at?: string; }' is not assignable to parameter of type 'never'.
+src/hooks/useStoreMembership.ts(41,70): error TS2339: Property 'id' does not exist on type 'never'.
+src/hooks/useStores.ts(83,22): error TS2339: Property 'id' does not exist on type 'never'.
+src/hooks/useStores.ts(84,24): error TS2339: Property 'name' does not exist on type 'never'.
+src/hooks/useStores.ts(85,21): error TS2339: Property 'shop_no' does not exist on type 'never'.
+src/hooks/useStores.ts(86,28): error TS2339: Property 'location' does not exist on type 'never'.
+src/hooks/useStores.ts(87,21): error TS2339: Property 'address' does not exist on type 'never'.
+src/hooks/useStores.ts(88,26): error TS2339: Property 'is_verified' does not exist on type 'never'.
+src/hooks/useStores.ts(89,22): error TS2339: Property 'logo_url' does not exist on type 'never'.
+src/hooks/useStores.ts(90,25): error TS2339: Property 'description' does not exist on type 'never'.
+src/hooks/useStores.ts(91,19): error TS2339: Property 'phone' does not exist on type 'never'.
+src/hooks/useStores.ts(92,19): error TS2339: Property 'email' does not exist on type 'never'.
+src/hooks/useStores.ts(93,21): error TS2339: Property 'website' does not exist on type 'never'.
+src/hooks/useStores.ts(94,21): error TS2339: Property 'map_url' does not exist on type 'never'.
+src/hooks/useStores.ts(95,22): error TS2339: Property 'services' does not exist on type 'never'.
+src/hooks/useStores.ts(96,22): error TS2339: Property 'owner_id' does not exist on type 'never'.
+src/hooks/useStores.ts(97,31): error TS2339: Property 'subscription_status' does not exist on type 'never'.
+src/hooks/useStores.ts(97,68): error TS2339: Property 'package_slug' does not exist on type 'never'.
+src/hooks/useStores.ts(98,35): error TS2339: Property 'plan_name' does not exist on type 'never'.
+src/hooks/useStores.ts(98,51): error TS2339: Property 'subscription_status' does not exist on type 'never'.
+src/hooks/useStores.ts(99,36): error TS2339: Property 'subscription_status' does not exist on type 'never'.
+src/hooks/useStores.ts(100,34): error TS2339: Property 'subscription_end_date' does not exist on type 'never'.
+src/hooks/useStores.ts(101,23): error TS2339: Property 'package_slug' does not exist on type 'never'.
+src/hooks/useStores.ts(101,58): error TS2339: Property 'package_slug' does not exist on type 'never'.
+src/hooks/useStores.ts(101,90): error TS2339: Property 'package_slug' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(41,21): error TS2339: Property 'id' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(42,23): error TS2339: Property 'name' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(43,26): error TS2339: Property 'shop_no' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(44,27): error TS2339: Property 'location' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(45,26): error TS2339: Property 'location' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(48,55): error TS2339: Property 'phone' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(50,55): error TS2339: Property 'email' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(51,26): error TS2339: Property 'website' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(52,27): error TS2339: Property 'logo_url' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(54,30): error TS2339: Property 'description' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(55,27): error TS2339: Property 'services' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(57,38): error TS2339: Property 'is_verified' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(58,38): error TS2339: Property 'is_verified' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(126,19): error TS2339: Property 'id' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(127,21): error TS2339: Property 'name' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(128,24): error TS2339: Property 'shop_no' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(129,25): error TS2339: Property 'location' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(130,24): error TS2339: Property 'location' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(133,53): error TS2339: Property 'phone' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(135,53): error TS2339: Property 'email' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(136,24): error TS2339: Property 'website' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(137,25): error TS2339: Property 'logo_url' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(139,28): error TS2339: Property 'description' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(140,25): error TS2339: Property 'services' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(142,36): error TS2339: Property 'is_verified' does not exist on type 'never'.
+src/hooks/useStoresEntitlements.ts(143,36): error TS2339: Property 'is_verified' does not exist on type 'never'.
+src/hooks/useSubscriptionLimits.ts(42,20): error TS18047: 'membership' is possibly 'null'.
+src/hooks/useSubscriptionLimits.ts(43,42): error TS2339: Property 'store_id' does not exist on type 'never'.
+src/hooks/useSubscriptionLimits.ts(53,24): error TS2339: Property 'id' does not exist on type 'never'.
+src/hooks/useSubscriptionLimits.ts(55,31): error TS2339: Property 'package_slug' does not exist on type 'never'.
+src/hooks/useSubscriptionLimits.ts(56,35): error TS2339: Property 'subscription_status' does not exist on type 'never'.
+src/hooks/useSubscriptionLimits.ts(57,36): error TS2339: Property 'subscription_end_date' does not exist on type 'never'.
+src/hooks/useSystemSettings.ts(54,14): error TS2339: Property 'key' does not exist on type 'never'.
+src/hooks/useSystemSettings.ts(55,16): error TS2339: Property 'value' does not exist on type 'never'.
+src/hooks/useSystemSettings.ts(58,21): error TS2339: Property 'updated_at' does not exist on type 'never'.
+src/hooks/useSystemSettings.ts(74,15): error TS2561: Object literal may only specify known properties, but 'key' does not exist in type 'never[]'. Did you mean to write 'keys'?
+src/hooks/useSystemSettings.ts(79,17): error TS18047: 'data' is possibly 'null'.
+src/hooks/useSystemSettings.ts(79,34): error TS18047: 'data' is possibly 'null'.
+src/hooks/useSystemSettings.ts(79,79): error TS18047: 'data' is possibly 'null'.
+src/hooks/useVisitorTracking.ts(70,43): error TS2345: Argument of type '{ p_ip_address: string; p_user_agent: string; p_url: string; p_referrer: string; p_country: string; p_city: string; p_region: string; p_session_id: string; }' is not assignable to parameter of type 'never'.
+src/integrations/supabase/schema.ts(3,3): error TS2300: Duplicate identifier 'FestivalOfferRow'.
+src/integrations/supabase/schema.ts(4,3): error TS2300: Duplicate identifier 'FestivalOfferInsert'.
+src/integrations/supabase/schema.ts(5,3): error TS2300: Duplicate identifier 'FestivalOfferUpdate'.
+src/integrations/supabase/schema.ts(8,3): error TS2300: Duplicate identifier 'FestivalOfferRow'.
+src/integrations/supabase/schema.ts(9,3): error TS2300: Duplicate identifier 'FestivalOfferInsert'.
+src/integrations/supabase/schema.ts(10,3): error TS2300: Duplicate identifier 'FestivalOfferUpdate'.
+src/integrations/supabase/schema.ts(96,7): error TS2300: Duplicate identifier 'track_festival_offer_impression'.
+src/integrations/supabase/schema.ts(106,7): error TS2300: Duplicate identifier 'track_festival_offer_click'.
+src/integrations/supabase/schema.ts(123,7): error TS2300: Duplicate identifier 'track_festival_offer_impression'.
+src/integrations/supabase/schema.ts(123,7): error TS2717: Subsequent property declarations must have the same type.  Property 'track_festival_offer_impression' must be of type '{ Args: { p_offer_id: string; p_user_id?: string; p_session_id?: string; p_page_url?: string; p_placement?: string; }; Returns: undefined; }', but here has type '{ Args: { p_offer_id: string; p_user_id?: string; p_session_id?: string; p_page_url?: string; p_placement?: string; }; Returns: void; }'.
+src/integrations/supabase/schema.ts(133,7): error TS2300: Duplicate identifier 'track_festival_offer_click'.
+src/integrations/supabase/schema.ts(133,7): error TS2717: Subsequent property declarations must have the same type.  Property 'track_festival_offer_click' must be of type '{ Args: { p_offer_id: string; p_user_id?: string; p_session_id?: string; p_page_url?: string; p_placement?: string; p_link_url?: string; }; Returns: Json; }', but here has type '{ Args: { p_offer_id: string; p_user_id?: string; p_session_id?: string; p_page_url?: string; p_placement?: string; p_link_url?: string; }; Returns: { success: boolean; token_awarded: boolean; token_amount: number; token_type: string; }; }'.
+src/integrations/supabase/schema.ts(165,7): error TS2300: Duplicate identifier 'festival_offers'.
+src/integrations/supabase/schema.ts(177,7): error TS2300: Duplicate identifier 'festival_offers'.
+src/layouts/StoreAdminLayout.tsx(39,9): error TS2367: This comparison appears to be unintentional because the types '"storeadmin"' and '"staffadmin"' have no overlap.
+src/lib/auditLog.ts(25,38): error TS2339: Property 'role' does not exist on type 'never'.
+src/lib/auditLog.ts(28,7): error TS2353: Object literal may only specify known properties, and 'actor_id' does not exist in type 'never[]'.
+src/lib/chatbot.ts(144,68): error TS2345: Argument of type '{ welcome_message: string; is_active: boolean; support_name: string; allow_anonymous: boolean; require_contact: boolean; auto_create_customer: boolean; show_store_contacts: boolean; sources_enabled: ChatbotSources; fallback_message: string; training_prompt: string; business_info: { ...; }; updated_at: string; }' is not assignable to parameter of type 'never'.
+src/lib/chatbot.ts(149,66): error TS2345: Argument of type '{ welcome_message: string; is_active: boolean; support_name: string; allow_anonymous: boolean; require_contact: boolean; auto_create_customer: boolean; show_store_contacts: boolean; sources_enabled: ChatbotSources; fallback_message: string; training_prompt: string; business_info: { ...; }; updated_at: string; }' is not assignable to parameter of type 'never[]'.
+  Type '{ welcome_message: string; is_active: boolean; support_name: string; allow_anonymous: boolean; require_contact: boolean; auto_create_customer: boolean; show_store_contacts: boolean; sources_enabled: ChatbotSources; fallback_message: string; training_prompt: string; business_info: { ...; }; updated_at: string; }' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/lib/chatbot.ts(159,64): error TS2345: Argument of type '{ p_question: string; p_customer: ChatCustomerPayload; p_session_id: string; p_source_url: string; }' is not assignable to parameter of type 'never'.
+src/lib/chatbot.ts(236,7): error TS2353: Object literal may only specify known properties, and 'name' does not exist in type 'never[]'.
+src/lib/chatbot.ts(359,60): error TS2339: Property 'trim' does not exist on type 'never'.
+src/lib/chatbot.ts(360,25): error TS2339: Property 'split' does not exist on type 'never'.
+src/lib/chatbot.ts(368,76): error TS2345: Argument of type '{ question: string; answer: string; category: string; keywords: any; priority: number; is_active: boolean; updated_at: string; }' is not assignable to parameter of type 'never'.
+src/lib/chatbot.ts(373,74): error TS2345: Argument of type '{ question: string; answer: string; category: string; keywords: any; priority: number; is_active: boolean; updated_at: string; }' is not assignable to parameter of type 'never[]'.
+  Type '{ question: string; answer: string; category: string; keywords: any; priority: number; is_active: boolean; updated_at: string; }' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/lib/packageConsistency.ts(44,15): error TS2339: Property 'package_id' does not exist on type 'never'.
+src/lib/packageConsistency.ts(48,25): error TS2339: Property 'package_id' does not exist on type 'never'.
+src/lib/packageConsistency.ts(51,40): error TS2339: Property 'slug' does not exist on type 'never'.
+src/lib/packageConsistency.ts(55,18): error TS2339: Property 'package_slug' does not exist on type 'never'.
+src/lib/packageConsistency.ts(73,19): error TS18047: 'store' is possibly 'null'.
+src/lib/packageConsistency.ts(81,23): error TS2339: Property 'package_id' does not exist on type 'never'.
+src/lib/packageConsistency.ts(191,15): error TS2345: Argument of type '{ package_slug: string; }' is not assignable to parameter of type 'never'.
+src/lib/permissions.ts(124,21): error TS2339: Property 'module_key' does not exist on type 'never'.
+src/lib/permissions.ts(127,19): error TS2339: Property 'can_view' does not exist on type 'never'.
+src/lib/permissions.ts(128,21): error TS2339: Property 'can_create' does not exist on type 'never'.
+src/lib/permissions.ts(129,19): error TS2339: Property 'can_edit' does not exist on type 'never'.
+src/lib/permissions.ts(130,21): error TS2339: Property 'can_delete' does not exist on type 'never'.
+src/lib/permissions.ts(131,22): error TS2339: Property 'can_approve' does not exist on type 'never'.
+src/lib/permissions.ts(132,21): error TS2339: Property 'can_assign' does not exist on type 'never'.
+src/lib/permissions.ts(133,21): error TS2339: Property 'can_export' does not exist on type 'never'.
+src/lib/permissions.ts(175,61): error TS2339: Property 'id' does not exist on type 'never'.
+src/lib/permissions.ts(179,22): error TS2339: Property 'store_id' does not exist on type 'never'.
+src/lib/permissions.ts(181,29): error TS2339: Property 'permissions' does not exist on type 'never'.
+src/lib/permissions.ts(182,17): error TS2339: Property 'permissions' does not exist on type 'never'.
+src/lib/siteSettings.ts(39,3): error TS2322: Type '"sharp"' is not assignable to type 'ThemeButtonStyle'.
+src/pages/AboutUs.tsx(64,9): error TS2322: Type '{ title: string; description: string; url: string; schema: { "@context": string; "@type": string; itemListElement: { "@type": string; position: number; name: string; item: string; }[]; }; }' is not assignable to type 'IntrinsicAttributes & SEOProps'.
+  Property 'schema' does not exist on type 'IntrinsicAttributes & SEOProps'.
+src/pages/admin/AccessoryManager.tsx(178,9): error TS2353: Object literal may only specify known properties, and 'accessory_id' does not exist in type 'never[]'.
+src/pages/admin/AccessoryManager.tsx(225,32): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/AccessoryManager.tsx(225,45): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/AccessoryManager.tsx(226,22): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/admin/AccessoryManager.tsx(251,34): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/AccessoryManager.tsx(252,57): error TS2339: Property 'title' does not exist on type 'never'.
+src/pages/admin/AccessoryManager.tsx(254,49): error TS2339: Property 'category' does not exist on type 'never'.
+src/pages/admin/AccessoryManager.tsx(256,37): error TS2339: Property 'price' does not exist on type 'never'.
+src/pages/admin/AccessoryManager.tsx(257,33): error TS2339: Property 'stock_quantity' does not exist on type 'never'.
+src/pages/admin/AccessoryManager.tsx(260,34): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/admin/AccessoryManager.tsx(262,26): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/admin/AdminConsole.tsx(40,80): error TS2345: Argument of type '{ p_query: string; }' is not assignable to parameter of type 'never'.
+src/pages/admin/Analytics.tsx(180,45): error TS2345: Argument of type '{ p_period: "monthly" | "yearly" | "daily" | "weekly"; }' is not assignable to parameter of type 'never'.
+src/pages/admin/Analytics.tsx(186,53): error TS2345: Argument of type '{ p_limit: number; }' is not assignable to parameter of type 'never'.
+src/pages/admin/Analytics.tsx(219,46): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/pages/admin/Analytics.tsx(221,54): error TS2339: Property 'total_amount' does not exist on type 'never'.
+src/pages/admin/Analytics.tsx(234,46): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/pages/admin/Analytics.tsx(249,19): error TS2339: Property 'subscription_status' does not exist on type 'never'.
+src/pages/admin/Analytics.tsx(250,23): error TS2339: Property 'package_slug' does not exist on type 'never'.
+src/pages/admin/Analytics.tsx(263,44): error TS2339: Property 'total_amount' does not exist on type 'never'.
+src/pages/admin/Analytics.tsx(267,44): error TS2339: Property 'total_amount' does not exist on type 'never'.
+src/pages/admin/Analytics.tsx(297,16): error TS2352: Conversion of type 'never[]' to type '{ count: number; }' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Property 'count' is missing in type 'never[]' but required in type '{ count: number; }'.
+src/pages/admin/Analytics.tsx(299,16): error TS2352: Conversion of type 'never[]' to type '{ count: number; }' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Property 'count' is missing in type 'never[]' but required in type '{ count: number; }'.
+src/pages/admin/ArticleManager.tsx(192,34): error TS2339: Property 'product_id' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(208,11): error TS2353: Object literal may only specify known properties, and 'title' does not exist in type 'never[]'.
+src/pages/admin/ArticleManager.tsx(236,42): error TS18047: 'data' is possibly 'null'.
+src/pages/admin/ArticleManager.tsx(240,13): error TS2345: Argument of type '{ article_id: any; product_id: string; }[]' is not assignable to parameter of type 'never[]'.
+  Type '{ article_id: any; product_id: string; }' is not assignable to type 'never'.
+src/pages/admin/ArticleManager.tsx(241,32): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(264,17): error TS2345: Argument of type '{ title: string; slug: string; excerpt: string; content: string; category: "price" | "mobile" | "laptop" | "tablet" | "audio" | "watch" | "gaming" | "news" | "review" | "comparison" | "guide"; ... 10 more ...; og_image: string; }' is not assignable to parameter of type 'never'.
+src/pages/admin/ArticleManager.tsx(296,15): error TS2345: Argument of type '{ article_id: string; product_id: string; }[]' is not assignable to parameter of type 'never[]'.
+  Type '{ article_id: string; product_id: string; }' is not assignable to type 'never'.
+src/pages/admin/ArticleManager.tsx(942,17): error TS2345: Argument of type '{ title: string; slug: string; excerpt: string; content: string; category: "price" | "mobile" | "laptop" | "tablet" | "audio" | "watch" | "gaming" | "news" | "review" | "comparison" | "guide"; ... 10 more ...; og_image: string; }[]' is not assignable to parameter of type 'never[]'.
+  Type '{ title: string; slug: string; excerpt: string; content: string; category: "price" | "mobile" | "laptop" | "tablet" | "audio" | "watch" | "gaming" | "news" | "review" | "comparison" | "guide"; ... 10 more ...; og_image: string; }' is not assignable to type 'never'.
+src/pages/admin/ArticleManager.tsx(981,17): error TS2345: Argument of type '{ title: string; slug: string; excerpt: string; content: string; category: "price" | "mobile" | "laptop" | "tablet" | "audio" | "watch" | "gaming" | "news" | "review" | "comparison" | "guide"; ... 10 more ...; og_image: string; }[]' is not assignable to parameter of type 'never[]'.
+  Type '{ title: string; slug: string; excerpt: string; content: string; category: "price" | "mobile" | "laptop" | "tablet" | "audio" | "watch" | "gaming" | "news" | "review" | "comparison" | "guide"; ... 10 more ...; og_image: string; }' is not assignable to type 'never'.
+src/pages/admin/ArticleManager.tsx(1040,19): error TS2345: Argument of type '{ title: string; slug: string; excerpt: string; content: string; category: "price" | "mobile" | "laptop" | "tablet" | "audio" | "watch" | "gaming" | "news" | "review" | "comparison" | "guide"; ... 10 more ...; og_image: string; }[]' is not assignable to parameter of type 'never[]'.
+  Type '{ title: string; slug: string; excerpt: string; content: string; category: "price" | "mobile" | "laptop" | "tablet" | "audio" | "watch" | "gaming" | "news" | "review" | "comparison" | "guide"; ... 10 more ...; og_image: string; }' is not assignable to type 'never'.
+src/pages/admin/ArticleManager.tsx(1073,15): error TS2339: Property 'title' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1076,51): error TS2339: Property 'category' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1080,58): error TS2339: Property 'published' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1081,54): error TS2339: Property 'published' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1082,57): error TS2339: Property 'featured' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1088,24): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1088,59): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1089,24): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1089,59): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1101,20): error TS2339: Property 'localeCompare' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1102,20): error TS2339: Property 'localeCompare' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1119,23): error TS2339: Property 'category' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1125,13): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1137,33): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1337,38): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1341,34): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1344,64): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1355,38): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1357,62): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1359,61): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1364,34): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1567,40): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1573,32): error TS2339: Property 'featured' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1576,32): error TS2339: Property 'title' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1580,55): error TS2339: Property 'category' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1581,30): error TS2339: Property 'category_label' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1581,61): error TS2339: Property 'category_label' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1583,39): error TS2339: Property 'author' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1585,30): error TS2339: Property 'published' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1594,39): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1600,58): error TS2339: Property 'slug' does not exist on type 'never'.
+src/pages/admin/ArticleManager.tsx(1623,59): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/CampaignManager.tsx(106,19): error TS2345: Argument of type 'MarketingBanner' is not assignable to parameter of type 'never'.
+src/pages/admin/CampaignManager.tsx(112,19): error TS2345: Argument of type 'MarketingBanner' is not assignable to parameter of type 'never[]'.
+  Type 'MarketingBanner' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/pages/admin/CampaignManager.tsx(151,17): error TS2345: Argument of type '{ is_active: boolean; }' is not assignable to parameter of type 'never'.
+src/pages/admin/CategoryManager.tsx(84,36): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/CategoryManager.tsx(90,57): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/admin/CategoryManager.tsx(92,26): error TS2339: Property 'slug' does not exist on type 'never'.
+src/pages/admin/CategoryManager.tsx(95,26): error TS2339: Property 'description' does not exist on type 'never'.
+src/pages/admin/ContactManager.tsx(63,17): error TS2345: Argument of type '{ is_read: boolean; }' is not assignable to parameter of type 'never'.
+src/pages/admin/ContactManager.tsx(130,28): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ContactManager.tsx(131,35): error TS2339: Property 'is_read' does not exist on type 'never'.
+src/pages/admin/ContactManager.tsx(135,26): error TS2339: Property 'is_read' does not exist on type 'never'.
+src/pages/admin/ContactManager.tsx(142,42): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/pages/admin/ContactManager.tsx(146,34): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/admin/ContactManager.tsx(148,30): error TS2339: Property 'email' does not exist on type 'never'.
+src/pages/admin/ContactManager.tsx(152,35): error TS2339: Property 'subject' does not exist on type 'never'.
+src/pages/admin/ContactManager.tsx(161,53): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ContentManager.tsx(516,19): error TS2345: Argument of type 'ContentPageForm' is not assignable to parameter of type 'never'.
+src/pages/admin/ContentManager.tsx(520,72): error TS2322: Type 'ContentPageForm' is not assignable to type 'never'.
+src/pages/admin/ContentManager.tsx(574,17): error TS2345: Argument of type '{ order_index: any; }' is not assignable to parameter of type 'never'.
+src/pages/admin/ContentManager.tsx(578,17): error TS2345: Argument of type '{ order_index: number; }' is not assignable to parameter of type 'never'.
+src/pages/admin/ContentManager.tsx(706,11): error TS2322: Type '{ content: string; is_published: false; meta_title: string; meta_description: string; title?: string; slug?: string; og_image?: string; category?: PageCategory; order_index?: number; }' is not assignable to type 'never'.
+src/pages/admin/DeviceVerificationManager.tsx(487,26): error TS2339: Property 'total' does not exist on type 'never'.
+src/pages/admin/DeviceVerificationManager.tsx(488,30): error TS2339: Property 'verified' does not exist on type 'never'.
+src/pages/admin/DeviceVerificationManager.tsx(488,47): error TS2339: Property 'total' does not exist on type 'never'.
+src/pages/admin/DeviceVerificationManager.tsx(519,50): error TS18047: 'stats' is possibly 'null'.
+src/pages/admin/DeviceVerificationManager.tsx(535,16): error TS18047: 'stats' is possibly 'null'.
+src/pages/admin/DeviceVerificationManager.tsx(551,16): error TS18047: 'stats' is possibly 'null'.
+src/pages/admin/DeviceVerificationManager.tsx(567,16): error TS18047: 'stats' is possibly 'null'.
+src/pages/admin/EmiPlanManager.tsx(230,21): error TS2353: Object literal may only specify known properties, and 'emi_plan_id' does not exist in type 'never[]'.
+src/pages/admin/GuideManager.tsx(129,9): error TS2353: Object literal may only specify known properties, and 'title' does not exist in type 'never[]'.
+src/pages/admin/GuideManager.tsx(160,17): error TS2345: Argument of type '{ title: string; slug: string; excerpt: string; content: string; category: string; guide_type: string; image: string; author: string; read_time: string; featured: boolean; published: boolean; source_url: string; source_site: string; }' is not assignable to parameter of type 'never'.
+src/pages/admin/LeadManager.tsx(112,17): error TS2345: Argument of type 'Partial<Lead>' is not assignable to parameter of type 'never'.
+src/pages/admin/LeadManager.tsx(128,68): error TS2345: Argument of type '{ p_lead_id: string; p_preferred_store_id: string; }' is not assignable to parameter of type 'never'.
+src/pages/admin/LeadManager.tsx(423,46): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/LeadManager.tsx(423,63): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/LeadManager.tsx(424,32): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/admin/LeadManager.tsx(424,46): error TS2339: Property 'package_slug' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(135,42): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(179,17): error TS2345: Argument of type '{ status: string; }' is not assignable to parameter of type 'never'.
+src/pages/admin/ListingManager.tsx(238,17): error TS2345: Argument of type '{ title: string; price: number; listing_type: string; status: string; category: string; condition: string; brand: string; model: string; location: string; contact_info: string; description: string; images: string[]; }' is not assignable to parameter of type 'never'.
+src/pages/admin/ListingManager.tsx(319,15): error TS2339: Property 'title' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(320,15): error TS2339: Property 'category' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(321,16): error TS2339: Property 'listing_type' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(322,17): error TS2339: Property 'listing_type' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(323,16): error TS2339: Property 'brand' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(324,17): error TS2339: Property 'brand' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(325,16): error TS2339: Property 'model' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(326,17): error TS2339: Property 'model' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(384,40): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(388,33): error TS2339: Property 'title' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(389,33): error TS2339: Property 'brand' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(390,33): error TS2339: Property 'images' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(391,33): error TS2339: Property 'model' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(403,33): error TS2339: Property 'listing_type' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(405,37): error TS2339: Property 'listing_type' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(410,32): error TS2339: Property 'listing_type' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(415,36): error TS2339: Property 'title' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(417,30): error TS2339: Property 'title' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(419,43): error TS2339: Property 'price' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(421,30): error TS2339: Property 'category' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(424,59): error TS2339: Property 'brand' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(426,32): error TS2339: Property 'model' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(430,46): error TS2339: Property 'condition' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(435,32): error TS2339: Property 'location' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(441,33): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(444,32): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(448,39): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(451,30): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(459,41): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(467,30): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(475,41): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(483,30): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(491,41): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(507,59): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ListingManager.tsx(525,57): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/MobileMasterManager.tsx(398,42): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/MobileMasterManager.tsx(398,83): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/MobileMasterManager.tsx(399,65): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/admin/MobileMasterManager.tsx(402,41): error TS2339: Property 'release_year' does not exist on type 'never'.
+src/pages/admin/MobileMasterManager.tsx(404,47): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/admin/MobileMasterManager.tsx(405,34): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/admin/MobileMasterManager.tsx(411,54): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/MobileMasterManager.tsx(419,56): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/MobileMasterManager.tsx(456,48): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/MobileMasterManager.tsx(456,73): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/admin/PayoutManager.tsx(136,74): error TS2345: Argument of type '{ p_payout_id: string; p_status: string; p_paid_at: string; }' is not assignable to parameter of type 'never'.
+src/pages/admin/PollManager.tsx(135,70): error TS2345: Argument of type '{ p_poll_id: string; }' is not assignable to parameter of type 'never'.
+src/pages/admin/PollManager.tsx(158,19): error TS2345: Argument of type '{ active: boolean; }' is not assignable to parameter of type 'never'.
+src/pages/admin/PollManager.tsx(170,19): error TS2345: Argument of type '{ question: string; options: { text: string; }[]; end_date: string; active: boolean; }' is not assignable to parameter of type 'never'.
+src/pages/admin/PollManager.tsx(182,9): error TS2353: Object literal may only specify known properties, and 'question' does not exist in type 'never[]'.
+src/pages/admin/PollManager.tsx(236,17): error TS2345: Argument of type '{ total_votes: number; }' is not assignable to parameter of type 'never'.
+src/pages/admin/PriceListManager.tsx(236,19): error TS2345: Argument of type '{ regular_price: number; sale_price: number; updated_at: string; }' is not assignable to parameter of type 'never'.
+src/pages/admin/PriceListManager.tsx(261,60): error TS2345: Argument of type '{ is_default: boolean; }' is not assignable to parameter of type 'never'.
+src/pages/admin/PriceListManager.tsx(265,9): error TS2353: Object literal may only specify known properties, and 'model_id' does not exist in type 'never[]'.
+src/pages/admin/PriceListManager.tsx(296,21): error TS2345: Argument of type '{ [x: string]: any; updated_at: string; }' is not assignable to parameter of type 'never'.
+src/pages/admin/ProductManager.tsx(404,35): error TS2698: Spread types may only be created from object types.
+src/pages/admin/ProductManager.tsx(418,9): error TS2353: Object literal may only specify known properties, and 'name' does not exist in type 'never[]'.
+src/pages/admin/ProductManager.tsx(468,17): error TS2345: Argument of type '{ name: string; price: string; price_value: number; category: string; brand: string; series: string; image: string; images: string[]; highlights: string[]; specs: any; description: string; source_url: string; ... 7 more ...; video_url: string; }' is not assignable to parameter of type 'never'.
+src/pages/admin/ProductManager.tsx(529,17): error TS2345: Argument of type 'any' is not assignable to parameter of type 'never'.
+src/pages/admin/ProductManager.tsx(882,14): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/admin/ProductManager.tsx(914,13): error TS2353: Object literal may only specify known properties, and 'name' does not exist in type 'never[]'.
+src/pages/admin/ProductManager.tsx(982,11): error TS2353: Object literal may only specify known properties, and 'name' does not exist in type 'never[]'.
+src/pages/admin/ProductManager.tsx(1542,48): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ProductManager.tsx(1542,61): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ProductManager.tsx(1543,34): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/admin/ProductManager.tsx(1910,44): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ProductManager.tsx(1910,57): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/ProductManager.tsx(1911,30): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/admin/ProductManager.tsx(2232,40): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/admin/ProductManager.tsx(2240,38): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/admin/ProfileManager.tsx(183,17): error TS2345: Argument of type '{ user_id: string; display_name: string; bio: string; avatar_url: string; phone: string; location: string; updated_at: string; }' is not assignable to parameter of type 'never[]'.
+  Type '{ user_id: string; display_name: string; bio: string; avatar_url: string; phone: string; location: string; updated_at: string; }' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/pages/admin/ProfileManager.tsx(275,54): error TS2339: Property 'role' does not exist on type 'never'.
+src/pages/admin/ProfileManager.tsx(289,9): error TS2353: Object literal may only specify known properties, and 'name' does not exist in type 'never[]'.
+src/pages/admin/ProfileManager.tsx(349,10): error TS2352: Conversion of type '"public_user"[]' to type 'AppRole[]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type '"public_user"' is not comparable to type 'AppRole'.
+src/pages/admin/ProfileManager.tsx(471,44): error TS2367: This comparison appears to be unintentional because the types '"staffadmin" | "storeadmin" | "storestaff" | "user"' and '"admin"' have no overlap.
+src/pages/admin/RepairManager.tsx(190,72): error TS2345: Argument of type '{ p_repair_id: string; p_to_status: string; p_note: string; }' is not assignable to parameter of type 'never'.
+src/pages/admin/SeoManager.tsx(553,17): error TS2345: Argument of type '{ route_key: string; path: string; title: string; description: string; keywords: string[]; og_image: string; is_active: boolean; noindex: boolean; }' is not assignable to parameter of type 'never[]'.
+  Type '{ route_key: string; path: string; title: string; description: string; keywords: string[]; og_image: string; is_active: boolean; noindex: boolean; }' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/pages/admin/SeoManager.tsx(632,21): error TS2345: Argument of type 'SeoPageRow[]' is not assignable to parameter of type 'never[]'.
+  Type 'SeoPageRow' is not assignable to type 'never'.
+src/pages/admin/SeoManager.tsx(667,15): error TS2345: Argument of type 'SeoPageRow[]' is not assignable to parameter of type 'never[]'.
+  Type 'SeoPageRow' is not assignable to type 'never'.
+src/pages/admin/Settings.tsx(87,19): error TS2345: Argument of type '{ key: keyof AppSettings; value: Json; }' is not assignable to parameter of type 'never[]'.
+  Type '{ key: keyof AppSettings; value: Json; }' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/pages/admin/Settings.tsx(575,31): error TS2339: Property 'display_name' does not exist on type 'never'.
+src/pages/admin/Settings.tsx(576,22): error TS2339: Property 'bio' does not exist on type 'never'.
+src/pages/admin/Settings.tsx(577,29): error TS2339: Property 'avatar_url' does not exist on type 'never'.
+src/pages/admin/Settings.tsx(591,17): error TS2345: Argument of type '{ display_name: string; bio: string; avatar_url: string; }' is not assignable to parameter of type 'never'.
+src/pages/admin/StoreApplicationManager.tsx(153,11): error TS2698: Spread types may only be created from object types.
+src/pages/admin/StoreApplicationManager.tsx(154,27): error TS2339: Property 'owner_name' does not exist on type 'never'.
+src/pages/admin/StoreApplicationManager.tsx(154,45): error TS2339: Property 'contact_name' does not exist on type 'never'.
+src/pages/admin/StoreApplicationManager.tsx(155,27): error TS2339: Property 'store_name' does not exist on type 'never'.
+src/pages/admin/StoreApplicationManager.tsx(155,45): error TS2339: Property 'business_name' does not exist on type 'never'.
+src/pages/admin/StoreApplicationManager.tsx(156,24): error TS2339: Property 'message' does not exist on type 'never'.
+src/pages/admin/StoreApplicationManager.tsx(156,39): error TS2339: Property 'description' does not exist on type 'never'.
+src/pages/admin/StoreApplicationManager.tsx(820,49): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/StoreApplicationManager.tsx(820,65): error TS2339: Property 'slug' does not exist on type 'never'.
+src/pages/admin/StoreApplicationManager.tsx(821,35): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/admin/StoreApplicationManager.tsx(822,42): error TS2339: Property 'price' does not exist on type 'never'.
+src/pages/admin/StoreManager.tsx(290,11): error TS2353: Object literal may only specify known properties, and 'name' does not exist in type 'never[]'.
+src/pages/admin/StoreManager.tsx(310,14): error TS18047: 'data' is possibly 'null'.
+src/pages/admin/StoreManager.tsx(331,17): error TS2345: Argument of type '{ name: string; slug: string; shop_no: string; location: string; description: string; phone: string; email: string; website: string; map_url: string; logo_url: string; services: string[]; is_verified: boolean; is_featured: boolean; status: string; public_status: string; theme_slug: string; }' is not assignable to parameter of type 'never'.
+src/pages/admin/StoreManager.tsx(377,17): error TS2345: Argument of type '{ is_verified: boolean; }' is not assignable to parameter of type 'never'.
+src/pages/admin/StoreSubscription.tsx(110,35): error TS2339: Property 'store_subscriptions' does not exist on type 'never'.
+src/pages/admin/StoreSubscription.tsx(116,9): error TS2698: Spread types may only be created from object types.
+src/pages/admin/StoreSubscription.tsx(162,20): error TS2339: Property 'slug' does not exist on type 'never'.
+src/pages/admin/StoreSubscription.tsx(254,36): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/StoreSubscription.tsx(254,53): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/StoreSubscription.tsx(255,26): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/admin/StoreSubscription.tsx(494,42): error TS2339: Property 'slug' does not exist on type 'never'.
+src/pages/admin/StoreSubscription.tsx(496,46): error TS2339: Property 'slug' does not exist on type 'never'.
+src/pages/admin/StoreSubscription.tsx(496,61): error TS2339: Property 'slug' does not exist on type 'never'.
+src/pages/admin/StoreSubscription.tsx(497,32): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/admin/SubscriptionManager.tsx(303,19): error TS2345: Argument of type '{ name: string; slug: string; price: number; yearly_price: number; billing_cycle: string; product_limit: number; accessory_limit: number; staff_limit: number; exchange_enabled: boolean; repair_enabled: boolean; ... 5 more ...; updated_at: string; }' is not assignable to parameter of type 'never'.
+src/pages/admin/SubscriptionManager.tsx(310,17): error TS2345: Argument of type '{ name: string; slug: string; price: number; yearly_price: number; billing_cycle: string; product_limit: number; accessory_limit: number; staff_limit: number; exchange_enabled: boolean; repair_enabled: boolean; ... 5 more ...; updated_at: string; }' is not assignable to parameter of type 'never[]'.
+  Type '{ name: string; slug: string; price: number; yearly_price: number; billing_cycle: string; product_limit: number; accessory_limit: number; staff_limit: number; exchange_enabled: boolean; repair_enabled: boolean; ... 5 more ...; updated_at: string; }' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/pages/admin/ThemeManager.tsx(90,35): error TS18047: 'data' is possibly 'null'.
+src/pages/admin/ThemeManager.tsx(148,11): error TS2561: Object literal may only specify known properties, but 'key' does not exist in type 'never[]'. Did you mean to write 'keys'?
+src/pages/admin/UnlockingManager.tsx(57,24): error TS2339: Property 'code' does not exist on type 'unknown'.
+src/pages/admin/UnlockingManager.tsx(58,28): error TS2339: Property 'message' does not exist on type 'unknown'.
+src/pages/admin/UnlockingManager.tsx(151,76): error TS2345: Argument of type '{ p_request_id: string; p_status: string; p_notes: string; }' is not assignable to parameter of type 'never'.
+src/pages/admin/UnlockingManager.tsx(172,76): error TS2345: Argument of type '{ p_request_id: string; p_status: string; p_notes: string; }' is not assignable to parameter of type 'never'.
+src/pages/admin/UnlockingManager.tsx(190,17): error TS2339: Property 'customer_name' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(191,17): error TS2339: Property 'customer_phone' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(192,17): error TS2339: Property 'customer_email' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(193,17): error TS2339: Property 'model' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(194,17): error TS2339: Property 'brand' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(195,17): error TS2339: Property 'service_type' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(196,17): error TS2339: Property 'imei' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(197,17): error TS2339: Property 'serial_number' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(298,42): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(310,42): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(322,42): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(361,32): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(366,32): error TS2339: Property 'customer_name' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(369,32): error TS2339: Property 'customer_phone' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(371,30): error TS2339: Property 'customer_email' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(373,34): error TS2339: Property 'customer_email' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(383,34): error TS2339: Property 'brand' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(383,51): error TS2339: Property 'device_brand' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(386,34): error TS2339: Property 'model' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(387,35): error TS2339: Property 'device_model' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(394,47): error TS2339: Property 'service_type' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(396,34): error TS2339: Property 'service_type' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(402,38): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(405,39): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(412,51): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(426,40): error TS2339: Property 'assigned_store_id' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(429,41): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(441,48): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(441,61): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(442,34): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(449,34): error TS2339: Property 'stores' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(454,46): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(460,51): error TS2339: Property 'brand' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(460,68): error TS2339: Property 'model' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(464,43): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(466,37): error TS2339: Property 'assigned_store_id' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(468,37): error TS2339: Property 'quoted_price_npr' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(470,48): error TS2339: Property 'quoted_price_npr' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(471,51): error TS2339: Property 'payment_status' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(472,44): error TS2339: Property 'urgency' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(473,42): error TS2339: Property 'notes' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(489,64): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(565,44): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(565,61): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/admin/UnlockingManager.tsx(566,30): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/admin/UserManager.tsx(100,71): error TS2345: Argument of type '{ p_email: string; p_password: string; p_role: AppRole; p_full_name: string; }' is not assignable to parameter of type 'never'.
+src/pages/admin/UserManager.tsx(125,65): error TS2345: Argument of type '{ p_target_user_id: string; }' is not assignable to parameter of type 'never'.
+src/pages/admin/UserManager.tsx(158,59): error TS2339: Property 'role' does not exist on type 'never'.
+src/pages/admin/UserManager.tsx(160,43): error TS2339: Property 'role' does not exist on type 'never'.
+src/pages/BookingSuccess.tsx(46,9): error TS2322: Type '{ title: string; description: string; url: string; noIndex: true; }' is not assignable to type 'IntrinsicAttributes & SEOProps'.
+  Property 'noIndex' does not exist on type 'IntrinsicAttributes & SEOProps'. Did you mean 'noindex'?
+src/pages/BrandProducts.tsx(159,45): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/ContentPage.tsx(285,23): error TS2339: Property 'title' does not exist on type 'never'.
+src/pages/ContentPage.tsx(286,25): error TS2339: Property 'content' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(58,42): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(64,30): error TS2339: Property 'min_price' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(65,15): error TS2339: Property 'max_price' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(65,57): error TS2339: Property 'max_price' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(68,48): error TS2339: Property 'down_payment_pct' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(70,47): error TS2339: Property 'down_payment_pct' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(75,14): error TS2339: Property 'interest_rate' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(76,14): error TS2339: Property 'duration_months' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(77,14): error TS2339: Property 'processing_fee' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(101,23): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(115,76): error TS2345: Argument of type '{ p_plan_id: any; p_name: string; p_phone: string; p_device: string; p_price: number; p_down_payment: number; p_consent: boolean; p_id: string; }' is not assignable to parameter of type 'never'.
+src/pages/EmiCalculator.tsx(204,38): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(204,51): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(205,28): error TS2339: Property 'bank_name' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(205,44): error TS2339: Property 'duration_months' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(206,28): error TS2339: Property 'interest_rate' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(240,44): error TS2339: Property 'down_payment_pct' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(241,33): error TS2339: Property 'min_price' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(242,27): error TS2339: Property 'max_price' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(243,42): error TS2339: Property 'max_price' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(245,28): error TS2339: Property 'notes' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(245,46): error TS2339: Property 'notes' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(383,71): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(384,52): error TS2339: Property 'device_name' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(385,35): error TS2339: Property 'monthly_estimate' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(386,60): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/EmiCalculator.tsx(388,39): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/marketplace/ListingDetail.tsx(122,44): error TS2339: Property 'images' does not exist on type 'never'.
+src/pages/marketplace/ListingDetail.tsx(122,59): error TS2339: Property 'images' does not exist on type 'never'.
+src/pages/marketplace/ListingDetail.tsx(124,16): error TS2339: Property 'title' does not exist on type 'never'.
+src/pages/marketplace/ListingDetail.tsx(132,18): error TS2698: Spread types may only be created from object types.
+src/pages/marketplace/ListingDetail.tsx(143,11): error TS2698: Spread types may only be created from object types.
+src/pages/marketplace/ListingDetail.tsx(144,36): error TS2339: Property 'owner_user_id' does not exist on type 'never'.
+src/pages/marketplace/MarketplaceBrowse.tsx(402,28): error TS18047: 'data' is possibly 'null'.
+src/pages/marketplace/MarketplaceBrowse.tsx(403,28): error TS18047: 'data' is possibly 'null'.
+src/pages/marketplace/SellWizard.tsx(248,34): error TS2339: Property 'data' does not exist on type 'never'.
+src/pages/marketplace/SellWizard.tsx(257,35): error TS2339: Property 'data' does not exist on type 'never'.
+src/pages/marketplace/SellWizard.tsx(276,29): error TS2339: Property 'owner_id' does not exist on type 'never'.
+src/pages/marketplace/SellWizard.tsx(276,72): error TS2339: Property 'owner_user_id' does not exist on type 'never'.
+src/pages/marketplace/SellWizard.tsx(318,13): error TS2322: Type 'string' is not assignable to type '"accessories" | "mobile" | "laptop" | "tablet" | "audio" | "watch" | "gaming" | "other"'.
+src/pages/marketplace/SellWizard.tsx(370,14): error TS18047: 'data' is possibly 'null'.
+src/pages/marketplace/SellWizard.tsx(371,14): error TS18047: 'data' is possibly 'null'.
+src/pages/marketplace/SellWizard.tsx(372,14): error TS18047: 'data' is possibly 'null'.
+src/pages/marketplace/SellWizard.tsx(472,13): error TS2353: Object literal may only specify known properties, and 'store_id' does not exist in type 'UpdateListingInput'.
+src/pages/MarketplaceDeals.tsx(37,25): error TS2339: Property 'link_url' does not exist on type 'never'.
+src/pages/MarketplaceDeals.tsx(38,26): error TS2339: Property 'link_url' does not exist on type 'never'.
+src/pages/MarketplaceDeals.tsx(39,29): error TS2339: Property 'link_url' does not exist on type 'never'.
+src/pages/MarketplaceDeals.tsx(42,76): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/MarketplaceDeals.tsx(45,36): error TS2339: Property 'image_url' does not exist on type 'never'.
+src/pages/MarketplaceDeals.tsx(52,64): error TS2339: Property 'title' does not exist on type 'never'.
+src/pages/MarketplaceDeals.tsx(54,32): error TS2339: Property 'subtitle' does not exist on type 'never'.
+src/pages/MobilePrice.tsx(424,57): error TS2339: Property 'id' does not exist on type '{ logo_url: unknown; }'.
+src/pages/MobilePrice.tsx(623,34): error TS2339: Property 'id' does not exist on type '{ logo_url: unknown; }'.
+src/pages/MobilePrice.tsx(624,56): error TS2339: Property 'name' does not exist on type '{ logo_url: unknown; }'.
+src/pages/MobilePrice.tsx(627,46): error TS2339: Property 'id' does not exist on type '{ logo_url: unknown; }'.
+src/pages/MobilePrice.tsx(631,51): error TS2339: Property 'name' does not exist on type '{ logo_url: unknown; }'.
+src/pages/MobilePrice.tsx(633,123): error TS2339: Property 'name' does not exist on type '{ logo_url: unknown; }'.
+src/pages/MobilePrice.tsx(649,19): error TS2322: Type '{ logo_url: unknown; }[]' is not assignable to type '{ id: string; name: string; }[]'.
+  Type '{ logo_url: unknown; }' is missing the following properties from type '{ id: string; name: string; }': id, name
+src/pages/MobilePrice.tsx(677,27): error TS2322: Type '{ logo_url: unknown; }[]' is not assignable to type '{ id: string; name: string; }[]'.
+  Type '{ logo_url: unknown; }' is missing the following properties from type '{ id: string; name: string; }': id, name
+src/pages/MobilePrice.tsx(747,49): error TS2339: Property 'name' does not exist on type '{ logo_url: unknown; }'.
+src/pages/MobilePrice.tsx(862,32): error TS2339: Property 'id' does not exist on type '{ logo_url: unknown; }'.
+src/pages/MobilePrice.tsx(863,54): error TS2339: Property 'slug' does not exist on type '{ logo_url: unknown; }'.
+src/pages/MobilePrice.tsx(863,68): error TS2339: Property 'name' does not exist on type '{ logo_url: unknown; }'.
+src/pages/MobilePrice.tsx(867,49): error TS2339: Property 'name' does not exist on type '{ logo_url: unknown; }'.
+src/pages/MobilePrice.tsx(869,89): error TS2339: Property 'name' does not exist on type '{ logo_url: unknown; }'.
+src/pages/MobilePriceBrand.tsx(285,18): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/MobilePriceBrand.tsx(285,30): error TS2339: Property 'price' does not exist on type 'never'.
+src/pages/MobilePriceBrand.tsx(286,53): error TS2339: Property 'slug' does not exist on type 'never'.
+src/pages/MobilePriceBrand.tsx(567,57): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/MobilePriceBrand.tsx(576,47): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/ModelHub.tsx(48,34): error TS18047: 'data.model' is possibly 'null'.
+src/pages/ModelHub.tsx(48,57): error TS18047: 'data.model' is possibly 'null'.
+src/pages/ModelHub.tsx(54,36): error TS2339: Property 'brand_id' does not exist on type 'never'.
+src/pages/ModelHub.tsx(55,31): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/ModelHub.tsx(106,23): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(107,17): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(108,17): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(110,76): error TS2339: Property 'price' does not exist on type 'never'.
+src/pages/ModelHub.tsx(111,76): error TS2339: Property 'price' does not exist on type 'never'.
+src/pages/ModelHub.tsx(117,19): error TS18047: 'model' is possibly 'null'.
+src/pages/ModelHub.tsx(118,40): error TS18047: 'model' is possibly 'null'.
+src/pages/ModelHub.tsx(119,16): error TS18047: 'model' is possibly 'null'.
+src/pages/ModelHub.tsx(134,66): error TS18047: 'model' is possibly 'null'.
+src/pages/ModelHub.tsx(142,22): error TS18047: 'model' is possibly 'null'.
+src/pages/ModelHub.tsx(165,68): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(166,70): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(167,68): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(168,70): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(188,26): error TS18047: 'model' is possibly 'null'.
+src/pages/ModelHub.tsx(189,26): error TS18047: 'model' is possibly 'null'.
+src/pages/ModelHub.tsx(229,49): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(233,49): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(237,49): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(241,49): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(245,49): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(343,18): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(351,31): error TS2339: Property 'verdict' does not exist on type 'never'.
+src/pages/ModelHub.tsx(363,51): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(364,53): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(365,50): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(366,51): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(367,52): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(368,46): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(369,51): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(370,48): error TS18047: 'specs' is possibly 'null'.
+src/pages/ModelHub.tsx(388,51): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/ModelHub.tsx(413,55): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/ModelHub.tsx(437,74): error TS18047: 'model' is possibly 'null'.
+src/pages/ModelHub.tsx(443,36): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/ModelHub.tsx(446,121): error TS2339: Property 'condition_grade' does not exist on type 'never'.
+src/pages/ModelHub.tsx(448,77): error TS2339: Property 'admin_note' does not exist on type 'never'.
+src/pages/ModelHub.tsx(451,114): error TS2339: Property 'min_value' does not exist on type 'never'.
+src/pages/ModelHub.tsx(451,149): error TS2339: Property 'max_value' does not exist on type 'never'.
+src/pages/ModelHub.tsx(477,38): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/ModelHub.tsx(479,63): error TS2339: Property 'repair_type' does not exist on type 'never'.
+src/pages/ModelHub.tsx(480,32): error TS2339: Property 'part_name' does not exist on type 'never'.
+src/pages/ModelHub.tsx(480,111): error TS2339: Property 'part_name' does not exist on type 'never'.
+src/pages/ModelHub.tsx(483,89): error TS2339: Property 'price' does not exist on type 'never'.
+src/pages/ModelHub.tsx(486,66): error TS2339: Property 'time_required' does not exist on type 'never'.
+src/pages/ModelHub.tsx(498,107): error TS18047: 'model' is possibly 'null'.
+src/pages/ModelHub.tsx(529,100): error TS18047: 'model' is possibly 'null'.
+src/pages/ModelHub.tsx(552,33): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/ModelHub.tsx(552,55): error TS2339: Property 'slug' does not exist on type 'never'.
+src/pages/ModelHub.tsx(556,40): error TS2339: Property 'image' does not exist on type 'never'.
+src/pages/ModelHub.tsx(556,79): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/ModelHub.tsx(558,118): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/OrderSuccess.tsx(82,25): error TS2339: Property 'payment_method' does not exist on type 'never'.
+src/pages/OrderSuccess.tsx(83,27): error TS2339: Property 'payment_status' does not exist on type 'never'.
+src/pages/OrderSuccess.tsx(97,36): error TS2339: Property 'total_amount' does not exist on type 'never'.
+src/pages/OrderSuccess.tsx(143,32): error TS2339: Property 'payment_method' does not exist on type 'never'.
+src/pages/OrderSuccess.tsx(144,27): error TS2339: Property 'payment_status' does not exist on type 'never'.
+src/pages/OrderSuccess.tsx(165,32): error TS2339: Property 'payment_method' does not exist on type 'never'.
+src/pages/PreBook.tsx(79,11): error TS2353: Object literal may only specify known properties, and 'id' does not exist in type 'never[]'.
+src/pages/ProductDetail.tsx(313,34): error TS2339: Property 'condition' does not exist on type 'Product'.
+src/pages/ProductDetail.tsx(313,67): error TS2339: Property 'condition' does not exist on type 'Product'.
+src/pages/ProductDetail.tsx(313,89): error TS2551: Property 'used_price_value' does not exist on type 'Product'. Did you mean 'price_value'?
+src/pages/ProductDetail.tsx(351,25): error TS2322: Type '{ src: string; alt: string; className: string; loading: "eager"; onError: () => void; }' is not assignable to type 'IntrinsicAttributes & Props'.
+  Property 'onError' does not exist on type 'IntrinsicAttributes & Props'.
+src/pages/ProductDetail.tsx(503,58): error TS2551: Property 'old_price_value' does not exist on type 'Product'. Did you mean 'price_value'?
+src/pages/ProductDetail.tsx(503,85): error TS2551: Property 'mrp_price_value' does not exist on type 'Product'. Did you mean 'price_value'?
+src/pages/ProductDetail.tsx(504,46): error TS2551: Property 'old_price_value' does not exist on type 'Product'. Did you mean 'price_value'?
+src/pages/ProductDetail.tsx(504,73): error TS2551: Property 'mrp_price_value' does not exist on type 'Product'. Did you mean 'price_value'?
+src/pages/repair/DeviceDetail.tsx(52,5): error TS18047: 'device' is possibly 'null'.
+src/pages/repair/DeviceDetail.tsx(97,26): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(98,44): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(99,23): error TS2339: Property 'image' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(100,39): error TS2339: Property 'slug' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(105,28): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(105,64): error TS2339: Property 'slug' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(109,59): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(110,74): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(113,39): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(129,33): error TS2339: Property 'image' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(130,33): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(146,35): error TS2339: Property 'brand' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(149,29): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(155,27): error TS2339: Property 'summary' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(165,78): error TS2339: Property 'slug' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(198,27): error TS2339: Property 'summary' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(205,33): error TS2339: Property 'model_number' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(283,74): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(306,29): error TS2339: Property 'specifications' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(307,40): error TS2339: Property 'specifications' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(308,45): error TS2339: Property 'specifications' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(337,36): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(345,56): error TS2339: Property 'brand' does not exist on type 'never'.
+src/pages/repair/DeviceDetail.tsx(399,76): error TS2339: Property 'slug' does not exist on type 'never'.
+src/pages/repair/GuideDetail.tsx(73,26): error TS2339: Property 'instruction' does not exist on type 'RepairStep'.
+src/pages/repair/GuideDetail.tsx(74,27): error TS2551: Property 'image' does not exist on type 'RepairStep'. Did you mean 'images'?
+src/pages/repair/RepairTracking.tsx(112,61): error TS2345: Argument of type '{ p_tracking_id: string; }' is not assignable to parameter of type 'never'.
+src/pages/repair/RepairTracking.tsx(121,20): error TS2339: Property 'data' does not exist on type 'never'.
+src/pages/RepairHub.tsx(89,22): error TS18047: 'category' is possibly 'null'.
+src/pages/RepairHub.tsx(91,28): error TS18047: 'category' is possibly 'null'.
+src/pages/RepairHub.tsx(92,18): error TS18047: 'category' is possibly 'null'.
+src/pages/RepairHub.tsx(302,22): error TS18047: 'category' is possibly 'null'.
+src/pages/sell/SellYourPhone.tsx(215,17): error TS2339: Property 'data' does not exist on type 'StoreDirectoryItem & { sort_order: number; }'.
+src/pages/sell/SellYourPhone.tsx(366,23): error TS2339: Property 'key' does not exist on type 'never'.
+src/pages/sell/SellYourPhone.tsx(366,35): error TS2339: Property 'value' does not exist on type 'never'.
+src/pages/staffadmin/StaffDashboard.tsx(45,24): error TS18047: 'staffRecord' is possibly 'null'.
+src/pages/staffadmin/StaffDashboard.tsx(46,17): error TS18047: 'staffRecord' is possibly 'null'.
+src/pages/staffadmin/StaffDashboard.tsx(115,84): error TS2339: Property 'role' does not exist on type 'never'.
+src/pages/storeadmin/NotificationSettings.tsx(25,14): error TS18047: 'data' is possibly 'null'.
+src/pages/storeadmin/NotificationSettings.tsx(38,17): error TS2345: Argument of type '{ notification_settings: any; }' is not assignable to parameter of type 'never'.
+src/pages/storeadmin/PayoutSettings.tsx(35,17): error TS2345: Argument of type 'any' is not assignable to parameter of type 'never'.
+src/pages/storeadmin/PayoutSettings.tsx(82,51): error TS18047: 'payoutSettings' is possibly 'null'.
+src/pages/storeadmin/PayoutSettings.tsx(96,80): error TS18047: 'payoutSettings' is possibly 'null'.
+src/pages/storeadmin/PayoutSettings.tsx(100,70): error TS18047: 'payoutSettings' is possibly 'null'.
+src/pages/storeadmin/PayoutSettings.tsx(104,76): error TS18047: 'payoutSettings' is possibly 'null'.
+src/pages/storeadmin/RepairServiceManager.tsx(122,19): error TS2345: Argument of type '{ service_name: string; device_type: string; estimated_price: number; estimated_time: string; description: string; status: string; }' is not assignable to parameter of type 'never'.
+src/pages/storeadmin/RepairServiceManager.tsx(128,33): error TS2353: Object literal may only specify known properties, and 'store_id' does not exist in type 'never[]'.
+src/pages/storeadmin/RepairServiceManager.tsx(335,32): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/RepairServiceManager.tsx(335,45): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/RepairServiceManager.tsx(336,22): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/storeadmin/RepairServiceManager.tsx(381,36): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/RepairServiceManager.tsx(385,28): error TS2339: Property 'service_name' does not exist on type 'never'.
+src/pages/storeadmin/RepairServiceManager.tsx(389,51): error TS2339: Property 'device_type' does not exist on type 'never'.
+src/pages/storeadmin/RepairServiceManager.tsx(392,30): error TS2339: Property 'estimated_price' does not exist on type 'never'.
+src/pages/storeadmin/RepairServiceManager.tsx(397,28): error TS2339: Property 'estimated_time' does not exist on type 'never'.
+src/pages/storeadmin/RepairServiceManager.tsx(403,29): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/storeadmin/RepairServiceManager.tsx(406,28): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/storeadmin/RepairServiceManager.tsx(425,53): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/ReviewManager.tsx(48,50): error TS18047: 'userStore' is possibly 'null'.
+src/pages/storeadmin/ReviewManager.tsx(70,17): error TS2345: Argument of type '{ status: string; }' is not assignable to parameter of type 'never'.
+src/pages/storeadmin/ReviewManager.tsx(134,39): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/ReviewManager.tsx(136,29): error TS2339: Property 'customer_name' does not exist on type 'never'.
+src/pages/storeadmin/ReviewManager.tsx(143,60): error TS2339: Property 'rating' does not exist on type 'never'.
+src/pages/storeadmin/ReviewManager.tsx(149,29): error TS2339: Property 'review_text' does not exist on type 'never'.
+src/pages/storeadmin/ReviewManager.tsx(154,32): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/storeadmin/ReviewManager.tsx(156,36): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/storeadmin/ReviewManager.tsx(161,31): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/storeadmin/ReviewManager.tsx(165,45): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/pages/storeadmin/ReviewManager.tsx(168,29): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/storeadmin/ReviewManager.tsx(174,40): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/ReviewManager.tsx(188,56): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(96,11): error TS2698: Spread types may only be created from object types.
+src/pages/storeadmin/StoreAdminDashboard.tsx(97,39): error TS2339: Property 'store_subscriptions' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(119,9): error TS2698: Spread types may only be created from object types.
+src/pages/storeadmin/StoreAdminDashboard.tsx(120,37): error TS2339: Property 'store_subscriptions' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(253,74): error TS2345: Argument of type '{ p_repair_id: string; p_to_status: string; p_note: string; }' is not assignable to parameter of type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(261,76): error TS2345: Argument of type '{ p_repair_id: string; p_internal_notes: string; }' is not assignable to parameter of type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(288,76): error TS2345: Argument of type '{ p_request_id: string; p_status: string; p_notes: string; }' is not assignable to parameter of type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(315,71): error TS2345: Argument of type '{ p_lead_id: string; p_status: string; p_notes: string; }' is not assignable to parameter of type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(993,47): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(995,37): error TS2339: Property 'tracking_id' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(999,69): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1000,45): error TS2339: Property 'phone' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1006,41): error TS2339: Property 'device_model' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1009,41): error TS2339: Property 'issue_type' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1014,37): error TS2339: Property 'estimated_cost' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1015,47): error TS2339: Property 'estimated_cost' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1020,52): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1023,46): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1061,52): error TS2339: Property 'internal_notes' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1063,63): error TS2339: Property 'internal_notes' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1065,48): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1120,48): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1124,42): error TS2339: Property 'customer_name' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1126,46): error TS2339: Property 'customer_phone' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1132,42): error TS2339: Property 'brand' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1132,58): error TS2339: Property 'model' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1135,42): error TS2339: Property 'service_type' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1141,40): error TS2339: Property 'service_type' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1146,53): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1149,47): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1175,53): error TS2339: Property 'notes' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1177,64): error TS2339: Property 'notes' does not exist on type 'never'.
+src/pages/storeadmin/StoreAdminDashboard.tsx(1179,49): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreAnalytics.tsx(26,27): error TS18047: 'store' is possibly 'null'.
+src/pages/storeadmin/StoreAnalytics.tsx(30,44): error TS18047: 'store' is possibly 'null'.
+src/pages/storeadmin/StoreAnalytics.tsx(32,12): error TS18047: 'store' is possibly 'null'.
+src/pages/storeadmin/StoreAnalytics.tsx(35,107): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreAnalytics.tsx(36,110): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreAnalytics.tsx(37,114): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreAnalytics.tsx(38,110): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreAnalytics.tsx(39,104): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreAnalytics.tsx(40,106): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreAnalytics.tsx(59,16): error TS18047: 'store' is possibly 'null'.
+src/pages/storeadmin/StoreAnalytics.tsx(73,36): error TS18047: 'store' is possibly 'null'.
+src/pages/storeadmin/StoreAnalytics.tsx(95,74): error TS18047: 'store' is possibly 'null'.
+src/pages/storeadmin/StoreLeadManager.tsx(59,67): error TS2345: Argument of type '{ status: string; }' is not assignable to parameter of type 'never'.
+src/pages/storeadmin/StoreLeadManager.tsx(121,32): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreLeadManager.tsx(121,45): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreLeadManager.tsx(121,52): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/storeadmin/StoreLeadManager.tsx(144,35): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreLeadManager.tsx(146,54): error TS2339: Property 'customer_name' does not exist on type 'never'.
+src/pages/storeadmin/StoreLeadManager.tsx(147,72): error TS2339: Property 'customer_phone' does not exist on type 'never'.
+src/pages/storeadmin/StoreLeadManager.tsx(150,73): error TS2339: Property 'lead_type' does not exist on type 'never'.
+src/pages/storeadmin/StoreLeadManager.tsx(155,27): error TS2339: Property 'store' does not exist on type 'never'.
+src/pages/storeadmin/StoreLeadManager.tsx(160,40): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/storeadmin/StoreLeadManager.tsx(161,84): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreLeadManager.tsx(176,41): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/pages/storeadmin/StoreMediaManager.tsx(45,33): error TS18047: 'store' is possibly 'null'.
+src/pages/storeadmin/StoreMediaManager.tsx(50,25): error TS18047: 'store' is possibly 'null'.
+src/pages/storeadmin/StoreMediaManager.tsx(56,16): error TS18047: 'store' is possibly 'null'.
+src/pages/storeadmin/StoreMediaManager.tsx(63,17): error TS2345: Argument of type '{ logo_url?: string; banner_url?: string; }' is not assignable to parameter of type 'never'.
+src/pages/storeadmin/StoreMediaManager.tsx(64,19): error TS18047: 'store' is possibly 'null'.
+src/pages/storeadmin/StoreMediaManager.tsx(76,19): error TS18047: 'store' is possibly 'null'.
+src/pages/storeadmin/StoreMediaManager.tsx(80,67): error TS2345: Argument of type '{ store_id: any; media_type: string; url: string; }[]' is not assignable to parameter of type 'never[]'.
+  Type '{ store_id: any; media_type: string; url: string; }' is not assignable to type 'never'.
+src/pages/storeadmin/StoreMediaManager.tsx(132,16): error TS18047: 'store' is possibly 'null'.
+src/pages/storeadmin/StoreMediaManager.tsx(135,32): error TS2339: Property 'logo_url' does not exist on type 'never'.
+src/pages/storeadmin/StoreMediaManager.tsx(158,35): error TS18047: 'store' is possibly 'null'.
+src/pages/storeadmin/StoreMediaManager.tsx(177,16): error TS18047: 'store' is possibly 'null'.
+src/pages/storeadmin/StoreMediaManager.tsx(180,32): error TS2339: Property 'banner_url' does not exist on type 'never'.
+src/pages/storeadmin/StoreMediaManager.tsx(205,35): error TS18047: 'store' is possibly 'null'.
+src/pages/storeadmin/StoreMediaManager.tsx(225,27): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreMediaManager.tsx(229,29): error TS2339: Property 'url' does not exist on type 'never'.
+src/pages/storeadmin/StoreMediaManager.tsx(238,68): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreMediaManager.tsx(249,35): error TS18047: 'store' is possibly 'null'.
+src/pages/storeadmin/StoreProfilePage.tsx(30,13): error TS18047: 'adminData' is possibly 'null'.
+src/pages/storeadmin/StoreProfilePage.tsx(31,32): error TS2339: Property 'store_id' does not exist on type 'never'.
+src/pages/storeadmin/StoreProfilePage.tsx(42,13): error TS18047: 'ownedData' is possibly 'null'.
+src/pages/storeadmin/StoreProfilePage.tsx(43,32): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreSettings.tsx(38,42): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreSettings.tsx(49,17): error TS2345: Argument of type 'StoreSettingsUpdate' is not assignable to parameter of type 'never'.
+src/pages/storeadmin/StoreSettings.tsx(104,26): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreSettings.tsx(112,32): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreSettings.tsx(112,47): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreSettings.tsx(113,22): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/storeadmin/StoreSettings.tsx(125,24): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreSettings.tsx(137,27): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreSettings.tsx(158,41): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/storeadmin/StoreSettings.tsx(168,41): error TS2339: Property 'phone' does not exist on type 'never'.
+src/pages/storeadmin/StoreSettings.tsx(178,41): error TS2339: Property 'email' does not exist on type 'never'.
+src/pages/storeadmin/StoreSettings.tsx(187,41): error TS2339: Property 'location' does not exist on type 'never'.
+src/pages/storeadmin/StoreSettings.tsx(197,39): error TS2339: Property 'opening_hours_text' does not exist on type 'never'.
+src/pages/storeadmin/StoreSettings.tsx(206,39): error TS2339: Property 'description' does not exist on type 'never'.
+src/pages/storeadmin/StoreTeamManager.tsx(71,48): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreTeamManager.tsx(73,18): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreTeamManager.tsx(169,36): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreTeamManager.tsx(169,51): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/storeadmin/StoreTeamManager.tsx(170,24): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/storeadmin/StoreThemeBuilder.tsx(221,62): error TS2345: Argument of type '{ name: string; slug: string; description: string; logo_url: string; cover_image_url: string; address: string; location: string; phone: string; whatsapp: string; email: string; website: string; services: string[]; ... 7 more ...; custom_design_json: Record<...>; }' is not assignable to parameter of type 'never'.
+src/pages/StoreApply.tsx(167,20): error TS2339: Property 'slug' does not exist on type 'never'.
+src/pages/StoreApply.tsx(170,61): error TS2339: Property 'slug' does not exist on type 'never'.
+src/pages/StoreDetail.tsx(574,9): error TS2353: Object literal may only specify known properties, and 'store_id' does not exist in type 'never[]'.
+src/pages/StoreDetail.tsx(629,25): error TS2322: Type '{ slug: string; seo_slug: string; public_status: string; shop_number: any; banner_url: any; cover_image_url: any; subscription_tier: string; subscription_status: string; subscription_end_date: null; ... 40 more ...; whatsapp: string | null; }' is not assignable to type 'StoreDetailRow'.
+  Type '{ slug: string; seo_slug: string; public_status: string; shop_number: any; banner_url: any; cover_image_url: any; subscription_tier: string; subscription_status: string; subscription_end_date: null; ... 40 more ...; whatsapp: string | null; }' is not assignable to type '{ subscription_tier?: string; services?: string[]; services_json?: string[]; shop_number?: string; banner_url?: string; cover_image_url?: string; seo_slug?: string; public_status?: string; slug?: string; ... 4 more ...; meta_keywords?: string; }'.
+    Types of property 'services_json' are incompatible.
+      Type 'Json' is not assignable to type 'string[]'.
+        Type 'string' is not assignable to type 'string[]'.
+src/pages/StoreDetail.tsx(642,80): error TS2322: Type '{ slug: string; seo_slug: string; public_status: string; shop_number: string; banner_url: string; cover_image_url: string; subscription_status: string; subscription_end_date: string; subscription_tier: string; ... 40 more ...; whatsapp: string | null; }' is not assignable to type 'StoreDetailRow'.
+  Type '{ slug: string; seo_slug: string; public_status: string; shop_number: string; banner_url: string; cover_image_url: string; subscription_status: string; subscription_end_date: string; subscription_tier: string; ... 40 more ...; whatsapp: string | null; }' is not assignable to type '{ subscription_tier?: string; services?: string[]; services_json?: string[]; shop_number?: string; banner_url?: string; cover_image_url?: string; seo_slug?: string; public_status?: string; slug?: string; ... 4 more ...; meta_keywords?: string; }'.
+    Types of property 'services_json' are incompatible.
+      Type 'Json' is not assignable to type 'string[]'.
+        Type 'string' is not assignable to type 'string[]'.
+src/pages/StoreManage.tsx(26,10): error TS2300: Duplicate identifier 'StoreRow'.
+src/pages/StoreManage.tsx(31,11): error TS2430: Interface 'StoreWithSubscriptions' incorrectly extends interface '{ banner_json: Json; banner_url: string; block: string; complex_zone: string; cover_image_url: string; created_at: string; custom_design_json: Json; description: string; email: string; ... 38 more ...; whatsapp: string; }'.
+  Property 'package_slug' is optional in type 'StoreWithSubscriptions' but required in type '{ banner_json: Json; banner_url: string; block: string; complex_zone: string; cover_image_url: string; created_at: string; custom_design_json: Json; description: string; email: string; ... 38 more ...; whatsapp: string; }'.
+src/pages/StoreManage.tsx(41,46): error TS2300: Duplicate identifier 'StoreRow'.
+src/pages/StoreManage.tsx(144,24): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/StoreManage.tsx(145,70): error TS2339: Property 'theme_slug' does not exist on type 'never'.
+src/pages/StoreManage.tsx(198,62): error TS2345: Argument of type '{ banner_json?: Json; banner_url?: string; block?: string; complex_zone?: string; cover_image_url?: string; created_at?: string; custom_design_json?: Json; description?: string; email?: string; ... 38 more ...; whatsapp?: string; }' is not assignable to parameter of type 'never'.
+src/pages/StoreManage.tsx(214,80): error TS2353: Object literal may only specify known properties, and 'store_id' does not exist in type 'never[]'.
+src/pages/StoreManage.tsx(230,67): error TS2345: Argument of type '{ slug: string; created_at?: string; updated_at?: string; title: string; is_published?: boolean; content?: string; }' is not assignable to parameter of type 'never'.
+src/pages/StoreManage.tsx(316,7): error TS2353: Object literal may only specify known properties, and 'shop_number' does not exist in type '{ banner_json?: Json; banner_url?: string; block?: string; complex_zone?: string; cover_image_url?: string; created_at?: string; custom_design_json?: Json; description?: string; email?: string; ... 38 more ...; whatsapp?: string; }'.
+src/pages/StorePricing.tsx(30,5): error TS2698: Spread types may only be created from object types.
+src/pages/StorePricing.tsx(31,25): error TS2339: Property 'price' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(31,12): error TS2339: Property 'action' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(32,12): error TS2339: Property 'table_name' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(33,12): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(37,48): error TS2339: Property 'action' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(37,73): error TS2339: Property 'action' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(38,48): error TS2339: Property 'action' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(38,73): error TS2339: Property 'action' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(39,48): error TS2339: Property 'action' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(39,73): error TS2339: Property 'action' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(113,40): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(115,46): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(121,34): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(121,48): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(128,33): error TS2339: Property 'action' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(129,35): error TS2339: Property 'action' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(134,32): error TS2339: Property 'action' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(138,66): error TS2339: Property 'table_name' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(142,32): error TS2339: Property 'record_id' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(142,48): error TS2339: Property 'record_id' does not exist on type 'never'.
+src/pages/suadmin/AuditLogs.tsx(146,78): error TS2339: Property 'ip_address' does not exist on type 'never'.
+src/pages/suadmin/PaymentProviderManager.tsx(130,79): error TS2345: Argument of type '{ p_slug: string; p_enabled: boolean; }' is not assignable to parameter of type 'never'.
+src/pages/suadmin/PaymentProviderManager.tsx(152,72): error TS2345: Argument of type '{ p_slug: string; p_mode: ProviderMode; }' is not assignable to parameter of type 'never'.
+src/pages/suadmin/PaymentProviderManager.tsx(172,79): error TS2345: Argument of type '{ p_slug: string; p_name: string; p_region: ProviderRegion; p_provider_type: ProviderType; p_is_enabled: boolean; p_is_ready: boolean; p_mode: ProviderMode; ... 6 more ...; p_config: Record<...>; }' is not assignable to parameter of type 'never'.
+src/pages/suadmin/PermissionMatrix.tsx(79,17): error TS2345: Argument of type '{ staff_user_id: string; module_key: string; can_view: boolean; can_create: boolean; can_edit: boolean; can_delete: boolean; can_approve: boolean; can_assign: boolean; can_export: boolean; granted_by: string; updated_at: string; }[]' is not assignable to parameter of type 'never[]'.
+  Type '{ staff_user_id: string; module_key: string; can_view: boolean; can_create: boolean; can_edit: boolean; can_delete: boolean; can_approve: boolean; can_assign: boolean; can_export: boolean; granted_by: string; updated_at: string; }' is not assignable to type 'never'.
+src/pages/suadmin/PermissionMatrix.tsx(109,51): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/pages/suadmin/PermissionMatrix.tsx(110,36): error TS2339: Property 'role' does not exist on type 'never'.
+src/pages/suadmin/PermissionMatrix.tsx(147,23): error TS2339: Property 'profiles' does not exist on type 'never'.
+src/pages/suadmin/PermissionMatrix.tsx(148,23): error TS2339: Property 'auth_users' does not exist on type 'never'.
+src/pages/suadmin/PermissionMatrix.tsx(151,34): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/pages/suadmin/PermissionMatrix.tsx(152,63): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/pages/suadmin/PermissionMatrix.tsx(155,51): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/pages/suadmin/PermissionMatrix.tsx(158,68): error TS2339: Property 'profiles' does not exist on type 'never'.
+src/pages/suadmin/PermissionMatrix.tsx(159,78): error TS2339: Property 'auth_users' does not exist on type 'never'.
+src/pages/suadmin/PermissionMatrix.tsx(160,45): error TS2339: Property 'role' does not exist on type 'never'.
+src/pages/suadmin/PermissionMatrix.tsx(161,32): error TS2339: Property 'role' does not exist on type 'never'.
+src/pages/suadmin/PermissionMatrix.tsx(189,68): error TS2339: Property 'profiles' does not exist on type 'never'.
+src/pages/suadmin/PermissionMatrix.tsx(190,54): error TS2339: Property 'auth_users' does not exist on type 'never'.
+src/pages/suadmin/PriceList.tsx(42,17): error TS2345: Argument of type '{ price: string; price_value: number; }' is not assignable to parameter of type 'never'.
+src/pages/suadmin/StaffAdminManager.tsx(42,67): error TS2345: Argument of type '{ p_email: string; p_role: string; }' is not assignable to parameter of type 'never'.
+src/pages/suadmin/StaffPerformanceManager.tsx(41,86): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/pages/suadmin/StaffTaskManager.tsx(53,7): error TS2741: Property 'payments' is missing in type '{ dashboard: string; stores: string; store_admins: string; store_permissions: string; products: string; price_list: string; brands: string; orders: string; leads: string; payouts: string; subscriptions: string; ... 20 more ...; valuation: string; }' but required in type 'Record<"stores" | "articles" | "audit_logs" | "brands" | "chatbot_config" | "content_pages" | "guides" | "orders" | "products" | "repair_requests" | "store_admins" | "content" | ... 20 more ... | "valuation", string>'.
+src/pages/suadmin/StaffTaskManager.tsx(108,43): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/pages/suadmin/StaffTaskManager.tsx(120,47): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/pages/suadmin/StaffTaskManager.tsx(120,64): error TS2339: Property 'display_name' does not exist on type 'never'.
+src/pages/suadmin/StaffTaskManager.tsx(160,9): error TS2353: Object literal may only specify known properties, and 'title' does not exist in type 'never[]'.
+src/pages/suadmin/StaffTaskManager.tsx(195,17): error TS2345: Argument of type '{ status: "completed" | "cancelled" | "pending" | "in_progress" | "overdue"; updated_by: string; completed_at: string; }' is not assignable to parameter of type 'never'.
+src/pages/suadmin/StoreAdminManager.tsx(48,78): error TS2345: Argument of type '{ p_email: string; p_role: string; }' is not assignable to parameter of type 'never'.
+src/pages/suadmin/StoreAdminManager.tsx(55,86): error TS2345: Argument of type '{ p_email: string; p_store_id: string; }' is not assignable to parameter of type 'never'.
+src/pages/suadmin/StoreAdminManager.tsx(123,44): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/suadmin/StoreAdminManager.tsx(123,61): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/suadmin/StoreAdminManager.tsx(123,72): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/suadmin/StoreAdminPermissionManager.tsx(65,17): error TS2345: Argument of type '{ permissions: string[]; }' is not assignable to parameter of type 'never'.
+src/pages/suadmin/StoreStaffManager.tsx(47,67): error TS2345: Argument of type '{ p_email: string; p_role: string; }' is not assignable to parameter of type 'never'.
+src/pages/suadmin/StoreStaffManager.tsx(102,40): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/suadmin/StoreStaffManager.tsx(102,53): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/suadmin/StoreStaffManager.tsx(102,60): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/suadmin/StoreStaffManager.tsx(123,15): error TS18047: 'staff' is possibly 'null'.
+src/pages/suadmin/StoreStaffManager.tsx(130,24): error TS2339: Property 'map' does not exist on type 'never'.
+src/pages/suadmin/StoreStaffManager.tsx(131,55): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/suadmin/StoreStaffManager.tsx(142,142): error TS2339: Property 'name' does not exist on type 'never'.
+src/pages/suadmin/UserDeepProfile.tsx(63,76): error TS2345: Argument of type '{ p_user_id: string; }' is not assignable to parameter of type 'never'.
+src/pages/suadmin/UserDeepProfile.tsx(105,24): error TS2339: Property 'user_roles' does not exist on type 'never'.
+src/pages/suadmin/UserDeepProfile.tsx(115,22): error TS2339: Property 'display_name' does not exist on type 'never'.
+src/pages/suadmin/UserDeepProfile.tsx(129,26): error TS2339: Property 'avatar_url' does not exist on type 'never'.
+src/pages/suadmin/UserDeepProfile.tsx(131,34): error TS2339: Property 'avatar_url' does not exist on type 'never'.
+src/pages/suadmin/UserDeepProfile.tsx(141,28): error TS2339: Property 'display_name' does not exist on type 'never'.
+src/pages/suadmin/UserDeepProfile.tsx(152,30): error TS2339: Property 'email' does not exist on type 'never'.
+src/pages/suadmin/UserDeepProfile.tsx(156,30): error TS2339: Property 'phone' does not exist on type 'never'.
+src/pages/suadmin/UserDeepProfile.tsx(161,49): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/pages/suadmin/UserDeepProfile.tsx(167,26): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/pages/suadmin/UserDeepProfile.tsx(234,33): error TS2339: Property 'activity_type' does not exist on type 'never'.
+src/pages/suadmin/UserDeepProfile.tsx(237,33): error TS2339: Property 'activity_type' does not exist on type 'never'.
+src/pages/suadmin/UserDeepProfile.tsx(240,33): error TS2339: Property 'activity_type' does not exist on type 'never'.
+src/pages/suadmin/UserDeepProfile.tsx(243,33): error TS2339: Property 'activity_type' does not exist on type 'never'.
+src/pages/suadmin/UserDeepProfile.tsx(250,37): error TS2339: Property 'activity_type' does not exist on type 'never'.
+src/pages/suadmin/UserDeepProfile.tsx(250,58): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/suadmin/UserDeepProfile.tsx(254,47): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/pages/suadmin/UserDeepProfile.tsx(260,35): error TS2339: Property 'description' does not exist on type 'never'.
+src/pages/suadmin/UserRewardManager.tsx(71,9): error TS2353: Object literal may only specify known properties, and 'user_id' does not exist in type 'never[]'.
+src/pages/suadmin/UserRewardManager.tsx(91,7): error TS2339: Property 'profiles' does not exist on type 'never'.
+src/pages/suadmin/UserRewardManager.tsx(92,7): error TS2339: Property 'profiles' does not exist on type 'never'.
+src/pages/suadmin/UserRewardManager.tsx(93,7): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/pages/suadmin/UserRewardManager.tsx(272,43): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/suadmin/UserRewardManager.tsx(275,73): error TS2339: Property 'profiles' does not exist on type 'never'.
+src/pages/suadmin/UserRewardManager.tsx(276,83): error TS2339: Property 'profiles' does not exist on type 'never'.
+src/pages/suadmin/UserRewardManager.tsx(276,109): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/pages/suadmin/UserRewardManager.tsx(282,34): error TS2339: Property 'points' does not exist on type 'never'.
+src/pages/suadmin/UserRewardManager.tsx(284,35): error TS2339: Property 'points' does not exist on type 'never'.
+src/pages/suadmin/UserRewardManager.tsx(284,65): error TS2339: Property 'points' does not exist on type 'never'.
+src/pages/suadmin/UserRewardManager.tsx(289,35): error TS2339: Property 'type' does not exist on type 'never'.
+src/pages/suadmin/UserRewardManager.tsx(293,33): error TS2339: Property 'description' does not exist on type 'never'.
+src/pages/suadmin/UserRewardManager.tsx(296,42): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/pages/suadmin/UserRiskManager.tsx(76,9): error TS2353: Object literal may only specify known properties, and 'user_id' does not exist in type 'never[]'.
+src/pages/suadmin/UserRiskManager.tsx(110,7): error TS2339: Property 'profiles' does not exist on type 'never'.
+src/pages/suadmin/UserRiskManager.tsx(111,7): error TS2339: Property 'profiles' does not exist on type 'never'.
+src/pages/suadmin/UserRiskManager.tsx(112,7): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/pages/suadmin/UserRiskManager.tsx(300,41): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/suadmin/UserRiskManager.tsx(303,71): error TS2339: Property 'profiles' does not exist on type 'never'.
+src/pages/suadmin/UserRiskManager.tsx(304,81): error TS2339: Property 'profiles' does not exist on type 'never'.
+src/pages/suadmin/UserRiskManager.tsx(304,105): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/pages/suadmin/UserRiskManager.tsx(310,32): error TS2339: Property 'risk_level' does not exist on type 'never'.
+src/pages/suadmin/UserRiskManager.tsx(311,32): error TS2339: Property 'risk_level' does not exist on type 'never'.
+src/pages/suadmin/UserRiskManager.tsx(312,32): error TS2339: Property 'risk_level' does not exist on type 'never'.
+src/pages/suadmin/UserRiskManager.tsx(315,33): error TS2339: Property 'risk_level' does not exist on type 'never'.
+src/pages/suadmin/UserRiskManager.tsx(319,31): error TS2339: Property 'reason' does not exist on type 'never'.
+src/pages/suadmin/UserRiskManager.tsx(323,33): error TS2339: Property 'status' does not exist on type 'never'.
+src/pages/suadmin/UserRiskManager.tsx(327,40): error TS2339: Property 'created_at' does not exist on type 'never'.
+src/pages/suadmin/UserRiskManager.tsx(340,64): error TS2339: Property 'id' does not exist on type 'never'.
+src/pages/ValuationEstimator.tsx(189,11): error TS2554: Expected 2-3 arguments, but got 4.
+src/routes/RequireStoreModule.tsx(16,11): error TS2339: Property 'role' does not exist on type '{ permissions: Partial<Record<"stores" | "articles" | "audit_logs" | "brands" | "chatbot_config" | "content_pages" | "guides" | "orders" | "products" | "repair_requests" | "store_admins" | ... 21 more ... | "valuation", ModulePermissions>>; ... 6 more ...; hasPermission: (module: string, action?: "delete" | ... 5 mo...'.
+src/services/autoSearchPageService.ts(145,82): error TS2345: Argument of type '{ p_query: string; p_source_path: string; p_session_id: string; }' is not assignable to parameter of type 'never'.
+src/services/autoSearchPageService.ts(156,11): error TS2353: Object literal may only specify known properties, and 'raw_query' does not exist in type 'never[]'.
+src/services/autoSearchPageService.ts(186,58): error TS2345: Argument of type '{ p_page_id: string; p_event_type: AutoSearchMetricEvent; p_metadata: Record<string, unknown>; }' is not assignable to parameter of type 'never'.
+src/services/deviceVerificationService.ts(93,15): error TS2345: Argument of type '{ verified: boolean; verified_at: string; }' is not assignable to parameter of type 'never'.
+src/services/deviceVerificationService.ts(109,15): error TS2345: Argument of type '{ verified: boolean; verified_at: null; }' is not assignable to parameter of type 'never'.
+src/services/deviceVerificationService.ts(125,15): error TS2345: Argument of type '{ specs_json: Record<string, unknown>; }' is not assignable to parameter of type 'never'.
+src/services/deviceVerificationService.ts(139,15): error TS2345: Argument of type '{ price_npr: number; price_text: string; }' is not assignable to parameter of type 'never'.
+src/services/deviceVerificationService.ts(152,15): error TS2345: Argument of type '{ image_url: string; }' is not assignable to parameter of type 'never'.
+src/services/deviceVerificationService.ts(173,38): error TS2345: Argument of type '{ primary_id: string; duplicate_ids: string[]; }' is not assignable to parameter of type 'never'.
+src/services/deviceVerificationService.ts(195,15): error TS2345: Argument of type '{ verified: boolean; verified_at: string; }' is not assignable to parameter of type 'never'.
+src/services/inventoryService.ts(36,15): error TS2345: Argument of type 'Partial<InventoryItem>' is not assignable to parameter of type 'never'.
+src/services/inventoryService.ts(59,48): error TS2339: Property 'id' does not exist on type 'never'.
+src/services/inventoryService.ts(60,35): error TS2339: Property 'stock_quantity' does not exist on type 'never'.
+src/services/inventoryService.ts(69,9): error TS2353: Object literal may only specify known properties, and 'slug' does not exist in type 'never[]'.
+src/services/mobileMasterService.ts(273,29): error TS2677: A type predicate's type must be assignable to its parameter's type.
+  Type 'ModelListItem' is not assignable to type '{ id: string; name: string; slug: string; image: string; market_status: string; is_featured: boolean; is_upcoming: false; is_top_rated: boolean; brand_name: string; brand_slug: string; min_price: number; }'.
+    Property 'image' is optional in type 'ModelListItem' but required in type '{ id: string; name: string; slug: string; image: string; market_status: string; is_featured: boolean; is_upcoming: false; is_top_rated: boolean; brand_name: string; brand_slug: string; min_price: number; }'.
+src/services/mobileMasterService.ts(315,66): error TS2345: Argument of type 'Partial<Brand>' is not assignable to parameter of type 'never[]'.
+  Type 'Partial<Brand>' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/services/mobileMasterService.ts(320,66): error TS2345: Argument of type 'Partial<Brand>' is not assignable to parameter of type 'never'.
+src/services/mobileMasterService.ts(354,72): error TS2345: Argument of type 'Partial<PhoneSeries>' is not assignable to parameter of type 'never[]'.
+  Type 'Partial<PhoneSeries>' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/services/mobileMasterService.ts(359,72): error TS2345: Argument of type 'Partial<PhoneSeries>' is not assignable to parameter of type 'never'.
+src/services/mobileMasterService.ts(379,74): error TS2345: Argument of type 'Partial<PhoneVariant>' is not assignable to parameter of type 'never[]'.
+  Type 'Partial<PhoneVariant>' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/services/mobileMasterService.ts(407,72): error TS2345: Argument of type 'Partial<PhoneModel>' is not assignable to parameter of type 'never[]'.
+  Type 'Partial<PhoneModel>' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/services/mobileMasterService.ts(412,72): error TS2345: Argument of type 'Partial<PhoneModel>' is not assignable to parameter of type 'never'.
+src/services/mobileMasterService.ts(428,71): error TS2345: Argument of type 'Partial<PhoneSpec>' is not assignable to parameter of type 'never[]'.
+  Type 'Partial<PhoneSpec>' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/services/mobileMasterService.ts(466,80): error TS2345: Argument of type 'Partial<VariantPrice>' is not assignable to parameter of type 'never[]'.
+  Type 'Partial<VariantPrice>' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/services/mobileMasterService.ts(492,73): error TS2345: Argument of type 'Partial<ExpertScore>' is not assignable to parameter of type 'never[]'.
+  Type 'Partial<ExpertScore>' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/services/mobileMasterService.ts(504,72): error TS2345: Argument of type 'Partial<ModelImage>' is not assignable to parameter of type 'never[]'.
+  Type 'Partial<ModelImage>' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/services/mobileMasterService.ts(513,66): error TS2345: Argument of type 'Partial<ModelImage>' is not assignable to parameter of type 'never'.
+src/services/mobileMasterService.ts(529,80): error TS2353: Object literal may only specify known properties, and 'bank_name' does not exist in type 'never[]'.
+src/services/mobileMasterService.ts(543,69): error TS2345: Argument of type 'Partial<ModelEmi>' is not assignable to parameter of type 'never[]'.
+  Type 'Partial<ModelEmi>' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/services/mobileMasterService.ts(563,72): error TS2339: Property 'id' does not exist on type 'never'.
+src/services/mobileMasterService.ts(564,78): error TS2339: Property 'id' does not exist on type 'never'.
+src/services/mobileMasterService.ts(565,69): error TS2339: Property 'id' does not exist on type 'never'.
+src/services/mobileMasterService.ts(566,70): error TS2339: Property 'id' does not exist on type 'never'.
+src/services/mobileMasterService.ts(567,71): error TS2339: Property 'id' does not exist on type 'never'.
+src/services/mobileMasterService.ts(577,7): error TS2698: Spread types may only be created from object types.
+src/services/mobileMasterService.ts(578,46): error TS2339: Property 'slug' does not exist on type 'never'.
+src/services/mobileMasterService.ts(578,58): error TS2339: Property 'brands' does not exist on type 'never'.
+src/services/mobileMasterService.ts(578,78): error TS2339: Property 'image' does not exist on type 'never'.
+src/services/priceListService.ts(89,15): error TS2345: Argument of type '{ updated_at: string; id?: string; name?: string; slug?: string; brand_id?: string; model_id?: string; variant_id?: string; image_url?: string; specs_json?: Record<string, unknown>; official_price?: number; ... 12 more ...; created_at?: string; }' is not assignable to parameter of type 'never'.
+src/services/priceListService.ts(105,15): error TS2345: Argument of type '{ updated_at: string; id?: string; name?: string; slug?: string; brand_id?: string; model_id?: string; variant_id?: string; image_url?: string; specs_json?: Record<string, unknown>; official_price?: number; ... 12 more ...; created_at?: string; }' is not assignable to parameter of type 'never'.
+src/services/priceListService.ts(119,15): error TS2345: Argument of type 'Record<string, unknown>[]' is not assignable to parameter of type 'never[]'.
+  Type 'Record<string, unknown>' is not assignable to type 'never'.
+src/services/priceListService.ts(139,38): error TS2345: Argument of type '{ primary_id: string; duplicate_ids: string[]; }' is not assignable to parameter of type 'never'.
+src/services/publicFallbackData.ts(248,3): error TS2322: Type '(FallbackStoreCard | { id: "apple-iphone-repair-newroad-sankata" | "i-fix-nepal-shop-25" | "walk-and-talk-traders"; name: "Apple iPhone Repair" | "i-fix Nepal" | "Walk & Talk Traders"; ... 4 more ...; subscription_status: "active"; })[]' is not assignable to type 'FallbackStoreCard[]'.
+  Type 'FallbackStoreCard | { id: "apple-iphone-repair-newroad-sankata" | "i-fix-nepal-shop-25" | "walk-and-talk-traders"; name: "Apple iPhone Repair" | "i-fix Nepal" | "Walk & Talk Traders"; ... 4 more ...; subscription_status: "active"; }' is not assignable to type 'FallbackStoreCard'.
+    Type '{ id: "apple-iphone-repair-newroad-sankata" | "i-fix-nepal-shop-25" | "walk-and-talk-traders"; name: "Apple iPhone Repair" | "i-fix Nepal" | "Walk & Talk Traders"; location: "Newroad, Sankata" | ... 1 more ... | "Newroad, Kathmandu"; logo_url: any; is_verified: boolean; services: readonly [...] | ... 1 more ... | re...' is not assignable to type 'FallbackStoreCard'.
+      Types of property 'services' are incompatible.
+        Type 'readonly ["iPhone Parts Replacement", "Mac Parts Replacement", "Repair", "Unlock", "Apple Service"] | readonly ["iPhone Repair", "Mac Repair", "Parts Replacement", "Apple Service", "Diagnostics"] | readonly [...]' is not assignable to type 'string[]'.
+          The type 'readonly ["iPhone Parts Replacement", "Mac Parts Replacement", "Repair", "Unlock", "Apple Service"]' is 'readonly' and cannot be assigned to the mutable type 'string[]'.
+src/services/repairService.ts(127,74): error TS2345: Argument of type '{ p_repair_id: string; p_to_status: "new" | "assigned" | "inspection" | "quote_pending" | "quote_approved" | "repairing" | "quality_check" | "ready" | "completed" | "cancelled"; p_note: string; }' is not assignable to parameter of type 'never'.
+src/services/repairService.ts(165,5): error TS2345: Argument of type 'any' is not assignable to parameter of type 'never'.
+src/services/repairService.ts(183,34): error TS2339: Property 'data' does not exist on type 'never'.
+src/services/sellPhoneService.ts(221,31): error TS18047: 'data' is possibly 'null'.
+src/services/sellPhoneService.ts(224,25): error TS18047: 'data' is possibly 'null'.
+src/services/sellPhoneService.ts(1357,23): error TS18047: 'brandData' is possibly 'null'.
+src/services/sellPhoneService.ts(1413,46): error TS2345: Argument of type '{ p_catalog_product_id: string; p_storage: string; p_condition: string; p_defects: string[]; p_age_months: number; }' is not assignable to parameter of type 'never'.
+src/services/sellPhoneService.ts(1537,74): error TS2345: Argument of type '{ p_submission_key: string; p_details: { [key: string]: Json; }; }' is not assignable to parameter of type 'never'.
+src/services/sellPhoneService.ts(1586,7): error TS2353: Object literal may only specify known properties, and 'device_type' does not exist in type 'never[]'.
+src/services/sellPhoneService.ts(1607,9): error TS2353: Object literal may only specify known properties, and 'device_type' does not exist in type 'never[]'.
+src/services/storeDirectoryService.ts(618,31): error TS2698: Spread types may only be created from object types.
+src/services/storeDirectoryService.ts(710,15): error TS2345: Argument of type 'StoreProfileUpdate' is not assignable to parameter of type 'never'.
+src/services/storeDirectoryService.ts(729,31): error TS2339: Property 'store_id' does not exist on type 'never'.
+src/services/storeDirectoryService.ts(730,39): error TS2339: Property 'store_id' does not exist on type 'never'.
+src/services/storeDirectoryService.ts(750,29): error TS2353: Object literal may only specify known properties, and 'store_id' does not exist in type 'never[]'.
+src/services/storeDirectoryService.ts(766,29): error TS2353: Object literal may only specify known properties, and 'store_id' does not exist in type 'never[]'.
+src/services/storeDirectoryService.ts(779,29): error TS2353: Object literal may only specify known properties, and 'store_id' does not exist in type 'never[]'.
+src/services/storeDirectoryService.ts(824,29): error TS2353: Object literal may only specify known properties, and 'store_id' does not exist in type 'never[]'.
+src/services/storeDirectoryService.ts(832,15): error TS2345: Argument of type '{ package_id: string; }' is not assignable to parameter of type 'never'.
+src/services/submissionService.ts(86,5): error TS2353: Object literal may only specify known properties, and 'name' does not exist in type 'never[]'.
+src/services/submissionService.ts(119,13): error TS2345: Argument of type '{ owner_name: string; store_name: string; email: string; phone: string; location: string; shop_number: string; business_type: string; message: string; status: string; billing_cycle?: string; business_name?: string | null; ... 16 more ...; whatsapp?: string | null; }' is not assignable to parameter of type 'never[]'.
+  Type '{ owner_name: string; store_name: string; email: string; phone: string; location: string; shop_number: string; business_type: string; message: string; status: string; billing_cycle?: string; business_name?: string; ... 16 more ...; whatsapp?: string; }' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/services/submissionService.ts(161,7): error TS2345: Argument of type 'any' is not assignable to parameter of type 'never'.
+src/services/submissionService.ts(219,75): error TS2345: Argument of type '{ p_application_id: string; }' is not assignable to parameter of type 'never'.
+src/services/submissionService.ts(236,7): error TS2353: Object literal may only specify known properties, and 'actor_id' does not exist in type 'never[]'.
+src/services/submissionService.ts(435,66): error TS2345: Argument of type '{ assigned_store?: string; condition?: string; created_at?: string; device_brand?: string; device_model?: string; email?: string; id?: string; name: string; notes?: string; phone: string; quote_amount?: number; status?: string; updated_at?: string; user_id?: string; }' is not assignable to parameter of type 'never[]'.
+  Type '{ assigned_store?: string; condition?: string; created_at?: string; device_brand?: string; device_model?: string; email?: string; id?: string; name: string; notes?: string; phone: string; quote_amount?: number; status?: string; updated_at?: string; user_id?: string; }' is missing the following properties from type 'never[]': length, pop, push, concat, and 29 more.
+src/services/unifiedSearchService.ts(34,17): error TS2339: Property 'id' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(36,20): error TS2339: Property 'name' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(37,31): error TS2339: Property 'shop_no' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(37,46): error TS2339: Property 'location' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(38,20): error TS2339: Property 'logo_url' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(55,17): error TS2339: Property 'id' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(57,20): error TS2339: Property 'name' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(58,24): error TS2339: Property 'brands' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(59,20): error TS2339: Property 'image' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(60,30): error TS2339: Property 'slug' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(60,40): error TS2339: Property 'id' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(76,25): error TS2339: Property 'store' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(77,40): error TS2339: Property 'images' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(77,52): error TS2339: Property 'images' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(79,17): error TS2339: Property 'id' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(81,20): error TS2339: Property 'title' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(81,32): error TS2339: Property 'brand' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(81,41): error TS2339: Property 'model' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(84,20): error TS2339: Property 'discount_price' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(84,40): error TS2339: Property 'price' does not exist on type 'never'.
+src/services/unifiedSearchService.ts(85,43): error TS2339: Property 'id' does not exist on type 'never'.
+src/test/core_flows.test.ts(66,29): error TS2339: Property 'name' does not exist on type 'never'.
+src/test/core_flows.test.ts(102,29): error TS2339: Property 'brand_id' does not exist on type 'never'.
+src/test/core_flows.test.ts(164,29): error TS2339: Property 'price_npr' does not exist on type 'never'.
+src/test/core_flows.test.ts(187,29): error TS2339: Property 'price_npr' does not exist on type 'never'.
+src/test/core_flows.test.ts(188,29): error TS2339: Property 'price_npr' does not exist on type 'never'.
+src/test/core_flows.test.ts(206,14): error TS18047: 'result' is possibly 'null'.
+src/test/core_flows.test.ts(238,29): error TS2339: Property 'verified' does not exist on type 'never'.
+src/test/core_flows.test.ts(258,29): error TS2339: Property 'logo_url' does not exist on type 'Brand'.
+src/test/core_flows.test.ts(408,14): error TS18047: 'result' is possibly 'null'.
+src/test/core_flows.test.ts(754,25): error TS2367: This comparison appears to be unintentional because the types '"store1"' and '"store2"' have no overlap.
+src/test/rbac_admin_security.test.ts(97,37): error TS2322: Type '"suadmin|staffadmin|storeadmin"' is not assignable to type '"suadmin" | "staffadmin" | "storeadmin" | "suadmin|staffadmin"'.
+src/test/rbac_admin_security.test.ts(98,39): error TS2322: Type '"suadmin|staffadmin|storeadmin"' is not assignable to type '"suadmin" | "staffadmin" | "storeadmin" | "suadmin|staffadmin"'.
+src/test/rbac_admin_security.test.ts(99,37): error TS2322: Type '"suadmin|staffadmin|storeadmin"' is not assignable to type '"suadmin" | "staffadmin" | "storeadmin" | "suadmin|staffadmin"'.
+src/test/rbac_admin_security.test.ts(100,37): error TS2322: Type '"suadmin|staffadmin|storeadmin"' is not assignable to type '"suadmin" | "staffadmin" | "storeadmin" | "suadmin|staffadmin"'.
+src/test/rbac_admin_security.test.ts(101,37): error TS2322: Type '"suadmin|staffadmin|storeadmin"' is not assignable to type '"suadmin" | "staffadmin" | "storeadmin" | "suadmin|staffadmin"'.

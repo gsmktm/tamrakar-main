@@ -1,0 +1,3 @@
+const c="<!--listing_meta:";function a(n,t){const e=(n??"").trim();if(!t||Object.keys(t).length===0)return e;const o={v:1,...t},i=encodeURIComponent(JSON.stringify(o)),r=`${c}${i}-->`;return e?`${e}
+
+${r}`:r}function d(n){const t=n??"",e=t.lastIndexOf(c);if(e===-1)return{text:t,meta:null};const o=t.indexOf("-->",e);if(o===-1)return{text:t,meta:null};const i=t.slice(e+c.length,o),r=t.slice(0,e).trimEnd();try{const s=JSON.parse(decodeURIComponent(i));return!s||s.v!==1?{text:t,meta:null}:{text:r,meta:s}}catch{return{text:t,meta:null}}}function l(n){const t=(n??"").trim();return t?t.split(",")[0]?.trim()||t:""}function u(n){return(n??"used").toLowerCase().replace(/_/g," ")}export{d,a as e,u as f,l as t};

@@ -1,0 +1,244 @@
+- generic [ref=e2]:
+  - region "Notifications (F8)":
+    - list
+  - button "Open Chat" [ref=e3] [cursor=pointer]
+  - generic [ref=e11]:
+    - banner [ref=e12]:
+      - generic [ref=e14]:
+        - generic [ref=e15]:
+          - generic [ref=e16]: Tamrakar Complex, New Road - Verified Mobile Shops
+          - generic [ref=e20]: •
+          - generic [ref=e21]: Verified Stores Only
+        - generic [ref=e25]:
+          - link "Find Stores" [ref=e26] [cursor=pointer]:
+            - /url: /stores
+          - generic [ref=e27]: •
+          - link "Book Repair" [ref=e28] [cursor=pointer]:
+            - /url: /repair
+          - generic [ref=e29]: •
+          - link "Sell Phone" [ref=e30] [cursor=pointer]:
+            - /url: /sell-your-phone
+      - generic [ref=e32]:
+        - link "Tamrakar Complex home" [ref=e33] [cursor=pointer]:
+          - /url: /
+          - img "Tamrakar Complex" [ref=e35]
+          - generic [ref=e36]: Tamrakar.
+        - button "Open search" [ref=e37] [cursor=pointer]:
+          - generic [ref=e41]: Search iPhone, Samsung, MacBook, shop, repair…
+        - generic [ref=e42]:
+          - button "Switch to dark mode" [ref=e43] [cursor=pointer]
+          - button [ref=e45] [cursor=pointer]
+          - link "Wishlist" [ref=e46] [cursor=pointer]:
+            - /url: /wishlist
+          - link "WhatsApp" [ref=e47] [cursor=pointer]:
+            - /url: https://api.whatsapp.com/send?phone=+9779851091542
+          - link [ref=e50] [cursor=pointer]:
+            - /url: /auth
+            - button "Login" [ref=e51]
+      - navigation "Main" [ref=e55]:
+        - list [ref=e57]:
+          - listitem [ref=e58]:
+            - link "Home" [ref=e59] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e60]:
+            - link "Stores" [ref=e61] [cursor=pointer]:
+              - /url: /stores
+          - listitem [ref=e62]:
+            - link "Marketplace" [ref=e63] [cursor=pointer]:
+              - /url: /marketplace
+          - listitem [ref=e64]:
+            - link "Repair" [ref=e65] [cursor=pointer]:
+              - /url: /repair
+          - listitem [ref=e66]:
+            - link "Unlocking" [ref=e67] [cursor=pointer]:
+              - /url: /unlocking
+          - listitem [ref=e68]:
+            - button "Buy" [ref=e69] [cursor=pointer]
+          - listitem [ref=e72]:
+            - button "Sell & Exchange" [ref=e73] [cursor=pointer]
+          - listitem [ref=e76]:
+            - button "Company" [ref=e77] [cursor=pointer]
+          - listitem [ref=e80]:
+            - button "Learn" [ref=e81] [cursor=pointer]
+          - listitem [ref=e84]:
+            - link "Price List" [ref=e85] [cursor=pointer]:
+              - /url: /mobile-price
+    - main [ref=e86]:
+      - generic [ref=e88]:
+        - generic [ref=e89]: Store memberships
+        - heading "Grow your gadget store with the right plan" [level=1] [ref=e92]
+        - paragraph [ref=e93]: Start free, publish your inventory, and upgrade when you need more leads, staff access, analytics, and featured placement.
+        - generic "Billing period" [ref=e94]:
+          - button "Monthly" [ref=e95] [cursor=pointer]
+          - button "Yearly" [pressed] [ref=e96] [cursor=pointer]
+      - generic [ref=e97]:
+        - generic [ref=e98]:
+          - article [ref=e99]:
+            - generic [ref=e100]:
+              - heading "Free" [level=2] [ref=e101]
+              - paragraph [ref=e102]: Free store registration with basic visibility.
+            - generic [ref=e103]:
+              - generic [ref=e104]:
+                - generic [ref=e105]: NPR
+                - generic [ref=e106]: "0"
+              - paragraph [ref=e107]: No payment required
+            - list [ref=e108]:
+              - listitem [ref=e109]:
+                - generic [ref=e112]: Up to 5 product listings
+              - listitem [ref=e113]:
+                - generic [ref=e116]: Up to 5 accessory listings
+            - link "List your store" [ref=e117] [cursor=pointer]:
+              - /url: /stores/apply?plan=free
+          - article [ref=e118]:
+            - generic [ref=e119]:
+              - heading "Silver" [level=2] [ref=e120]
+              - paragraph [ref=e121]: Paid normal store package with premium basics.
+            - generic [ref=e122]:
+              - generic [ref=e123]:
+                - generic [ref=e124]: NPR
+                - generic [ref=e125]: 1,111
+              - paragraph [ref=e126]: billed yearly
+            - list [ref=e127]:
+              - listitem [ref=e128]:
+                - generic [ref=e131]: Up to 25 product listings
+              - listitem [ref=e132]:
+                - generic [ref=e135]: Up to 5 accessory listings
+            - link "Choose Silver" [ref=e136] [cursor=pointer]:
+              - /url: /stores/apply?plan=silver
+          - article [ref=e137]:
+            - generic [ref=e138]: Best value
+            - generic [ref=e139]:
+              - heading "Gold" [level=2] [ref=e140]
+              - paragraph [ref=e141]: Strong active shop package with boosts and bulk tools.
+            - generic [ref=e142]:
+              - generic [ref=e143]:
+                - generic [ref=e144]: NPR
+                - generic [ref=e145]: 19,999
+              - paragraph [ref=e146]: billed yearly
+            - list [ref=e147]:
+              - listitem [ref=e148]:
+                - generic [ref=e151]: Up to 100 product listings
+              - listitem [ref=e152]:
+                - generic [ref=e155]: Up to 5 accessory listings
+              - listitem [ref=e156]:
+                - generic [ref=e159]: Featured directory placement
+            - link "Choose Gold" [ref=e160] [cursor=pointer]:
+              - /url: /stores/apply?plan=gold
+          - article [ref=e161]:
+            - generic [ref=e162]:
+              - heading "Diamond" [level=2] [ref=e163]
+              - paragraph [ref=e164]: Top flagship package with maximum limits and full theme control.
+            - generic [ref=e165]:
+              - generic [ref=e166]:
+                - generic [ref=e167]: NPR
+                - generic [ref=e168]: 31,999
+              - paragraph [ref=e169]: billed yearly
+            - list [ref=e170]:
+              - listitem [ref=e171]:
+                - generic [ref=e174]: Up to unlimited product listings
+              - listitem [ref=e175]:
+                - generic [ref=e178]: Up to 5 accessory listings
+              - listitem [ref=e179]:
+                - generic [ref=e182]: Featured directory placement
+              - listitem [ref=e183]:
+                - generic [ref=e186]: Verified store badge
+              - listitem [ref=e187]:
+                - generic [ref=e190]: Homepage promotion
+            - link "Choose Diamond" [ref=e191] [cursor=pointer]:
+              - /url: /stores/apply?plan=diamond
+        - generic [ref=e192]:
+          - heading "Need help choosing?" [level=2] [ref=e193]
+          - paragraph [ref=e194]: Tell us about your store, inventory, and team. We’ll help you select a plan that fits your current stage.
+          - link "Contact Tamrakar Complex" [ref=e195] [cursor=pointer]:
+            - /url: /contact-us
+    - contentinfo [ref=e196]:
+      - generic [ref=e199]:
+        - heading "Stay Ahead of the Gadget Market" [level=3] [ref=e200]
+        - paragraph [ref=e201]: Get product launches, price updates, trade-in opportunities, and repair tips in your inbox.
+        - generic [ref=e202]:
+          - textbox "Enter your email" [ref=e203]
+          - button "Subscribe" [ref=e204] [cursor=pointer]
+      - generic [ref=e205]:
+        - generic [ref=e206]:
+          - generic [ref=e207]:
+            - link "Tamrakar Complex TamrakarComplex" [ref=e208] [cursor=pointer]:
+              - /url: /
+              - img "Tamrakar Complex" [ref=e210]
+              - generic [ref=e211]: TamrakarComplex
+            - paragraph [ref=e212]: Tamrakar Complex brings product discovery, price intelligence, instant selling, exchange, repair booking, and trusted store discovery into one Nepal-first gadget platform.
+            - generic [ref=e213]:
+              - heading "Contact" [level=4] [ref=e214]
+              - list [ref=e215]:
+                - listitem [ref=e216]:
+                  - generic [ref=e220]: New Road, Kathmandu Nepal
+                - listitem [ref=e221]:
+                  - link "+977-015351731" [ref=e224] [cursor=pointer]:
+                    - /url: tel:+977-015351731
+                  - link "Chat" [ref=e225] [cursor=pointer]:
+                    - /url: https://api.whatsapp.com/send?phone=+9779851091542
+                - listitem [ref=e229]:
+                  - link "info@tamrakarcomplex.com" [ref=e233] [cursor=pointer]:
+                    - /url: mailto:info@tamrakarcomplex.com
+          - generic [ref=e234]:
+            - heading "Buy" [level=4] [ref=e235]
+            - list [ref=e236]:
+              - listitem [ref=e237]:
+                - link "Buy Gadgets" [ref=e238] [cursor=pointer]:
+                  - /url: /cat/mobiles?tab=buy
+              - listitem [ref=e239]:
+                - link "Mobile Price" [ref=e240] [cursor=pointer]:
+                  - /url: /cat/mobiles
+              - listitem [ref=e241]:
+                - link "Laptop Price" [ref=e242] [cursor=pointer]:
+                  - /url: /laptop-price
+              - listitem [ref=e243]:
+                - link "Compare" [ref=e244] [cursor=pointer]:
+                  - /url: /compare
+              - listitem [ref=e245]:
+                - link "Marketplace" [ref=e246] [cursor=pointer]:
+                  - /url: /marketplace
+              - listitem [ref=e247]:
+                - link "Stores" [ref=e248] [cursor=pointer]:
+                  - /url: /stores
+          - generic [ref=e249]:
+            - heading "Learn" [level=4] [ref=e250]
+            - list [ref=e251]:
+              - listitem [ref=e252]:
+                - link "News" [ref=e253] [cursor=pointer]:
+                  - /url: /stores/article
+              - listitem [ref=e254]:
+                - link "Reviews" [ref=e255] [cursor=pointer]:
+                  - /url: /reviews
+              - listitem [ref=e256]:
+                - link "Mobile Guides" [ref=e257] [cursor=pointer]:
+                  - /url: /mobile-guides
+              - listitem [ref=e258]:
+                - link "Laptop Guides" [ref=e259] [cursor=pointer]:
+                  - /url: /laptop-guides
+          - generic [ref=e260]:
+            - heading "Company" [level=4] [ref=e261]
+            - list [ref=e262]:
+              - listitem [ref=e263]:
+                - link "About Us" [ref=e264] [cursor=pointer]:
+                  - /url: /about-us
+              - listitem [ref=e265]:
+                - link "Contact Us" [ref=e266] [cursor=pointer]:
+                  - /url: /contact-us
+              - listitem [ref=e267]:
+                - link "Privacy Policy" [ref=e268] [cursor=pointer]:
+                  - /url: /privacy-policy
+              - listitem [ref=e269]:
+                - link "Terms of Service" [ref=e270] [cursor=pointer]:
+                  - /url: /terms-of-service
+              - listitem [ref=e271]:
+                - link "Shipping & Delivery" [ref=e272] [cursor=pointer]:
+                  - /url: /shipping-delivery
+              - listitem [ref=e273]:
+                - link "Returns & Refunds" [ref=e274] [cursor=pointer]:
+                  - /url: /returns-refunds
+              - listitem [ref=e275]:
+                - link "Marketplace Disclosure" [ref=e276] [cursor=pointer]:
+                  - /url: /marketplace-disclosure
+        - generic [ref=e277]:
+          - generic [ref=e278]: © 2026 Tamrakar Complex. All rights reserved.
+          - generic [ref=e279]: "Total Visitors: 0"

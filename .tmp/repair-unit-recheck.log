@@ -1,0 +1,16 @@
+
+ RUN  v3.2.7 /Users/sc/Downloads/tamrakar-main
+
+ ✓ src/lib/repairCatalog.test.ts (5 tests) 143ms
+ ✓ src/services/repairService.test.ts (12 tests) 1007ms
+   ✓ repair booking contract > sends normalized device details through the authoritative RPC without client prices or identity  454ms
+ ✓ src/services/storeDirectoryService.test.ts (5 tests) 542ms
+ ✓ src/components/home/Reveal.test.tsx (2 tests) 1251ms
+   ✓ shows content with reduced motion without passing whitespace tokens to classList  900ms
+   ✓ reveals intersecting content and releases the observer  345ms
+
+ Test Files  4 passed (4)
+      Tests  24 passed (24)
+   Start at  15:28:03
+   Duration  28.15s (transform 1.07s, setup 4.56s, collect 9.60s, tests 2.94s, environment 25.22s, prepare 8.26s)
+

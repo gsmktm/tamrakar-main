@@ -1,0 +1,37 @@
+- generic [ref=f2e2]:
+  - region "Notifications (F8)":
+    - list
+  - button "Open Chat" [ref=f2e3] [cursor=pointer]
+  - generic [ref=f2e10]:
+    - generic [ref=f2e11]:
+      - link "TC" [ref=f2e12] [cursor=pointer]:
+        - /url: /
+      - heading "Welcome Back" [level=1] [ref=f2e15]
+      - paragraph [ref=f2e16]: Sign in to your account
+      - paragraph [ref=f2e17]: After sign in, you will return to /storeadmin/products.
+    - generic [ref=f2e18]:
+      - button "Continue with Google" [ref=f2e19] [cursor=pointer]
+      - generic [ref=f2e20]: dev mode quick sign in
+      - generic [ref=f2e24]:
+        - button "SuAdmin" [ref=f2e25] [cursor=pointer]
+        - button "StaffAdmin" [ref=f2e26] [cursor=pointer]
+        - button "StoreAdmin" [ref=f2e27] [cursor=pointer]
+      - generic [ref=f2e28]: or
+    - generic [ref=f2e32]:
+      - generic [ref=f2e33]:
+        - text: Email
+        - textbox "Email" [ref=f2e38]:
+          - /placeholder: you@example.com
+          - text: gsmktm@gmail.com
+      - generic [ref=f2e39]:
+        - text: Password
+        - generic [ref=f2e40]:
+          - textbox "Password" [ref=f2e44]:
+            - /placeholder: ••••••••
+            - text: admin123
+          - button [ref=f2e45] [cursor=pointer]
+      - button "Sign In" [ref=f2e49] [cursor=pointer]
+      - button "Forgot password?" [ref=f2e51] [cursor=pointer]
+    - paragraph [ref=f2e53]:
+      - text: Don't have an account?
+      - button "Sign Up" [ref=f2e54] [cursor=pointer]

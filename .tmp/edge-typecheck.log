@@ -1,0 +1,4 @@
+supabase/functions/_shared/cors.ts(33,41): error TS2307: Cannot find module 'https://esm.sh/@supabase/supabase-js@2' or its corresponding type declarations.
+supabase/functions/create-order-secure/index.ts(123,16): error TS18046: 'error' is of type 'unknown'.
+supabase/functions/verify-payment/index.ts(82,44): error TS18047: 'attempt' is possibly 'null'.
+supabase/functions/verify-payment/index.ts(86,7): error TS18047: 'attempt' is possibly 'null'.

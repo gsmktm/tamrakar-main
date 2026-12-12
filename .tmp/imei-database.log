@@ -1,0 +1,197 @@
+
+> vite_react_shadcn_ts@0.0.0 test:commerce-db
+> node scripts/verify-commerce-database.mjs
+
+NOTICE:  column "permissions" of relation "store_admins" already exists, skipping
+NOTICE:  policy "user_roles_insert_authorization" for relation "public.user_roles" does not exist, skipping
+NOTICE:  policy "user_roles_update_authorization" for relation "public.user_roles" does not exist, skipping
+NOTICE:  policy "user_roles_delete_authorization" for relation "public.user_roles" does not exist, skipping
+NOTICE:  trigger "guard_store_membership_admin" for relation "public.store_admins" does not exist, skipping
+NOTICE:  trigger "guard_store_identity" for relation "public.stores" does not exist, skipping
+NOTICE:  constraint "store_subscriptions_package_id_fkey" of relation "store_subscriptions" does not exist, skipping
+NOTICE:  trigger "authorize_store_package_transition" for relation "public.stores" does not exist, skipping
+NOTICE:  column "internal_notes" of relation "repair_requests" already exists, skipping
+NOTICE:  column "urgency" of relation "repair_requests" already exists, skipping
+NOTICE:  trigger "guard_repair_quote_consent" for relation "public.repair_requests" does not exist, skipping
+NOTICE:  function public.respond_to_repair_quote(uuid,text,pg_catalog.bool,text) does not exist, skipping
+NOTICE:  policy "customer_read_exchange" for relation "public.exchange_requests" does not exist, skipping
+NOTICE:  policy "exchange_read_boundary" for relation "public.exchange_requests" does not exist, skipping
+NOTICE:  policy "operator_read_exchange" for relation "public.exchange_requests" does not exist, skipping
+NOTICE:  relation "payments" already exists, skipping
+NOTICE:  column "notes" of relation "orders" already exists, skipping
+NOTICE:  relation "store_commissions" already exists, skipping
+NOTICE:  policy "customer_payment_history" for relation "public.payments" does not exist, skipping
+NOTICE:  trigger "guard_store_fulfillment_transition" for relation "public.store_order_fulfillments" does not exist, skipping
+NOTICE:  trigger "enforce_store_team_capacity" for relation "public.store_admins" does not exist, skipping
+NOTICE:  trigger "guard_store_profile_permissions" for relation "public.stores" does not exist, skipping
+NOTICE:  trigger "trigger_update_festival_offer_updated_at" for relation "public.festival_offers" does not exist, skipping
+NOTICE:  policy "Admins manage emi plans" for relation "public.emi_plans" does not exist, skipping
+NOTICE:  policy "auth_write_emi_plans" for relation "public.emi_plans" does not exist, skipping
+NOTICE:  policy "Public read active emi plans" for relation "public.emi_plans" does not exist, skipping
+NOTICE:  policy "public_read_emi_plans" for relation "public.emi_plans" does not exist, skipping
+NOTICE:  policy "unlock_inquiry_read" for relation "public.unlock_requests" does not exist, skipping
+NOTICE:  policy "unlock_inquiry_read_guard" for relation "public.unlock_requests" does not exist, skipping
+passed 
+--------
+    146
+(1 row)
+
+                                name                                
+--------------------------------------------------------------------
+ EMI enforces minimum deposit
+ EMI inquiry requires consent
+ EMI rejects unverified plans
+ EMI retry saves one inquiry and calculates fees server side
+ accepted exchange completes with audit
+ adding above plan capacity fails
+ anonymous EMI inquiry requires sign in
+ anonymous membership changes cannot impersonate a backend job
+ anonymous profile update cannot impersonate a backend job
+ anonymous store insert cannot impersonate a backend job
+ anonymous visitor cannot read team roster
+ anonymous visitors cannot read private case diagnoses
+ another store subscription cannot be requested
+ approved price cannot silently increase
+ approved repair can proceed
+ assigned repair store can read case diagnoses
+ authorized repair staff can inspect draft advice
+ browser cannot create sessions directly
+ browser cannot forge invoices
+ browser cannot overwrite subscription periods
+ browser cannot settle orders
+ campaign end must follow start
+ cancellation replay cannot restock twice
+ cancelling unshipped cash order returns reserved stock
+ checkout reserves exact quantity and creates fulfillment
+ checkout retry does not reserve inventory twice
+ claiming guest exchange is idempotent
+ click loyalty rewards cannot be enabled
+ clicks ignore caller identity destination and rewards
+ concurrent session initialization does not create a second attempt
+ customer cannot forge paid order using table update
+ customer cannot grant themself administrator
+ customer consent records quoted amount
+ customers cannot rewrite saved financial estimate
+ different customer cannot start payment session
+ direct intake inserts cannot bypass atomic validation
+ duplicate payment reference reuses invoice
+ edit permission does not grant advice deletion
+ editing access does not consume another seat
+ expired campaign disappears from public query
+ expired store receives free entitlements
+ failed accounting rolls back payment and order
+ failed cancellation replay leaves stock unchanged
+ failed history rolls back intake and retry receipt
+ financial snapshots remain immutable even for inquiry operators
+ fractional checkout quantity is rejected
+ free plan cannot add paid team access
+ fulfillment cannot move to another store
+ fulfillment cannot skip packing and shipping
+ guest approves with their exact secure token
+ guest cannot read private sell receipts
+ guest identity and provisional estimate are preserved
+ impressions are deduplicated per campaign session
+ invalid repair transition rolls back quote
+ latest offer accepted by customer
+ multiple items create one complete store commission
+ onboarding replay preserves current paid plan
+ operator cannot approve customer quote
+ order-only member cannot change store branding
+ order-only member cannot change store contacts
+ other customers cannot change financing workflow
+ other customers cannot read financing contact data
+ other store cannot dispatch fulfillment
+ overselling does not reserve inventory
+ owner can read effective team plan
+ owner cannot change store publication
+ owner cannot transfer store ownership
+ owner cannot verify payment
+ owner membership cannot be changed in team flow
+ owner membership has explicit management grants
+ owner retains branding control
+ owning one store does not grant another store settings
+ payment retry reuses saved session
+ pending renewal preserves paid period
+ public customers cannot read internal case diagnoses
+ public diagnostics expose only published advice
+ public sees only reviewed active campaign
+ reactivation cannot bypass plan capacity
+ receipt amount cannot be reduced
+ receipt provider cannot be substituted
+ receipt reference must belong to order
+ receipt replay does not duplicate payout
+ reference cannot purchase a different tier
+ rejected checkout preserves stock
+ rejected invoice cannot activate a package
+ rejected team add creates no membership or role
+ rejection leaves effective plan intact
+ removal revokes membership and is audited
+ removed seat can be reused by another verified account
+ renewal extends remaining time once
+ renewal invoice uses annual catalog price
+ repair UUID plus wrong token grants no consent
+ repair approval must include the displayed quote amount
+ repair cannot skip quote approval
+ repair editor can save advice
+ repair staff can edit unpublished guide contents
+ repair tool editor persists actual SEO columns
+ repeated approval does not extend twice
+ retry preserves one pending payment attempt
+ sample festival discounts are not published
+ sell intake fails if history cannot persist
+ sell intake rejects free or unavailable target stores
+ sell intake rejects invalid customer details
+ sell intake rejects invalid defect shape
+ sell intake rejects negative estimates
+ sell receipt cannot be reused by another identity
+ sell replay creates one intake and one history record
+ sell request owner comes from authenticated session
+ sell retry cannot change recipient or quote
+ server prices replace tampered client price
+ settings does not grant branding access
+ settings member updates permitted store fields
+ settlement fails if accounting cannot complete
+ staff without approval cannot verify payment
+ stale exchange offer cannot be accepted
+ stale repair quote cannot be approved
+ store cannot accept their own offer for customer
+ store owner cannot extend expiry
+ store owner cannot self-upgrade
+ store owner cannot verify their own store
+ store settings access does not expose case diagnoses
+ team account must have a verified email
+ team member cannot increase their own permissions
+ team member cannot read private owner roster
+ team member cannot remove another membership
+ team member receives exact store permission
+ team onboarding grants store panel role only
+ unassigned staff cannot create repair advice
+ unassigned staff cannot read draft advice
+ unknown permission cannot grant platform access
+ unpaid online order cannot ship
+ unpublished guide remains private despite legacy policy
+ unpublished guide steps are private
+ unpublished guide tool links are private
+ unrelated customer cannot approve repair
+ unrelated store cannot inspect exchange
+ unrelated store cannot read exchange
+ unsupported symptom categories are rejected
+ unverified bank terms stay private
+ unverified email cannot acquire store ownership
+ unverified email cannot claim guest exchange
+ valid fulfillment records each milestone
+ valid receipt atomically settles order and payment
+ verified customer claims their guest exchange
+ visitors cannot forge campaign analytics rows
+ visitors cannot publish diagnostic advice
+(146 rows)
+
+ passed_including_unlock 
+-------------------------
+                     173
+(1 row)
+
+ passed_including_imei 
+-----------------------
+                   191
+(1 row)

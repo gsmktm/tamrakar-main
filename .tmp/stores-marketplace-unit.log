@@ -1,0 +1,12 @@
+
+ RUN  v3.2.7 /Users/sc/Downloads/tamrakar-main
+
+ ✓ src/lib/marketplaceFilters.test.ts (10 tests) 55ms
+ ✓ src/services/storeDirectoryIntegrity.test.ts (5 tests) 36ms
+ ✓ src/services/storeDirectoryService.test.ts (5 tests) 178ms
+
+ Test Files  3 passed (3)
+      Tests  20 passed (20)
+   Start at  07:12:07
+   Duration  11.63s (transform 1.21s, setup 3.06s, collect 4.49s, tests 269ms, environment 11.54s, prepare 1.60s)
+

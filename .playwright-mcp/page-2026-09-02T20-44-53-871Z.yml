@@ -1,0 +1,12 @@
+- generic [ref=e2]:
+  - region "Notifications (F8)":
+    - list
+  - generic [ref=e6]:
+    - generic [ref=e10]:
+      - heading "Store Admin Access Required" [level=2] [ref=e11]
+      - paragraph [ref=e12]: This area is for store owners and managers. Your current role (suadmin) does not have permission to view this page.
+    - generic [ref=e13]:
+      - link "Go to Store Dashboard" [ref=e14] [cursor=pointer]:
+        - /url: /storeadmin
+      - link "Back to Home" [ref=e15] [cursor=pointer]:
+        - /url: /

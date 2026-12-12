@@ -1,0 +1,7 @@
+src/components/festival/FestivalBanner.tsx 146ms
+src/components/festival/FestivalOfferSection.tsx 5ms
+src/components/festival/MobileFestivalSticky.tsx 22ms
+src/lib/festivalOffers.ts 12ms
+src/pages/admin/FestivalOfferManager.tsx 155ms
+src/hooks/useFestivalOffers.ts 69ms
+src/integrations/supabase/schema.ts 19ms

@@ -1,0 +1,267 @@
+[    6165ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/sell_listings?select=*&store_id=eq.tirupati-mobile-center&status=eq.active&order=created_at.desc:0
+[    6204ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_reviews?select=*&store_id=eq.tirupati-mobile-center&status=eq.active&order=created_at.desc:0
+[    6205ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_pages?select=*&store_id=eq.tirupati-mobile-center&is_published=eq.true:0
+[   76290ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_reviews?select=*&store_id=eq.tirupati-mobile-center&status=eq.active&order=created_at.desc:0
+[   76316ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/sell_listings?select=*&store_id=eq.tirupati-mobile-center&status=eq.active&order=created_at.desc:0
+[   76321ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_pages?select=*&store_id=eq.tirupati-mobile-center&is_published=eq.true:0
+[   78036ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_reviews?select=*&store_id=eq.tirupati-mobile-center&status=eq.active&order=created_at.desc:0
+[   78040ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/sell_listings?select=*&store_id=eq.tirupati-mobile-center&status=eq.active&order=created_at.desc:0
+[   78047ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_pages?select=*&store_id=eq.tirupati-mobile-center&is_published=eq.true:0
+[   83650ms] [ERROR] ReferenceError: live is not defined
+    at http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3604
+    at Array.map (<anonymous>)
+    at F (http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3541)
+    at Ys (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:6:17238)
+    at oa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:3158)
+    at Pd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:44930)
+    at xd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:40027)
+    at Zg (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39955)
+    at Wi (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39808)
+    at xa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:36129) @ http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:7
+[   83657ms] [ERROR] ErrorBoundary caught: ReferenceError: live is not defined
+    at http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3604
+    at Array.map (<anonymous>)
+    at F (http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3541)
+    at Ys (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:6:17238)
+    at oa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:3158)
+    at Pd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:44930)
+    at xd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:40027)
+    at Zg (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39955)
+    at Wi (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39808)
+    at xa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:36129) 
+    at F (http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:497)
+    at Suspense
+    at Ot (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:4237)
+    at Tr (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:8878)
+    at hw (http://localhost:4173/assets/index-CePGG5XJ.js:35:248175)
+    at xw (http://localhost:4173/assets/index-CePGG5XJ.js:35:250093)
+    at zt (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:7996)
+    at Fr (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:18164)
+    at yw (http://localhost:4173/assets/index-CePGG5XJ.js:35:250979)
+    at g (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:59040)
+    at tm (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:109595)
+    at Qf (http://localhost:4173/assets/index-CePGG5XJ.js:5:11846)
+    at vf (http://localhost:4173/assets/index-CePGG5XJ.js:4:1239)
+    at kf (http://localhost:4173/assets/index-CePGG5XJ.js:4:8242)
+    at Ec (http://localhost:4173/assets/index-CePGG5XJ.js:2:36940)
+    at ae (http://localhost:4173/assets/vendor-query-De9iXRZf.js:1:33240)
+    at ww @ http://localhost:4173/assets/index-CePGG5XJ.js:34
+[   86846ms] [ERROR] ReferenceError: live is not defined
+    at http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3604
+    at Array.map (<anonymous>)
+    at F (http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3541)
+    at Ys (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:6:17238)
+    at oa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:3158)
+    at Pd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:44930)
+    at xd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:40027)
+    at Zg (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39955)
+    at Wi (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39808)
+    at xa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:36129) @ http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:7
+[   86847ms] [ERROR] ErrorBoundary caught: ReferenceError: live is not defined
+    at http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3604
+    at Array.map (<anonymous>)
+    at F (http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3541)
+    at Ys (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:6:17238)
+    at oa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:3158)
+    at Pd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:44930)
+    at xd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:40027)
+    at Zg (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39955)
+    at Wi (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39808)
+    at xa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:36129) 
+    at F (http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:497)
+    at Suspense
+    at Ot (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:4237)
+    at Tr (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:8878)
+    at hw (http://localhost:4173/assets/index-CePGG5XJ.js:35:248175)
+    at xw (http://localhost:4173/assets/index-CePGG5XJ.js:35:250093)
+    at zt (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:7996)
+    at Fr (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:18164)
+    at yw (http://localhost:4173/assets/index-CePGG5XJ.js:35:250979)
+    at g (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:59040)
+    at tm (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:109595)
+    at Qf (http://localhost:4173/assets/index-CePGG5XJ.js:5:11846)
+    at vf (http://localhost:4173/assets/index-CePGG5XJ.js:4:1239)
+    at kf (http://localhost:4173/assets/index-CePGG5XJ.js:4:8242)
+    at Ec (http://localhost:4173/assets/index-CePGG5XJ.js:2:36940)
+    at ae (http://localhost:4173/assets/vendor-query-De9iXRZf.js:1:33240)
+    at ww @ http://localhost:4173/assets/index-CePGG5XJ.js:34
+[   88144ms] [ERROR] ReferenceError: live is not defined
+    at http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3604
+    at Array.map (<anonymous>)
+    at F (http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3541)
+    at Ys (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:6:17238)
+    at oa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:3158)
+    at Pd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:44930)
+    at xd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:40027)
+    at Zg (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39955)
+    at Wi (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39808)
+    at xa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:36129) @ http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:7
+[   88145ms] [ERROR] ErrorBoundary caught: ReferenceError: live is not defined
+    at http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3604
+    at Array.map (<anonymous>)
+    at F (http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3541)
+    at Ys (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:6:17238)
+    at oa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:3158)
+    at Pd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:44930)
+    at xd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:40027)
+    at Zg (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39955)
+    at Wi (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39808)
+    at xa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:36129) 
+    at F (http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:497)
+    at Suspense
+    at Ot (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:4237)
+    at Tr (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:8878)
+    at hw (http://localhost:4173/assets/index-CePGG5XJ.js:35:248175)
+    at xw (http://localhost:4173/assets/index-CePGG5XJ.js:35:250093)
+    at zt (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:7996)
+    at Fr (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:18164)
+    at yw (http://localhost:4173/assets/index-CePGG5XJ.js:35:250979)
+    at g (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:59040)
+    at tm (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:109595)
+    at Qf (http://localhost:4173/assets/index-CePGG5XJ.js:5:11846)
+    at vf (http://localhost:4173/assets/index-CePGG5XJ.js:4:1239)
+    at kf (http://localhost:4173/assets/index-CePGG5XJ.js:4:8242)
+    at Ec (http://localhost:4173/assets/index-CePGG5XJ.js:2:36940)
+    at ae (http://localhost:4173/assets/vendor-query-De9iXRZf.js:1:33240)
+    at ww @ http://localhost:4173/assets/index-CePGG5XJ.js:34
+[   89092ms] [ERROR] ReferenceError: live is not defined
+    at http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3604
+    at Array.map (<anonymous>)
+    at F (http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3541)
+    at Ys (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:6:17238)
+    at oa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:3158)
+    at Pd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:44930)
+    at xd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:40027)
+    at Zg (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39955)
+    at Wi (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39808)
+    at xa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:36129) @ http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:7
+[   89093ms] [ERROR] ErrorBoundary caught: ReferenceError: live is not defined
+    at http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3604
+    at Array.map (<anonymous>)
+    at F (http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3541)
+    at Ys (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:6:17238)
+    at oa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:3158)
+    at Pd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:44930)
+    at xd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:40027)
+    at Zg (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39955)
+    at Wi (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39808)
+    at xa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:36129) 
+    at F (http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:497)
+    at Suspense
+    at Ot (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:4237)
+    at Tr (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:8878)
+    at hw (http://localhost:4173/assets/index-CePGG5XJ.js:35:248175)
+    at xw (http://localhost:4173/assets/index-CePGG5XJ.js:35:250093)
+    at zt (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:7996)
+    at Fr (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:18164)
+    at yw (http://localhost:4173/assets/index-CePGG5XJ.js:35:250979)
+    at g (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:59040)
+    at tm (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:109595)
+    at Qf (http://localhost:4173/assets/index-CePGG5XJ.js:5:11846)
+    at vf (http://localhost:4173/assets/index-CePGG5XJ.js:4:1239)
+    at kf (http://localhost:4173/assets/index-CePGG5XJ.js:4:8242)
+    at Ec (http://localhost:4173/assets/index-CePGG5XJ.js:2:36940)
+    at ae (http://localhost:4173/assets/vendor-query-De9iXRZf.js:1:33240)
+    at ww @ http://localhost:4173/assets/index-CePGG5XJ.js:34
+[   89742ms] [ERROR] ReferenceError: live is not defined
+    at http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3604
+    at Array.map (<anonymous>)
+    at F (http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3541)
+    at Ys (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:6:17238)
+    at oa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:3158)
+    at Pd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:44930)
+    at xd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:40027)
+    at Zg (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39955)
+    at Wi (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39808)
+    at xa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:36129) @ http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:7
+[   89743ms] [ERROR] ErrorBoundary caught: ReferenceError: live is not defined
+    at http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3604
+    at Array.map (<anonymous>)
+    at F (http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3541)
+    at Ys (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:6:17238)
+    at oa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:3158)
+    at Pd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:44930)
+    at xd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:40027)
+    at Zg (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39955)
+    at Wi (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39808)
+    at xa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:36129) 
+    at F (http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:497)
+    at Suspense
+    at Ot (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:4237)
+    at Tr (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:8878)
+    at hw (http://localhost:4173/assets/index-CePGG5XJ.js:35:248175)
+    at xw (http://localhost:4173/assets/index-CePGG5XJ.js:35:250093)
+    at zt (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:7996)
+    at Fr (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:18164)
+    at yw (http://localhost:4173/assets/index-CePGG5XJ.js:35:250979)
+    at g (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:59040)
+    at tm (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:109595)
+    at Qf (http://localhost:4173/assets/index-CePGG5XJ.js:5:11846)
+    at vf (http://localhost:4173/assets/index-CePGG5XJ.js:4:1239)
+    at kf (http://localhost:4173/assets/index-CePGG5XJ.js:4:8242)
+    at Ec (http://localhost:4173/assets/index-CePGG5XJ.js:2:36940)
+    at ae (http://localhost:4173/assets/vendor-query-De9iXRZf.js:1:33240)
+    at ww @ http://localhost:4173/assets/index-CePGG5XJ.js:34
+[   90338ms] [ERROR] ReferenceError: live is not defined
+    at http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3604
+    at Array.map (<anonymous>)
+    at F (http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3541)
+    at Ys (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:6:17238)
+    at oa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:3158)
+    at Pd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:44930)
+    at xd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:40027)
+    at Zg (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39955)
+    at Wi (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39808)
+    at xa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:36129) @ http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:7
+[   90338ms] [ERROR] ErrorBoundary caught: ReferenceError: live is not defined
+    at http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3604
+    at Array.map (<anonymous>)
+    at F (http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:3541)
+    at Ys (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:6:17238)
+    at oa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:3158)
+    at Pd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:44930)
+    at xd (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:40027)
+    at Zg (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39955)
+    at Wi (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:39808)
+    at xa (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:36129) 
+    at F (http://localhost:4173/assets/StorePricing-D1jQAZU9.js:1:497)
+    at Suspense
+    at Ot (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:4237)
+    at Tr (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:8878)
+    at hw (http://localhost:4173/assets/index-CePGG5XJ.js:35:248175)
+    at xw (http://localhost:4173/assets/index-CePGG5XJ.js:35:250093)
+    at zt (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:7996)
+    at Fr (http://localhost:4173/assets/vendor-react-9aDNFl4y.js:3:18164)
+    at yw (http://localhost:4173/assets/index-CePGG5XJ.js:35:250979)
+    at g (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:59040)
+    at tm (http://localhost:4173/assets/vendor-ui-CF6nvsuZ.js:8:109595)
+    at Qf (http://localhost:4173/assets/index-CePGG5XJ.js:5:11846)
+    at vf (http://localhost:4173/assets/index-CePGG5XJ.js:4:1239)
+    at kf (http://localhost:4173/assets/index-CePGG5XJ.js:4:8242)
+    at Ec (http://localhost:4173/assets/index-CePGG5XJ.js:2:36940)
+    at ae (http://localhost:4173/assets/vendor-query-De9iXRZf.js:1:33240)
+    at ww @ http://localhost:4173/assets/index-CePGG5XJ.js:34
+[   96846ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/sell_listings?select=*&store_id=eq.tirupati-mobile-center&status=eq.active&order=created_at.desc:0
+[   96848ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_pages?select=*&store_id=eq.tirupati-mobile-center&is_published=eq.true:0
+[   96850ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_reviews?select=*&store_id=eq.tirupati-mobile-center&status=eq.active&order=created_at.desc:0
+[   98482ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_pages?select=*&store_id=eq.tirupati-mobile-center&is_published=eq.true:0
+[   98485ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_reviews?select=*&store_id=eq.tirupati-mobile-center&status=eq.active&order=created_at.desc:0
+[   98488ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/sell_listings?select=*&store_id=eq.tirupati-mobile-center&status=eq.active&order=created_at.desc:0
+[  101417ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://cdn.simpleicons.org/infinix:0
+[  101669ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://cdn.simpleicons.org/tecno:0
+[  101836ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://cdn.simpleicons.org/nothing:0
+[  101845ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://cdn.simpleicons.org/realme:0
+[  101959ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://cdn.simpleicons.org/poco:0
+[  103029ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://cdn.simpleicons.org/zte:0
+[  103191ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/sell_listings?select=*&store_id=eq.tirupati-mobile-center&status=eq.active&order=created_at.desc:0
+[  103193ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_reviews?select=*&store_id=eq.tirupati-mobile-center&status=eq.active&order=created_at.desc:0
+[  103194ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_pages?select=*&store_id=eq.tirupati-mobile-center&is_published=eq.true:0
+[  104807ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/sell_listings?select=*&store_id=eq.tirupati-mobile-center&status=eq.active&order=created_at.desc:0
+[  104808ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_reviews?select=*&store_id=eq.tirupati-mobile-center&status=eq.active&order=created_at.desc:0
+[  104809ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_pages?select=*&store_id=eq.tirupati-mobile-center&is_published=eq.true:0
+[  128419ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_pages?select=*&store_id=eq.tirupati-mobile-center&is_published=eq.true:0
+[  128424ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/sell_listings?select=*&store_id=eq.tirupati-mobile-center&status=eq.active&order=created_at.desc:0
+[  128437ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_reviews?select=*&store_id=eq.tirupati-mobile-center&status=eq.active&order=created_at.desc:0
+[  130011ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/sell_listings?select=*&store_id=eq.tirupati-mobile-center&status=eq.active&order=created_at.desc:0
+[  130044ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_reviews?select=*&store_id=eq.tirupati-mobile-center&status=eq.active&order=created_at.desc:0
+[  130046ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/store_pages?select=*&store_id=eq.tirupati-mobile-center&is_published=eq.true:0

@@ -1,0 +1,193 @@
+- generic:
+  - generic [aria-hidden]:
+    - list
+    - generic:
+      - complementary:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: Super Admin
+                - paragraph: System Control
+          - generic:
+            - generic:
+              - textbox:
+                - /placeholder: Search menu...
+          - navigation:
+            - link:
+              - /url: /suadmin
+              - generic: Command Center
+            - link:
+              - /url: /suadmin/team-access
+              - generic: Team & Access
+            - link:
+              - /url: /suadmin/customers
+              - generic: Customers
+            - link:
+              - /url: /suadmin/operations
+              - generic: Platform Operations
+            - link:
+              - /url: /suadmin/store-network
+              - generic: Store Network
+            - link:
+              - /url: /suadmin/billing
+              - generic: Billing
+            - link:
+              - /url: /suadmin/publishing
+              - generic: Publishing
+            - link:
+              - /url: /suadmin/engagement
+              - generic: Engagement
+            - link:
+              - /url: /suadmin/growth
+              - generic: Growth & Insights
+            - link:
+              - /url: /suadmin/system
+              - generic: System
+          - generic:
+            - button: Sign Out
+      - generic:
+        - banner:
+          - generic:
+            - generic:
+              - navigation:
+                - generic: Command Center
+                - generic: Dashboard
+            - generic:
+              - button: Super Admin
+              - link:
+                - /url: /
+              - button
+              - button:
+                - generic: K
+                - generic: king
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: Billing
+                - paragraph: Manage store package plans, subscription health, commissions, payout approvals, payment methods, and billing controls.
+              - generic:
+                - generic:
+                  - tablist:
+                    - tab:
+                      - generic: Overview
+                    - tab:
+                      - generic: Payouts
+                    - tab:
+                      - generic: Subscriptions
+                    - tab [selected]:
+                      - generic: Payment Methods
+                - tabpanel:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - heading [level=1]: Payment Methods
+                        - paragraph: Configure Nepal's top payment methods and international options. Control which methods customers see at checkout, and switch providers between production, sandbox, and demo modes.
+                      - generic:
+                        - button: Refresh
+                        - button: Add Method
+                    - generic:
+                      - generic:
+                        - heading [level=3]:
+                          - text: Nepal Payment Methods
+                          - generic: 0/0 enabled
+                        - paragraph: Top local methods — wallets, bank rails, QR, and cash on delivery.
+                      - generic:
+                        - paragraph: No payment methods configured for this region yet.
+                        - paragraph: "Mode meanings — Production: live gateway · Sandbox: gateway test env · Demo: verification auto-passes for end-to-end order testing."
+                    - generic:
+                      - generic:
+                        - heading [level=3]:
+                          - text: International Payment Methods
+                          - generic: 0/0 enabled
+                        - paragraph: Cards and global gateways for diaspora and cross-border customers.
+                      - generic:
+                        - paragraph: No payment methods configured for this region yet.
+                        - paragraph: "Mode meanings — Production: live gateway · Sandbox: gateway test env · Demo: verification auto-passes for end-to-end order testing."
+                    - generic:
+                      - generic:
+                        - heading [level=3]: Mode Reference
+                        - paragraph: What each provider mode means at checkout.
+                      - generic:
+                        - generic:
+                          - paragraph: Production
+                          - paragraph: Real gateway with live credentials. Money moves for real.
+                        - generic:
+                          - paragraph: Sandbox
+                          - paragraph: Gateway test environment with sandbox credentials.
+                        - generic:
+                          - paragraph: Demo
+                          - paragraph: No gateway call at all — verification auto-passes so the full order-to-payout chain can be tested.
+  - dialog [ref=e233]:
+    - generic [ref=e234]:
+      - heading "Add Payment Method" [level=2] [ref=e235]
+      - paragraph [ref=e236]: Credentials are stored server-side and never exposed to customers. Leave the secret blank to keep the existing one.
+    - generic [ref=e237]:
+      - generic [ref=e238]:
+        - generic [ref=e239]:
+          - generic [ref=e240]: Slug
+          - textbox "Slug" [active] [ref=e241]:
+            - /placeholder: esewa
+        - generic [ref=e242]:
+          - generic [ref=e243]: Display Name
+          - textbox "Display Name" [ref=e244]:
+            - /placeholder: eSewa
+      - generic [ref=e245]:
+        - generic [ref=e246]:
+          - generic [ref=e247]: Region
+          - combobox [ref=e248] [cursor=pointer]:
+            - generic: Nepal
+          - combobox [aria-hidden] [ref=e251]
+        - generic [ref=e252]:
+          - generic [ref=e253]: Type
+          - combobox [ref=e254] [cursor=pointer]:
+            - generic: Wallet
+          - combobox [aria-hidden] [ref=e257]
+        - generic [ref=e258]:
+          - generic [ref=e259]: Mode
+          - combobox [ref=e260] [cursor=pointer]:
+            - generic: Sandbox
+          - combobox [aria-hidden] [ref=e263]
+      - generic [ref=e264]:
+        - generic [ref=e265]:
+          - generic [ref=e266]: Merchant / Product Code
+          - textbox "Merchant / Product Code" [ref=e267]:
+            - /placeholder: EPAYTEST
+            - text: gsmktm@gmail.com
+        - generic [ref=e268]:
+          - generic [ref=e269]: Secret Key
+          - textbox "Secret Key" [ref=e270]:
+            - /placeholder: 8gBm4&38nFN2#6T!
+            - text: admin123
+      - generic [ref=e271]:
+        - generic [ref=e272]:
+          - generic [ref=e273]: Gateway URL
+          - textbox "Gateway URL" [ref=e274]:
+            - /placeholder: https://…/form
+        - generic [ref=e275]:
+          - generic [ref=e276]: Fee %
+          - spinbutton "Fee %" [ref=e277]
+        - generic [ref=e278]:
+          - generic [ref=e279]: Display Order
+          - spinbutton "Display Order" [ref=e280]: "20"
+      - generic [ref=e281]:
+        - generic [ref=e282]: Icon URL
+        - textbox "Icon URL" [ref=e283]:
+          - /placeholder: https://…/logo.png
+      - generic [ref=e284]:
+        - generic [ref=e285]: Config JSON
+        - textbox "Config JSON" [ref=e286]: "{}"
+      - generic [ref=e287]:
+        - generic [ref=e288]:
+          - switch "Enabled (visible at checkout)" [ref=e289] [cursor=pointer]
+          - checkbox [aria-hidden]
+          - generic [ref=e290]: Enabled (visible at checkout)
+        - generic [ref=e291]:
+          - switch "Ready (vs. \"Coming soon\" badge)" [ref=e292] [cursor=pointer]
+          - checkbox [aria-hidden]
+          - generic [ref=e293]: Ready (vs. "Coming soon" badge)
+      - generic [ref=e294]:
+        - button "Cancel" [ref=e295] [cursor=pointer]
+        - button "Save" [ref=e296] [cursor=pointer]
+    - button "Close" [ref=e297] [cursor=pointer]

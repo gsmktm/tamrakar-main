@@ -1,0 +1,14 @@
+
+> vite_react_shadcn_ts@0.0.0 test
+> vitest run --reporter=dot
+
+
+ RUN  v3.2.7 /Users/sc/Downloads/tamrakar-main
+
+················································································································································································································
+
+ Test Files  28 passed (28)
+      Tests  208 passed (208)
+   Start at  16:52:37
+   Duration  39.13s (transform 1.65s, setup 9.47s, collect 5.47s, tests 2.78s, environment 57.86s, prepare 11.94s)
+

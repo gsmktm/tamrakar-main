@@ -1,0 +1,6 @@
+
+/Users/sc/Downloads/tamrakar-main/src/lib/festivalOffers.ts
+  6:15  error  Unexpected control character(s) in regular expression: \x00  no-control-regex
+
+✖ 1 problem (1 error, 0 warnings)
+

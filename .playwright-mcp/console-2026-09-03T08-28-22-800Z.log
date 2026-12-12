@@ -1,0 +1,146 @@
+[    2316ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:21608
+[    5157ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/stores?select=*%2Cpackage%3Astore_packages%28*%29&or=%28%28seo_slug.eq.tirupati-mobile-center%2Cslug.eq.tirupati-mobile-center%29:0
+[   39232ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://tvgmnjuexdgtgtqhrjok.supabase.co/rest/v1/stores?select=*%2Cpackage%3Astore_packages%28*%29&or=%28%28seo_slug.eq.tirupati-mobile-center%2Cslug.eq.tirupati-mobile-center%29:0
+[   89207ms] ReferenceError: live is not defined
+    at http://localhost:5199/src/pages/StorePricing.tsx:162:54
+    at Array.map (<anonymous>)
+    at StorePricing (http://localhost:5199/src/pages/StorePricing.tsx:159:49)
+    at renderWithHooks (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:11596:26)
+    at updateFunctionComponent (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:14630:28)
+    at mountLazyComponent (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:14881:23)
+    at beginWork (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:15966:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:3680:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:3705:24)
+    at invokeGuardedCallback (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:3739:39)
+[   89209ms] ReferenceError: live is not defined
+    at http://localhost:5199/src/pages/StorePricing.tsx:162:54
+    at Array.map (<anonymous>)
+    at StorePricing (http://localhost:5199/src/pages/StorePricing.tsx:159:49)
+    at renderWithHooks (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:11596:26)
+    at updateFunctionComponent (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:14630:28)
+    at mountLazyComponent (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:14881:23)
+    at beginWork (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:15966:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:3680:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:3705:24)
+    at invokeGuardedCallback (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:3739:39)
+[   89064ms] [ERROR] The above error occurred in the <StorePricing> component:
+
+    at StorePricing (http://localhost:5199/src/pages/StorePricing.tsx:18:33)
+    at Suspense
+    at RenderedRoute (http://localhost:5199/node_modules/.vite/deps/react-router-dom.js?v=18e89052:6647:26)
+    at Routes (http://localhost:5199/node_modules/.vite/deps/react-router-dom.js?v=18e89052:7572:3)
+    at MaintenanceGate (http://localhost:5199/src/components/system/MaintenanceGate.tsx:124:35)
+    at ErrorBoundary (http://localhost:5199/src/components/system/ErrorBoundary.tsx:63:9)
+    at Router (http://localhost:5199/node_modules/.vite/deps/react-router-dom.js?v=18e89052:7511:13)
+    at BrowserRouter (http://localhost:5199/node_modules/.vite/deps/react-router-dom.js?v=18e89052:10816:3)
+    at AppContent (http://localhost:5199/src/App.tsx:60:53)
+    at Provider (http://localhost:5199/node_modules/.vite/deps/chunk-WI6I3TKT.js?v=18e89052:43:15)
+    at TooltipProvider (http://localhost:5199/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=18e89052:159:5)
+    at CartProvider (http://localhost:5199/src/contexts/CartContext.tsx:7:32)
+    at AuthProvider (http://localhost:5199/src/hooks/useAuth.tsx:8:32)
+    at ThemeProvider (http://localhost:5199/src/hooks/useTheme.tsx:13:33)
+    at _HelmetProvider (http://localhost:5199/node_modules/.vite/deps/react-helmet-async.js?v=18e89052:627:5)
+    at QueryClientProvider (http://localhost:5199/node_modules/.vite/deps/@tanstack_react-query.js?v=18e89052:3170:3)
+    at App
+
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary. @ http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:14079
+[   89065ms] [ERROR] ErrorBoundary caught: ReferenceError: live is not defined
+    at http://localhost:5199/src/pages/StorePricing.tsx:162:54
+    at Array.map (<anonymous>)
+    at StorePricing (http://localhost:5199/src/pages/StorePricing.tsx:159:49)
+    at renderWithHooks (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:11596:26)
+    at updateFunctionComponent (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:14630:28)
+    at mountLazyComponent (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:14881:23)
+    at beginWork (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:15966:22)
+    at beginWork$1 (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:19806:22)
+    at performUnitOfWork (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:19251:20)
+    at workLoopSync (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:19190:13) 
+    at StorePricing (http://localhost:5199/src/pages/StorePricing.tsx:18:33)
+    at Suspense
+    at RenderedRoute (http://localhost:5199/node_modules/.vite/deps/react-router-dom.js?v=18e89052:6647:26)
+    at Routes (http://localhost:5199/node_modules/.vite/deps/react-router-dom.js?v=18e89052:7572:3)
+    at MaintenanceGate (http://localhost:5199/src/components/system/MaintenanceGate.tsx:124:35)
+    at ErrorBoundary (http://localhost:5199/src/components/system/ErrorBoundary.tsx:63:9)
+    at Router (http://localhost:5199/node_modules/.vite/deps/react-router-dom.js?v=18e89052:7511:13)
+    at BrowserRouter (http://localhost:5199/node_modules/.vite/deps/react-router-dom.js?v=18e89052:10816:3)
+    at AppContent (http://localhost:5199/src/App.tsx:60:53)
+    at Provider (http://localhost:5199/node_modules/.vite/deps/chunk-WI6I3TKT.js?v=18e89052:43:15)
+    at TooltipProvider (http://localhost:5199/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=18e89052:159:5)
+    at CartProvider (http://localhost:5199/src/contexts/CartContext.tsx:7:32)
+    at AuthProvider (http://localhost:5199/src/hooks/useAuth.tsx:8:32)
+    at ThemeProvider (http://localhost:5199/src/hooks/useTheme.tsx:13:33)
+    at _HelmetProvider (http://localhost:5199/node_modules/.vite/deps/react-helmet-async.js?v=18e89052:627:5)
+    at QueryClientProvider (http://localhost:5199/node_modules/.vite/deps/@tanstack_react-query.js?v=18e89052:3170:3)
+    at App @ http://localhost:5199/src/components/system/ErrorBoundary.tsx:12
+[   92138ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:21608
+[   92647ms] ReferenceError: live is not defined
+    at http://localhost:5199/src/pages/StorePricing.tsx:162:54
+    at Array.map (<anonymous>)
+    at StorePricing (http://localhost:5199/src/pages/StorePricing.tsx:159:49)
+    at renderWithHooks (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:11596:26)
+    at updateFunctionComponent (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:14630:28)
+    at mountLazyComponent (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:14881:23)
+    at beginWork (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:15966:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:3680:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:3705:24)
+    at invokeGuardedCallback (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:3739:39)
+[   92647ms] ReferenceError: live is not defined
+    at http://localhost:5199/src/pages/StorePricing.tsx:162:54
+    at Array.map (<anonymous>)
+    at StorePricing (http://localhost:5199/src/pages/StorePricing.tsx:159:49)
+    at renderWithHooks (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:11596:26)
+    at updateFunctionComponent (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:14630:28)
+    at mountLazyComponent (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:14881:23)
+    at beginWork (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:15966:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:3680:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:3705:24)
+    at invokeGuardedCallback (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:3739:39)
+[   92619ms] [ERROR] The above error occurred in the <StorePricing> component:
+
+    at StorePricing (http://localhost:5199/src/pages/StorePricing.tsx:18:33)
+    at Suspense
+    at RenderedRoute (http://localhost:5199/node_modules/.vite/deps/react-router-dom.js?v=18e89052:6647:26)
+    at Routes (http://localhost:5199/node_modules/.vite/deps/react-router-dom.js?v=18e89052:7572:3)
+    at MaintenanceGate (http://localhost:5199/src/components/system/MaintenanceGate.tsx:124:35)
+    at ErrorBoundary (http://localhost:5199/src/components/system/ErrorBoundary.tsx:63:9)
+    at Router (http://localhost:5199/node_modules/.vite/deps/react-router-dom.js?v=18e89052:7511:13)
+    at BrowserRouter (http://localhost:5199/node_modules/.vite/deps/react-router-dom.js?v=18e89052:10816:3)
+    at AppContent (http://localhost:5199/src/App.tsx:60:53)
+    at Provider (http://localhost:5199/node_modules/.vite/deps/chunk-WI6I3TKT.js?v=18e89052:43:15)
+    at TooltipProvider (http://localhost:5199/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=18e89052:159:5)
+    at CartProvider (http://localhost:5199/src/contexts/CartContext.tsx:7:32)
+    at AuthProvider (http://localhost:5199/src/hooks/useAuth.tsx:8:32)
+    at ThemeProvider (http://localhost:5199/src/hooks/useTheme.tsx:13:33)
+    at _HelmetProvider (http://localhost:5199/node_modules/.vite/deps/react-helmet-async.js?v=18e89052:627:5)
+    at QueryClientProvider (http://localhost:5199/node_modules/.vite/deps/@tanstack_react-query.js?v=18e89052:3170:3)
+    at App
+
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary. @ http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:14079
+[   92619ms] [ERROR] ErrorBoundary caught: ReferenceError: live is not defined
+    at http://localhost:5199/src/pages/StorePricing.tsx:162:54
+    at Array.map (<anonymous>)
+    at StorePricing (http://localhost:5199/src/pages/StorePricing.tsx:159:49)
+    at renderWithHooks (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:11596:26)
+    at updateFunctionComponent (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:14630:28)
+    at mountLazyComponent (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:14881:23)
+    at beginWork (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:15966:22)
+    at beginWork$1 (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:19806:22)
+    at performUnitOfWork (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:19251:20)
+    at workLoopSync (http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:19190:13) 
+    at StorePricing (http://localhost:5199/src/pages/StorePricing.tsx:18:33)
+    at Suspense
+    at RenderedRoute (http://localhost:5199/node_modules/.vite/deps/react-router-dom.js?v=18e89052:6647:26)
+    at Routes (http://localhost:5199/node_modules/.vite/deps/react-router-dom.js?v=18e89052:7572:3)
+    at MaintenanceGate (http://localhost:5199/src/components/system/MaintenanceGate.tsx:124:35)
+    at ErrorBoundary (http://localhost:5199/src/components/system/ErrorBoundary.tsx:63:9)
+    at Router (http://localhost:5199/node_modules/.vite/deps/react-router-dom.js?v=18e89052:7511:13)
+    at BrowserRouter (http://localhost:5199/node_modules/.vite/deps/react-router-dom.js?v=18e89052:10816:3)
+    at AppContent (http://localhost:5199/src/App.tsx:60:53)
+    at Provider (http://localhost:5199/node_modules/.vite/deps/chunk-WI6I3TKT.js?v=18e89052:43:15)
+    at TooltipProvider (http://localhost:5199/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=18e89052:159:5)
+    at CartProvider (http://localhost:5199/src/contexts/CartContext.tsx:7:32)
+    at AuthProvider (http://localhost:5199/src/hooks/useAuth.tsx:8:32)
+    at ThemeProvider (http://localhost:5199/src/hooks/useTheme.tsx:13:33)
+    at _HelmetProvider (http://localhost:5199/node_modules/.vite/deps/react-helmet-async.js?v=18e89052:627:5)
+    at QueryClientProvider (http://localhost:5199/node_modules/.vite/deps/@tanstack_react-query.js?v=18e89052:3170:3)
+    at App @ http://localhost:5199/src/components/system/ErrorBoundary.tsx:12

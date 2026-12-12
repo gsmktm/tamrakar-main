@@ -1,0 +1,4 @@
+PASS server pagination, Mac/iPad categories, issue/model prefill, repair receipt and private tracking
+PASS catalog errors recover without inventing models
+PASS unlock consent, authoritative receipt, immutable retry and own-request history
+3 repair/unlocking journeys passed, with 9 responsive screenshots

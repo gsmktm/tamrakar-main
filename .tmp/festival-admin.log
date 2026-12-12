@@ -1,0 +1,6 @@
+PASS invalid campaign schedules cannot be submitted
+PASS rejected save preserves draft and Nepal schedule despite browser timezone
+PASS activation requires confirmed successful write
+PASS editing preserves identity and round-trips Nepal time
+PASS soft-deleted offers disappear from admin list
+5 festival admin checks passed

@@ -1,0 +1,227 @@
+- generic [ref=e2]:
+  - region "Notifications (F8)":
+    - list
+  - generic [ref=e6]:
+    - complementary [ref=e7]:
+      - generic [ref=e8]:
+        - generic [ref=e14]:
+          - heading "Super Admin" [level=1] [ref=e15]
+          - paragraph [ref=e16]: System Control
+        - textbox "Search menu..." [ref=e22]
+        - navigation [ref=e23]:
+          - link "Command Center" [ref=e24] [cursor=pointer]:
+            - /url: /suadmin
+          - link "Team & Access" [ref=e31] [cursor=pointer]:
+            - /url: /suadmin/team-access
+          - link "Customers" [ref=e38] [cursor=pointer]:
+            - /url: /suadmin/customers
+          - link "Platform Operations" [ref=e45] [cursor=pointer]:
+            - /url: /suadmin/operations
+          - link "Store Network" [ref=e51] [cursor=pointer]:
+            - /url: /suadmin/store-network
+          - link "Billing" [ref=e58] [cursor=pointer]:
+            - /url: /suadmin/billing
+          - link "Publishing" [ref=e62] [cursor=pointer]:
+            - /url: /suadmin/publishing
+          - link "Engagement" [ref=e67] [cursor=pointer]:
+            - /url: /suadmin/engagement
+          - link "Growth & Insights" [ref=e71] [cursor=pointer]:
+            - /url: /suadmin/growth
+          - link "System" [ref=e75] [cursor=pointer]:
+            - /url: /suadmin/system
+        - button "Sign Out" [ref=e81] [cursor=pointer]
+    - generic [ref=e82]:
+      - banner [ref=e83]:
+        - generic [ref=e84]:
+          - navigation [ref=e86]:
+            - generic [ref=e87]: Command Center
+            - generic [ref=e90]: Dashboard
+          - generic [ref=e91]:
+            - button "Super Admin" [ref=e92] [cursor=pointer]
+            - link "View Live Site" [ref=e93] [cursor=pointer]:
+              - /url: /
+            - button [ref=e94] [cursor=pointer]
+            - button "K king" [ref=e95] [cursor=pointer]:
+              - generic [ref=e96]: K
+              - generic [ref=e98]: king
+      - main [ref=e99]:
+        - generic [ref=e101]:
+          - generic [ref=e102]:
+            - heading "Billing" [level=1] [ref=e103]
+            - paragraph [ref=e104]: Manage store package plans, subscription health, commissions, payout approvals, payment methods, and billing controls.
+          - generic [ref=e105]:
+            - tablist [ref=e107]:
+              - tab "Overview" [ref=e108] [cursor=pointer]
+              - tab "Payouts" [ref=e117] [cursor=pointer]
+              - tab "Subscriptions" [ref=e123] [cursor=pointer]
+              - tab "Payment Methods" [selected] [ref=e129] [cursor=pointer]
+            - tabpanel "Payment Methods" [ref=e135]:
+              - generic [ref=e136]:
+                - generic [ref=e137]:
+                  - generic [ref=e138]:
+                    - heading "Payment Methods" [level=1] [ref=e139]
+                    - paragraph [ref=e140]: Configure Nepal's top payment methods and international options. Control which methods customers see at checkout, and switch providers between production, sandbox, and demo modes.
+                  - generic [ref=e141]:
+                    - button "Refresh" [ref=e142] [cursor=pointer]
+                    - button "Add Method" [ref=e143] [cursor=pointer]
+                - generic [ref=e144]:
+                  - generic [ref=e145]:
+                    - heading "Nepal Payment Methods 1/7 enabled" [level=3] [ref=e146]:
+                      - text: Nepal Payment Methods
+                      - generic [ref=e147]: 1/7 enabled
+                    - paragraph [ref=e148]: Top local methods — wallets, bank rails, QR, and cash on delivery.
+                  - generic [ref=e149]:
+                    - generic [ref=e150]:
+                      - generic [ref=e155]:
+                        - paragraph [ref=e156]:
+                          - text: Cash on Delivery
+                          - generic [ref=e157]: Ready
+                        - paragraph [ref=e158]: cod · fee 0% · Pay with cash when your order is delivered.
+                      - generic [ref=e159]:
+                        - combobox [ref=e160] [cursor=pointer]:
+                          - generic: Production
+                        - button "Edit" [ref=e163] [cursor=pointer]
+                        - switch "Toggle Cash on Delivery" [checked] [ref=e164] [cursor=pointer]
+                    - generic [ref=e165]:
+                      - generic [ref=e171]:
+                        - paragraph [ref=e172]:
+                          - text: eSewa
+                          - generic [ref=e173]: Ready
+                          - generic [ref=e174]: No secret set
+                        - paragraph [ref=e175]: esewa · fee 2%
+                      - generic [ref=e176]:
+                        - combobox [disabled] [ref=e177]:
+                          - generic: Sandbox
+                        - button "Edit" [ref=e180] [cursor=pointer]
+                        - switch "Toggle eSewa" [active] [ref=e181] [cursor=pointer]
+                    - generic [ref=e182]:
+                      - generic [ref=e188]:
+                        - paragraph [ref=e189]:
+                          - text: Khalti
+                          - generic [ref=e190]: Ready
+                          - generic [ref=e191]: No secret set
+                        - paragraph [ref=e192]: khalti · fee 2% · Pay with Khalti wallet, cards, net banking and mobile banking.
+                      - generic [ref=e193]:
+                        - combobox [disabled] [ref=e194]:
+                          - generic: Sandbox
+                        - button "Edit" [ref=e197] [cursor=pointer]
+                        - switch "Toggle Khalti" [ref=e198] [cursor=pointer]
+                    - generic [ref=e199]:
+                      - generic [ref=e205]:
+                        - paragraph [ref=e206]:
+                          - text: IME Pay
+                          - generic [ref=e207]: Coming soon
+                          - generic [ref=e208]: No secret set
+                        - paragraph [ref=e209]: imepay · fee 2% · Pay with IME Pay wallet balance.
+                      - generic [ref=e210]:
+                        - combobox [disabled] [ref=e211]:
+                          - generic: Sandbox
+                        - button "Edit" [ref=e214] [cursor=pointer]
+                        - switch "Toggle IME Pay" [ref=e215] [cursor=pointer]
+                    - generic [ref=e216]:
+                      - generic [ref=e225]:
+                        - paragraph [ref=e226]:
+                          - text: Fonepay QR
+                          - generic [ref=e227]: Coming soon
+                          - generic [ref=e228]: No secret set
+                        - paragraph [ref=e229]: fonepay · fee 1.5% · Scan and pay from any Nepali bank app.
+                      - generic [ref=e230]:
+                        - combobox [disabled] [ref=e231]:
+                          - generic: Sandbox
+                        - button "Edit" [ref=e234] [cursor=pointer]
+                        - switch "Toggle Fonepay QR" [ref=e235] [cursor=pointer]
+                    - generic [ref=e236]:
+                      - generic [ref=e242]:
+                        - paragraph [ref=e243]:
+                          - text: connectIPS
+                          - generic [ref=e244]: Coming soon
+                          - generic [ref=e245]: No secret set
+                        - paragraph [ref=e246]: connectips · fee 1% · Pay directly from your bank account via connectIPS.
+                      - generic [ref=e247]:
+                        - combobox [disabled] [ref=e248]:
+                          - generic: Sandbox
+                        - button "Edit" [ref=e251] [cursor=pointer]
+                        - switch "Toggle connectIPS" [ref=e252] [cursor=pointer]
+                    - generic [ref=e253]:
+                      - generic [ref=e259]:
+                        - paragraph [ref=e260]:
+                          - text: Mobile Banking
+                          - generic [ref=e261]: Coming soon
+                          - generic [ref=e262]: No secret set
+                        - paragraph [ref=e263]: mobilebanking · fee 1% · Pay via your bank's mobile banking app.
+                      - generic [ref=e264]:
+                        - combobox [disabled] [ref=e265]:
+                          - generic: Sandbox
+                        - button "Edit" [ref=e268] [cursor=pointer]
+                        - switch "Toggle Mobile Banking" [ref=e269] [cursor=pointer]
+                    - paragraph [ref=e270]: "Mode meanings — Production: live gateway · Sandbox: gateway test env · Demo: verification auto-passes for end-to-end order testing."
+                - generic [ref=e271]:
+                  - generic [ref=e272]:
+                    - heading "International Payment Methods 0/4 enabled" [level=3] [ref=e273]:
+                      - text: International Payment Methods
+                      - generic [ref=e274]: 0/4 enabled
+                    - paragraph [ref=e275]: Cards and global gateways for diaspora and cross-border customers.
+                  - generic [ref=e276]:
+                    - generic [ref=e277]:
+                      - generic [ref=e282]:
+                        - paragraph [ref=e283]:
+                          - text: Visa Card
+                          - generic [ref=e284]: Coming soon
+                          - generic [ref=e285]: No secret set
+                        - paragraph [ref=e286]: visa · fee 2.5% · International Visa debit/credit card.
+                      - generic [ref=e287]:
+                        - combobox [disabled] [ref=e288]:
+                          - generic: Sandbox
+                        - button "Edit" [ref=e291] [cursor=pointer]
+                        - switch "Toggle Visa Card" [ref=e292] [cursor=pointer]
+                    - generic [ref=e293]:
+                      - generic [ref=e298]:
+                        - paragraph [ref=e299]:
+                          - text: Mastercard
+                          - generic [ref=e300]: Coming soon
+                          - generic [ref=e301]: No secret set
+                        - paragraph [ref=e302]: mastercard · fee 2.5% · International Mastercard debit/credit card.
+                      - generic [ref=e303]:
+                        - combobox [disabled] [ref=e304]:
+                          - generic: Sandbox
+                        - button "Edit" [ref=e307] [cursor=pointer]
+                        - switch "Toggle Mastercard" [ref=e308] [cursor=pointer]
+                    - generic [ref=e309]:
+                      - generic [ref=e317]:
+                        - paragraph [ref=e318]:
+                          - text: Stripe (Cards)
+                          - generic [ref=e319]: Coming soon
+                          - generic [ref=e320]: No secret set
+                        - paragraph [ref=e321]: stripe · fee 2.9% · Cards and wallets for international customers via Stripe.
+                      - generic [ref=e322]:
+                        - combobox [disabled] [ref=e323]:
+                          - generic: Sandbox
+                        - button "Edit" [ref=e326] [cursor=pointer]
+                        - switch "Toggle Stripe (Cards)" [ref=e327] [cursor=pointer]
+                    - generic [ref=e328]:
+                      - generic [ref=e336]:
+                        - paragraph [ref=e337]:
+                          - text: PayPal
+                          - generic [ref=e338]: Coming soon
+                          - generic [ref=e339]: No secret set
+                        - paragraph [ref=e340]: paypal · fee 3.4% · PayPal balance or linked card for international customers.
+                      - generic [ref=e341]:
+                        - combobox [disabled] [ref=e342]:
+                          - generic: Sandbox
+                        - button "Edit" [ref=e345] [cursor=pointer]
+                        - switch "Toggle PayPal" [ref=e346] [cursor=pointer]
+                    - paragraph [ref=e347]: "Mode meanings — Production: live gateway · Sandbox: gateway test env · Demo: verification auto-passes for end-to-end order testing."
+                - generic [ref=e348]:
+                  - generic [ref=e349]:
+                    - heading "Mode Reference" [level=3] [ref=e350]
+                    - paragraph [ref=e351]: What each provider mode means at checkout.
+                  - generic [ref=e352]:
+                    - generic [ref=e353]:
+                      - paragraph [ref=e354]: Production
+                      - paragraph [ref=e358]: Real gateway with live credentials. Money moves for real.
+                    - generic [ref=e359]:
+                      - paragraph [ref=e360]: Sandbox
+                      - paragraph [ref=e364]: Gateway test environment with sandbox credentials.
+                    - generic [ref=e365]:
+                      - paragraph [ref=e366]: Demo
+                      - paragraph [ref=e370]: No gateway call at all — verification auto-passes so the full order-to-payout chain can be tested.

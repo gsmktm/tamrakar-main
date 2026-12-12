@@ -1,0 +1,7 @@
+src/pages/repair/RepairTracking.tsx 466ms
+src/pages/admin/FestivalOfferManager.tsx 177ms
+src/components/festival/FestivalBanner.tsx 70ms (unchanged)
+src/components/festival/FestivalOfferSection.tsx 3ms (unchanged)
+src/components/festival/MobileFestivalSticky.tsx 13ms (unchanged)
+src/hooks/useFestivalOffers.ts 62ms
+scripts/verify-festival-admin.mjs 107ms

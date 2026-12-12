@@ -1,0 +1,8 @@
+
+> vite_react_shadcn_ts@0.0.0 test:store-marketplace
+> node scripts/verify-store-marketplace.mjs
+
+PASS sourced store search, profile, contact, source links and responsive layouts
+PASS honest outage fallback and demo detail exclusion
+PASS used category, clear filters, pagination, search and browser history
+PASS unknown-store isolation, listing outage/retry, detail route and cart

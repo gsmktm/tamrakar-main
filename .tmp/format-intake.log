@@ -1,0 +1,4 @@
+src/components/admin/repair/RepairCatalogManager.tsx 733ms (unchanged)
+src/services/sellPhoneService.ts 260ms
+src/integrations/supabase/schema.ts 13ms (unchanged)
+scripts/verify-commerce-database.mjs 79ms (unchanged)

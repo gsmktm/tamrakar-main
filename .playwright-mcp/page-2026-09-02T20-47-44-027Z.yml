@@ -1,0 +1,159 @@
+- generic [ref=f1e2]:
+  - region "Notifications (F8)":
+    - list [ref=f1e396]:
+      - listitem [ref=f1e397]:
+        - generic [ref=f1e398]: Signed in as Store Admin!
+        - button [ref=f1e400] [cursor=pointer]
+  - generic [ref=f1e405]:
+    - complementary [ref=f1e406]:
+      - generic [ref=f1e407]:
+        - generic [ref=f1e416]:
+          - heading "Store Admin" [level=1] [ref=f1e417]
+          - paragraph [ref=f1e418]: Merchant Panel
+        - button "Search everything... ⌘ K" [ref=f1e420] [cursor=pointer]:
+          - generic [ref=f1e424]: Search everything...
+          - generic:
+            - generic: ⌘
+            - text: K
+        - navigation [ref=f1e425]:
+          - generic [ref=f1e426]:
+            - heading "Overview" [level=3] [ref=f1e427]
+            - list [ref=f1e428]:
+              - listitem [ref=f1e429]:
+                - link "Dashboard" [ref=f1e430] [cursor=pointer]:
+                  - /url: /storeadmin
+              - listitem [ref=f1e436]:
+                - link "Store Analytics" [ref=f1e437] [cursor=pointer]:
+                  - /url: /storeadmin/analytics
+              - listitem [ref=f1e440]:
+                - link "Store Console" [ref=f1e441] [cursor=pointer]:
+                  - /url: /storeadmin/console
+          - generic [ref=f1e446]:
+            - heading "Store Setup" [level=3] [ref=f1e447]
+            - list [ref=f1e448]:
+              - listitem [ref=f1e449]:
+                - link "Subscription" [ref=f1e450] [cursor=pointer]:
+                  - /url: /storeadmin/my-subscription
+          - generic [ref=f1e453]:
+            - heading "Team & Account" [level=3] [ref=f1e454]
+            - list [ref=f1e455]:
+              - listitem [ref=f1e456]:
+                - link "My Profile" [ref=f1e457] [cursor=pointer]:
+                  - /url: /storeadmin/me
+              - listitem [ref=f1e461]:
+                - link "Notifications" [ref=f1e462] [cursor=pointer]:
+                  - /url: /storeadmin/notifications
+              - listitem [ref=f1e466]:
+                - link "Security" [ref=f1e467] [cursor=pointer]:
+                  - /url: /storeadmin/security
+        - button "Sign Out" [ref=f1e472] [cursor=pointer]
+    - generic [ref=f1e473]:
+      - banner [ref=f1e474]:
+        - generic [ref=f1e475]:
+          - heading "Store Console" [level=2] [ref=f1e477]
+          - link "View Store Page" [ref=f1e479] [cursor=pointer]:
+            - /url: /stores
+      - main [ref=f1e480]:
+        - generic [ref=f1e482]:
+          - generic [ref=f1e483]:
+            - generic [ref=f1e484]:
+              - heading "Store Dashboard" [level=1] [ref=f1e485]
+              - paragraph [ref=f1e486]: Manage your shops and products at Tamrakar Complex.
+            - generic [ref=f1e487]:
+              - link "Help & Support" [ref=f1e488] [cursor=pointer]:
+                - /url: /contact-us
+              - link "Add Product" [ref=f1e489] [cursor=pointer]:
+                - /url: /storeadmin/products
+          - generic [ref=f1e490]:
+            - generic [ref=f1e491]:
+              - heading "Active Stores" [level=3] [ref=f1e493]
+              - generic [ref=f1e499]:
+                - generic [ref=f1e500]: "0"
+                - paragraph [ref=f1e501]: 0 online now
+            - generic [ref=f1e502]:
+              - heading "Total Products" [level=3] [ref=f1e504]
+              - generic [ref=f1e509]:
+                - generic [ref=f1e510]: "0"
+                - paragraph [ref=f1e511]: Live in marketplace
+            - generic [ref=f1e512]:
+              - heading "Accessories" [level=3] [ref=f1e514]
+              - generic [ref=f1e517]:
+                - generic [ref=f1e518]: "0"
+                - paragraph [ref=f1e519]: Stock items
+            - generic [ref=f1e520]:
+              - heading "Exchange Requests" [level=3] [ref=f1e522]
+              - generic [ref=f1e528]:
+                - generic [ref=f1e529]: "0"
+                - paragraph [ref=f1e530]: Trade-in leads
+            - generic [ref=f1e531]:
+              - heading "Repair Services" [level=3] [ref=f1e533]
+              - generic [ref=f1e536]:
+                - generic [ref=f1e537]: "0"
+                - paragraph [ref=f1e538]: Active offerings
+            - generic [ref=f1e539]:
+              - heading "Repairs" [level=3] [ref=f1e541]
+              - generic [ref=f1e544]:
+                - generic [ref=f1e545]: "0"
+                - paragraph [ref=f1e546]: Assigned to your stores
+            - generic [ref=f1e547]:
+              - heading "Unlocks" [level=3] [ref=f1e549]
+              - generic [ref=f1e553]:
+                - generic [ref=f1e554]: "0"
+                - paragraph [ref=f1e555]: Unlocking service requests
+            - generic [ref=f1e556]:
+              - heading "Sell Requests" [level=3] [ref=f1e558]
+              - generic [ref=f1e561]:
+                - generic [ref=f1e562]: "0"
+                - paragraph [ref=f1e563]: Customer buyback leads
+            - generic [ref=f1e564]:
+              - heading "Total Revenue" [level=3] [ref=f1e566]
+              - generic [ref=f1e569]:
+                - generic [ref=f1e570]: Rs. 0
+                - paragraph [ref=f1e571]: Marketplace sales
+          - generic [ref=f1e572]:
+            - tablist [ref=f1e573]:
+              - tab "Overview" [selected] [ref=f1e574] [cursor=pointer]
+              - tab "Sell Leads" [ref=f1e575] [cursor=pointer]
+              - tab "Exchange" [ref=f1e576] [cursor=pointer]
+              - tab "Repairs" [ref=f1e577] [cursor=pointer]
+              - tab "Services" [ref=f1e578] [cursor=pointer]
+              - tab "Unlocks" [ref=f1e579] [cursor=pointer]
+            - tabpanel "Overview" [ref=f1e580]:
+              - generic [ref=f1e581]:
+                - generic [ref=f1e585]:
+                  - paragraph [ref=f1e591]: You don't have any stores registered yet.
+                  - link "Contact Admin to Register" [ref=f1e592] [cursor=pointer]:
+                    - /url: /contact-us
+                - generic [ref=f1e593]:
+                  - heading "Quick Setup" [level=2] [ref=f1e594]
+                  - generic [ref=f1e595]:
+                    - generic [ref=f1e596]:
+                      - heading "Complete your profile" [level=3] [ref=f1e597]
+                      - paragraph [ref=f1e598]: Improve your visibility in the marketplace.
+                    - generic [ref=f1e599]:
+                      - generic [ref=f1e603]:
+                        - paragraph [ref=f1e604]: Upload Store Logo
+                        - paragraph [ref=f1e605]: Make your brand recognizable.
+                      - generic [ref=f1e609]:
+                        - paragraph [ref=f1e610]: Add Description
+                        - paragraph [ref=f1e611]: Tell customers what you specialize in.
+                      - generic [ref=f1e615]:
+                        - paragraph [ref=f1e616]: List Marketplace Items
+                        - paragraph [ref=f1e617]: Add used phones, accessories or services.
+                      - generic [ref=f1e618]:
+                        - link "Phones" [ref=f1e619] [cursor=pointer]:
+                          - /url: /storeadmin/products
+                        - link "Repair Catalog" [ref=f1e620] [cursor=pointer]:
+                          - /url: /storeadmin/repair-services
+                        - link "Accessories" [ref=f1e621] [cursor=pointer]:
+                          - /url: /storeadmin/accessories
+                        - link "Exchanges" [ref=f1e622] [cursor=pointer]:
+                          - /url: /storeadmin/exchange
+                      - link "Edit Primary Store" [ref=f1e623] [cursor=pointer]:
+                        - /url: /storeadmin
+                  - generic [ref=f1e624]:
+                    - heading "Subscription Plan" [level=3] [ref=f1e626]
+                    - generic [ref=f1e628]:
+                      - paragraph [ref=f1e629]: You are on the Basic Free plan.
+                      - link "Upgrade Now" [ref=f1e630] [cursor=pointer]:
+                        - /url: /storeadmin/my-subscription

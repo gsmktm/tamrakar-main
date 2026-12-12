@@ -1,0 +1,595 @@
+- generic [ref=e2]:
+  - region "Notifications (F8)":
+    - list
+  - button "Open Chat" [ref=e3] [cursor=pointer]
+  - banner [ref=e169]:
+    - generic [ref=e171]:
+      - generic [ref=e172]:
+        - generic [ref=e173]: Tamrakar Complex, New Road - Verified Mobile Shops
+        - generic [ref=e177]: •
+        - generic [ref=e178]: Verified Stores Only
+      - generic [ref=e182]:
+        - link "Find Stores" [ref=e183] [cursor=pointer]:
+          - /url: /stores
+        - generic [ref=e184]: •
+        - link "Book Repair" [ref=e185] [cursor=pointer]:
+          - /url: /repair
+        - generic [ref=e186]: •
+        - link "Sell Phone" [ref=e187] [cursor=pointer]:
+          - /url: /sell-your-phone
+    - generic [ref=e189]:
+      - link "Tamrakar Complex home" [ref=e190] [cursor=pointer]:
+        - /url: /
+        - img "Tamrakar Complex" [ref=e192]
+        - generic [ref=e193]: Tamrakar.
+      - button "Open search" [ref=e194] [cursor=pointer]:
+        - generic [ref=e198]: Search iPhone, Samsung, MacBook, shop, repair…
+      - generic [ref=e199]:
+        - button "Switch to dark mode" [ref=e200] [cursor=pointer]
+        - button [ref=e202] [cursor=pointer]
+        - button [ref=e203] [cursor=pointer]
+        - link "Wishlist" [ref=e204] [cursor=pointer]:
+          - /url: /wishlist
+        - link "WhatsApp" [ref=e205] [cursor=pointer]:
+          - /url: https://api.whatsapp.com/send?phone=+9779851091542
+        - button "Account" [ref=e208] [cursor=pointer]
+    - navigation "Main" [ref=e212]:
+      - list [ref=e214]:
+        - listitem [ref=e215]:
+          - link "Home" [ref=e216] [cursor=pointer]:
+            - /url: /
+        - listitem [ref=e217]:
+          - link "Stores" [ref=e218] [cursor=pointer]:
+            - /url: /stores
+        - listitem [ref=e219]:
+          - link "Marketplace" [ref=e220] [cursor=pointer]:
+            - /url: /marketplace
+        - listitem [ref=e221]:
+          - link "Repair" [ref=e222] [cursor=pointer]:
+            - /url: /repair
+        - listitem [ref=e223]:
+          - link "Unlocking" [ref=e224] [cursor=pointer]:
+            - /url: /unlocking
+        - listitem [ref=e225]:
+          - button "Buy" [ref=e226] [cursor=pointer]
+        - listitem [ref=e229]:
+          - button "Sell & Exchange" [ref=e230] [cursor=pointer]
+        - listitem [ref=e233]:
+          - button "Company" [ref=e234] [cursor=pointer]
+        - listitem [ref=e237]:
+          - button "Learn" [ref=e238] [cursor=pointer]
+        - listitem [ref=e241]:
+          - link "Price List" [ref=e242] [cursor=pointer]:
+            - /url: /mobile-price
+  - generic [ref=e243]:
+    - generic [ref=e246]:
+      - navigation [ref=e247]:
+        - link "Home" [ref=e248] [cursor=pointer]:
+          - /url: /
+        - generic [ref=e251]: Mobile Phones
+      - generic [ref=e253]:
+        - generic [ref=e254]: Nepal's live device intelligence
+        - heading "Compare smarter. Buy with confidence." [level=1] [ref=e257]: Compare smarter.Buy with confidence.
+        - paragraph [ref=e258]: Explore current Nepal pricing, compare specifications and discover products from trusted Tamrakar Complex sellers—all in one focused workspace.
+        - generic [ref=e259]:
+          - generic [ref=e260]: Current market prices
+          - generic [ref=e264]: Trusted store offers
+          - generic [ref=e268]: Verified specifications
+    - generic [ref=e274]:
+      - link [ref=e275] [cursor=pointer]:
+        - /url: /cat/mobiles
+      - link [ref=e279] [cursor=pointer]:
+        - /url: /cat/mobiles?tab=buy&category=Laptops
+      - link [ref=e283] [cursor=pointer]:
+        - /url: /cat/mobiles?tab=buy&category=Tablets
+      - link [ref=e287] [cursor=pointer]:
+        - /url: /cat/mobiles?tab=buy&category=Earbuds
+      - link [ref=e291] [cursor=pointer]:
+        - /url: /cat/mobiles?tab=buy&category=Headphones
+      - link [ref=e295] [cursor=pointer]:
+        - /url: /cat/mobiles?tab=buy&category=Smartwatches
+      - link [ref=e302] [cursor=pointer]:
+        - /url: /cat/mobiles?tab=buy&category=Monitors
+      - link [ref=e306] [cursor=pointer]:
+        - /url: /cat/mobiles?tab=buy&category=Speakers
+      - link [ref=e311] [cursor=pointer]:
+        - /url: /cat/mobiles?tab=buy&category=PC+Builds
+    - generic [ref=e317]:
+      - tablist [ref=e319]:
+        - tab "Compare Phones" [ref=e320] [cursor=pointer]
+        - tab "Shop Products" [selected] [ref=e321] [cursor=pointer]
+      - tabpanel "Shop Products" [ref=e322]:
+        - generic [ref=e323]:
+          - button "All" [ref=e324] [cursor=pointer]
+          - button "Smartphones" [ref=e325] [cursor=pointer]
+          - button "Laptops" [ref=e326] [cursor=pointer]
+          - button "Tablets" [ref=e327] [cursor=pointer]
+          - button "Earbuds" [ref=e328] [cursor=pointer]
+          - button "Headphones" [ref=e329] [cursor=pointer]
+          - button "Smartwatches" [ref=e330] [cursor=pointer]
+          - button "Monitors" [ref=e331] [cursor=pointer]
+          - button "Speakers" [ref=e332] [cursor=pointer]
+          - button "PC Builds" [ref=e333] [cursor=pointer]
+          - button "Gaming" [ref=e334] [cursor=pointer]
+          - button "Drones" [ref=e335] [cursor=pointer]
+        - generic [ref=e336]:
+          - complementary [ref=e337]:
+            - generic [ref=e338]:
+              - generic [ref=e339]:
+                - heading "Brands" [level=3] [ref=e340]
+                - generic [ref=e343]:
+                  - generic [ref=e344]:
+                    - checkbox "Ai+" [ref=e345] [cursor=pointer]
+                    - generic [ref=e346] [cursor=pointer]: Ai+
+                  - generic [ref=e347]:
+                    - checkbox "Apple" [ref=e348] [cursor=pointer]
+                    - generic [ref=e349] [cursor=pointer]: Apple
+                  - generic [ref=e350]:
+                    - checkbox "Asus" [ref=e351] [cursor=pointer]
+                    - generic [ref=e352] [cursor=pointer]: Asus
+                  - generic [ref=e353]:
+                    - checkbox "Google" [ref=e354] [cursor=pointer]
+                    - generic [ref=e355] [cursor=pointer]: Google
+                  - generic [ref=e356]:
+                    - checkbox "Honor" [ref=e357] [cursor=pointer]
+                    - generic [ref=e358] [cursor=pointer]: Honor
+                  - generic [ref=e359]:
+                    - checkbox "Huawei" [ref=e360] [cursor=pointer]
+                    - generic [ref=e361] [cursor=pointer]: Huawei
+                  - generic [ref=e362]:
+                    - checkbox "Infinix" [ref=e363] [cursor=pointer]
+                    - generic [ref=e364] [cursor=pointer]: Infinix
+                  - generic [ref=e365]:
+                    - checkbox "Lenovo" [ref=e366] [cursor=pointer]
+                    - generic [ref=e367] [cursor=pointer]: Lenovo
+                  - generic [ref=e368]:
+                    - checkbox "Motorola" [ref=e369] [cursor=pointer]
+                    - generic [ref=e370] [cursor=pointer]: Motorola
+                  - generic [ref=e371]:
+                    - checkbox "Nokia" [ref=e372] [cursor=pointer]
+                    - generic [ref=e373] [cursor=pointer]: Nokia
+                  - generic [ref=e374]:
+                    - checkbox "Nothing" [ref=e375] [cursor=pointer]
+                    - generic [ref=e376] [cursor=pointer]: Nothing
+                  - generic [ref=e377]:
+                    - checkbox "OnePlus" [ref=e378] [cursor=pointer]
+                    - generic [ref=e379] [cursor=pointer]: OnePlus
+                  - generic [ref=e380]:
+                    - checkbox "OPPO" [ref=e381] [cursor=pointer]
+                    - generic [ref=e382] [cursor=pointer]: OPPO
+                  - generic [ref=e383]:
+                    - checkbox "POCO" [ref=e384] [cursor=pointer]
+                    - generic [ref=e385] [cursor=pointer]: POCO
+                  - generic [ref=e386]:
+                    - checkbox "Realme" [ref=e387] [cursor=pointer]
+                    - generic [ref=e388] [cursor=pointer]: Realme
+                  - generic [ref=e389]:
+                    - checkbox "Samsung" [ref=e390] [cursor=pointer]
+                    - generic [ref=e391] [cursor=pointer]: Samsung
+                  - generic [ref=e392]:
+                    - checkbox "Sony" [ref=e393] [cursor=pointer]
+                    - generic [ref=e394] [cursor=pointer]: Sony
+                  - generic [ref=e395]:
+                    - checkbox "Tecno" [ref=e396] [cursor=pointer]
+                    - generic [ref=e397] [cursor=pointer]: Tecno
+                  - generic [ref=e398]:
+                    - checkbox "Vivo" [ref=e399] [cursor=pointer]
+                    - generic [ref=e400] [cursor=pointer]: Vivo
+                  - generic [ref=e401]:
+                    - checkbox "Xiaomi" [ref=e402] [cursor=pointer]
+                    - generic [ref=e403] [cursor=pointer]: Xiaomi
+                  - generic [ref=e404]:
+                    - checkbox "ZTE" [ref=e405] [cursor=pointer]
+                    - generic [ref=e406] [cursor=pointer]: ZTE
+              - generic [ref=e407]:
+                - heading "Price Range" [level=3] [ref=e408]
+                - generic [ref=e409]:
+                  - slider "Minimum" [ref=e414]
+                  - generic [ref=e415]:
+                    - spinbutton [ref=e416]: "0"
+                    - generic [ref=e417]: "-"
+                    - spinbutton [ref=e418]: "300000"
+                  - button "Apply Price" [ref=e419] [cursor=pointer]
+          - generic [ref=e420]:
+            - generic [ref=e421]:
+              - textbox "Search products..." [ref=e426]
+              - button "Sort" [ref=e428] [cursor=pointer]
+            - paragraph [ref=e429]: 20 of 312 products
+            - generic [ref=e430]:
+              - link "Realme Realme 15T (12/512GB)" [ref=e432] [cursor=pointer]:
+                - /url: /product/realme-realme-15t-12-512gb
+                - generic [ref=e433]:
+                  - img "Realme Realme 15T (12/512GB)" [ref=e434]
+                  - generic [ref=e435]: "4.5"
+                  - generic [ref=e438]:
+                    - generic [ref=e439]:
+                      - button "Add" [ref=e440]
+                      - button "Buy" [ref=e441]
+                    - button "Compare" [ref=e442]
+                - generic [ref=e448]:
+                  - generic [ref=e449]: Realme
+                  - heading "Realme Realme 15T (12/512GB)" [level=4] [ref=e450]
+                  - paragraph [ref=e454]: Rs. 49,999
+              - link "ZTE Nubia V80 Max (8+256GB)" [ref=e456] [cursor=pointer]:
+                - /url: /product/zte-nubia-v80-max-8-256gb
+                - generic [ref=e457]:
+                  - img "ZTE Nubia V80 Max (8+256GB)" [ref=e458]
+                  - generic [ref=e459]: "4.5"
+                  - generic [ref=e462]:
+                    - generic [ref=e463]:
+                      - button "Add" [ref=e464]
+                      - button "Buy" [ref=e465]
+                    - button "Compare" [ref=e466]
+                - generic [ref=e472]:
+                  - generic [ref=e473]: ZTE
+                  - heading "ZTE Nubia V80 Max (8+256GB)" [level=4] [ref=e474]
+                  - generic [ref=e475]: 8+256GB
+                  - paragraph [ref=e480]: Rs. 26,999
+              - link "Nothing Nothing Phone (4a) Pro (12+256GB)" [ref=e482] [cursor=pointer]:
+                - /url: /product/nothing-nothing-phone-4a-pro-12-256gb
+                - generic [ref=e483]:
+                  - img "Nothing Nothing Phone (4a) Pro (12+256GB)" [ref=e484]
+                  - generic [ref=e485]: "4.5"
+                  - generic [ref=e488]:
+                    - generic [ref=e489]:
+                      - button "Add" [ref=e490]
+                      - button "Buy" [ref=e491]
+                    - button "Compare" [ref=e492]
+                - generic [ref=e498]:
+                  - generic [ref=e499]: Nothing
+                  - heading "Nothing Nothing Phone (4a) Pro (12+256GB)" [level=4] [ref=e500]
+                  - generic [ref=e501]: 12+256GB
+                  - paragraph [ref=e506]: Rs. 93,999
+              - link "Realme Realme C100i (4+128GB)" [ref=e508] [cursor=pointer]:
+                - /url: /product/realme-realme-c100i-4-128gb
+                - generic [ref=e509]:
+                  - img "Realme Realme C100i (4+128GB)" [ref=e510]
+                  - generic [ref=e511]: "4.5"
+                  - generic [ref=e514]:
+                    - generic [ref=e515]:
+                      - button "Add" [ref=e516]
+                      - button "Buy" [ref=e517]
+                    - button "Compare" [ref=e518]
+                - generic [ref=e524]:
+                  - generic [ref=e525]: Realme
+                  - heading "Realme Realme C100i (4+128GB)" [level=4] [ref=e526]
+                  - generic [ref=e527]: 4+128GB
+                  - paragraph [ref=e532]: Rs. 28,999
+              - link "POCO POCO X8 Pro Max (12+256GB)" [ref=e534] [cursor=pointer]:
+                - /url: /product/poco-poco-x8-pro-max-12-256gb
+                - generic [ref=e535]:
+                  - img "POCO POCO X8 Pro Max (12+256GB)" [ref=e536]
+                  - generic [ref=e537]: "4.5"
+                  - generic [ref=e540]:
+                    - generic [ref=e541]:
+                      - button "Add" [ref=e542]
+                      - button "Buy" [ref=e543]
+                    - button "Compare" [ref=e544]
+                - generic [ref=e550]:
+                  - generic [ref=e551]: POCO
+                  - heading "POCO POCO X8 Pro Max (12+256GB)" [level=4] [ref=e552]
+                  - generic [ref=e553]: 12+256GB
+                  - paragraph [ref=e558]: Rs. 79,999
+              - link "Xiaomi Redmi Note 15 5G (8+256GB)" [ref=e560] [cursor=pointer]:
+                - /url: /product/xiaomi-redmi-note-15-5g-8-256gb
+                - generic [ref=e561]:
+                  - img "Xiaomi Redmi Note 15 5G (8+256GB)" [ref=e562]
+                  - generic [ref=e563]: New
+                  - generic [ref=e564]: "4.5"
+                  - generic [ref=e567]:
+                    - generic [ref=e568]:
+                      - button "Add" [ref=e569]
+                      - button "Buy" [ref=e570]
+                    - button "Compare" [ref=e571]
+                - generic [ref=e577]:
+                  - generic [ref=e578]: Xiaomi
+                  - heading "Xiaomi Redmi Note 15 5G (8+256GB)" [level=4] [ref=e579]
+                  - generic [ref=e580]: 8+256GB
+                  - paragraph [ref=e585]: Rs. 43,999
+              - link "Samsung Galaxy S26 Ultra (16+1TB)" [ref=e587] [cursor=pointer]:
+                - /url: /product/samsung-galaxy-s26-ultra-16-1tb
+                - generic [ref=e588]:
+                  - img "Samsung Galaxy S26 Ultra (16+1TB)" [ref=e589]
+                  - generic [ref=e590]: "4.5"
+                  - generic [ref=e593]:
+                    - generic [ref=e594]:
+                      - button "Add" [ref=e595]
+                      - button "Buy" [ref=e596]
+                    - button "Compare" [ref=e597]
+                - generic [ref=e603]:
+                  - generic [ref=e604]: Samsung
+                  - heading "Samsung Galaxy S26 Ultra (16+1TB)" [level=4] [ref=e605]
+                  - paragraph [ref=e609]: Rs. 283,999
+              - link "Tecno Spark Go 2 (3+64GB)" [ref=e611] [cursor=pointer]:
+                - /url: /product/tecno-spark-go-2-3-64gb
+                - generic [ref=e612]:
+                  - img "Tecno Spark Go 2 (3+64GB)" [ref=e613]
+                  - generic [ref=e614]: "4.5"
+                  - generic [ref=e617]:
+                    - generic [ref=e618]:
+                      - button "Add" [ref=e619]
+                      - button "Buy" [ref=e620]
+                    - button "Compare" [ref=e621]
+                - generic [ref=e627]:
+                  - generic [ref=e628]: Tecno
+                  - heading "Tecno Spark Go 2 (3+64GB)" [level=4] [ref=e629]
+                  - generic [ref=e630]: 3+64GB
+                  - paragraph [ref=e635]: Rs. 11,499
+              - link "Huawei Huawei Nova 12 (8+256GB)" [ref=e637] [cursor=pointer]:
+                - /url: /product/huawei-huawei-nova-12-8-256gb
+                - generic [ref=e638]:
+                  - img "Huawei Huawei Nova 12 (8+256GB)" [ref=e639]
+                  - generic [ref=e640]: "4.5"
+                  - generic [ref=e643]:
+                    - generic [ref=e644]:
+                      - button "Add" [ref=e645]
+                      - button "Buy" [ref=e646]
+                    - button "Compare" [ref=e647]
+                - generic [ref=e653]:
+                  - generic [ref=e654]: Huawei
+                  - heading "Huawei Huawei Nova 12 (8+256GB)" [level=4] [ref=e655]
+                  - generic [ref=e656]: 8+256GB
+                  - paragraph [ref=e661]: Rs. 74,999
+              - link "Lenovo ThinkPhone (8+256GB)" [ref=e663] [cursor=pointer]:
+                - /url: /product/lenovo-thinkphone-8-256gb
+                - generic [ref=e664]:
+                  - img "Lenovo ThinkPhone (8+256GB)" [ref=e665]
+                  - generic [ref=e666]: "4.5"
+                  - generic [ref=e669]:
+                    - generic [ref=e670]:
+                      - button "Add" [ref=e671]
+                      - button "Buy" [ref=e672]
+                    - button "Compare" [ref=e673]
+                - generic [ref=e679]:
+                  - generic [ref=e680]: Lenovo
+                  - heading "Lenovo ThinkPhone (8+256GB)" [level=4] [ref=e681]
+                  - generic [ref=e682]:
+                    - generic [ref=e683]: 8+256GB
+                    - generic [ref=e684]: Laptops
+                  - paragraph [ref=e688]: Rs. 89,999
+              - link "Motorola Moto G04s (4/64GB)" [ref=e690] [cursor=pointer]:
+                - /url: /product/motorola-moto-g04s-4-64gb
+                - generic [ref=e691]:
+                  - img "Motorola Moto G04s (4/64GB)" [ref=e692]
+                  - generic [ref=e693]: "4.5"
+                  - generic [ref=e696]:
+                    - generic [ref=e697]:
+                      - button "Add" [ref=e698]
+                      - button "Buy" [ref=e699]
+                    - button "Compare" [ref=e700]
+                - generic [ref=e706]:
+                  - generic [ref=e707]: Motorola
+                  - heading "Motorola Moto G04s (4/64GB)" [level=4] [ref=e708]
+                  - paragraph [ref=e712]: Rs. 12,599
+              - link "POCO POCO X7 Pro (12/512GB)" [ref=e714] [cursor=pointer]:
+                - /url: /product/poco-poco-x7-pro-12-512gb
+                - generic [ref=e715]:
+                  - img "POCO POCO X7 Pro (12/512GB)" [ref=e716]
+                  - generic [ref=e717]: "4.5"
+                  - generic [ref=e720]:
+                    - generic [ref=e721]:
+                      - button "Add" [ref=e722]
+                      - button "Buy" [ref=e723]
+                    - button "Compare" [ref=e724]
+                - generic [ref=e730]:
+                  - generic [ref=e731]: POCO
+                  - heading "POCO POCO X7 Pro (12/512GB)" [level=4] [ref=e732]
+                  - paragraph [ref=e736]: Rs. 59,999
+              - link "Realme Realme 14 (12/256GB)" [ref=e738] [cursor=pointer]:
+                - /url: /product/realme-realme-14-12-256gb
+                - generic [ref=e739]:
+                  - img "Realme Realme 14 (12/256GB)" [ref=e740]
+                  - generic [ref=e741]: New
+                  - generic [ref=e742]: "4.5"
+                  - generic [ref=e745]:
+                    - generic [ref=e746]:
+                      - button "Add" [ref=e747]
+                      - button "Buy" [ref=e748]
+                    - button "Compare" [ref=e749]
+                - generic [ref=e755]:
+                  - generic [ref=e756]: Realme
+                  - heading "Realme Realme 14 (12/256GB)" [level=4] [ref=e757]
+                  - paragraph [ref=e761]: Rs. 49,999
+              - link "OPPO OPPO A5x 4G (4/64GB)" [ref=e763] [cursor=pointer]:
+                - /url: /product/oppo-oppo-a5x-4g-4-64gb
+                - generic [ref=e764]:
+                  - img "OPPO OPPO A5x 4G (4/64GB)" [ref=e765]
+                  - generic [ref=e766]: "4.5"
+                  - generic [ref=e769]:
+                    - generic [ref=e770]:
+                      - button "Add" [ref=e771]
+                      - button "Buy" [ref=e772]
+                    - button "Compare" [ref=e773]
+                - generic [ref=e779]:
+                  - generic [ref=e780]: OPPO
+                  - heading "OPPO OPPO A5x 4G (4/64GB)" [level=4] [ref=e781]
+                  - paragraph [ref=e785]: Rs. 16,999
+              - link "ZTE Nubia V80 Design (8+128GB)" [ref=e787] [cursor=pointer]:
+                - /url: /product/zte-nubia-v80-design-8-128gb
+                - generic [ref=e788]:
+                  - img "ZTE Nubia V80 Design (8+128GB)" [ref=e789]
+                  - generic [ref=e790]: "4.5"
+                  - generic [ref=e793]:
+                    - generic [ref=e794]:
+                      - button "Add" [ref=e795]
+                      - button "Buy" [ref=e796]
+                    - button "Compare" [ref=e797]
+                - generic [ref=e803]:
+                  - generic [ref=e804]: ZTE
+                  - heading "ZTE Nubia V80 Design (8+128GB)" [level=4] [ref=e805]
+                  - generic [ref=e806]: 8+128GB
+                  - paragraph [ref=e811]: Rs. 24,999
+              - link "Apple iPhone 13 (128GB)" [ref=e813] [cursor=pointer]:
+                - /url: /product/apple-iphone-13-128gb
+                - generic [ref=e814]:
+                  - img "Apple iPhone 13 (128GB)" [ref=e815]
+                  - generic [ref=e816]: "4.5"
+                  - generic [ref=e819]:
+                    - generic [ref=e820]:
+                      - button "Add" [ref=e821]
+                      - button "Buy" [ref=e822]
+                    - button "Compare" [ref=e823]
+                - generic [ref=e829]:
+                  - generic [ref=e830]: Apple
+                  - heading "Apple iPhone 13 (128GB)" [level=4] [ref=e831]
+                  - generic [ref=e832]: 128GB
+                  - paragraph [ref=e837]: Rs. 80,399
+              - link "Nothing Nothing Phone (3) (12+256GB)" [ref=e839] [cursor=pointer]:
+                - /url: /product/nothing-nothing-phone-3-12-256gb
+                - generic [ref=e840]:
+                  - img "Nothing Nothing Phone (3) (12+256GB)" [ref=e841]
+                  - generic [ref=e842]: "4.5"
+                  - generic [ref=e845]:
+                    - generic [ref=e846]:
+                      - button "Add" [ref=e847]
+                      - button "Buy" [ref=e848]
+                    - button "Compare" [ref=e849]
+                - generic [ref=e855]:
+                  - generic [ref=e856]: Nothing
+                  - heading "Nothing Nothing Phone (3) (12+256GB)" [level=4] [ref=e857]
+                  - generic [ref=e858]: 12+256GB
+                  - paragraph [ref=e863]: Rs. 89,999
+              - link "Realme Realme C85 (8+256GB)" [ref=e865] [cursor=pointer]:
+                - /url: /product/realme-realme-c85-8-256gb
+                - generic [ref=e866]:
+                  - img "Realme Realme C85 (8+256GB)" [ref=e867]
+                  - generic [ref=e868]: New
+                  - generic [ref=e869]: "4.5"
+                  - generic [ref=e872]:
+                    - generic [ref=e873]:
+                      - button "Add" [ref=e874]
+                      - button "Buy" [ref=e875]
+                    - button "Compare" [ref=e876]
+                - generic [ref=e882]:
+                  - generic [ref=e883]: Realme
+                  - heading "Realme Realme C85 (8+256GB)" [level=4] [ref=e884]
+                  - generic [ref=e885]: 8+256GB
+                  - paragraph [ref=e890]: Rs. 39,999
+              - link "POCO POCO X8 Pro Max (12+512GB)" [ref=e892] [cursor=pointer]:
+                - /url: /product/poco-poco-x8-pro-max-12-512gb
+                - generic [ref=e893]:
+                  - img "POCO POCO X8 Pro Max (12+512GB)" [ref=e894]
+                  - generic [ref=e895]: "4.5"
+                  - generic [ref=e898]:
+                    - generic [ref=e899]:
+                      - button "Add" [ref=e900]
+                      - button "Buy" [ref=e901]
+                    - button "Compare" [ref=e902]
+                - generic [ref=e908]:
+                  - generic [ref=e909]: POCO
+                  - heading "POCO POCO X8 Pro Max (12+512GB)" [level=4] [ref=e910]
+                  - generic [ref=e911]: 12+512GB
+                  - paragraph [ref=e916]: Rs. 89,999
+              - link "Xiaomi Redmi Note 15 5G (12+512GB)" [ref=e918] [cursor=pointer]:
+                - /url: /product/xiaomi-redmi-note-15-5g-12-512gb
+                - generic [ref=e919]:
+                  - img "Xiaomi Redmi Note 15 5G (12+512GB)" [ref=e920]
+                  - generic [ref=e921]: "4.5"
+                  - generic [ref=e924]:
+                    - generic [ref=e925]:
+                      - button "Add" [ref=e926]
+                      - button "Buy" [ref=e927]
+                    - button "Compare" [ref=e928]
+                - generic [ref=e934]:
+                  - generic [ref=e935]: Xiaomi
+                  - heading "Xiaomi Redmi Note 15 5G (12+512GB)" [level=4] [ref=e936]
+                  - generic [ref=e937]: 12+512GB
+                  - paragraph [ref=e942]: Rs. 49,999
+            - navigation "Product pages" [ref=e943]:
+              - button "Previous" [disabled]
+              - button "Go to product page 1" [ref=e944] [cursor=pointer]: "1"
+              - button "Go to product page 2" [ref=e945] [cursor=pointer]: "2"
+              - button "Go to product page 3" [ref=e946] [cursor=pointer]: "3"
+              - button "Go to product page 4" [ref=e947] [cursor=pointer]: "4"
+              - button "Go to product page 5" [ref=e948] [cursor=pointer]: "5"
+              - button "Next" [ref=e949] [cursor=pointer]
+              - generic [ref=e950]: Page 1 of 16
+  - contentinfo [ref=e951]:
+    - generic [ref=e954]:
+      - heading "Stay Ahead of the Gadget Market" [level=3] [ref=e955]
+      - paragraph [ref=e956]: Get product launches, price updates, trade-in opportunities, and repair tips in your inbox.
+      - generic [ref=e957]:
+        - textbox "Enter your email" [ref=e958]
+        - button "Subscribe" [ref=e959] [cursor=pointer]
+    - generic [ref=e960]:
+      - generic [ref=e961]:
+        - generic [ref=e962]:
+          - link "Tamrakar Complex TamrakarComplex" [ref=e963] [cursor=pointer]:
+            - /url: /
+            - img "Tamrakar Complex" [ref=e965]
+            - generic [ref=e966]: TamrakarComplex
+          - paragraph [ref=e967]: Tamrakar Complex brings product discovery, price intelligence, instant selling, exchange, repair booking, and trusted store discovery into one Nepal-first gadget platform.
+          - generic [ref=e968]:
+            - heading "Contact" [level=4] [ref=e969]
+            - list [ref=e970]:
+              - listitem [ref=e971]:
+                - generic [ref=e975]: New Road, Kathmandu Nepal
+              - listitem [ref=e976]:
+                - link "+977-015351731" [ref=e979] [cursor=pointer]:
+                  - /url: tel:+977-015351731
+                - link "Chat" [ref=e980] [cursor=pointer]:
+                  - /url: https://api.whatsapp.com/send?phone=+9779851091542
+              - listitem [ref=e984]:
+                - link "info@tamrakarcomplex.com" [ref=e988] [cursor=pointer]:
+                  - /url: mailto:info@tamrakarcomplex.com
+        - generic [ref=e989]:
+          - heading "Buy" [level=4] [ref=e990]
+          - list [ref=e991]:
+            - listitem [ref=e992]:
+              - link "Buy Gadgets" [ref=e993] [cursor=pointer]:
+                - /url: /cat/mobiles?tab=buy
+            - listitem [ref=e994]:
+              - link "Mobile Price" [ref=e995] [cursor=pointer]:
+                - /url: /cat/mobiles
+            - listitem [ref=e996]:
+              - link "Laptop Price" [ref=e997] [cursor=pointer]:
+                - /url: /laptop-price
+            - listitem [ref=e998]:
+              - link "Compare" [ref=e999] [cursor=pointer]:
+                - /url: /compare
+            - listitem [ref=e1000]:
+              - link "Marketplace" [ref=e1001] [cursor=pointer]:
+                - /url: /marketplace
+            - listitem [ref=e1002]:
+              - link "Stores" [ref=e1003] [cursor=pointer]:
+                - /url: /stores
+        - generic [ref=e1004]:
+          - heading "Learn" [level=4] [ref=e1005]
+          - list [ref=e1006]:
+            - listitem [ref=e1007]:
+              - link "News" [ref=e1008] [cursor=pointer]:
+                - /url: /stores/article
+            - listitem [ref=e1009]:
+              - link "Reviews" [ref=e1010] [cursor=pointer]:
+                - /url: /reviews
+            - listitem [ref=e1011]:
+              - link "Mobile Guides" [ref=e1012] [cursor=pointer]:
+                - /url: /mobile-guides
+            - listitem [ref=e1013]:
+              - link "Laptop Guides" [ref=e1014] [cursor=pointer]:
+                - /url: /laptop-guides
+        - generic [ref=e1015]:
+          - heading "Company" [level=4] [ref=e1016]
+          - list [ref=e1017]:
+            - listitem [ref=e1018]:
+              - link "About Us" [ref=e1019] [cursor=pointer]:
+                - /url: /about-us
+            - listitem [ref=e1020]:
+              - link "Contact Us" [ref=e1021] [cursor=pointer]:
+                - /url: /contact-us
+            - listitem [ref=e1022]:
+              - link "Privacy Policy" [ref=e1023] [cursor=pointer]:
+                - /url: /privacy-policy
+            - listitem [ref=e1024]:
+              - link "Terms of Service" [ref=e1025] [cursor=pointer]:
+                - /url: /terms-of-service
+            - listitem [ref=e1026]:
+              - link "Shipping & Delivery" [ref=e1027] [cursor=pointer]:
+                - /url: /shipping-delivery
+            - listitem [ref=e1028]:
+              - link "Returns & Refunds" [ref=e1029] [cursor=pointer]:
+                - /url: /returns-refunds
+            - listitem [ref=e1030]:
+              - link "Marketplace Disclosure" [ref=e1031] [cursor=pointer]:
+                - /url: /marketplace-disclosure
+      - generic [ref=e1032]: © 2026 Tamrakar Complex. All rights reserved.

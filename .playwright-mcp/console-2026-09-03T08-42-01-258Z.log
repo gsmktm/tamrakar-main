@@ -1,0 +1,5 @@
+[    1813ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5199/node_modules/.vite/deps/chunk-M7DM7NC7.js?v=18e89052:21608
+[   29815ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:5199/auth?redirect=/stores/tirupati-mobile-center:0
+[   48746ms] [WARNING] User authenticated but NO ROLE FOUND. Attempting auto-bootstrap... @ http://localhost:5199/src/pages/Auth.tsx:76
+[   48961ms] [INFO] Auth: Redirecting user based on role. {email: gsmktm@gmail.com, role: suadmin, from: /stores/tirupati-mobile-center} @ http://localhost:5199/src/pages/Auth.tsx:65
+[   48961ms] [INFO] Auth: Target path resolved to: /stores/tirupati-mobile-center @ http://localhost:5199/src/pages/Auth.tsx:71
