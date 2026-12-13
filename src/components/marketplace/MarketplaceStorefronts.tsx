@@ -395,14 +395,26 @@ export function MarketplaceStorefronts({
         )}
       </div>
       {error && (
-        <div className="mt-6 p-4 rounded-xl border bg-destructive/10 text-destructive">
-          <p className="text-sm">Failed to load storefronts. Please try again later.</p>
-          <button
-            onClick={fetchStorefronts}
-            className="mt-2 text-sm underline hover:no-underline"
-          >
-            Retry
-          </button>
+        <div role="alert" className="mt-6 rounded-xl border bg-card p-6">
+          <h2 className="font-semibold">Store highlights are temporarily unavailable</h2>
+          <p className="my-2 text-sm text-muted-foreground">
+            The store highlights service is temporarily unavailable. This may be due to a temporary service issue or database migration in progress.
+          </p>
+          <div className="mt-4 flex gap-2">
+            <button
+              onClick={fetchStorefronts}
+              className="inline-flex items-center gap-2 rounded-xl border bg-card px-4 py-2 text-card-foreground hover:bg-muted transition-colors text-sm font-semibold"
+            >
+              Retry store highlights
+            </button>
+            <a
+              href="/stores"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border bg-card text-card-foreground hover:bg-muted transition-colors"
+            >
+              <Store className="h-4 w-4" />
+              Browse all stores
+            </a>
+          </div>
         </div>
       )}
     </section>

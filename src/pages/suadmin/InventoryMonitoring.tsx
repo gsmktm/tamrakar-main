@@ -16,7 +16,7 @@ import { formatNPR } from "@/lib/utils";
 interface InventoryItem {
   id: string;
   product_name: string;
-  sku: string;
+  sku: string | null;
   brand: string;
   store_name: string;
   store_id: string;
@@ -27,6 +27,34 @@ interface InventoryItem {
   status: "in_stock" | "low_stock" | "out_of_stock" | "discontinued";
   last_restocked: string | null;
   last_sold: string | null;
+}
+
+type StoreProductRow = {
+  id: string;
+  title: string | null;
+  brand: string | null;
+  store_id: string;
+  stores: { name: string } | null;
+  price: number | null;
+  price_sale: number | null;
+  stock_quantity: number | null;
+  stock: number | null;
+  status: string | null;
+  updated_at: string | null;
+};
+
+function deriveStatus(
+  row: StoreProductRow,
+): InventoryItem["status"] {
+  if (row.status === "discontinued") return "discontinued";
+  const qty = Number(row.stock_quantity ?? row.stock ?? 0);
+  if (qty <= 0) return "out_of_stock";
+  if (qty <= 5) return "low_stock";
+  return "in_stock";
+}
+
+function effectivePrice(row: StoreProductRow): number {
+  return Number(row.price_sale ?? row.price ?? 0);
 }
 
 export default function InventoryMonitoring() {
@@ -51,15 +79,21 @@ export default function InventoryMonitoring() {
     queryKey: ["inventory-monitoring", search, statusFilter, storeFilter, page],
     queryFn: async () => {
       let query = supabase
-        .from("store_inventory_view")
-        .select("*", { count: "exact" })
+        .from("store_products")
+        .select("id, title, brand, store_id, stores(name), price, price_sale, stock_quantity, stock, status, updated_at", { count: "exact" })
         .order("updated_at", { ascending: false });
 
       if (search) {
-        query = query.or(`product_name.ilike.%${search}%,sku.ilike.%${search}%,brand.ilike.%${search}%`);
+        query = query.or(`title.ilike.%${search}%,brand.ilike.%${search}%`);
       }
-      if (statusFilter !== "all") {
-        query = query.eq("status", statusFilter);
+      if (statusFilter === "discontinued") {
+        query = query.eq("status", "discontinued");
+      } else if (statusFilter === "out_of_stock") {
+        query = query.lte("stock_quantity", 0);
+      } else if (statusFilter === "low_stock") {
+        query = query.gt("stock_quantity", 0).lte("stock_quantity", 5);
+      } else if (statusFilter === "in_stock") {
+        query = query.gt("stock_quantity", 5);
       }
       if (storeFilter !== "all") {
         query = query.eq("store_id", storeFilter);
@@ -69,7 +103,23 @@ export default function InventoryMonitoring() {
       const to = from + pageSize - 1;
       const { data, error, count } = await query.range(from, to);
       if (error) throw error;
-      return { items: (data ?? []) as InventoryItem[], total: count ?? 0 };
+      const rows = (data ?? []) as unknown as StoreProductRow[];
+      const items: InventoryItem[] = rows.map((row) => ({
+        id: row.id,
+        product_name: row.title ?? "Unnamed product",
+        sku: null,
+        brand: row.brand ?? "—",
+        store_name: row.stores?.name ?? "Unknown store",
+        store_id: row.store_id,
+        quantity: Number(row.stock_quantity ?? row.stock ?? 0),
+        reserved: 0,
+        available: Number(row.stock_quantity ?? row.stock ?? 0),
+        price: effectivePrice(row),
+        status: deriveStatus(row),
+        last_restocked: row.updated_at,
+        last_sold: null,
+      }));
+      return { items, total: count ?? 0 };
     },
     staleTime: 30000,
   });
@@ -77,9 +127,30 @@ export default function InventoryMonitoring() {
   const { data: stats } = useQuery({
     queryKey: ["inventory-stats"],
     queryFn: async () => {
-      const { data, error } = await supabase.rpc("get_inventory_stats");
+      const { data, error } = await supabase
+        .from("store_products")
+        .select("price, price_sale, stock_quantity, stock, status");
       if (error) throw error;
-      return data;
+      const rows = (data ?? []) as Array<{
+        price: number | null;
+        price_sale: number | null;
+        stock_quantity: number | null;
+        stock: number | null;
+        status: string | null;
+      }>;
+      let total_products = 0;
+      let low_stock_count = 0;
+      let out_of_stock_count = 0;
+      let total_value = 0;
+      for (const row of rows) {
+        if (row.status === "discontinued") continue;
+        total_products += 1;
+        const qty = Number(row.stock_quantity ?? row.stock ?? 0);
+        if (qty <= 0) out_of_stock_count += 1;
+        else if (qty <= 5) low_stock_count += 1;
+        total_value += Number(row.price_sale ?? row.price ?? 0) * qty;
+      }
+      return { total_products, low_stock_count, out_of_stock_count, total_value };
     },
     staleTime: 60000,
   });
