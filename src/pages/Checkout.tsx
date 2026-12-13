@@ -477,9 +477,43 @@ export default function Checkout() {
                   ))}
                 </div>
                 <Separator />
+                <div className="flex justify-between text-sm">
+                  <span>Subtotal</span>
+                  <span>NPR {checkoutTotal.toLocaleString()}</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span>Delivery</span>
+                  <span className="text-muted-foreground">
+                    As confirmed by the seller before payment
+                  </span>
+                </div>
+                <Separator />
                 <div className="flex justify-between font-bold text-lg">
                   <span>Total</span>
                   <span>NPR {checkoutTotal.toLocaleString()}</span>
+                </div>
+                <div className="rounded-md bg-muted/50 p-3 text-xs text-muted-foreground space-y-1">
+                  <p>
+                    All prices are in Nepalese Rupees (NPR). For Cash on
+                    Delivery, you pay on receipt. For online payments, you are
+                    charged once your order is confirmed. Any delivery charge
+                    is shown and agreed before payment.
+                  </p>
+                  <p>
+                    Questions about billing or refunds? See our{" "}
+                    <Link to="/returns-refunds" className="underline">
+                      Returns &amp; Refunds
+                    </Link>{" "}
+                    and{" "}
+                    <Link to="/shipping-delivery" className="underline">
+                      Shipping &amp; Delivery
+                    </Link>{" "}
+                    policies, or{" "}
+                    <Link to="/contact-us" className="underline">
+                      contact support
+                    </Link>
+                    .
+                  </p>
                 </div>
                 <Button
                   type="submit"
@@ -498,6 +532,10 @@ export default function Checkout() {
                   By placing this order, you agree to our{" "}
                   <Link to="/terms-of-service" className="underline">
                     Terms of Service
+                  </Link>{" "}
+                  and{" "}
+                  <Link to="/privacy-policy" className="underline">
+                    Privacy Policy
                   </Link>
                   .
                 </p>

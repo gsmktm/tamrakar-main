@@ -297,7 +297,7 @@ describe("Core Business Logic Tests", () => {
             eq: mockFn.mockReturnThis(),
             or: mockFn.mockReturnThis(),
             order: mockFn.mockReturnThis(),
-            then: (cb) =>
+            then: (cb: (result: unknown) => void) =>
               Promise.resolve(cb({ data: [mockStore], error: null })),
           }) as any,
       );

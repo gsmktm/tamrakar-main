@@ -1,1 +1,0 @@
-import{a1 as e}from"./index-C4KnqhKz.js";const r=e("Battery",[["rect",{width:"16",height:"10",x:"2",y:"7",rx:"2",ry:"2",key:"1w10f2"}],["line",{x1:"22",x2:"22",y1:"11",y2:"13",key:"4dh1rd"}]]);export{r as B};

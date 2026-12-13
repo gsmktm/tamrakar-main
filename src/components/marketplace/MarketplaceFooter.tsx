@@ -6,12 +6,18 @@ import {
   CheckCircle2,
   Facebook,
   Instagram,
+  Mail,
   MapPin,
+  MessageCircle,
+  Music,
+  Phone,
+  X,
   Youtube,
 } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { supabase } from "@/integrations/supabase/client";
-import { readThemeSettings } from "@/lib/siteSettings";
+import { readThemeSettings, readAppSettings } from "@/lib/siteSettings";
+import { usePaymentMethods } from "@/hooks/usePaymentMethods";
 import "@/styles/marketplace.css";
 
 const footerGroups = [
@@ -47,6 +53,9 @@ const footerGroups = [
       ["EMI Calculator", "/emi-calculator"],
       ["Track a Repair", "/repair/track"],
       ["Your Orders", "/orders"],
+      ["Shipping & Delivery", "/shipping-delivery"],
+      ["Returns & Refunds", "/returns-refunds"],
+      ["Marketplace Disclosure", "/marketplace-disclosure"],
       ["Terms & Conditions", "/terms"],
       ["Privacy Policy", "/privacy"],
     ],
@@ -60,6 +69,12 @@ export function MarketplaceFooter() {
     "idle" | "loading" | "success" | "error"
   >("idle");
   const [message, setMessage] = useState("");
+  const contact = readAppSettings().contact_info;
+  const { data: paymentMethods = [] } = usePaymentMethods();
+  const paymentLabel =
+    paymentMethods.length > 0
+      ? paymentMethods.map((method) => method.name).join(" · ")
+      : "Cash on Delivery";
   const [socials, setSocials] = useState(
     readThemeSettings().footerSettings?.socialLinks,
   );
@@ -166,11 +181,43 @@ export function MarketplaceFooter() {
               and the people who know them best — all at Tamrakar Complex, New
               Road.
             </p>
+            <p className="text-xs text-muted-foreground max-w-xs">
+              Tamrakar Complex is a marketplace. Products are listed and
+              fulfilled by independent, verified stores unless a product page
+              identifies Tamrakar Complex as the seller.
+            </p>
+            <ul className="mt-3 space-y-1.5 text-sm">
+              <li>
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="inline-flex items-center gap-2 hover:text-primary transition-colors"
+                >
+                  <Mail size={15} aria-hidden="true" />
+                  {contact.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`}
+                  className="inline-flex items-center gap-2 hover:text-primary transition-colors"
+                >
+                  <Phone size={15} aria-hidden="true" />
+                  {contact.phone}
+                </a>
+              </li>
+              <li className="inline-flex items-center gap-2 text-muted-foreground">
+                <MapPin size={15} aria-hidden="true" />
+                New Road, Kathmandu 44600, Nepal
+              </li>
+            </ul>
             <div className="market-socials">
               {[
                 { key: "facebook", icon: Facebook },
+                { key: "x", icon: "X" },
                 { key: "instagram", icon: Instagram },
                 { key: "youtube", icon: Youtube },
+                { key: "tiktok", icon: "Music" },
+                { key: "whatsapp", icon: "MessageCircle" },
               ].map(({ key, icon: Icon }) => {
                 const href = socials?.[key as keyof typeof socials];
                 return href && /^https?:\/\//.test(href) ? (
@@ -237,6 +284,9 @@ export function MarketplaceFooter() {
           <p>
             Nepal’s Tech Marketplace <span>·</span> New Road, Kathmandu{" "}
             <span>·</span> अब देश चल्छ टेकमा
+          </p>
+          <p className="text-xs text-muted-foreground">
+            Payments accepted: {paymentLabel}
           </p>
           <button
             onClick={() =>

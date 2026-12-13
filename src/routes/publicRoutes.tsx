@@ -52,6 +52,8 @@ const BookingSuccess = lazy(() => import("@/pages/BookingSuccess"));
 const CustomRepairRequest = lazy(() => import("@/pages/CustomRepairRequest"));
 const ContentPage = lazy(() => import("@/pages/ContentPage"));
 const AboutUs = lazy(() => import("@/pages/AboutUs"));
+const ReturnsPolicy = lazy(() => import("@/pages/ReturnsPolicy"));
+const ShippingPolicy = lazy(() => import("@/pages/ShippingPolicy"));
 const ContactUs = lazy(() => import("@/pages/ContactUs"));
 const SellYourPhone = lazy(() => import("@/pages/sell/SellYourPhone"));
 const ValuationEstimator = lazy(() => import("@/pages/ValuationEstimator"));
@@ -410,22 +412,8 @@ export const publicRoutes = (
       }
     />
     <Route path="/about-us" element={withSuspense(AboutUs)} />
-    <Route
-      path="/shipping-delivery"
-      element={
-        <Suspense fallback={<RouteFallback />}>
-          <ContentPage slug="shipping-delivery" />
-        </Suspense>
-      }
-    />
-    <Route
-      path="/returns-refunds"
-      element={
-        <Suspense fallback={<RouteFallback />}>
-          <ContentPage slug="returns-refunds" />
-        </Suspense>
-      }
-    />
+    <Route path="/shipping-delivery" element={withSuspense(ShippingPolicy)} />
+    <Route path="/returns-refunds" element={withSuspense(ReturnsPolicy)} />
     <Route
       path="/marketplace-disclosure"
       element={

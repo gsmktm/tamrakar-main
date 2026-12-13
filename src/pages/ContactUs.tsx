@@ -22,7 +22,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Loader2, Mail, MapPin, Phone, MessageCircle } from "lucide-react";
+import { Loader2, Mail, MapPin, Phone, MessageCircle, Facebook, Instagram, Youtube, MessageCircle as WhatsAppIcon, X, Music } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SEO } from "@/components/common/SEO";
@@ -231,6 +231,72 @@ export default function ContactUs() {
                 Opening hours, stock, warranty, and services vary by store.
                 Confirm your visit with the shop directly.
               </p>
+            </div>
+
+            <div className="mt-8">
+              <h2 className="text-2xl font-bold mb-6 text-center">Follow Us</h2>
+              <div className="flex flex-wrap justify-center gap-4">
+                <a
+                  href="https://www.facebook.com/etamrakar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+                  aria-label="Follow us on Facebook"
+                >
+                  <Facebook className="h-5 w-5" />
+                  <span className="font-medium">Facebook</span>
+                </a>
+                <a
+                  href="https://x.com/tamrakarcomplex"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-black text-white hover:bg-gray-800 transition-colors"
+                  aria-label="Follow us on X"
+                >
+                  <X className="h-5 w-5" />
+                  <span className="font-medium">X</span>
+                </a>
+                <a
+                  href="https://www.instagram.com/tamrakarcomplex"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:opacity-90 transition-colors"
+                  aria-label="Follow us on Instagram"
+                >
+                  <Instagram className="h-5 w-5" />
+                  <span className="font-medium">Instagram</span>
+                </a>
+                <a
+                  href="https://www.tiktok.com/@tamrakarcomplex"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-black text-white hover:bg-gray-800 transition-colors"
+                  aria-label="Follow us on TikTok"
+                >
+                  <Music className="h-5 w-5" />
+                  <span className="font-medium">TikTok</span>
+                </a>
+                <a
+                  href="https://www.youtube.com/@tamrakarcomplex"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-600 text-white hover:bg-red-700 transition-colors"
+                  aria-label="Follow us on YouTube"
+                >
+                  <Youtube className="h-5 w-5" />
+                  <span className="font-medium">YouTube</span>
+                </a>
+                <a
+                  href="https://wa.me/message/OSSCEN6A4K3MI1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#25D366] text-[#071629] hover:bg-[#1dbc59] font-medium"
+                  aria-label="Chat on WhatsApp"
+                >
+                  <WhatsAppIcon className="h-5 w-5" />
+                  <span className="font-medium">WhatsApp</span>
+                </a>
+              </div>
             </div>
           </div>
 
