@@ -4897,6 +4897,179 @@ export type Database = {
           },
         ]
       }
+      social_media_post_logs: {
+        Row: {
+          attempt_number: number
+          created_at: string
+          duration_ms: number | null
+          error_message: string | null
+          id: string
+          post_id: string
+          provider: string
+          request_payload: Json | null
+          response_payload: Json | null
+          status: string
+        }
+        Insert: {
+          attempt_number?: number
+          created_at?: string
+          duration_ms?: number | null
+          error_message?: string | null
+          id?: string
+          post_id: string
+          provider: string
+          request_payload?: Json | null
+          response_payload?: Json | null
+          status: string
+        }
+        Update: {
+          attempt_number?: number
+          created_at?: string
+          duration_ms?: number | null
+          error_message?: string | null
+          id?: string
+          post_id?: string
+          provider?: string
+          request_payload?: Json | null
+          response_payload?: Json | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "social_media_post_logs_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "social_media_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      social_media_posts: {
+        Row: {
+          content: string
+          created_at: string
+          created_by: string | null
+          error_message: string | null
+          external_post_id: string | null
+          id: string
+          link_url: string | null
+          media_urls: string[] | null
+          metadata: Json | null
+          posted_at: string | null
+          provider: string
+          scheduled_at: string
+          status: string
+          store_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          created_by?: string | null
+          error_message?: string | null
+          external_post_id?: string | null
+          id?: string
+          link_url?: string | null
+          media_urls?: string[] | null
+          metadata?: Json | null
+          posted_at?: string | null
+          provider: string
+          scheduled_at: string
+          status?: string
+          store_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          created_by?: string | null
+          error_message?: string | null
+          external_post_id?: string | null
+          id?: string
+          link_url?: string | null
+          media_urls?: string[] | null
+          metadata?: Json | null
+          posted_at?: string | null
+          provider?: string
+          scheduled_at?: string
+          status?: string
+          store_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "social_media_posts_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "social_media_posts_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      social_media_templates: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          is_active: boolean | null
+          name: string
+          provider: string
+          store_id: string | null
+          template_content: string
+          template_media_urls: string[] | null
+          updated_at: string
+          variables: Json | null
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+          provider: string
+          store_id?: string | null
+          template_content: string
+          template_media_urls?: string[] | null
+          updated_at?: string
+          variables?: Json | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          provider?: string
+          store_id?: string | null
+          template_content?: string
+          template_media_urls?: string[] | null
+          updated_at?: string
+          variables?: Json | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "social_media_templates_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "social_media_templates_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       store_media: {
         Row: {
           caption: string | null
@@ -6533,6 +6706,38 @@ export type Database = {
         Returns: number
       }
       can_manage_seo: { Args: never; Returns: boolean }
+      approve_listing: {
+        Args: { p_approver_id: string | null; p_item_id: string; p_source_type: string }
+        Returns: undefined
+      }
+      archive_listing: {
+        Args: { p_archiver_id: string | null; p_item_id: string; p_source_type: string }
+        Returns: undefined
+      }
+      check_feature_access: {
+        Args: { p_feature: string; p_package_slug: string }
+        Returns: boolean
+      }
+      publish_listing: {
+        Args: { p_item_id: string; p_publisher_id: string | null; p_source_type: string }
+        Returns: undefined
+      }
+      submit_for_approval: {
+        Args: { p_item_id: string; p_source_type: string }
+        Returns: undefined
+      }
+      suspend_listing: {
+        Args: { p_item_id: string; p_reason: string; p_source_type: string; p_suspender_id: string | null }
+        Returns: undefined
+      }
+      unpublish_listing: {
+        Args: { p_item_id: string; p_source_type: string; p_unpublisher_id: string | null }
+        Returns: undefined
+      }
+      validate_can_publish: {
+        Args: { p_store_id: string }
+        Returns: undefined
+      }
       chatbot_answer: {
         Args: {
           p_customer?: Json
@@ -6541,6 +6746,16 @@ export type Database = {
           p_source_url?: string
         }
         Returns: Json
+      }
+      create_social_post_from_template: {
+        Args: {
+          p_created_by?: string | null
+          p_scheduled_at: string
+          p_store_id?: string | null
+          p_template_id: string
+          p_variables?: Json
+        }
+        Returns: string | null
       }
       chatbot_answer_private_core: {
         Args: {

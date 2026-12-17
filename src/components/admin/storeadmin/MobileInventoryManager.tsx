@@ -12,9 +12,36 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, Dialog
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
-import { Loader2, Plus, Search, Trash2, Edit, Save, Smartphone, Hash, Banknote, Package, Info } from "lucide-react";
+import { Loader2, Plus, Search, Trash2, Edit, Save, Smartphone, Hash, Banknote, Package, Info, Send, CheckCircle2, XCircle, Pause, Archive } from "lucide-react";
 import { toast } from "sonner";
 import { useDebounce } from "@/hooks/useDebounce";
+
+// Helper functions for publication status
+function getPubStatusLabel(status: string | undefined): string {
+  switch (status) {
+    case 'draft': return 'Draft';
+    case 'pending_approval': return 'Pending Approval';
+    case 'approved': return 'Approved';
+    case 'published': return 'Published';
+    case 'unpublished': return 'Unpublished';
+    case 'suspended': return 'Suspended';
+    case 'archived': return 'Archived';
+    default: return status || 'Draft';
+  }
+}
+
+function getPubStatusBadge(status: string | undefined): string {
+  switch (status) {
+    case 'draft': return 'bg-gray-100 text-gray-800';
+    case 'pending_approval': return 'bg-blue-100 text-blue-800';
+    case 'approved': return 'bg-yellow-100 text-yellow-800';
+    case 'published': return 'bg-green-100 text-green-800';
+    case 'unpublished': return 'bg-gray-100 text-gray-600';
+    case 'suspended': return 'bg-red-100 text-red-800';
+    case 'archived': return 'bg-gray-100 text-gray-600';
+    default: return 'bg-gray-100 text-gray-800';
+  }
+}
 
 export default function MobileInventoryManager({ storeId }: { storeId: string }) {
   const [search, setSearch] = useState("");
@@ -30,6 +57,104 @@ export default function MobileInventoryManager({ storeId }: { storeId: string })
   const [editingItem, setEditingItem] = useState<any>(null);
 
   const queryClient = useQueryClient();
+  const { user } = useAuth();
+
+  // Publication workflow mutations
+  const submitForApprovalMutation = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.rpc("submit_for_approval", {
+        p_item_id: id,
+        p_source_type: "store_product",
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Submitted for approval");
+      queryClient.invalidateQueries({ queryKey: ['store-inventory', storeId] });
+    },
+    onError: (e) => toast.error("Failed to submit: " + (e as Error).message)
+  });
+
+  const approveMutation = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.rpc("approve_listing", {
+        p_item_id: id,
+        p_source_type: "store_product",
+        p_approver_id: user?.id ?? null,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Approved");
+      queryClient.invalidateQueries({ queryKey: ['store-inventory', storeId] });
+    },
+    onError: (e) => toast.error("Failed to approve: " + (e as Error).message)
+  });
+
+  const publishMutation = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.rpc("publish_listing", {
+        p_item_id: id,
+        p_source_type: "store_product",
+        p_publisher_id: user?.id ?? null,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Published to marketplace");
+      queryClient.invalidateQueries({ queryKey: ['store-inventory', storeId] });
+    },
+    onError: (e) => toast.error("Failed to publish: " + (e as Error).message)
+  });
+
+  const unpublishMutation = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.rpc("unpublish_listing", {
+        p_item_id: id,
+        p_source_type: "store_product",
+        p_unpublisher_id: user?.id ?? null,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Unpublished from marketplace");
+      queryClient.invalidateQueries({ queryKey: ['store-inventory', storeId] });
+    },
+    onError: (e) => toast.error("Failed to unpublish: " + (e as Error).message)
+  });
+
+  const suspendMutation = useMutation({
+    mutationFn: async ({ id, reason }: { id: string; reason: string }) => {
+      const { error } = await supabase.rpc("suspend_listing", {
+        p_item_id: id,
+        p_source_type: "store_product",
+        p_suspender_id: user?.id ?? null,
+        p_reason: reason,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Suspended");
+      queryClient.invalidateQueries({ queryKey: ['store-inventory', storeId] });
+    },
+    onError: (e) => toast.error("Failed to suspend: " + (e as Error).message)
+  });
+
+  const archiveMutation = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.rpc("archive_listing", {
+        p_item_id: id,
+        p_source_type: "store_product",
+        p_archiver_id: user?.id ?? null,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Archived");
+      queryClient.invalidateQueries({ queryKey: ['store-inventory', storeId] });
+    },
+    onError: (e) => toast.error("Failed to archive: " + (e as Error).message)
+  });
 
   // 1. Fetch current inventory
   const { data: inventory, isLoading: loadingInventory } = useQuery({
@@ -293,6 +418,7 @@ export default function MobileInventoryManager({ storeId }: { storeId: string })
               <TableHead className="font-bold">Variant</TableHead>
               <TableHead className="font-bold">Price</TableHead>
               <TableHead className="font-bold">Stock</TableHead>
+              <TableHead className="font-bold">Pub. Status</TableHead>
               <TableHead className="font-bold">Status</TableHead>
               <TableHead className="text-right font-bold">Actions</TableHead>
             </TableRow>
@@ -328,6 +454,11 @@ export default function MobileInventoryManager({ storeId }: { storeId: string })
                   </Badge>
                 </TableCell>
                 <TableCell>
+                  <Badge variant="outline" className={getPubStatusBadge(item.publication_status)}>
+                    {getPubStatusLabel(item.publication_status)}
+                  </Badge>
+                </TableCell>
+                <TableCell>
                   <div className="flex items-center gap-1.5">
                     <div className={`h-2 w-2 rounded-full ${item.status === 'active' ? 'bg-emerald-500' : 'bg-slate-400'}`} />
                     <span className="text-xs font-medium capitalize">{item.status}</span>
@@ -338,6 +469,83 @@ export default function MobileInventoryManager({ storeId }: { storeId: string })
                     <Button variant="ghost" size="icon" className="h-8 w-8 hover:text-primary" onClick={() => handleEdit(item)}>
                       <Edit className="h-4 w-4" />
                     </Button>
+                    {item.publication_status === 'draft' && (
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-8 w-8 hover:text-blue-500" 
+                        onClick={() => submitForApprovalMutation.mutate(item.id)}
+                        disabled={submitForApprovalMutation.isPending}
+                        title="Submit for Approval"
+                      >
+                        <Send className="h-4 w-4" />
+                      </Button>
+                    )}
+                    {item.publication_status === 'pending_approval' && (
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-8 w-8 hover:text-green-500" 
+                        onClick={() => approveMutation.mutate(item.id)}
+                        disabled={approveMutation.isPending}
+                        title="Approve"
+                      >
+                        <CheckCircle2 className="h-4 w-4" />
+                      </Button>
+                    )}
+                    {item.publication_status === 'approved' && (
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-8 w-8 hover:text-green-500" 
+                        onClick={() => publishMutation.mutate(item.id)}
+                        disabled={publishMutation.isPending}
+                        title="Publish to Marketplace"
+                      >
+                        <Send className="h-4 w-4" />
+                      </Button>
+                    )}
+                    {item.publication_status === 'published' && (
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-8 w-8 hover:text-orange-500" 
+                        onClick={() => unpublishMutation.mutate(item.id)}
+                        disabled={unpublishMutation.isPending}
+                        title="Unpublish from Marketplace"
+                      >
+                        <XCircle className="h-4 w-4" />
+                      </Button>
+                    )}
+                    {item.publication_status === 'published' && (
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-8 w-8 hover:text-amber-500" 
+                        onClick={() => {
+                          const reason = prompt("Reason for suspension:");
+                          if (reason) suspendMutation.mutate({ id: item.id, reason });
+                        }}
+                        disabled={suspendMutation.isPending}
+                        title="Suspend"
+                      >
+                        <Pause className="h-4 w-4" />
+                      </Button>
+                    )}
+                    {item.publication_status !== 'archived' && (
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-8 w-8 hover:text-red-500" 
+                        onClick={() => {
+                          if(confirm("Archive this item? It will be hidden from marketplace.")) archiveMutation.mutate(item.id);
+                        }}
+                        disabled={archiveMutation.isPending}
+                        title="Archive"
+                      >
+                        <Archive className="h-4 w-4" />
+                      </Button>
+                    )}
                     <Button 
                       variant="ghost" 
                       size="icon" 
