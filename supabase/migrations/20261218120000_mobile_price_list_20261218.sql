@@ -253,17 +253,17 @@ WHERE keep.slug = 'aiplus'
   AND pm.brand_id IN (SELECT id FROM public.brands WHERE slug = 'ai-plus');
 
 UPDATE public.brands
-SET status = 'inactive', active = false, updated_at = now()
+SET status = 'inactive', is_active = false, updated_at = now()
 WHERE slug = 'ai-plus';
 
 -- 1. Brands
-INSERT INTO public.brands (name, slug, status, active)
+INSERT INTO public.brands (name, slug, status, is_active)
 SELECT DISTINCT brand_name, brand_slug, 'active', true
 FROM _mobile_prices_20261218
 ON CONFLICT (slug) DO UPDATE SET
   name = EXCLUDED.name,
   status = 'active',
-  active = true,
+  is_active = true,
   updated_at = now();
 
 -- 2. Master models (phone_models)
@@ -394,7 +394,6 @@ SET
   is_price_list_item = true,
   is_active = true,
   verified = true,
-  verified_at = CASE WHEN catalog.verified THEN catalog.verified_at ELSE now() END,
   release_year = 2026,
   specs_json = catalog.specs_json || jsonb_build_object(
     'brand', prices.brand_name,
@@ -417,7 +416,6 @@ SET
   is_price_list_item = true,
   is_active = true,
   verified = true,
-  verified_at = COALESCE(catalog.verified_at, now()),
   release_year = 2026,
   specs_json = jsonb_build_object(
     'brand', prices.brand_name,
@@ -432,7 +430,7 @@ WHERE lower(catalog.name) = lower(prices.catalog_name)
   AND catalog.is_price_list_item = false;
 
 INSERT INTO public.catalog_products
-  (brand_id, name, slug, price_npr, official_price, price_text, market_price, release_year, verified, verified_at, is_price_list_item, is_active, specs_json)
+  (brand_id, name, slug, price_npr, official_price, price_text, market_price, release_year, verified, is_price_list_item, is_active, specs_json)
 SELECT
   b.id,
   prices.catalog_name,
@@ -443,7 +441,6 @@ SELECT
   prices.old_price,
   2026,
   true,
-  now(),
   true,
   true,
   jsonb_build_object(
