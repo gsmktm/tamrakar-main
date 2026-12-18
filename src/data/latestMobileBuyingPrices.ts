@@ -6,7 +6,7 @@ export interface LatestMobileBuyingPrice {
 }
 
 /**
- * Current Nepal mobile buying-price list supplied on 2026-12-09.
+ * Current Nepal mobile buying-price list supplied on 2026-12-18.
  * Each line carries the current best buying price first; the second, struck-through
  * amount from the source table is retained as previousPrice for price tracking.
  */
@@ -31,9 +31,9 @@ export const LATEST_MOBILE_BUYING_PRICES: LatestMobileBuyingPrice[] = [
   { brand: "Samsung", model: "Galaxy A57 (12+256GB)", price: 89999, previousPrice: 107999 },
   { brand: "Samsung", model: "Galaxy S26 FE (8+256GB)", price: 119999, previousPrice: 124999 },
   { brand: "Samsung", model: "Galaxy S25 Ultra (12+256GB)", price: 184999 },
-  { brand: "Samsung", model: "Galaxy S26 (12GB + 256GB)", price: 133999, previousPrice: 139999 },
+  { brand: "Samsung", model: "Galaxy S26 (12GB + 256GB)", price: 139999, previousPrice: 169999 },
   { brand: "Samsung", model: "Galaxy S26+ (12GB + 256GB)", price: 182999, previousPrice: 159999 },
-  { brand: "Samsung", model: "Galaxy S26 Ultra (12+256GB)", price: 212999, previousPrice: 224999 },
+  { brand: "Samsung", model: "Galaxy S26 Ultra (12+256GB)", price: 254999, previousPrice: 244999 },
   { brand: "Samsung", model: "Galaxy S26 Ultra (12+512GB)", price: 242999, previousPrice: 259999 },
   { brand: "Samsung", model: "Galaxy S26 Ultra (16+1TB)", price: 293999 },
   { brand: "Samsung", model: "Galaxy Z Flip 7 (12+256GB)", price: 154999 },
@@ -75,6 +75,7 @@ export const LATEST_MOBILE_BUYING_PRICES: LatestMobileBuyingPrice[] = [
   { brand: "Xiaomi", model: "Xiaomi 17T (12+256GB)", price: 92999 },
   { brand: "Xiaomi", model: "Xiaomi 17T (12+512GB)", price: 99999 },
   { brand: "Xiaomi", model: "Xiaomi 17 Ultra (16+512GB)", price: 199999 },
+  { brand: "Xiaomi", model: "Xiaomi 18 Pro Max (12+512GB)", price: 249999 },
   { brand: "Honor", model: "HONOR CHOICE T10 (3+32GB)", price: 16499 },
   { brand: "Honor", model: "HONOR CHOICE T10 (4+64GB)", price: 19499 },
   { brand: "Honor", model: "Honor Play10 (3+64GB)", price: 17499, previousPrice: 20999 },
@@ -93,8 +94,7 @@ export const LATEST_MOBILE_BUYING_PRICES: LatestMobileBuyingPrice[] = [
   { brand: "Honor", model: "Honor X8d (8+128GB)", price: 39999 },
   { brand: "Honor", model: "Honor X8d (8+256GB)", price: 43999 },
   { brand: "Honor", model: "Honor X7e Plus (6+256GB)", price: 50999 },
-  { brand: "Honor", model: "Honor X9d (8+256GB)", price: 54999 },
-  { brand: "Honor", model: "Honor X9d (12+256GB)", price: 59999 },
+  { brand: "Honor", model: "Honor X9d (12+256GB)", price: 59999, previousPrice: 74999 },
   { brand: "Honor", model: "Honor 600 Lite (8+256GB)", price: 59999 },
   { brand: "Honor", model: "Honor 600 (8+256GB)", price: 84999 },
   { brand: "Honor", model: "Honor 600 (12+256GB)", price: 89999 },
@@ -156,10 +156,10 @@ export const LATEST_MOBILE_BUYING_PRICES: LatestMobileBuyingPrice[] = [
   { brand: "Nothing", model: "Nothing Phone (4a) (12+256GB)", price: 83999, previousPrice: 96999 },
   { brand: "Nothing", model: "Nothing Phone (4a) Pro (12+256GB)", price: 99999, previousPrice: 109999 },
   { brand: "Nothing", model: "Nothing Phone (3) (16+512GB)", price: 99999, previousPrice: 109999 },
-  { brand: "OnePlus", model: "OnePlus Nord CE 5 (8+256GB)", price: 53999, previousPrice: 59999 },
+  { brand: "OnePlus", model: "OnePlus Nord CE 5 (8+256GB)", price: 59999, previousPrice: 64999 },
   { brand: "OnePlus", model: "OnePlus Nord CE 6 (8+256GB)", price: 74999 },
-  { brand: "OnePlus", model: "OnePlus Nord 6 (8+256GB)", price: 89999 },
-  { brand: "OnePlus", model: "OnePlus Nord 6 (12+256GB)", price: 100999 },
+  { brand: "OnePlus", model: "OnePlus Nord 6 (8+256GB)", price: 89999, previousPrice: 99999 },
+  { brand: "OnePlus", model: "OnePlus Nord 6 (12+256GB)", price: 100999, previousPrice: 109999 },
   { brand: "OnePlus", model: "OnePlus 15R (12+256GB)", price: 98499 },
   { brand: "OnePlus", model: "OnePlus 15R (12+512GB)", price: 106999 },
   { brand: "OnePlus", model: "OnePlus 13s (16+512GB)", price: 119999 },
