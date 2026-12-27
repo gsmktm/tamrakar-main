@@ -7,8 +7,8 @@ const Index = () => {
   return (
     <div className="market-shell min-h-screen flex flex-col">
       <SEO
-        title="Tamrakar Complex — Your Tech. Your Marketplace."
-        description="Discover smartphones, laptops, accessories and local electronics stores at Tamrakar Complex, New Road, Kathmandu. Shop, compare, exchange and find repair services."
+        title="Tamrakar Complex | Mobile Shops in New Road, Kathmandu"
+        description="Compare phone prices in Nepal, find mobile shops in Tamrakar Complex, New Road, Kathmandu, and explore accessories, phone exchanges and repair services."
         url="/"
         keywords={[
           "gadget Nepal",
